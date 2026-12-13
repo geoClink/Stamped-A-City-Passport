@@ -3742,5 +3742,44 @@
     "nickname": "UC San Diego",
     "transportation": "步行 / 蓝线电车",
     "transportationFact": "UC San Diego 蓝线电车停靠 UC San Diego Central Campus 站和 UC San Diego Health La Jolla 站。校园班车和步行道连接着各学院、Price Center 和盖泽尔图书馆。"
+  },
+  "Anchorage": {
+    "airportCode": "ANC",
+    "airportName": "Ted Stevens Anchorage International Airport",
+    "airportInfo": "泰德·史蒂文斯安克雷奇国际机场是阿拉斯加的主要门户，由于大致位于亚洲与美国东海岸之间的中点，它也是世界上最繁忙的货运机场之一。附近的胡德湖是全球最繁忙的水上飞机基地。",
+    "currencyCode": "USD",
+    "currencyInfo": "美元 ($)",
+    "funFact": "安克雷奇始于1915年，当时是修建阿拉斯加铁路工人的帐篷营地。1964年的耶稣受难日地震是北美有记录以来最强的地震，改变了市中心的面貌。",
+    "language": "英语",
+    "languageInfo": "英语通用。城里还有讲尤皮克语、伊努皮亚克语等阿拉斯加原住民语言的人，以及规模很大的菲律宾、萨摩亚和苗族社区。",
+    "nickname": "灯光与花之城",
+    "transportation": "People Mover 公交和阿拉斯加铁路",
+    "transportationFact": "阿拉斯加铁路从安克雷奇市中心向南通往苏厄德，向北通往德纳里和费尔班克斯，是美国少数仍可在荒野中招手停车的铁路之一。"
+  },
+  "Mackinac Island": {
+    "airportCode": "PLN",
+    "airportName": "Pellston Regional Airport",
+    "airportInfo": "位于麦基诺城以南约24公里的佩尔斯顿地区机场是最近的有定期航班的机场。岛上还有一个供私人飞机和包机使用的小机场。",
+    "currencyCode": "USD",
+    "currencyInfo": "美元 ($)",
+    "funFact": "麦基诺岛自1898年起禁止汽车，人们靠骑马、骑自行车和步行出行。全长约8公里的麦基诺大桥横跨麦基诺海峡，连接密歇根州的两个半岛。",
+    "language": "英语",
+    "languageInfo": "英语通用。Mackinac 这个名字来自奥吉布瓦语，无论怎么拼写，都读作“Mackinaw”。",
+    "nickname": "大麦克桥与小岛",
+    "transportation": "渡轮、马车和自行车",
+    "transportationFact": "渡轮从麦基诺城和圣伊格纳斯出发，约20分钟到岛。岛上的州道 M-185 是美国唯一禁止汽车通行的州道。"
+  },
+  "Traverse City": {
+    "airportCode": "TVC",
+    "airportName": "Cherry Capital Airport",
+    "airportInfo": "樱桃首都机场是密歇根州北部最大的机场，有直飞底特律、芝加哥等枢纽的航班，夏季还会增加季节性航线。",
+    "currencyCode": "USD",
+    "currencyInfo": "美元 ($)",
+    "funFact": "特拉弗斯城自称“世界樱桃之都”，每年七月举办全国樱桃节。将大特拉弗斯湾一分为二的老米申半岛靠近北纬45度线。",
+    "language": "英语",
+    "languageInfo": "英语通用，带着湖畔度假小镇那种悠闲的“北方”气息。",
+    "nickname": "世界樱桃之都",
+    "transportation": "BATA（湾区交通管理局）",
+    "transportationFact": "BATA 公交连接市中心、湾畔海滩和周边城镇，沿着 TART 步道网可以从城里沿湖岸骑车。"
   }
 }

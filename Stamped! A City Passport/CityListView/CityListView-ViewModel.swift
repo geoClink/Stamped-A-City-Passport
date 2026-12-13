@@ -16,6 +16,8 @@ struct MixedSearchResult: Identifiable {
     let subtitle: String
     let city: CityLocation.City
     let isLandmark: Bool
+    /// Set for landmark results: tapping one opens that landmark's page, not just its city
+    var buildingID: String? = nil
 }
 
 
@@ -35,6 +37,7 @@ private struct SearchIndex {
         let title: String
         let subtitle: String
         let text: [String]          // name and architect, lowercased
+        let buildingID: String
     }
 
     let places: [Place]
@@ -57,12 +60,19 @@ private struct SearchIndex {
                     city: city,
                     title: building.name,
                     subtitle: building.knownArchitect.map { "Designed by \($0)" } ?? city.name,
-                    text: [building.name.lowercased()] + (building.knownArchitect.map { [$0.lowercased()] } ?? [])
+                    text: [building.name.lowercased(), Self.altSpelling(building.name.lowercased())]
+                        + (building.knownArchitect.map { [$0.lowercased()] } ?? []),
+                    buildingID: building.id
                 ))
             }
         }
         return SearchIndex(places: places, landmarks: landmarks)
     }()
+
+    /// Mackinac is said "Mackinaw" and often typed that way ("Mackinaw bridge")
+    private static func altSpelling(_ name: String) -> String {
+        name.replacingOccurrences(of: "mackinac", with: "mackinaw")
+    }
 }
 
 extension CityViewModel {
@@ -88,7 +98,8 @@ extension CityViewModel {
         }
         for landmark in index.landmarks where landmark.text.contains(where: { $0.contains(lowerQuery) }) {
             guard seenTitles.insert(landmark.title).inserted else { continue }
-            others.append(MixedSearchResult(title: landmark.title, subtitle: landmark.subtitle, city: landmark.city, isLandmark: true))
+            others.append(MixedSearchResult(title: landmark.title, subtitle: landmark.subtitle, city: landmark.city, isLandmark: true,
+                                          buildingID: landmark.buildingID))
         }
         return exact + others
     }
@@ -113,9 +124,9 @@ extension CityListView {
                 .font(.system(size: 40))
                 .accessibleSecondary(isHighContrast: isHighContrast).opacity(0.6)
                 .accessibilityHidden(true)
-            Text("No Cities Found")
+            Text("No Results")
                 .font(.headline)
-            Text("Try searching for a different country or city.")
+            Text("Try a city, landmark, architect or state.")
                 .font(.subheadline)
                 .accessibleSecondary(isHighContrast: isHighContrast)
                  .multilineTextAlignment(.center)

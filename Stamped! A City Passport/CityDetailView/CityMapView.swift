@@ -69,6 +69,8 @@ struct CityMapView: View {
     @State private var showingLookAround = false
 
     @State private var tourTask: Task<Void, Never>?
+    /// The bridge being crossed in the 3D fly-across, for the banner
+    @State private var crossingName: String?
     /// The trip being toured, when the Tour follows a trip instead of every landmark.
     @State private var touringTrip: Trip?
     /// "Day 2 · Stop 3 of 5" on the card while touring a trip.
@@ -223,6 +225,21 @@ struct CityMapView: View {
 
     var body: some View {
         currentMap
+        .overlay(alignment: .top) {
+            if let crossingName {
+                HStack(spacing: DS.Space.s) {
+                    Image(systemName: "car.side.fill").accessibilityHidden(true)
+                    Text("Crossing \(crossingName)").font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Button("Stop") { stopTour() }
+                        .font(.subheadline.weight(.bold))
+                }
+                .padding(.horizontal, DS.Space.m)
+                .padding(.vertical, DS.Space.s)
+                .background(.regularMaterial, in: Capsule())
+                .padding(.top, DS.Space.s)
+                .transition(.opacity)
+            }
+        }
         // Orange, not system blue, for Apple's own map controls (the 2D/3D toggle, the compass)
         .tint(.adventureOrange)
         .navigationTitle(mapTitle)
@@ -285,6 +302,9 @@ struct CityMapView: View {
                     onAddToTrip: {
                         stopTour()
                         addToTrip = AddToTripRequest(stop: .landmark(buildingID: building.id), name: building.name)
+                    },
+                    onCrossBridge: BridgeCrossing.crossing(for: building.id).map { crossing in
+                        { cross(crossing, of: building) }
                     },
                     onClose: {
                         stopTour()
@@ -1140,6 +1160,7 @@ struct CityMapView: View {
     private func stopTour() {
         tourTask?.cancel()
         tourTask = nil
+        crossingName = nil
         endTripTour()
         stopCitySound()
     }
@@ -1159,15 +1180,62 @@ struct CityMapView: View {
 
     /// Frames the city's landmarks with a tilted camera so the buildings stand up in 3D.
     private func fitCamera() {
-        guard let center = cityCenter else { return }
-        // Fit most landmarks (80%), ignoring the farthest outliers
-        let distances = mappableBuildings.map { distanceMeters(center, coordinate(of: $0)) }.sorted()
-        let typicalSpread = distances[min(distances.count - 1, Int(Double(distances.count) * 0.8))]
-        let distance = min(max(typicalSpread * 4, 2_500), 25_000)
+        guard let median = cityCenter else { return }
+        // Fit most landmarks (80%, or all of a small city), ignoring the farthest outliers.
+        // Centering on the box around them, not the median landmark, keeps a city whose
+        // landmarks sit on two sides (Mackinac: the island and the bridge) in view.
+        let byDistance = mappableBuildings.sorted { distanceMeters(median, coordinate(of: $0)) < distanceMeters(median, coordinate(of: $1)) }
+        let keepCount = byDistance.count <= 6 ? byDistance.count : max(Int((Double(byDistance.count) * 0.8).rounded(.up)), 1)
+        let kept = byDistance.prefix(keepCount).map { coordinate(of: $0) }
+        let lats = kept.map(\.latitude), lons = kept.map(\.longitude)
+        let center = CLLocationCoordinate2D(latitude: (lats.min()! + lats.max()!) / 2,
+                                            longitude: (lons.min()! + lons.max()!) / 2)
+        let northSouth = distanceMeters(CLLocationCoordinate2D(latitude: lats.min()!, longitude: center.longitude),
+                                        CLLocationCoordinate2D(latitude: lats.max()!, longitude: center.longitude))
+        let eastWest = distanceMeters(CLLocationCoordinate2D(latitude: center.latitude, longitude: lons.min()!),
+                                      CLLocationCoordinate2D(latitude: center.latitude, longitude: lons.max()!))
+        // A portrait screen is narrow, so east-west spread needs more distance than north-south
+        let distance = min(max(northSouth * 3.2, eastWest * 4.6, 2_500), 50_000)
 
         // A tilted camera (pitch) is what makes the buildings stand up in 3D.
         // Straight down (pitch 0) would look like a flat satellite photo.
         position = .camera(MapCamera(centerCoordinate: center, distance: distance, heading: 0, pitch: 60))
+    }
+
+    /// Cross the Bridge: drops to the near end facing along the deck, glides
+    /// steadily to the far end at deck height, then brings the card back.
+    private func cross(_ crossing: BridgeCrossing, of building: Building) {
+        stopTour()
+        selectedBuilding = nil
+        withAnimation { crossingName = building.name }
+        tourTask = Task { @MainActor in
+            withAnimation(cameraAnimation(duration: 2.5)) { position = .camera(crossing.overviewCamera) }
+            try? await Task.sleep(for: .seconds(reduceMotion ? 1.5 : 3.5))
+            guard !Task.isCancelled else { return }
+            withAnimation(cameraAnimation(duration: 3)) { position = .camera(crossing.startCamera) }
+            try? await Task.sleep(for: .seconds(reduceMotion ? 1.5 : 3.5))
+            guard !Task.isCancelled else { return }
+            if reduceMotion {
+                position = .camera(crossing.endCamera)
+                try? await Task.sleep(for: .seconds(1.5))
+            } else {
+                // Half-second linear steps chain into one steady glide
+                let step = 0.5
+                let steps = max(Int(crossing.duration / step), 1)
+                for i in 1...steps {
+                    guard !Task.isCancelled else { return }
+                    withAnimation(.linear(duration: step)) {
+                        position = .camera(crossing.camera(at: Double(i) / Double(steps)))
+                    }
+                    try? await Task.sleep(for: .seconds(step))
+                }
+                try? await Task.sleep(for: .seconds(0.5))
+            }
+            guard !Task.isCancelled else { return }
+            withAnimation { crossingName = nil }
+            tourTask = nil
+            flyTo(building, duration: 2)
+        }
     }
 
     /// Swoops the camera down to a landmark and shows its card.
@@ -1348,6 +1416,8 @@ private struct MapLandmarkCard: View {
     let onViewDetails: () -> Void
     let onOpenTickets: (URL) -> Void
     let onAddToTrip: () -> Void
+    /// Set only for bridges with a known deck: the 3D fly-across
+    let onCrossBridge: (() -> Void)?
     let onClose: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -1471,6 +1541,15 @@ private struct MapLandmarkCard: View {
                 }
                 .buttonStyle(MapCardButtonStyle())
                 .accessibilityLabel("Next landmark")
+            }
+
+            if let onCrossBridge {
+                Button(action: onCrossBridge) {
+                    Label("Cross the Bridge", systemImage: "car.side.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(MapCardButtonStyle())
+                .accessibilityHint("Flies across the bridge on the 3D map")
             }
 
             // Stadiums, theatres, concert halls: show what's on there

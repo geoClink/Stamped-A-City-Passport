@@ -981,6 +981,42 @@
       "currency": "USD ($)",
       "latitude": 42.3352177,
       "longitude": -83.0491053
+    },
+    {
+      "id": "detroit_ambassador_bridge",
+      "name": "Ambassador Bridge",
+      "assetName": "",
+      "description": "When it opened in November 1929, this steel suspension bridge over the Detroit River had the longest suspended main span in the world, at 1,850 feet. It links Detroit with Windsor, Ontario, and for decades it has carried more trade than any other crossing between the United States and Canada. Its two towers rise 386 feet above the river, and at night a string of lights traces the sweep of its cables. Unusually for a border crossing, the bridge is privately owned.",
+      "architect": "McClintic-Marshall Company",
+      "yearBuilt": 1929,
+      "address": "Ambassador Bridge, Detroit, MI 48216",
+      "oldUse": "International toll bridge",
+      "newUse": "International toll bridge",
+      "buildingStyle": "Suspension bridge",
+      "numberOfStories": 0,
+      "height": 118,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 42.31062,
+      "longitude": -83.07318
+    },
+    {
+      "id": "detroit_gordie_howe_bridge",
+      "name": "Gordie Howe International Bridge",
+      "assetName": "",
+      "description": "Named for the hockey legend who starred for the Detroit Red Wings, this six-lane cable-stayed bridge opened to traffic on July 27, 2026. Its main span of 853 meters (2,799 feet) is the longest of any cable-stayed bridge in North America, held up by two towers about 220 meters tall. It links Detroit's Delray neighborhood with Windsor, Ontario, giving the busiest trade route between the two countries a second crossing. The bridge has a path for people walking and cycling across the border.",
+      "architect": "AECOM",
+      "yearBuilt": 2026,
+      "address": "Gordie Howe International Bridge, Detroit, MI 48209",
+      "oldUse": "International bridge",
+      "newUse": "International bridge",
+      "buildingStyle": "Cable-stayed bridge",
+      "numberOfStories": 0,
+      "height": 220,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 42.29141,
+      "longitude": -83.10357
     }
   ],
   "Los Angeles": [
@@ -1357,8 +1393,8 @@
         "Acme Oyster House"
       ],
       "currency": "USD ($)",
-      "latitude": 30.0087798,
-      "longitude": -90.1589001
+      "latitude": 30.004561,
+      "longitude": -90.157228
     },
     {
       "id": "nola_the_sazerac_house",
@@ -1933,8 +1969,8 @@
         "Le Cellier Steakhouse"
       ],
       "currency": "USD ($)",
-      "latitude": 28.3714061,
-      "longitude": -81.5489587
+      "latitude": 28.375249,
+      "longitude": -81.54939
     },
     {
       "id": "orl_dr_phillips_center",
@@ -2087,8 +2123,8 @@
         "Pig Floyd's"
       ],
       "currency": "USD ($)",
-      "latitude": 28.5702808,
-      "longitude": -81.3647912
+      "latitude": 28.57237,
+      "longitude": -81.36834
     },
     {
       "id": "orl_the_wheel",
@@ -2155,8 +2191,8 @@
         "Sahn Eddar"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 25.1388612,
-      "longitude": 55.1898536
+      "latitude": 25.14144,
+      "longitude": 55.185415
     },
     {
       "id": "dxb_museum_future",
@@ -2177,8 +2213,8 @@
         "Zuma"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 25.2080852,
-      "longitude": 55.2741878
+      "latitude": 25.219259,
+      "longitude": 55.281637
     },
     {
       "id": "dxb_atlantis_royal",
@@ -2334,8 +2370,8 @@
         "Al Machabous"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 25.0657,
-      "longitude": 55.17128
+      "latitude": 25.241353,
+      "longitude": 55.269254
     }
   ],
   "Singapore": [
@@ -3596,8 +3632,8 @@
         "Samrat"
       ],
       "currency": "INR (₹)",
-      "latitude": 12.9914,
-      "longitude": 77.5944
+      "latitude": 12.979807,
+      "longitude": 77.590433
     },
     {
       "id": "blr-02",
@@ -3618,8 +3654,8 @@
         "Sunny's"
       ],
       "currency": "INR (₹)",
-      "latitude": 12.9921738,
-      "longitude": 77.591459
+      "latitude": 12.998733,
+      "longitude": 77.591876
     },
     {
       "id": "blr-03",
@@ -4717,8 +4753,8 @@
         "Yvonne's"
       ],
       "currency": "USD ($)",
-      "latitude": 42.3236576,
-      "longitude": -71.0767362
+      "latitude": 42.354566,
+      "longitude": -71.057051
     },
     {
       "id": "bos-10",
@@ -4983,8 +5019,8 @@
         "Rabbit Hole"
       ],
       "currency": "USD ($)",
-      "latitude": 39.0087832,
-      "longitude": -104.8965013
+      "latitude": 39.008021,
+      "longitude": -104.890391
     },
     {
       "id": "den-07",
@@ -6953,8 +6989,8 @@
         "Hotel Icon Dining"
       ],
       "currency": "HKD (HK$)",
-      "latitude": 22.3037768,
-      "longitude": 114.185388
+      "latitude": 22.305159,
+      "longitude": 114.179055
     },
     {
       "id": "hk_lippo_centre",
@@ -7019,8 +7055,8 @@
         "The Grand Buffet"
       ],
       "currency": "HKD (HK$)",
-      "latitude": 22.2824456,
-      "longitude": 114.1685025
+      "latitude": 22.283309,
+      "longitude": 114.173055
     },
     {
       "id": "hk_skyline_mansion",
@@ -7904,8 +7940,8 @@
         "Country Kitchen"
       ],
       "currency": "CNY (¥)",
-      "latitude": 39.9158128,
-      "longitude": 116.4459674
+      "latitude": 39.913736,
+      "longitude": 116.458061
     },
     {
       "id": "pek_temple_heaven",
@@ -8297,8 +8333,8 @@
         "Nando's"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 24.4478529,
-      "longitude": 54.5963
+      "latitude": 24.441561,
+      "longitude": 54.575315
     },
     {
       "id": "auh_emirates_palace",
@@ -8478,8 +8514,8 @@
         "Al Khedewy"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 24.4621308,
-      "longitude": 54.3101907
+      "latitude": 24.462366,
+      "longitude": 54.305527
     },
     {
       "id": "auh_guggenheim",
@@ -8522,8 +8558,8 @@
         "Gotham City Diner"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 24.486404,
-      "longitude": 54.6090712
+      "latitude": 24.490944,
+      "longitude": 54.599241
     }
   ],
   "Mumbai": [
@@ -8722,8 +8758,8 @@
         "Ling's Pavilion"
       ],
       "currency": "INR (₹)",
-      "latitude": 18.9310786,
-      "longitude": 72.8315319
+      "latitude": 18.927161,
+      "longitude": 72.830771
     },
     {
       "id": "bom_metro_inox",
@@ -8744,8 +8780,8 @@
         "Kayani Bakery"
       ],
       "currency": "INR (₹)",
-      "latitude": 18.986,
-      "longitude": 72.8259
+      "latitude": 18.94303,
+      "longitude": 72.829126
     },
     {
       "id": "bom_apple_bkc",
@@ -9997,8 +10033,8 @@
         "Ristorante Dal Toscana"
       ],
       "currency": "EUR (€)",
-      "latitude": 41.9022351,
-      "longitude": 12.4573573
+      "latitude": 41.902157,
+      "longitude": 12.453185
     },
     {
       "id": "rom_vittorio",
@@ -11464,8 +11500,8 @@
         "Stack"
       ],
       "currency": "CNY (¥)",
-      "latitude": 31.2138866,
-      "longitude": 121.4361757
+      "latitude": 31.206273,
+      "longitude": 121.433612
     },
     {
       "id": "sha_china_art",
@@ -11754,8 +11790,8 @@
         "Baan Ice"
       ],
       "currency": "THB (฿)",
-      "latitude": 13.8462056,
-      "longitude": 100.5599433
+      "latitude": 13.85202,
+      "longitude": 100.562642
     },
     {
       "id": "bkk_g_tower",
@@ -11969,8 +12005,8 @@
         "Blue Elephant"
       ],
       "currency": "THB (฿)",
-      "latitude": 13.7184367,
-      "longitude": 100.5151415
+      "latitude": 13.720455,
+      "longitude": 100.527242
     },
     {
       "id": "bkk_jim_thompson",
@@ -12540,8 +12576,8 @@
         "Pizzanini"
       ],
       "currency": "EGP (ج.م)",
-      "latitude": 30.0964969,
-      "longitude": 31.3431796
+      "latitude": 30.086692,
+      "longitude": 31.330315
     },
     {
       "id": "cai_gem",
@@ -12732,8 +12768,8 @@
         "Em Sherif"
       ],
       "currency": "EGP (ج.م)",
-      "latitude": 30.0118657,
-      "longitude": 31.697749
+      "latitude": 30.013127,
+      "longitude": 31.693389
     },
     {
       "id": "cai_apple_tradeline_cfc",
@@ -13219,8 +13255,8 @@
         "Ho Jiak Haymarket"
       ],
       "currency": "AUD ($)",
-      "latitude": -33.8629208,
-      "longitude": 151.2075356
+      "latitude": -33.873226,
+      "longitude": 151.206568
     },
     {
       "id": "syd_quay_quarter",
@@ -13524,8 +13560,8 @@
         "Atalaia"
       ],
       "currency": "MXN ($)",
-      "latitude": 19.43471,
-      "longitude": -99.20091
+      "latitude": 19.427967,
+      "longitude": -99.179168
     },
     {
       "id": "mex_jumex",
@@ -14884,8 +14920,8 @@
         "Seven Hills"
       ],
       "currency": "USD ($)",
-      "latitude": 37.7858499,
-      "longitude": -122.4211811
+      "latitude": 37.791838,
+      "longitude": -122.413669
     },
     {
       "id": "sf-11",
@@ -15580,8 +15616,8 @@
         "The Local"
       ],
       "currency": "USD ($)",
-      "latitude": 36.1542254,
-      "longitude": -86.7930645
+      "latitude": 36.149662,
+      "longitude": -86.813439
     },
     {
       "id": "nsh_ryman_auditorium",
@@ -15877,8 +15913,8 @@
         "Pharmacy Burger"
       ],
       "currency": "USD ($)",
-      "latitude": 36.157811,
-      "longitude": -86.771581
+      "latitude": 36.16227,
+      "longitude": -86.771918
     },
     {
       "id": "us_apple_green_hills",
@@ -16203,8 +16239,8 @@
         "The Pork Shop"
       ],
       "currency": "USD ($)",
-      "latitude": 33.4512713,
-      "longitude": -112.0031042
+      "latitude": 33.448165,
+      "longitude": -111.971746
     },
     {
       "id": "phx-12",
@@ -16583,8 +16619,8 @@
         "Social by Heinz Beck"
       ],
       "currency": "SAR (SR)",
-      "latitude": 24.6816491,
-      "longitude": 46.6236184
+      "latitude": 24.68846,
+      "longitude": 46.619548
     },
     {
       "id": "ruh-13",
@@ -17235,8 +17271,8 @@
         "Arthur Mayne's"
       ],
       "currency": "EUR (€)",
-      "latitude": 51.8970201,
-      "longitude": -8.3967546
+      "latitude": 51.900298,
+      "longitude": -8.402312
     },
     {
       "id": "crk-08",
@@ -17764,8 +17800,8 @@
         "Hogtown Smokehouse"
       ],
       "currency": "USD ($)",
-      "latitude": 38.6361767,
-      "longitude": -90.2755225
+      "latitude": 38.635361,
+      "longitude": -90.280344
     },
     {
       "id": "stl-apple-galleria",
@@ -17928,8 +17964,8 @@
         "The Wienery"
       ],
       "currency": "USD ($)",
-      "latitude": 44.9770036,
-      "longitude": -93.2384011
+      "latitude": 44.973099,
+      "longitude": -93.237038
     },
     {
       "id": "msp-06",
@@ -17954,8 +17990,8 @@
         "Sawatdee Thai"
       ],
       "currency": "USD ($)",
-      "latitude": 44.916165,
-      "longitude": -93.187377
+      "latitude": 44.955204,
+      "longitude": -93.102257
     },
     {
       "id": "msp-07",
@@ -19122,8 +19158,8 @@
         "Bakmi GM Gambir"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.1627023,
-      "longitude": 106.8062387
+      "latitude": -6.175394,
+      "longitude": 106.827186
     },
     {
       "id": "jakarta-istiqlal",
@@ -20573,8 +20609,8 @@
         "Cantina Messicana"
       ],
       "currency": "BRL (R$)",
-      "latitude": -22.90556,
-      "longitude": -47.06083
+      "latitude": -22.902683,
+      "longitude": -47.059338
     },
     {
       "id": "cpq-brinco-de-ouro",
@@ -21209,8 +21245,8 @@
         "Vignoli Pizzaria"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.7233377,
-      "longitude": -38.4876583
+      "latitude": -3.724158,
+      "longitude": -38.484192
     },
     {
       "id": "for-estoril",
@@ -21262,8 +21298,8 @@
         "Peixaria da Vovó"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.7140581,
-      "longitude": -38.4734732
+      "latitude": -3.707821,
+      "longitude": -38.470414
     },
     {
       "id": "for-mis",
@@ -21394,8 +21430,8 @@
         "Lanchonete Verde"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.8262821,
-      "longitude": -38.4816911
+      "latitude": -3.811673,
+      "longitude": -38.478332
     },
     {
       "id": "for-apple-iguatemi",
@@ -21503,8 +21539,8 @@
         "Pastelaria do Centro"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.1411048,
-      "longitude": -60.0199113
+      "latitude": -3.139981,
+      "longitude": -60.023825
     },
     {
       "id": "mao-custom-house",
@@ -22042,8 +22078,8 @@
         "Casquinha de Siri"
       ],
       "currency": "BRL (R$)",
-      "latitude": -30.0270249,
-      "longitude": -51.2311512
+      "latitude": -30.032897,
+      "longitude": -51.240288
     },
     {
       "id": "poa-viaduto-otavio-rocha",
@@ -22067,8 +22103,8 @@
         "Lanchonete do Viaduto"
       ],
       "currency": "BRL (R$)",
-      "latitude": -30.0386962,
-      "longitude": -51.2284076
+      "latitude": -30.033642,
+      "longitude": -51.227819
     },
     {
       "id": "poa-apple-iguatemi",
@@ -22198,8 +22234,8 @@
         "Armazém Centenário"
       ],
       "currency": "BRL (R$)",
-      "latitude": -8.0587934,
-      "longitude": -34.8723948
+      "latitude": -8.061487,
+      "longitude": -34.871609
     },
     {
       "id": "rec-malakoff-tower",
@@ -23330,8 +23366,8 @@
         "Saint-Houblon"
       ],
       "currency": "CAD ($)",
-      "latitude": 45.4837462,
-      "longitude": -73.628946
+      "latitude": 45.491902,
+      "longitude": -73.616473
     },
     {
       "id": "marche-bonsecours",
@@ -23465,8 +23501,8 @@
         "A&W"
       ],
       "currency": "CAD ($)",
-      "latitude": 45.4893141,
-      "longitude": -73.5845122
+      "latitude": 45.498171,
+      "longitude": -73.57516
     }
   ],
   "Toronto": [
@@ -24011,8 +24047,8 @@
         "Brompton Food Market"
       ],
       "currency": "GBP (£)",
-      "latitude": 51.4949176,
-      "longitude": -0.1848924
+      "latitude": 51.496193,
+      "longitude": -0.17643
     },
     {
       "id": "apple-battersea",
@@ -24148,8 +24184,8 @@
         "Sultanahmet Köftecisi"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0055376,
-      "longitude": 28.9830122
+      "latitude": 41.0114,
+      "longitude": 28.98324
     },
     {
       "id": "ist_dolmabahce_palace",
@@ -24283,8 +24319,8 @@
         "Kitchenette"
       ],
       "currency": "TRY (₺)",
-      "latitude": 40.9669,
-      "longitude": 29.0658
+      "latitude": 40.964722,
+      "longitude": 29.071944
     },
     {
       "id": "ist_hagia_sophia",
@@ -24310,8 +24346,8 @@
         "Hafiz Mustafa 1864"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.004,
-      "longitude": 28.9788
+      "latitude": 41.008573,
+      "longitude": 28.980153
     },
     {
       "id": "ist_galata_tower",
@@ -24337,8 +24373,8 @@
         "Ficcin"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0941,
-      "longitude": 28.9757
+      "latitude": 41.025619,
+      "longitude": 28.974255
     },
     {
       "id": "ist_suleymaniye",
@@ -24393,8 +24429,8 @@
         "Wagamama"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0887396,
-      "longitude": 29.006075
+      "latitude": 41.085822,
+      "longitude": 29.005764
     },
     {
       "id": "ist_ataturk_cultural_center",
@@ -24420,8 +24456,8 @@
         "Zübeyir Ocakbaşı"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0398701,
-      "longitude": 28.9894785
+      "latitude": 41.036642,
+      "longitude": 28.987858
     },
     {
       "id": "ist_basilica_cistern",
@@ -24557,8 +24593,8 @@
         "Cafe Grill Green"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.0664,
-      "longitude": 135.7876
+      "latitude": 35.060997,
+      "longitude": 135.783299
     },
     {
       "id": "kyo_sanjusangendo",
@@ -24856,8 +24892,8 @@
         "Robot Restaurant"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6914,
-      "longitude": 139.6932
+      "latitude": 35.691563,
+      "longitude": 139.697133
     },
     {
       "id": "glbl_apple_marunouchi",
@@ -25045,8 +25081,8 @@
         "L'Antica Pizza da Michele"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6657,
-      "longitude": 139.7178
+      "latitude": 35.66384,
+      "longitude": 139.714348
     },
     {
       "id": "shibuya-scramble",
@@ -25153,8 +25189,8 @@
         "Reissue"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6633,
-      "longitude": 139.7004
+      "latitude": 35.667562,
+      "longitude": 139.70019
     },
     {
       "id": "nmwa-ueno",
@@ -25291,8 +25327,8 @@
         "Hamhung Naengmyeon"
       ],
       "currency": "KRW (₩)",
-      "latitude": 37.5616229,
-      "longitude": 126.9848251
+      "latitude": 37.564553,
+      "longitude": 126.982897
     },
     {
       "id": "ddp-seoul",
@@ -25371,8 +25407,8 @@
         "Starbucks N Seoul Tower"
       ],
       "currency": "KRW (₩)",
-      "latitude": 37.5522424,
-      "longitude": 126.9820623
+      "latitude": 37.551165,
+      "longitude": 126.988161
     },
     {
       "id": "63-building",
@@ -25558,8 +25594,8 @@
         "Mitchi Mitchi"
       ],
       "currency": "KRW (₩)",
-      "latitude": 37.5198634,
-      "longitude": 126.9826534
+      "latitude": 37.52389,
+      "longitude": 126.98029
     },
     {
       "id": "glbl_apple_gangnam",
@@ -25805,8 +25841,8 @@
         "Mercado Central"
       ],
       "currency": "CLP ($)",
-      "latitude": -33.4426721,
-      "longitude": -70.6583109
+      "latitude": -33.4428,
+      "longitude": -70.653894
     },
     {
       "id": "bahai-temple-south-america",
@@ -25968,8 +26004,8 @@
         "Kimchi Cape Town"
       ],
       "currency": "ZAR (R)",
-      "latitude": -33.9258,
-      "longitude": 18.4232
+      "latitude": -33.925922,
+      "longitude": 18.427725
     },
     {
       "id": "portside-tower",
@@ -26437,8 +26473,8 @@
         "Solar dos Presuntos"
       ],
       "currency": "EUR (€)",
-      "latitude": 38.7090243,
-      "longitude": -9.1379117
+      "latitude": 38.71213,
+      "longitude": -9.139343
     }
   ],
   "Prague": [
@@ -26602,8 +26638,8 @@
         "The Waterhole"
       ],
       "currency": "KES (KSh)",
-      "latitude": -1.2946974,
-      "longitude": 36.8060237
+      "latitude": -1.299875,
+      "longitude": 36.813169
     },
     {
       "id": "kicc-nairobi",
@@ -26709,8 +26745,8 @@
         "Tamambo Karen Blixen"
       ],
       "currency": "KES (KSh)",
-      "latitude": -1.2834527,
-      "longitude": 36.8236328
+      "latitude": -1.289394,
+      "longitude": 36.813519
     },
     {
       "id": "uap-old-mutual-tower",
@@ -26980,8 +27016,8 @@
         "Clock Cafe"
       ],
       "currency": "MAD (DH)",
-      "latitude": 31.6232198,
-      "longitude": -7.9890269
+      "latitude": 31.617231,
+      "longitude": -7.988579
     },
     {
       "id": "dar-si-said",
@@ -27505,8 +27541,8 @@
         "Taypá"
       ],
       "currency": "BRL (R$)",
-      "latitude": -15.79473,
-      "longitude": -47.92794
+      "latitude": -15.784232,
+      "longitude": -47.913362
     },
     {
       "id": "br_sanctuary_dom_bosco",
@@ -28979,8 +29015,8 @@
         "Zoo Lake Bistro"
       ],
       "currency": "ZAR",
-      "latitude": -26.2268,
-      "longitude": 28.0033
+      "latitude": -26.238056,
+      "longitude": 28.008889
     },
     {
       "id": "johannesburg-constitution-hill",
@@ -29279,8 +29315,8 @@
         "Jalan Alor food street"
       ],
       "currency": "MYR",
-      "latitude": 3.1428,
-      "longitude": 101.6971
+      "latitude": 3.141545,
+      "longitude": 101.700776
     }
   ],
   "Ho Chi Minh City": [
@@ -29708,8 +29744,8 @@
         "Andrés D.C."
       ],
       "currency": "COP",
-      "latitude": 4.6185,
-      "longitude": -74.0696
+      "latitude": 4.615545,
+      "longitude": -74.068526
     }
   ],
   "Casablanca": [
@@ -29794,8 +29830,8 @@
         "Le Cabestan"
       ],
       "currency": "MAD",
-      "latitude": 33.5843,
-      "longitude": -7.6337
+      "latitude": 33.58643,
+      "longitude": -7.629535
     },
     {
       "id": "casablanca-corniche",
@@ -29881,8 +29917,8 @@
         "Bukka Hut"
       ],
       "currency": "NGN",
-      "latitude": 6.453,
-      "longitude": 3.3885
+      "latitude": 6.446728,
+      "longitude": 3.399872
     },
     {
       "id": "lagos-nike-art-gallery",
@@ -29902,8 +29938,8 @@
         "The Place restaurant"
       ],
       "currency": "NGN",
-      "latitude": 6.4363,
-      "longitude": 3.4743
+      "latitude": 6.431451,
+      "longitude": 3.48177
     },
     {
       "id": "lagos-freedom-park",
@@ -29923,8 +29959,8 @@
         "Terra Kulture"
       ],
       "currency": "NGN",
-      "latitude": 6.4516,
-      "longitude": 3.3923
+      "latitude": 6.448819,
+      "longitude": 3.396531
     }
   ],
   "Accra": [
@@ -29967,8 +30003,8 @@
         "Santoku Restaurant"
       ],
       "currency": "GHS",
-      "latitude": 5.5437,
-      "longitude": -0.1929
+      "latitude": 5.55126,
+      "longitude": -0.18891
     },
     {
       "id": "accra-independence-arch",
@@ -30009,8 +30045,8 @@
         "The Bistro"
       ],
       "currency": "GHS",
-      "latitude": 5.5545,
-      "longitude": -0.2016
+      "latitude": 5.560745,
+      "longitude": -0.206415
     },
     {
       "id": "accra-makola-market",
@@ -30030,8 +30066,8 @@
         "Street side chop bars"
       ],
       "currency": "GHS",
-      "latitude": 5.5492,
-      "longitude": -0.2137
+      "latitude": 5.547967,
+      "longitude": -0.206391
     }
   ],
   "Addis Ababa": [
@@ -30053,8 +30089,8 @@
         "Kategna restaurant"
       ],
       "currency": "ETB",
-      "latitude": 9.0203,
-      "longitude": 38.7548
+      "latitude": 9.030831,
+      "longitude": 38.766428
     },
     {
       "id": "addis-national-museum-ethiopia",
@@ -30074,8 +30110,8 @@
         "2000 Habesha restaurant"
       ],
       "currency": "ETB",
-      "latitude": 9.0282,
-      "longitude": 38.7617
+      "latitude": 9.038052,
+      "longitude": 38.76182
     },
     {
       "id": "addis-african-union",
@@ -30116,8 +30152,8 @@
         "Yod Abyssinia"
       ],
       "currency": "ETB",
-      "latitude": 9.0133,
-      "longitude": 38.7581
+      "latitude": 9.010036,
+      "longitude": 38.763081
     },
     {
       "id": "addis-entoto-mountain",
@@ -30203,8 +30239,8 @@
         "Museum café"
       ],
       "currency": "QAR",
-      "latitude": 25.2889,
-      "longitude": 51.5415
+      "latitude": 25.287377,
+      "longitude": 51.548656
     },
     {
       "id": "doha-aspire-tower",
@@ -30224,8 +30260,8 @@
         "Aspire Park cafés"
       ],
       "currency": "QAR",
-      "latitude": 25.2631,
-      "longitude": 51.4487
+      "latitude": 25.262465,
+      "longitude": 51.444828
     },
     {
       "id": "doha-the-pearl",
@@ -30269,8 +30305,8 @@
         "Hashem Restaurant"
       ],
       "currency": "JOD",
-      "latitude": 31.9526,
-      "longitude": 35.9314
+      "latitude": 31.953865,
+      "longitude": 35.935861
     },
     {
       "id": "amman-roman-theatre",
@@ -30333,8 +30369,8 @@
         "Wild Jordan Cafe"
       ],
       "currency": "JOD",
-      "latitude": 31.9573,
-      "longitude": 35.9218
+      "latitude": 31.949546,
+      "longitude": 35.926108
     },
     {
       "id": "amman-king-abdullah-mosque",
@@ -30354,8 +30390,8 @@
         "Cosmo Restaurant"
       ],
       "currency": "JOD",
-      "latitude": 31.9682,
-      "longitude": 35.9093
+      "latitude": 31.961173,
+      "longitude": 35.912909
     }
   ],
   "Muscat": [
@@ -30398,8 +30434,8 @@
         "Al Boom restaurant"
       ],
       "currency": "OMR",
-      "latitude": 23.6241,
-      "longitude": 58.5881
+      "latitude": 23.620335,
+      "longitude": 58.564478
     },
     {
       "id": "muscat-royal-opera-house",
@@ -30419,8 +30455,8 @@
         "Bait Al Luban"
       ],
       "currency": "OMR",
-      "latitude": 23.5946,
-      "longitude": 58.4024
+      "latitude": 23.613878,
+      "longitude": 58.468273
     },
     {
       "id": "muscat-al-jalali-fort",
@@ -30461,8 +30497,8 @@
         "The Jungle restaurant"
       ],
       "currency": "OMR",
-      "latitude": 23.6175,
-      "longitude": 58.5954
+      "latitude": 23.614548,
+      "longitude": 58.58957
     }
   ],
   "Manila": [
@@ -30568,8 +30604,8 @@
         "Burgos Circle cafés"
       ],
       "currency": "PHP",
-      "latitude": 14.5897,
-      "longitude": 120.9815
+      "latitude": 14.586898,
+      "longitude": 120.98123
     }
   ],
   "Oslo": [
@@ -31083,8 +31119,8 @@
         "La Bodeguita del Medio"
       ],
       "currency": "CUP",
-      "latitude": 23.1503,
-      "longitude": -82.3612
+      "latitude": 23.1506,
+      "longitude": -82.3568
     },
     {
       "id": "havana-museum-of-revolution",
@@ -31435,8 +31471,8 @@
         "Bar with a View, Nahargarh"
       ],
       "currency": "INR",
-      "latitude": 26.9396,
-      "longitude": 75.8069
+      "latitude": 26.94,
+      "longitude": 75.816915
     }
   ],
   "Xi'an": [
@@ -31503,8 +31539,8 @@
         "Jiasan Steamed Buns"
       ],
       "currency": "CNY",
-      "latitude": 34.2228,
-      "longitude": 108.96
+      "latitude": 34.219769,
+      "longitude": 108.959477
     },
     {
       "id": "cn_bell_tower_xian",
@@ -31593,8 +31629,8 @@
         "Mapo Tofu restaurants in Leshan"
       ],
       "currency": "CNY",
-      "latitude": 29.5449,
-      "longitude": 103.7718
+      "latitude": 29.547168,
+      "longitude": 103.7692
     },
     {
       "id": "cn_jinli_ancient_street",
@@ -31637,8 +31673,8 @@
         "Cuan Xiang Ge Sichuan restaurant"
       ],
       "currency": "CNY",
-      "latitude": 30.6427,
-      "longitude": 104.0449
+      "latitude": 30.647133,
+      "longitude": 104.046332
     },
     {
       "id": "cn_dujiangyan",
@@ -31683,8 +31719,8 @@
         "Sancho Paisa restaurant"
       ],
       "currency": "COP",
-      "latitude": 6.2315,
-      "longitude": -75.5787
+      "latitude": 6.236328,
+      "longitude": -75.58046
     },
     {
       "id": "co_parque_de_las_luces",
@@ -31705,8 +31741,8 @@
         "Oci.Mde restaurant"
       ],
       "currency": "COP",
-      "latitude": 6.2535,
-      "longitude": -75.5668
+      "latitude": 6.246045,
+      "longitude": -75.572301
     },
     {
       "id": "co_metrocable_medellin",
@@ -31861,8 +31897,8 @@
         "La Botica restaurant"
       ],
       "currency": "COP",
-      "latitude": 10.4247,
-      "longitude": -75.5488
+      "latitude": 10.423181,
+      "longitude": -75.551583
     },
     {
       "id": "co_convento_popa",
@@ -31907,8 +31943,8 @@
         "Sushiro, Canal City"
       ],
       "currency": "JPY",
-      "latitude": 33.5872,
-      "longitude": 130.3965
+      "latitude": 33.584942,
+      "longitude": 130.383114
     },
     {
       "id": "jp_kushida_shrine",
@@ -31929,8 +31965,8 @@
         "Kawabata Shopping Arcade food"
       ],
       "currency": "JPY",
-      "latitude": 33.5997,
-      "longitude": 130.412
+      "latitude": 33.592973,
+      "longitude": 130.410513
     },
     {
       "id": "jp_canal_city_hakata",
@@ -31995,8 +32031,8 @@
         "Ohori Park rowing club cafe"
       ],
       "currency": "JPY",
-      "latitude": 33.5891,
-      "longitude": 130.3835
+      "latitude": 33.586381,
+      "longitude": 130.376301
     }
   ],
   "Chiang Mai": [
@@ -32309,8 +32345,8 @@
         "Restaurant Keisuke Matsushima"
       ],
       "currency": "EUR",
-      "latitude": 43.7182,
-      "longitude": 7.2714
+      "latitude": 43.719404,
+      "longitude": 7.276248
     },
     {
       "id": "fr_mamac_nice",
@@ -32579,8 +32615,8 @@
         "Laurie Raphael restaurant"
       ],
       "currency": "CAD",
-      "latitude": 46.8197,
-      "longitude": -71.2051
+      "latitude": 46.812142,
+      "longitude": -71.204656
     },
     {
       "id": "ca_citadelle_quebec",
@@ -32645,8 +32681,8 @@
         "Le Cochon Dingue"
       ],
       "currency": "CAD",
-      "latitude": 46.8165,
-      "longitude": -71.2026
+      "latitude": 46.812583,
+      "longitude": -71.203663
     },
     {
       "id": "ca_petit_champlain",
@@ -32667,8 +32703,8 @@
         "Cafe Krieghoff"
       ],
       "currency": "CAD",
-      "latitude": 46.8148,
-      "longitude": -71.2024
+      "latitude": 46.811645,
+      "longitude": -71.203474
     }
   ],
   "Brisbane": [
@@ -32779,8 +32815,8 @@
         "JC's Quality Meats Picnic Ground"
       ],
       "currency": "AUD",
-      "latitude": -27.4767,
-      "longitude": 152.9773
+      "latitude": -27.484811,
+      "longitude": 152.959018
     }
   ],
   "Kathmandu": [
@@ -33227,8 +33263,8 @@
         "Gvino Underground wine bar"
       ],
       "currency": "GEL",
-      "latitude": 41.6948,
-      "longitude": 44.8104
+      "latitude": 41.697448,
+      "longitude": 44.816572
     }
   ],
   "Colombo": [
@@ -33251,8 +33287,8 @@
         "Nihonbashi restaurant"
       ],
       "currency": "LKR",
-      "latitude": 6.9165,
-      "longitude": 79.8529
+      "latitude": 6.916298,
+      "longitude": 79.856492
     },
     {
       "id": "lk_national_museum_colombo",
@@ -33363,8 +33399,8 @@
         "Keur N'Deye restaurant"
       ],
       "currency": "XOF",
-      "latitude": 14.7297,
-      "longitude": -17.4955
+      "latitude": 14.722098,
+      "longitude": -17.494901
     },
     {
       "id": "sn_house_of_slaves",
@@ -33565,6 +33601,282 @@
       "currency": "TZS",
       "latitude": -5.7268,
       "longitude": 39.3034
+    }
+  ],
+  "Mackinac Island": [
+    {
+      "id": "mackinac_bridge",
+      "name": "Mackinac Bridge",
+      "assetName": "",
+      "description": "Known as Mighty Mac, this five-mile bridge opened on November 1, 1957, finally joining Michigan's Upper and Lower Peninsulas, which had been linked only by ferry. Engineer David B. Steinman designed it to stand up to the fierce winds and winter ice of the Straits of Mackinac. Its two main towers rise 552 feet above the water, and its 3,800-foot main span is among the longest suspension spans in the Western Hemisphere. Each Labor Day, thousands of people walk across it.",
+      "architect": "David B. Steinman",
+      "yearBuilt": 1957,
+      "address": "Mackinac Bridge, Mackinaw City, MI 49701",
+      "oldUse": "Toll bridge",
+      "newUse": "Toll bridge",
+      "buildingStyle": "Suspension bridge",
+      "numberOfStories": 0,
+      "height": 168,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 45.80013,
+      "longitude": -84.73041
+    },
+    {
+      "id": "mackinac_grand_hotel",
+      "name": "Grand Hotel",
+      "assetName": "",
+      "description": "Built in 1887 by railroad and steamship companies to bring summer visitors to the island, this white wooden hotel was designed by the Detroit firm Mason & Rice. Its front porch, about 660 feet long, is often called the longest in the world. Cars are banned on Mackinac Island, so guests still arrive by ferry, horse-drawn carriage or bicycle. The hotel is a National Historic Landmark.",
+      "architect": "Mason & Rice",
+      "yearBuilt": 1887,
+      "address": "286 Grand Ave, Mackinac Island, MI 49757",
+      "oldUse": "Summer resort hotel",
+      "newUse": "Resort hotel",
+      "buildingStyle": "",
+      "numberOfStories": 4,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 45.851,
+      "longitude": -84.62619
+    },
+    {
+      "id": "mackinac_fort_mackinac",
+      "name": "Fort Mackinac",
+      "assetName": "",
+      "description": "The British began building this hilltop fort in 1780, moving their garrison from the mainland to the more easily defended island. It changed hands between Britain and the United States during the War of 1812, and soldiers served here until 1895. Its limestone walls and whitewashed buildings look down on the harbor and the town below. Today it is a museum, with costumed interpreters firing cannons and muskets in summer.",
+      "architect": "",
+      "yearBuilt": 1780,
+      "address": "7127 Huron Rd, Mackinac Island, MI 49757",
+      "oldUse": "Military fort",
+      "newUse": "Museum",
+      "buildingStyle": "Military fortification",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 45.85216,
+      "longitude": -84.61736
+    },
+    {
+      "id": "mackinac_arch_rock",
+      "name": "Arch Rock",
+      "assetName": "",
+      "description": "Wind and water carved this natural limestone arch, which stands about 146 feet above the shore of Lake Huron. It is one of the island's most visited sights, inside Mackinac Island State Park. From the top, the arch frames a view of the lake's clear blue water. Ojibwe and Odawa stories tell of the arch as a gateway linked to the island's spiritual history.",
+      "architect": "",
+      "yearBuilt": 0,
+      "address": "Arch Rock Rd, Mackinac Island, MI 49757",
+      "oldUse": "Natural landmark",
+      "newUse": "State park landmark",
+      "buildingStyle": "Natural limestone arch",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 45.85773,
+      "longitude": -84.60675
+    },
+    {
+      "id": "mackinac_old_point_lighthouse",
+      "name": "Old Mackinac Point Lighthouse",
+      "assetName": "",
+      "description": "This castle-like brick lighthouse began guiding ships through the Straits of Mackinac in 1892. It was retired in 1957, when the lights of the new Mackinac Bridge next door made it unnecessary. Its keepers once lived in the attached home, which is now a museum. Visitors can climb the tower for a close view of the bridge.",
+      "architect": "",
+      "yearBuilt": 1892,
+      "address": "526 N Huron Ave, Mackinaw City, MI 49701",
+      "oldUse": "Lighthouse",
+      "newUse": "Museum",
+      "buildingStyle": "Romanesque Revival",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 45.7875,
+      "longitude": -84.72946
+    }
+  ],
+  "Traverse City": [
+    {
+      "id": "traverse_city_opera_house",
+      "name": "City Opera House",
+      "assetName": "",
+      "description": "Opened in 1891 above a row of Front Street shops, this Victorian opera house was designed by architect Edwin R. Prall. In 1920, a movie theater chain leased it and closed it to remove competition, and it stayed dark for decades. A long restoration brought back its ornate ceiling and stage. Today it hosts concerts, plays and community events.",
+      "architect": "Edwin R. Prall",
+      "yearBuilt": 1891,
+      "address": "106 E Front St, Traverse City, MI 49684",
+      "oldUse": "Opera house",
+      "newUse": "Performing arts venue",
+      "buildingStyle": "Victorian",
+      "numberOfStories": 3,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 44.76374,
+      "longitude": -85.62341
+    },
+    {
+      "id": "traverse_city_perry_hannah_house",
+      "name": "Perry Hannah House",
+      "assetName": "",
+      "description": "Lumber baron Perry Hannah, often called the father of Traverse City, built this Queen Anne mansion in the early 1890s. Grand Rapids architect W. G. Robinson designed it, with towers, wide porches and rich woodwork showing off the region's timber wealth. Hannah's lumber company helped turn the town into a busy port. The house is listed on the National Register of Historic Places.",
+      "architect": "W. G. Robinson",
+      "yearBuilt": 1893,
+      "address": "305 Sixth St, Traverse City, MI 49684",
+      "oldUse": "Private residence",
+      "newUse": "Funeral home",
+      "buildingStyle": "Queen Anne",
+      "numberOfStories": 3,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 44.76137,
+      "longitude": -85.62661
+    },
+    {
+      "id": "traverse_city_state_theatre",
+      "name": "State Theatre",
+      "assetName": "",
+      "description": "This downtown movie palace on Front Street dates to the silent film era and was rebuilt after a fire in the 1920s. After years of decline it closed, until the Traverse City Film Festival took it over in 2005 and restored it as a nonprofit community theater. Its ceiling glows with a starry sky, and its marquee is a symbol of downtown. It now shows films year-round.",
+      "architect": "",
+      "yearBuilt": 0,
+      "address": "233 E Front St, Traverse City, MI 49684",
+      "oldUse": "Movie theater",
+      "newUse": "Nonprofit movie theater",
+      "buildingStyle": "",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 44.76433,
+      "longitude": -85.61949
+    },
+    {
+      "id": "traverse_city_building_50",
+      "name": "Building 50 (Grand Traverse Commons)",
+      "assetName": "",
+      "description": "Built in 1885 as the Northern Michigan Asylum, this long brick building follows the Kirkbride plan, in which wings step back so every ward gets sunlight and fresh air. Its first superintendent, Dr. James Decker Munson, believed beauty was therapy, and he planted the grounds with trees and gardens. The hospital closed in 1989. Today Building 50 is the heart of the Village at Grand Traverse Commons, with shops, restaurants and homes.",
+      "architect": "Gordon W. Lloyd",
+      "yearBuilt": 1885,
+      "address": "1200 W Eleventh St, Traverse City, MI 49684",
+      "oldUse": "State psychiatric hospital",
+      "newUse": "Shops, restaurants and homes",
+      "buildingStyle": "Victorian Italianate",
+      "numberOfStories": 4,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 44.75633,
+      "longitude": -85.64266
+    },
+    {
+      "id": "traverse_city_old_mission_lighthouse",
+      "name": "Old Mission Point Lighthouse",
+      "assetName": "",
+      "description": "Standing near the tip of the Old Mission Peninsula, this white wooden lighthouse first lit Grand Traverse Bay in 1870. It sits close to the 45th parallel, halfway between the equator and the North Pole. The light was retired in 1933, and the keeper's home is now a museum. Beaches and trails surround it, with water on three sides.",
+      "architect": "",
+      "yearBuilt": 1870,
+      "address": "20500 Center Rd, Traverse City, MI 49686",
+      "oldUse": "Lighthouse",
+      "newUse": "Museum",
+      "buildingStyle": "",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 44.99128,
+      "longitude": -85.47949
+    }
+  ],
+  "Anchorage": [
+    {
+      "id": "anchorage_museum",
+      "name": "Anchorage Museum",
+      "assetName": "",
+      "description": "Opened on July 18, 1968, as the Anchorage Historical and Fine Arts Museum, this is Alaska's largest museum. David Chipperfield Architects won a competition to expand it, and their wing, wrapped in reflective glass, opened in 2009. The museum covers Alaska Native cultures, Arctic art and science, and the state's history. Its glass walls mirror the sky and the Chugach Mountains.",
+      "architect": "David Chipperfield Architects",
+      "yearBuilt": 1968,
+      "address": "625 C St, Anchorage, AK 99501",
+      "oldUse": "Museum",
+      "newUse": "Museum",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 4,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 61.21609,
+      "longitude": -149.8853
+    },
+    {
+      "id": "anchorage_old_city_hall",
+      "name": "Old City Hall",
+      "assetName": "",
+      "description": "Built in 1936, this two-story concrete building on Fourth Avenue served as Anchorage's city hall when the town was still young. Architect E. Ellsworth Sedille designed it. It survived the 1964 Good Friday earthquake, which destroyed much of Fourth Avenue. It is listed on the National Register of Historic Places.",
+      "architect": "E. Ellsworth Sedille",
+      "yearBuilt": 1936,
+      "address": "524 W Fourth Ave, Anchorage, AK 99501",
+      "oldUse": "City hall",
+      "newUse": "Offices",
+      "buildingStyle": "",
+      "numberOfStories": 2,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 61.21825,
+      "longitude": -149.89248
+    },
+    {
+      "id": "anchorage_oscar_anderson_house",
+      "name": "Oscar Anderson House",
+      "assetName": "",
+      "description": "Built in 1915, the year Anchorage began as a railroad tent camp, this was the first wood-frame house in the city. Swedish immigrant Oscar Anderson, a butcher, lived here with his family. The small house now sits in Elderberry Park, overlooking Cook Inlet. It is open as a house museum.",
+      "architect": "",
+      "yearBuilt": 1915,
+      "address": "420 M St, Anchorage, AK 99501",
+      "oldUse": "Private home",
+      "newUse": "House museum",
+      "buildingStyle": "",
+      "numberOfStories": 2,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 61.21857,
+      "longitude": -149.90598
+    },
+    {
+      "id": "anchorage_railroad_depot",
+      "name": "Alaska Railroad Depot",
+      "assetName": "",
+      "description": "Anchorage was founded in 1915 as the headquarters for building the Alaska Railroad, and this depot near Ship Creek opened in 1942. Trains still leave here for Seward, Denali and Fairbanks. Totem poles stand outside, and an early locomotive is on display nearby. The depot remains the gateway for many visitors heading into Alaska's wilderness.",
+      "architect": "",
+      "yearBuilt": 1942,
+      "address": "411 W First Ave, Anchorage, AK 99501",
+      "oldUse": "Railroad station",
+      "newUse": "Railroad station",
+      "buildingStyle": "",
+      "numberOfStories": 2,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 61.22166,
+      "longitude": -149.89023
+    },
+    {
+      "id": "anchorage_alaska_native_heritage_center",
+      "name": "Alaska Native Heritage Center",
+      "assetName": "",
+      "description": "Opened in 1999, this center shares the cultures of Alaska's 11 major Native cultural groups. Around a small lake, full-size traditional dwellings show how different peoples built for the Arctic, the coast and the interior. Inside, artists, dancers and storytellers keep traditions alive. It sits at the foot of the Chugach Mountains on the city's east side.",
+      "architect": "",
+      "yearBuilt": 1999,
+      "address": "8800 Heritage Center Dr, Anchorage, AK 99504",
+      "oldUse": "Cultural center",
+      "newUse": "Cultural center",
+      "buildingStyle": "",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 61.23273,
+      "longitude": -149.71631
     }
   ]
 }
