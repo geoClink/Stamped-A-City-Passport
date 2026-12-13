@@ -1287,3 +1287,6 @@
 
 /* Map filter: only landmarks with a bundled historic photo */
 "Then & Now Photos" = "Damals-&-heute-Fotos";
+
+"No Results" = "Keine Ergebnisse";
+"Try a city, landmark, architect or state." = "Versuche eine Stadt, ein Wahrzeichen, einen Architekten oder einen Bundesstaat.";

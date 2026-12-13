@@ -1287,3 +1287,6 @@
 
 /* Map filter: only landmarks with a bundled historic photo */
 "Then & Now Photos" = "과거와 현재 사진";
+
+"No Results" = "결과 없음";
+"Try a city, landmark, architect or state." = "도시, 랜드마크, 건축가 또는 주 이름으로 검색해 보세요.";

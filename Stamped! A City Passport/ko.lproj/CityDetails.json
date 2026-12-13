@@ -3742,5 +3742,44 @@
     "nickname": "UC San Diego",
     "transportation": "도보 / 블루라인 트롤리",
     "transportationFact": "UC San Diego 블루라인 트롤리는 UC San Diego Central Campus 역과 UC San Diego Health La Jolla 역에 정차합니다. 캠퍼스 셔틀과 보행로가 각 칼리지, 프라이스 센터, 가이젤 도서관을 연결합니다."
+  },
+  "Anchorage": {
+    "airportCode": "ANC",
+    "airportName": "Ted Stevens Anchorage International Airport",
+    "airportInfo": "테드 스티븐스 앵커리지 국제공항은 알래스카의 관문이며, 아시아와 미국 동부 해안의 거의 중간에 있어 세계에서 가장 붐비는 화물 공항 중 하나입니다. 근처의 후드 호수는 세계에서 가장 바쁜 수상비행기 기지입니다.",
+    "currencyCode": "USD",
+    "currencyInfo": "미국 달러($)",
+    "funFact": "앵커리지는 1915년 알래스카 철도를 짓던 노동자들의 텐트촌으로 시작했습니다. 1964년 북미 관측 사상 가장 강력했던 성금요일 지진이 도심의 모습을 바꿔 놓았습니다.",
+    "language": "영어",
+    "languageInfo": "영어가 어디서나 통합니다. 유픽어, 이누피아크어 등 알래스카 원주민 언어를 쓰는 사람들과 필리핀, 사모아, 몽족 공동체도 큽니다.",
+    "nickname": "빛과 꽃의 도시",
+    "transportation": "피플 무버 버스와 알래스카 철도",
+    "transportationFact": "알래스카 철도는 앵커리지 도심에서 남쪽으로 수어드, 북쪽으로 디날리와 페어뱅크스까지 달리며, 황야에서 손을 들면 멈춰 주는 정차 방식이 남아 있는 미국에서 몇 안 되는 철도입니다."
+  },
+  "Mackinac Island": {
+    "airportCode": "PLN",
+    "airportName": "Pellston Regional Airport",
+    "airportInfo": "매키노 시티에서 남쪽으로 약 24km 떨어진 펠스턴 지역 공항이 정기 항공편이 있는 가장 가까운 공항입니다. 섬에도 개인 및 전세기용 작은 공항이 있습니다.",
+    "currencyCode": "USD",
+    "currencyInfo": "미국 달러($)",
+    "funFact": "매키낙 섬에서는 1898년부터 자동차가 금지되어 말, 자전거, 도보로 다닙니다. 길이 약 8km의 매키낙 다리가 매키낙 해협을 건너 미시간의 두 반도를 잇습니다.",
+    "language": "영어",
+    "languageInfo": "영어가 어디서나 통합니다. 매키낙이라는 이름은 오지브웨어에서 왔으며, 철자와 상관없이 항상 '매키노'라고 발음합니다.",
+    "nickname": "마이티 맥과 섬",
+    "transportation": "페리, 마차, 자전거",
+    "transportationFact": "페리는 매키노 시티와 세인트이그나스에서 약 20분 만에 섬에 닿습니다. 섬의 주도 M-185는 미국에서 유일하게 자동차가 다닐 수 없는 주도입니다."
+  },
+  "Traverse City": {
+    "airportCode": "TVC",
+    "airportName": "Cherry Capital Airport",
+    "airportInfo": "체리 캐피털 공항은 미시간 북부에서 가장 큰 공항으로 디트로이트, 시카고 등으로 가는 직항편이 있고 여름에는 계절 노선이 늘어납니다.",
+    "currencyCode": "USD",
+    "currencyInfo": "미국 달러($)",
+    "funFact": "트래버스시티는 '세계 체리의 수도'를 자처하며 매년 7월 내셔널 체리 페스티벌을 엽니다. 그랜드 트래버스 만을 둘로 나누는 올드 미션 반도는 북위 45도선 근처에 있습니다.",
+    "language": "영어",
+    "languageInfo": "영어가 어디서나 통하며, 호숫가 휴양 도시다운 여유로운 '업 노스' 분위기가 있습니다.",
+    "nickname": "세계 체리의 수도",
+    "transportation": "BATA (베이 에어리어 교통국)",
+    "transportationFact": "BATA 버스가 도심과 만의 해변, 인근 마을을 잇고, TART 트레일을 따라 도시에서 호숫가를 따라 자전거를 탈 수 있습니다."
   }
 }

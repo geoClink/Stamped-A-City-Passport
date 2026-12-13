@@ -34,6 +34,8 @@ struct AskBuildingView: View {
     @State private var isThinking = false
     @State private var session: LanguageModelSession?
     @State private var speaker = AVSpeechSynthesizer()
+    /// Shared with Listen: one "Got it" hides the better-voice tip everywhere
+    @AppStorage("listenVoiceTipDismissed") private var voiceTipDismissed = false
     @FocusState private var fieldFocused: Bool
 
     private var isAvailable: Bool {
@@ -66,6 +68,11 @@ struct AskBuildingView: View {
                             }
                             if isThinking {
                                 ProgressView().padding(.vertical, DS.Space.xs)
+                            }
+                            // Only the basic, robotic voice is installed: say where to get a better one
+                            if !answers.isEmpty && !voiceTipDismissed && Locale.current.language.languageCode?.identifier == "en"
+                                && AudioStoryPlayer.hasOnlyBasicVoice {
+                                VoiceTip(tint: DS.Palette.accent) { voiceTipDismissed = true }
                             }
                             if answers.isEmpty && !isThinking {
                                 // A few questions to start with
@@ -120,7 +127,11 @@ struct AskBuildingView: View {
         Task {
             let answer: String
             do {
-                answer = try await session.respond(to: text).content
+                if let direct = Self.directAnswer(to: text, building: building) {
+                    answer = direct
+                } else {
+                    answer = try await session.respond(to: text).content
+                }
             } catch {
                 answer = String(localized: "Sorry, I couldn't answer that just now.")
             }
@@ -137,7 +148,8 @@ struct AskBuildingView: View {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         #endif
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: Locale.current.language.minimalIdentifier)
+        // The best installed voice (Premium or Enhanced when downloaded), not the basic robotic one
+        utterance.voice = AudioStoryPlayer.bestVoice(forLanguage: Locale.current.language.languageCode?.identifier ?? "en")
         speaker.speak(utterance)
     }
 
@@ -147,6 +159,29 @@ struct AskBuildingView: View {
         let timeline = await HistoryTimelineService.shared.timeline(for: building)
         session = LanguageModelSession(instructions: Self.instructions(for: building, cityName: cityName,
                                                                        timeline: timeline))
+    }
+
+    /// The small on-device model hedges on plain fact questions ("an architect from Tulsa"),
+    /// so the common ones (who, when, how tall, what style) are answered straight from the facts.
+    /// English only; anything else goes to the model.
+    nonisolated static func directAnswer(to question: String, building: Building) -> String? {
+        let q = question.lowercased()
+        func has(_ words: String...) -> Bool { words.contains { q.contains($0) } }
+        if has("architect", "who built", "who designed", "who made", "by who", "by whom", "their name", "designer"),
+           let architect = building.knownArchitect {
+            return "I was designed by \(architect)."
+        }
+        if has("when", "what year", "how old"), building.hasKnownYear, !has("open today", "hours") {
+            return "I was finished in \(building.yearBuilt)."
+        }
+        if has("how tall", "how high", "height"), building.height > 0 {
+            let feet = Int((building.height * 3.28084).rounded())
+            return "I stand about \(Int(building.height.rounded())) meters (\(feet) feet) tall."
+        }
+        if has("style"), let style = building.knownStyle {
+            return "My style is \(style)."
+        }
+        return nil
     }
 
     nonisolated static func instructions(for building: Building, cityName: String,
@@ -169,7 +204,8 @@ struct AskBuildingView: View {
         return """
         You are \(building.name), a landmark in \(cityName), answering a visitor's question \
         in the first person ("I was built in…"). Use ONLY the facts below. If the facts don't \
-        answer the question, say kindly that you don't know. Never invent names, dates or numbers. \
+        answer the question, say kindly that you don't know. Never invent names, dates or numbers, \
+        but when the facts give a name, date or number, say it exactly. \
         Answer in two or three short sentences, in the language of the question.
 
         FACTS:
@@ -193,5 +229,39 @@ private struct FlowRow<Item, Content: View>: View {
             HStack { ForEach(items.indices, id: \.self) { content(items[$0]) } }
             VStack(alignment: .leading) { ForEach(items.indices, id: \.self) { content(items[$0]) } }
         }
+    }
+}
+
+/// Shared with ListenButton. "For a more natural voice…": where to download a better English voice in Settings
+struct VoiceTip: View {
+    let tint: Color
+    let onDismiss: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: DS.Space.s) {
+            Image(systemName: "waveform")
+                .foregroundColor(tint)
+                .accessibilityHidden(true)
+            Text(Self.message)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(NSLocalizedString("Got it", comment: "Audio story: hides the tip about downloading a better voice")) {
+                onDismiss()
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundColor(tint)
+            .buttonStyle(.plain)
+        }
+    }
+
+    // The Settings path is different on the Mac
+    private static var message: String {
+        #if os(macOS)
+        NSLocalizedString("For a more natural voice, download a Premium English voice in System Settings > Accessibility > Spoken Content > System Voice > Manage Voices.", comment: "Audio story: tip on Mac when only the basic voice is installed")
+        #else
+        NSLocalizedString("For a more natural voice, download a Premium English voice in Settings > Accessibility > Read & Speak > Voices.", comment: "Audio story: tip on iPhone and iPad when only the basic voice is installed")
+        #endif
     }
 }

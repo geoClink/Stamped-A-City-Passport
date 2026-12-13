@@ -1287,3 +1287,6 @@
 
 /* Map filter: only landmarks with a bundled historic photo */
 "Then & Now Photos" = "今昔对比照片";
+
+"No Results" = "无结果";
+"Try a city, landmark, architect or state." = "试试搜索城市、地标、建筑师或州名。";

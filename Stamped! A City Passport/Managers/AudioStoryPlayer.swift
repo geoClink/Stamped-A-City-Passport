@@ -115,17 +115,26 @@ final class AudioStoryPlayer: NSObject, ObservableObject, AVSpeechSynthesizerDel
     /// (Compact) one every device has. Within the same quality, the person's own English
     /// (en-GB, en-AU…) wins over en-US. Better voices are free downloads in Settings.
     private static func bestEnglishVoice() -> AVSpeechSynthesisVoice? {
-        let english = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("en") }
-        let preferred = Locale.current.language.languageCode?.identifier == "en" ? Locale.current.identifier.replacingOccurrences(of: "_", with: "-") : "en-US"
+        bestVoice(forLanguage: "en")
+    }
+
+    /// The most natural voice on the device for a language ("en", "de", "ja"…): Premium,
+    /// then Enhanced, then the basic (Compact) one. Within the same quality, the person's own
+    /// region (en-GB, pt-BR…) wins. Used by Listen and by Ask the building.
+    static func bestVoice(forLanguage code: String) -> AVSpeechSynthesisVoice? {
+        let matching = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(code) }
+        let preferred = Locale.current.language.languageCode?.identifier == code
+            ? Locale.current.identifier.replacingOccurrences(of: "_", with: "-")
+            : (code == "en" ? "en-US" : code)
         // Novelty voices (Bells, Bubbles…) and Personal Voice are left out
-        let natural = english.filter { !$0.voiceTraits.contains(.isNoveltyVoice) && !$0.voiceTraits.contains(.isPersonalVoice) }
+        let natural = matching.filter { !$0.voiceTraits.contains(.isNoveltyVoice) && !$0.voiceTraits.contains(.isPersonalVoice) }
         let best = natural.max { first, second in
             if first.quality != second.quality { return rank(first.quality) < rank(second.quality) }
             return first.language != preferred && second.language == preferred
         }
         return best
             ?? AVSpeechSynthesisVoice(language: preferred)
-            ?? AVSpeechSynthesisVoice(language: "en-US")
+            ?? AVSpeechSynthesisVoice(language: code)
     }
 
     /// True when only the basic, robotic-sounding English voice is installed, so the Listen

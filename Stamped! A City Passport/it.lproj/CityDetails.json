@@ -3742,5 +3742,44 @@
     "nickname": "UC San Diego",
     "transportation": "A piedi / tram Blue Line",
     "transportationFact": "Il tram UC San Diego Blue Line ferma alle stazioni UC San Diego Central Campus e UC San Diego Health La Jolla. Navette e viali pedonali collegano i college, il Price Center e la Geisel Library."
+  },
+  "Anchorage": {
+    "airportCode": "ANC",
+    "airportName": "Ted Stevens Anchorage International Airport",
+    "airportInfo": "L'aeroporto internazionale Ted Stevens è la porta principale dell'Alaska e uno dei maggiori aeroporti cargo del mondo, perché si trova a metà strada tra l'Asia e la costa orientale degli Stati Uniti. Il vicino lago Hood è la base di idrovolanti più trafficata del pianeta.",
+    "currencyCode": "USD",
+    "currencyInfo": "Dollaro americano ($)",
+    "funFact": "Anchorage nacque nel 1915 come tendopoli per gli operai della ferrovia dell'Alaska. Nel 1964 il terremoto del Venerdì Santo, il più forte mai registrato in Nord America, cambiò il volto del centro.",
+    "language": "Inglese",
+    "languageInfo": "L'inglese è parlato ovunque. In città vivono anche parlanti di yupik, iñupiaq e altre lingue native dell'Alaska, oltre a grandi comunità filippine, samoane e hmong.",
+    "nickname": "La città delle luci e dei fiori",
+    "transportation": "Autobus People Mover e ferrovia dell'Alaska",
+    "transportationFact": "La ferrovia dell'Alaska va dal centro di Anchorage a sud fino a Seward e a nord fino a Denali e Fairbanks, ed è una delle poche negli Stati Uniti che si ferma ancora a richiesta in mezzo alla natura."
+  },
+  "Mackinac Island": {
+    "airportCode": "PLN",
+    "airportName": "Pellston Regional Airport",
+    "airportInfo": "L'aeroporto regionale di Pellston, circa 24 km a sud di Mackinaw City, è il più vicino con voli di linea. L'isola ha anche un piccolo aeroporto per aerei privati e charter.",
+    "currencyCode": "USD",
+    "currencyInfo": "Dollaro americano ($)",
+    "funFact": "Le auto sono vietate sull'isola di Mackinac dal 1898: ci si sposta a cavallo, in bicicletta e a piedi. Il ponte Mackinac, lungo otto chilometri, unisce le due penisole del Michigan sopra lo stretto di Mackinac.",
+    "language": "Inglese",
+    "languageInfo": "L'inglese è parlato ovunque. Il nome Mackinac deriva da una parola ojibwe e si pronuncia sempre «Mackinaw», comunque si scriva.",
+    "nickname": "Mighty Mac e l'isola",
+    "transportation": "Traghetti, carrozze a cavalli e biciclette",
+    "transportationFact": "I traghetti raggiungono l'isola da Mackinaw City e St. Ignace in circa 20 minuti. Sull'isola, la strada statale M-185 è l'unica negli Stati Uniti dove le auto non sono ammesse."
+  },
+  "Traverse City": {
+    "airportCode": "TVC",
+    "airportName": "Cherry Capital Airport",
+    "airportInfo": "Il Cherry Capital Airport è il più grande aeroporto del nord del Michigan, con voli diretti per Detroit, Chicago e altri hub e rotte stagionali in estate.",
+    "currencyCode": "USD",
+    "currencyInfo": "Dollaro americano ($)",
+    "funFact": "Traverse City si definisce la capitale mondiale delle ciliegie e ospita ogni luglio il National Cherry Festival. La penisola di Old Mission, che divide in due la baia di Grand Traverse, si trova vicino al 45° parallelo.",
+    "language": "Inglese",
+    "languageInfo": "L'inglese è parlato ovunque, con il tono rilassato di una località di villeggiatura sul lago.",
+    "nickname": "La capitale mondiale delle ciliegie",
+    "transportation": "BATA (Bay Area Transportation Authority)",
+    "transportationFact": "Gli autobus BATA collegano il centro con le spiagge della baia e i paesi vicini, e la rete di piste TART permette di pedalare dalla città lungo la riva."
   }
 }

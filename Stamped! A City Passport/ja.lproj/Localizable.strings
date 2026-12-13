@@ -1287,3 +1287,6 @@
 
 /* Map filter: only landmarks with a bundled historic photo */
 "Then & Now Photos" = "今と昔の写真";
+
+"No Results" = "結果がありません";
+"Try a city, landmark, architect or state." = "都市、ランドマーク、建築家、州の名前で検索してみてください。";

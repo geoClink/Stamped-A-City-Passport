@@ -44,36 +44,3 @@ struct ListenButton: View {
     }
 }
 
-/// "For a more natural voice…": where to download a better English voice in Settings
-private struct VoiceTip: View {
-    let tint: Color
-    let onDismiss: () -> Void
-
-    var body: some View {
-        HStack(alignment: .top, spacing: DS.Space.s) {
-            Image(systemName: "waveform")
-                .foregroundColor(tint)
-                .accessibilityHidden(true)
-            Text(Self.message)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            Button(NSLocalizedString("Got it", comment: "Audio story: hides the tip about downloading a better voice")) {
-                onDismiss()
-            }
-            .font(.footnote.weight(.semibold))
-            .foregroundColor(tint)
-            .buttonStyle(.plain)
-        }
-    }
-
-    // The Settings path is different on the Mac
-    private static var message: String {
-        #if os(macOS)
-        NSLocalizedString("For a more natural voice, download a Premium English voice in System Settings > Accessibility > Spoken Content > System Voice > Manage Voices.", comment: "Audio story: tip on Mac when only the basic voice is installed")
-        #else
-        NSLocalizedString("For a more natural voice, download a Premium English voice in Settings > Accessibility > Read & Speak > Voices.", comment: "Audio story: tip on iPhone and iPad when only the basic voice is installed")
-        #endif
-    }
-}

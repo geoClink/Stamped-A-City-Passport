@@ -3742,5 +3742,44 @@
     "nickname": "UC San Diego",
     "transportation": "徒歩 / ブルーライン・トロリー",
     "transportationFact": "UC San Diego ブルーラインのトロリーは UC San Diego Central Campus 駅と UC San Diego Health La Jolla 駅に停車します。学内シャトルと歩道が各カレッジ、プライス・センター、ガイゼル図書館を結んでいます。"
+  },
+  "Anchorage": {
+    "airportCode": "ANC",
+    "airportName": "Ted Stevens Anchorage International Airport",
+    "airportInfo": "テッド・スティーブンス・アンカレッジ国際空港はアラスカの玄関口で、アジアと米国東海岸のほぼ中間にあるため、世界有数の貨物空港です。近くのフッド湖は世界で最も発着の多い水上飛行機の基地です。",
+    "currencyCode": "USD",
+    "currencyInfo": "米ドル ($)",
+    "funFact": "アンカレッジは1915年、アラスカ鉄道を建設する労働者のテント村として始まりました。1964年には北米観測史上最大の聖金曜日地震が起き、ダウンタウンの姿が変わりました。",
+    "language": "英語",
+    "languageInfo": "英語はどこでも通じます。ユピック語やイヌピアック語などアラスカ先住民の言語を話す人々や、フィリピン系、サモア系、モン族の大きなコミュニティも暮らしています。",
+    "nickname": "光と花の街",
+    "transportation": "ピープル・ムーバーのバスとアラスカ鉄道",
+    "transportationFact": "アラスカ鉄道はアンカレッジ中心部から南はスワード、北はデナリやフェアバンクスまで走り、原野で手を挙げると停まる「フラッグストップ」が今も残る米国でも数少ない鉄道です。"
+  },
+  "Mackinac Island": {
+    "airportCode": "PLN",
+    "airportName": "Pellston Regional Airport",
+    "airportInfo": "マキノー・シティの南約24kmにあるペルストン地域空港が、定期便のある最寄りの空港です。島にも自家用機やチャーター機用の小さな空港があります。",
+    "currencyCode": "USD",
+    "currencyInfo": "米ドル ($)",
+    "funFact": "マキナック島では1898年から自動車が禁止されており、移動は馬、自転車、徒歩です。全長約8kmのマキナック橋が、マキナック海峡をまたいでミシガン州の2つの半島を結んでいます。",
+    "language": "英語",
+    "languageInfo": "英語はどこでも通じます。マキナックという名はオジブウェ語に由来し、綴りにかかわらず必ず「マキノー」と発音します。",
+    "nickname": "マイティ・マックと島",
+    "transportation": "フェリー、馬車、自転車",
+    "transportationFact": "フェリーはマキノー・シティとセント・イグナスから約20分で島に着きます。島の州道M-185は、米国で唯一自動車が通れない州道です。"
+  },
+  "Traverse City": {
+    "airportCode": "TVC",
+    "airportName": "Cherry Capital Airport",
+    "airportInfo": "チェリー・キャピタル空港はミシガン州北部最大の空港で、デトロイトやシカゴなどへの直行便があり、夏には季節便も増えます。",
+    "currencyCode": "USD",
+    "currencyInfo": "米ドル ($)",
+    "funFact": "トラバースシティは「世界のサクランボの首都」を名乗り、毎年7月にナショナル・チェリー・フェスティバルを開きます。グランド・トラバース湾を二分するオールド・ミッション半島は北緯45度線の近くにあります。",
+    "language": "英語",
+    "languageInfo": "英語はどこでも通じます。湖畔のリゾート町らしい、のんびりした「アップ・ノース」の雰囲気です。",
+    "nickname": "世界のサクランボの首都",
+    "transportation": "BATA(ベイエリア交通局)",
+    "transportationFact": "BATAのバスが中心部と湾のビーチや近隣の町を結び、TARTトレイルを使えば湾岸沿いに自転車で走れます。"
   }
 }

@@ -102,6 +102,7 @@ struct CityListView: View {
                             // highlight all of them at once. Plain buttons select the city without that.
                             Button {
                                 selectedCity = result.city
+                                requestLandmark(of: result)
                             } label: {
                                 searchResultRow(result)
                             }
@@ -115,6 +116,7 @@ struct CityListView: View {
                             .simultaneousGesture(TapGesture().onEnded {
                                 HapticManager.shared.trigger(.selection)
                                 selectedCity = result.city
+                                requestLandmark(of: result)
                                 // iPad: the detail opens beside the list, so put the keyboard away
                                 // and show the place in the sidebar (on iPhone the page pushes over it)
                                 if horizontalSizeClass == .regular {
@@ -445,6 +447,12 @@ struct CityListView: View {
         }
         .buttonStyle(.plain)
         .hoverEffect(.highlight)
+    }
+
+    /// A landmark result opens that landmark's page once its city's page is up
+    private func requestLandmark(of result: MixedSearchResult) {
+        guard let id = result.buildingID else { return }
+        NavigationManager.shared.landmarkRequest = LandmarkRequest(city: result.city, buildingID: id)
     }
 
     @ViewBuilder

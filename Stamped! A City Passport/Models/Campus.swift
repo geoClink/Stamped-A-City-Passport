@@ -29,7 +29,27 @@ extension CityLocation.City {
     }
 
     /// Short names and abbreviations a campus is also found by in search ("UGA", "Ole Miss").
-    var searchAliases: [String] { Self.campusSearchAliases[self] ?? [] }
+    /// Also the US state, so "Alaska" finds Anchorage and "Michigan" finds Detroit.
+    var searchAliases: [String] {
+        (Self.campusSearchAliases[self] ?? []) + (Self.cityStateAliases[self] ?? [])
+    }
+
+    /// The state (and other names) each US city is also found by in search.
+    static let cityStateAliases: [CityLocation.City: [String]] = [
+        .boston: ["Massachusetts"], .chicago: ["Illinois"], .denver: ["Colorado"],
+        .detroit: ["Michigan"], .minnesota: ["Minneapolis"], .stLouis: ["Missouri"],
+        .austin: ["Texas"], .cupertino: ["California"], .asheville: ["North Carolina"],
+        .cleveland: ["Ohio"], .pittsburgh: ["Pennsylvania"], .philadelphia: ["Pennsylvania"],
+        .miami: ["Florida"], .seattle: ["Washington State"], .portland: ["Oregon"],
+        .orlando: ["Florida"], .honolulu: ["Hawaii"], .washingtonDC: ["District of Columbia"],
+        .losangeles: ["California"], .dallas: ["Texas"], .nashville: ["Tennessee"],
+        .houston: ["Texas"], .phoenix: ["Arizona"], .sanFrancisco: ["California"],
+        .newYork: ["New York State"], .atlanta: ["Georgia"], .newOrleans: ["Louisiana"],
+        .lasVegas: ["Nevada"], .buffalo: ["New York State"], .milwaukee: ["Wisconsin"],
+        .tulsa: ["Oklahoma"], .anchorage: ["Alaska"],
+        .mackinacIsland: ["Michigan", "Mackinac", "Mackinaw", "Mackinaw City", "St. Ignace"],
+        .traverseCity: ["Michigan", "TC", "Grand Traverse"],
+    ]
 
     /// The name campuses are sorted by: "University of Georgia" sorts as "Georgia",
     /// so the list isn't one long run of "University of…".
