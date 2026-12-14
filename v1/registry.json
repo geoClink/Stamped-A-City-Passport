@@ -5151,8 +5151,8 @@
         "Boulder Beer Tap House"
       ],
       "currency": "USD ($)",
-      "latitude": 39.8606676,
-      "longitude": -104.6853673
+      "latitude": 39.8493019,
+      "longitude": -104.6738007
     },
     {
       "id": "den-13",
@@ -7918,8 +7918,8 @@
         "In & Out"
       ],
       "currency": "CNY (¥)",
-      "latitude": 39.9710491,
-      "longitude": 116.4013719
+      "latitude": 39.9915354,
+      "longitude": 116.390421
     },
     {
       "id": "pek_cctv",
@@ -7984,8 +7984,8 @@
         "Moka Bros"
       ],
       "currency": "CNY (¥)",
-      "latitude": 39.93264,
-      "longitude": 116.41834
+      "latitude": 39.9192137,
+      "longitude": 116.4270331
     },
     {
       "id": "pek_water_cube",
@@ -8203,8 +8203,8 @@
         "The Daily Bagel"
       ],
       "currency": "CNY (¥)",
-      "latitude": 39.9325388,
-      "longitude": 116.4666179
+      "latitude": 39.93136,
+      "longitude": 116.4714663
     },
     {
       "id": "pek_drum_tower",
@@ -8380,8 +8380,8 @@
         "Rosewater"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 24.4650615,
-      "longitude": 54.32567
+      "latitude": 24.4592471,
+      "longitude": 54.321668
     },
     {
       "id": "auh_yas_viceroy",
@@ -9843,8 +9843,8 @@
         "Claro"
       ],
       "currency": "ILS (₪)",
-      "latitude": 32.078307,
-      "longitude": 34.793389
+      "latitude": 32.0721614,
+      "longitude": 34.7889202
     },
     {
       "id": "tlv_sarona_tower",
@@ -9865,8 +9865,8 @@
         "MeatBar"
       ],
       "currency": "ILS (₪)",
-      "latitude": 32.078307,
-      "longitude": 34.793389
+      "latitude": 32.0721614,
+      "longitude": 34.7889202
     },
     {
       "id": "tlv_town_hall",
@@ -9887,8 +9887,8 @@
         "Vitrina"
       ],
       "currency": "ILS (₪)",
-      "latitude": 32.0928536,
-      "longitude": 34.7832834
+      "latitude": 32.0818133,
+      "longitude": 34.7808088
     },
     {
       "id": "tlv_center_bauhaus",
@@ -11473,8 +11473,8 @@
         "Nearby Sheshan National Park Eateries"
       ],
       "currency": "CNY (¥)",
-      "latitude": 31.03595,
-      "longitude": 121.2146
+      "latitude": 31.0616189,
+      "longitude": 121.1503599
     },
     {
       "id": "sha_wu_kang",
@@ -11898,8 +11898,8 @@
         "T-Pochana"
       ],
       "currency": "THB (฿)",
-      "latitude": 13.82893,
-      "longitude": 100.55985
+      "latitude": 13.8253453,
+      "longitude": 100.5683256
     },
     {
       "id": "bkk_lebua_state",
@@ -13533,8 +13533,8 @@
         "Puntarena"
       ],
       "currency": "MXN ($)",
-      "latitude": 19.2997079,
-      "longitude": -99.1481247
+      "latitude": 19.3029897,
+      "longitude": -99.150485
     },
     {
       "id": "mex_camino_real",
@@ -13725,8 +13725,8 @@
         "Rokai"
       ],
       "currency": "MXN ($)",
-      "latitude": 19.4301958,
-      "longitude": -99.1600089
+      "latitude": 19.422769,
+      "longitude": -99.1747492
     }
   ],
   "Houston": [
@@ -14676,8 +14676,8 @@
         "Tsunami Panhandle"
       ],
       "currency": "USD ($)",
-      "latitude": 37.7705056,
-      "longitude": -122.4318265
+      "latitude": 37.7763406,
+      "longitude": -122.4329053
     },
     {
       "id": "sf-06",
@@ -15587,8 +15587,8 @@
         "Cookie Time Bar"
       ],
       "currency": "NZD ($)",
-      "latitude": -45.0315233,
-      "longitude": 168.6588795
+      "latitude": -45.0265074,
+      "longitude": 168.6495511
     }
   ],
   "Nashville": [
@@ -15996,8 +15996,8 @@
         "The Gladly"
       ],
       "currency": "USD ($)",
-      "latitude": 33.5203477,
-      "longitude": -112.0176764
+      "latitude": 33.5231864,
+      "longitude": -112.0233818
     },
     {
       "id": "phx-03",
@@ -16349,8 +16349,8 @@
         "Al-Shorfa"
       ],
       "currency": "SAR (SR)",
-      "latitude": 24.63225,
-      "longitude": 46.71058
+      "latitude": 24.6311056,
+      "longitude": 46.7133167
     },
     {
       "id": "ruh-03",
@@ -16430,8 +16430,8 @@
         "Aseel"
       ],
       "currency": "SAR (SR)",
-      "latitude": 24.66097,
-      "longitude": 46.70373
+      "latitude": 24.6471904,
+      "longitude": 46.7108542
     },
     {
       "id": "ruh-06",
@@ -16538,8 +16538,8 @@
         "Draft Coffee"
       ],
       "currency": "SAR (SR)",
-      "latitude": 24.7656964,
-      "longitude": 46.6407087
+      "latitude": 24.7675583,
+      "longitude": 46.6430806
     },
     {
       "id": "ruh-10",
@@ -18259,8 +18259,8 @@
         "Il Figlio del Presidente"
       ],
       "currency": "EUR (€)",
-      "latitude": 40.8489894,
-      "longitude": 14.2610945
+      "latitude": 40.8525854,
+      "longitude": 14.2597537
     },
     {
       "id": "nap-04",
@@ -18617,8 +18617,8 @@
         "Alchemy Bali"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -8.5,
-      "longitude": 115.0
+      "latitude": -8.5668406,
+      "longitude": 115.2143325
     },
     {
       "id": "bali-gwk-statue",
@@ -18772,8 +18772,8 @@
         "Zest Ubud"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -8.5,
-      "longitude": 115.0
+      "latitude": -8.5740014,
+      "longitude": 115.2142175
     },
     {
       "id": "retail_bali_imaginaria",
@@ -23017,8 +23017,8 @@
         "Ocheon Galbi"
       ],
       "currency": "KRW (₩)",
-      "latitude": 35.9349088,
-      "longitude": 129.3884926
+      "latitude": 35.9263083,
+      "longitude": 129.3688915
     },
     {
       "id": "pohang-09",
@@ -24238,8 +24238,8 @@
         "Sütiş"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0087,
-      "longitude": 29.0173
+      "latitude": 41.0211231,
+      "longitude": 29.0041533
     },
     {
       "id": "ist_chora_mosque",
@@ -24265,8 +24265,8 @@
         "Agora Meyhanesi"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0349,
-      "longitude": 28.9481
+      "latitude": 41.0311964,
+      "longitude": 28.9390126
     },
     {
       "id": "ist_haydarpasa_station",
@@ -24292,8 +24292,8 @@
         "Yanyalı Fehmi Lokantası"
       ],
       "currency": "TRY (₺)",
-      "latitude": 40.9970269,
-      "longitude": 29.0265413
+      "latitude": 40.9962135,
+      "longitude": 29.018668
     },
     {
       "id": "ist_apple_bagdat",
@@ -24483,8 +24483,8 @@
         "Mesale Cafe"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.0177,
-      "longitude": 28.9744
+      "latitude": 41.0082255,
+      "longitude": 28.977835
     },
     {
       "id": "ist_apple_zorlu",
@@ -24510,8 +24510,8 @@
         "Welldone"
       ],
       "currency": "TRY (₺)",
-      "latitude": 41.065,
-      "longitude": 29.0296
+      "latitude": 41.0664662,
+      "longitude": 29.0167214
     }
   ],
   "Kyoto": [
@@ -24566,8 +24566,8 @@
         "Vermillion Espresso Bar"
       ],
       "currency": "JPY (¥)",
-      "latitude": 34.9678,
-      "longitude": 135.7822
+      "latitude": 34.9671907,
+      "longitude": 135.773022
     },
     {
       "id": "kyo_intl_conference_center",
@@ -25000,8 +25000,8 @@
         "Skylon"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6576,
-      "longitude": 139.7499
+      "latitude": 35.658513,
+      "longitude": 139.7454934
     },
     {
       "id": "nakagin-capsule",
@@ -25027,8 +25027,8 @@
         "Yakitori Ginza I"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6706,
-      "longitude": 139.7649
+      "latitude": 35.6656359,
+      "longitude": 139.7634488
     },
     {
       "id": "tokyo-gov-building",
@@ -25108,8 +25108,8 @@
         "Uobei Sushi"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.6593,
-      "longitude": 139.7054
+      "latitude": 35.6582174,
+      "longitude": 139.7018025
     },
     {
       "id": "fuji-tv-building",
@@ -25243,8 +25243,8 @@
         "Yoyogi Milk Hall"
       ],
       "currency": "JPY (¥)",
-      "latitude": 35.65835,
-      "longitude": 139.702
+      "latitude": 35.6761588,
+      "longitude": 139.6992708
     },
     {
       "id": "glbl_apple_ginza",
@@ -26058,8 +26058,8 @@
         "The Greenhouse"
       ],
       "currency": "ZAR (R)",
-      "latitude": -34.0250643,
-      "longitude": 18.4280242
+      "latitude": -34.0311505,
+      "longitude": 18.418853
     }
   ],
   "Auckland": [
@@ -26718,8 +26718,8 @@
         "Open House"
       ],
       "currency": "KES (KSh)",
-      "latitude": -1.2635123,
-      "longitude": 36.8010774
+      "latitude": -1.2710364,
+      "longitude": 36.8085055
     },
     {
       "id": "all-saints-cathedral",
@@ -27964,8 +27964,8 @@
         "MAM Café"
       ],
       "currency": "BRL (R$)",
-      "latitude": -23.5879351,
-      "longitude": -46.6514106,
+      "latitude": -23.5857319,
+      "longitude": -46.656482,
       "_geocoded_by": "manual-suggested-replacement",
       "_geocode_ts": "20260324-140810"
     },
@@ -29078,8 +29078,8 @@
         "Nambitha restaurant"
       ],
       "currency": "ZAR",
-      "latitude": -26.2521,
-      "longitude": 27.9384
+      "latitude": -26.2379866,
+      "longitude": 27.9056804
     },
     {
       "id": "johannesburg-gold-reef-city",
@@ -29099,8 +29099,8 @@
         "Palace of the Lost City buffet"
       ],
       "currency": "ZAR",
-      "latitude": -26.229,
-      "longitude": 28.0054
+      "latitude": -26.2362147,
+      "longitude": 28.0128748
     }
   ],
   "Taipei": [
@@ -29896,8 +29896,8 @@
         "Craft restaurant"
       ],
       "currency": "NGN",
-      "latitude": 6.4317,
-      "longitude": 3.5288
+      "latitude": 6.4362844,
+      "longitude": 3.5355732
     },
     {
       "id": "lagos-tafawa-balewa-square",
@@ -29982,8 +29982,8 @@
         "Osekan"
       ],
       "currency": "GHS",
-      "latitude": 5.5483,
-      "longitude": -0.2069
+      "latitude": 5.5445914,
+      "longitude": -0.2028827
     },
     {
       "id": "accra-christiansborg-castle",
@@ -30024,8 +30024,8 @@
         "Chic Bistro"
       ],
       "currency": "GHS",
-      "latitude": 5.5448,
-      "longitude": -0.1956
+      "latitude": 5.5464873,
+      "longitude": -0.192404
     },
     {
       "id": "accra-ghana-national-museum",
@@ -30326,8 +30326,8 @@
         "Al Quds Falafel"
       ],
       "currency": "JOD",
-      "latitude": 31.9517,
-      "longitude": 35.9344
+      "latitude": 31.9516493,
+      "longitude": 35.9392969
     },
     {
       "id": "amman-jordan-museum",
@@ -31184,8 +31184,8 @@
         "Al Shaibani restaurant"
       ],
       "currency": "YER",
-      "latitude": 15.3557,
-      "longitude": 44.2075
+      "latitude": 15.3531635,
+      "longitude": 44.2147966
     },
     {
       "id": "sanaa-bab-al-yemen",
@@ -31561,8 +31561,8 @@
         "Muslim Quarter food stalls"
       ],
       "currency": "CNY",
-      "latitude": 34.2574,
-      "longitude": 108.9486
+      "latitude": 34.2610059,
+      "longitude": 108.9421709
     },
     {
       "id": "cn_muslim_quarter_xian",
@@ -31651,8 +31651,8 @@
         "Sichuan Opera teahouse"
       ],
       "currency": "CNY",
-      "latitude": 30.6404,
-      "longitude": 104.0433
+      "latitude": 30.64871,
+      "longitude": 104.0474497
     },
     {
       "id": "cn_wuhou_shrine",
@@ -31831,8 +31831,8 @@
         "El Boliche Cevicheria"
       ],
       "currency": "COP",
-      "latitude": 10.4228,
-      "longitude": -75.543
+      "latitude": 10.4226057,
+      "longitude": -75.5392831
     },
     {
       "id": "co_cartagena_cathedral",
@@ -33309,8 +33309,8 @@
         "Nuga Gama, Cinnamon Grand"
       ],
       "currency": "LKR",
-      "latitude": 6.9025,
-      "longitude": 79.8614
+      "latitude": 6.9102084,
+      "longitude": 79.8608764
     },
     {
       "id": "lk_independence_memorial_hall",
@@ -33331,8 +33331,8 @@
         "Commons Coffee House"
       ],
       "currency": "LKR",
-      "latitude": 6.9056,
-      "longitude": 79.8641
+      "latitude": 6.9043451,
+      "longitude": 79.8674259
     },
     {
       "id": "lk_pettah_market",
@@ -33465,8 +33465,8 @@
         "Restaurant Ngor Diarama"
       ],
       "currency": "XOF",
-      "latitude": 14.7009,
-      "longitude": -17.4621
+      "latitude": 14.6634866,
+      "longitude": -17.4381702
     },
     {
       "id": "sn_lac_rose",
