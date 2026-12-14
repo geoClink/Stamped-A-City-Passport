@@ -169,7 +169,9 @@ struct AchievementsView: View {
         LazyVGrid(columns: columns, spacing: DS.Space.m) {
             ForEach(displayed) { achievement in
                 let earned = achievement.isEarned(manager: progress, cities: cities)
-                AchievementCard(achievement: achievement, earned: earned, isHighContrast: isHighContrast)
+                AchievementCard(achievement: achievement, earned: earned,
+                                progress: earned ? nil : achievement.progress(manager: progress),
+                                isHighContrast: isHighContrast)
             }
         }
     }
@@ -180,6 +182,8 @@ struct AchievementsView: View {
 private struct AchievementCard: View {
     let achievement: Achievement
     let earned: Bool
+    /// Steps done toward a locked goal that has steps (7/20 bridges)
+    var progress: (done: Int, total: Int)? = nil
     var isHighContrast = false
 
     @ScaledMetric(relativeTo: .title3) private var badgeSize: CGFloat = 44
@@ -225,6 +229,16 @@ private struct AchievementCard: View {
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 3)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if let progress, progress.total > 0 {
+                HStack(spacing: DS.Space.s) {
+                    ProgressView(value: Double(progress.done), total: Double(progress.total))
+                        .tint(isHighContrast ? .primary : achievement.color)
+                    Text(verbatim: "\(progress.done)/\(progress.total)")
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(isHighContrast ? .primary : .secondary)
+                }
+            }
+
             // Category pinned to the bottom, so every card in a row lines up
             Spacer(minLength: 0)
             Text(achievement.category.localizedName.localizedUppercase)
@@ -239,6 +253,7 @@ private struct AchievementCard: View {
         // Dimming would undo high contrast, so locked cards only fade in standard mode
         .opacity(earned || isHighContrast ? 1.0 : 0.85)  // quiet, but the goal text stays readable
         .accessibilityElement(children: .combine)
-        .accessibilityValue(earned ? Text("Earned") : Text("Locked"))
+        .accessibilityValue(earned ? Text("Earned")
+                            : progress.map { Text("Locked, \($0.done) of \($0.total)") } ?? Text("Locked"))
     }
 }

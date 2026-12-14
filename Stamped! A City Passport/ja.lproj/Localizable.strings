@@ -1357,3 +1357,15 @@
 "The Home of Cricket" = "クリケットの聖地";
 "The Boxing Day Test" = "ボクシング・デー・テスト";
 "The New Year Test" = "ニューイヤー・テスト";
+
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "橋を渡る";
+"Crossing %@" = "%@を横断中";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "3Dマップで有名な橋をドライブ。ゴールデンゲートからマキナック橋まで。";
+"%lld of %lld bridges crossed" = "%lld / %lld の橋を横断済み";
+"Crossed" = "横断済み";
+"Cross it" = "渡る";
+"Cross again" = "もう一度";
+"Bridge Crosser" = "橋の旅人";
+"Drive across all %@ bridges with Cross the Bridge" = "「橋を渡る」で%@本の橋をすべて渡る";
+"Locked, %lld of %lld" = "ロック中、%lld / %lld";

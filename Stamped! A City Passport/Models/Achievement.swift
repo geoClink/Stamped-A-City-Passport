@@ -11,6 +11,8 @@ struct Achievement: Identifiable {
     /// Filled into the title and description, e.g. the conference name in "%@ Road Trip"
     private let formatArgument: String?
     private let _check: (GlobalProgressManager, [CityLocation.City]) -> Bool
+    /// For a goal with steps ("Cross all 20 bridges"): how far along it is, shown as 7/20
+    private let _progress: ((GlobalProgressManager) -> (done: Int, total: Int))?
 
     enum Category: String, CaseIterable, Identifiable {
         case all = "All"
@@ -36,6 +38,7 @@ struct Achievement: Identifiable {
 
     init(id: String, title: String, description: String, icon: String, color: Color, category: Category,
          formatArgument: String? = nil,
+         progress: ((GlobalProgressManager) -> (done: Int, total: Int))? = nil,
          check: @escaping (GlobalProgressManager, [CityLocation.City]) -> Bool) {
         self.id = id
         self.title = title
@@ -45,6 +48,12 @@ struct Achievement: Identifiable {
         self.category = category
         self.formatArgument = formatArgument
         self._check = check
+        self._progress = progress
+    }
+
+    /// Steps done and needed, for goals that show their progress; nil for the rest
+    func progress(manager: GlobalProgressManager) -> (done: Int, total: Int)? {
+        _progress?(manager)
     }
 
     /// `title` and `description` are English keys; these are what the screen shows.
@@ -71,7 +80,15 @@ extension Achievement {
     /// Badges are brand orange; gold marks the mastery ones (style guide color rules)
     static let gold = DS.Palette.gold
 
-    static let allAchievements: [Achievement] = [
+    /// Every badge, in screen order. The bridge badge follows the other landmark badges.
+    static let allAchievements: [Achievement] = {
+        var list = coreAchievements
+        let afterLandmarks = (list.lastIndex { $0.category == .landmarks } ?? -1) + 1
+        list.insert(contentsOf: bridgeAchievements, at: afterLandmarks)
+        return list + conferenceAchievements
+    }()
+
+    private static let coreAchievements: [Achievement] = [
 
         // MARK: Landmarks
         Achievement(id: "first_stamp", title: "First Stamp",
@@ -299,7 +316,26 @@ extension Achievement {
                     icon: "sparkles", color: DS.Palette.accent, category: .campuses) { m, _ in
             m.completedTraditionIDs.count >= 25
         },
-    ] + conferenceAchievements
+    ]
+
+    /// Cross the Bridge: drive across every bridge. Not on Vision Pro, which has no 3D city map.
+    static var bridgeAchievements: [Achievement] {
+        #if os(visionOS)
+        return []
+        #else
+        let bridgeIDs = BridgeCrossing.bridgeIDs
+        let crossed: (GlobalProgressManager) -> Int = { $0.crossedBridgeIDs.intersection(bridgeIDs).count }
+        return [
+            Achievement(id: "bridge_crosser", title: "Bridge Crosser",
+                        description: "Drive across all %@ bridges with Cross the Bridge",
+                        icon: "car.side.fill", color: gold, category: .landmarks,
+                        formatArgument: String(bridgeIDs.count),
+                        progress: { m in (crossed(m), bridgeIDs.count) }) { m, _ in
+                !bridgeIDs.isEmpty && crossed(m) >= bridgeIDs.count
+            }
+        ]
+        #endif
+    }
 
     /// One per US conference: stamp a building on every campus in it ("Big Ten Road Trip").
     static let conferenceAchievements: [Achievement] = CampusConference.allCases

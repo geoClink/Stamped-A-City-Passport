@@ -48,10 +48,16 @@ class GlobalProgressManager: ObservableObject {
         didSet { saveTraditions() }
     }
 
+    /// Bridges the user has driven across with Cross the Bridge, by landmark id.
+    @Published private(set) var crossedBridgeIDs: Set<String> = [] {
+        didSet { saveCrossedBridges() }
+    }
+
     private let saveKey = "GlobalVisitedBuildingsKey"
     private let wishlistKey = "GlobalWishlistKey"
     private let wishlistChangesKey = "GlobalWishlistChangesKey"
     private let traditionsKey = "GlobalCompletedTraditionsKey"
+    private let crossedBridgesKey = "GlobalCrossedBridgesKey"
     private let customPlacesKey = "GlobalCustomPlacesKey"
     private let customPlaceChangesKey = "GlobalCustomPlacesChangesKey"
     private let visitDatesKey = "GlobalVisitDatesKey"
@@ -82,6 +88,9 @@ class GlobalProgressManager: ObservableObject {
 
         if let traditions = defaults.array(forKey: traditionsKey) as? [String] {
             self.completedTraditionIDs = Set(traditions)
+        }
+        if let bridges = defaults.array(forKey: crossedBridgesKey) as? [String] {
+            self.crossedBridgeIDs = Set(bridges)
         }
 
         // Saved as JSON data, since UserDefaults and iCloud can't store custom structs directly
@@ -138,6 +147,14 @@ class GlobalProgressManager: ObservableObject {
             let merged = completedTraditionIDs.union(Set(cloudTraditions))
             if merged != completedTraditionIDs {
                 completedTraditionIDs = merged
+            }
+        }
+
+        // crossed bridges: a union too, so a crossing on any device counts everywhere
+        if let cloudBridges = iCloud.array(forKey: crossedBridgesKey) as? [String] {
+            let merged = crossedBridgeIDs.union(Set(cloudBridges))
+            if merged != crossedBridgeIDs {
+                crossedBridgeIDs = merged
             }
         }
 
@@ -400,6 +417,22 @@ class GlobalProgressManager: ObservableObject {
         } else {
             completedTraditionIDs.insert(id)
         }
+    }
+
+    func hasCrossedBridge(_ id: String) -> Bool {
+        crossedBridgeIDs.contains(id)
+    }
+
+    /// Called when a Cross the Bridge drive reaches the far end
+    func recordBridgeCrossing(_ id: String) {
+        guard !crossedBridgeIDs.contains(id) else { return }
+        crossedBridgeIDs.insert(id)
+    }
+
+    private func saveCrossedBridges() {
+        let arr = Array(crossedBridgeIDs)
+        defaults.set(arr, forKey: crossedBridgesKey)
+        iCloud.set(arr, forKey: crossedBridgesKey)
     }
 
     private func saveTraditions() {

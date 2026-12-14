@@ -32,6 +32,9 @@ struct BridgeCrossing {
 
     static func crossing(for buildingID: String) -> BridgeCrossing? { all[buildingID] }
 
+    /// Landmark ids of every bridge that can be crossed (the Bridges list and its badge)
+    static var bridgeIDs: Set<String> { Set(all.keys) }
+
     /// Length of the deck in metres
     var length: Double {
         CLLocation(latitude: start.latitude, longitude: start.longitude)

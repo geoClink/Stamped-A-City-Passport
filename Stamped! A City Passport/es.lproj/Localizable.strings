@@ -1357,3 +1357,15 @@
 "The Home of Cricket" = "La casa del críquet";
 "The Boxing Day Test" = "El Boxing Day Test";
 "The New Year Test" = "El Test de Año Nuevo";
+
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "Cruza el puente";
+"Crossing %@" = "Cruzando %@";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "Recorre puentes famosos en el mapa 3D, del Golden Gate al puente Mackinac.";
+"%lld of %lld bridges crossed" = "%lld de %lld puentes cruzados";
+"Crossed" = "Cruzado";
+"Cross it" = "Crúzalo";
+"Cross again" = "Cruzar de nuevo";
+"Bridge Crosser" = "Cruzapuentes";
+"Drive across all %@ bridges with Cross the Bridge" = "Cruza los %@ puentes con Cruza el puente";
+"Locked, %lld of %lld" = "Bloqueado, %lld de %lld";
