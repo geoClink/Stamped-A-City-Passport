@@ -14,6 +14,8 @@
 //  Hilberry Theatre are in collections Molly handles; they wait for her answer.
 //  Cleveland Public Library neither grants nor denies permission for its Digital Gallery and
 //  asks only for a credit; these 5 were published before 1931 (docs/archive-outreach/).
+//  Chicago: Library of Congress photos (public domain or "no known restrictions"), credited by
+//  collection and linked to each item, since Chicago Public Library grants no permission.
 //  The New York Public Library marks these 4 "No Copyright - United States" (public domain)
 //  in its Digital Collections; credited and linked to each item.
 //  Paris Musées releases these 6 Musée Carnavalet photos under CC0 and asks for a credit to
@@ -519,6 +521,25 @@ nonisolated enum CampusArchivePhotos {
         "cle-14": cpl(2009, "Federal Building and Post Office, 1911"),
     ]
 
+    /// A Library of Congress photo, credited to its collection and linked to its item page
+    private static func loc(_ file: String, item: String, _ caption: String, collection: String) -> [Entry] {
+        [Entry(file: "loc_chi_\(file)", caption: caption, credit: "\(collection), Library of Congress",
+               link: URL(string: "https://www.loc.gov/item/\(item)/")!)]
+    }
+
+    /// Building ID → its Library of Congress photo (landmarks the Nov 2026 batch missed, and a Merchandise
+    /// Mart photo with clearer rights than its old one). Chicago Public Library grants no permission
+    /// (Copyright Undetermined), so these come from the Library of Congress instead; each is public
+    /// domain by date or federal authorship, or marked "No known restrictions on publication" (2026-12-14).
+    private static let chicago: [String: [Entry]] = [
+        "chi-09": loc("merchandise_mart", item: "2018649178", "Merchandise Mart from the river level, stereograph, 1933",
+                      collection: "Keystone View Company stereograph"),
+        "chi-11": loc("board_of_trade", item: "2018649187", "Board of Trade Building from LaSalle Street, stereograph, 1933",
+                      collection: "Keystone View Company stereograph"),
+        "chi-13": loc("crown_hall", item: "2020714528", "S.R. Crown Hall, ca. 1956",
+                      collection: "Balthazar Korab Collection"),
+    ]
+
     static let reutherCredit = "Walter P. Reuther Library, Archives of Labor and Urban Affairs, Wayne State University"
 
     /// A Reuther Library photo, linked to its own page on wayne.contentdm.oclc.org
@@ -753,10 +774,8 @@ nonisolated enum CampusArchivePhotos {
         "chi-02": [Entry(file: "ma_chi-02", caption: "Tribune Tower, Chicago, ca. 1930", credit: "Library of Congress, Prints and Photographs Division", link: URL(string: "https://www.loc.gov/item/95508791/")!)],
         "chi-06": [Entry(file: "ma_chi-06", caption: "The Rookery, Chicago, 1891", credit: "Public domain · Wikimedia Commons", link: URL(string: "https://commons.wikimedia.org/wiki/File:1891_Rookery_building.jpg")!)],
         "chi-08": [Entry(file: "ma_chi-08", caption: "Carson Pirie Scott Building, Chicago, 1903", credit: "Public domain · Wikimedia Commons", link: URL(string: "https://commons.wikimedia.org/wiki/File:Carson_Pirie_Scott_building,_Chicago,_Illinois_-_Louis_Sullivan.jpg")!)],
-        "chi-09": [Entry(file: "ma_chi-09", caption: "Merchandise Mart, Chicago, 1930", credit: "Library of Congress, Prints and Photographs Division", link: URL(string: "https://www.loc.gov/item/2007675576/")!)],
         "chi-10": [Entry(file: "ma_chi-10", caption: "Auditorium Building and Annex, Chicago, ca. 1900", credit: "Library of Congress, Detroit Publishing Co.", link: URL(string: "https://www.loc.gov/item/2008678297/")!)],
         "chi-12": [Entry(file: "ma_chi-12", caption: "Wrigley Building, Chicago, 1920s", credit: "Library of Congress, Prints and Photographs Division", link: URL(string: "https://www.loc.gov/item/2007675574/")!)],
-        "chi-14": [Entry(file: "ma_chi-14", caption: "Carbide & Carbon Building, Chicago, 1930s", credit: "Public domain · Wikimedia Commons", link: URL(string: "https://commons.wikimedia.org/wiki/File:Carbide_and_Carbon_Building,_Chicago,_1930s_(NBY_3084).jpg")!)],
         "chi-15": [Entry(file: "ma_chi-15", caption: "Robie House, Chicago, 1955", credit: "Library of Congress, Prints and Photographs Division", link: URL(string: "https://www.loc.gov/item/2020714521/")!)],
         "cle-12": [Entry(file: "ma_cle-12", caption: "Cleveland Public Library, Main Library postcard, 1928", credit: "Cleveland Public Library · Public domain · Wikimedia Commons", link: URL(string: "https://commons.wikimedia.org/wiki/File:Cleveland_Public_Library_Postcards_Main_Library-_Exterior_-_DPLA_-_0490aa4bbe5cb596addf515c97d22a83_(page_1).jpg")!)],
         "cn_giant_wild_goose_pagoda": [Entry(file: "ma_cn_giant_wild_goose_pagoda", caption: "Giant Wild Goose Pagoda, Xi'an, 1911", credit: "Public domain · Wikimedia Commons", link: URL(string: "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%AE%89%E5%BA%9C%E5%A4%A7%E9%9B%81%E5%A1%94.jpg")!)],
@@ -952,7 +971,7 @@ nonisolated enum CampusArchivePhotos {
 
     /// Every bundled source, oldest partnership first: a landmark's photos show in this order
     private static var allSources: [[String: [Entry]]] {
-        [msu, detroit, wayneState, cleveland, newYork, paris, europe, commonsPhotos, photochrom, getty, worldPhotos, morePhotos]
+        [msu, detroit, wayneState, cleveland, chicago, newYork, paris, europe, commonsPhotos, photochrom, getty, worldPhotos, morePhotos]
     }
 
     /// The bundled photos for a building, or none
@@ -982,6 +1001,8 @@ nonisolated enum CampusArchivePhotos {
     static var wayneStateBuildingCount: Int { wayneState.count }
     /// How many Cleveland landmarks have bundled photos (for tests)
     static var clevelandBuildingCount: Int { cleveland.count }
+    /// How many Chicago landmarks have a bundled Library of Congress photo (for tests)
+    static var chicagoBuildingCount: Int { chicago.count }
     /// How many New York landmarks have bundled photos (for tests)
     static var newYorkBuildingCount: Int { newYork.count }
     /// How many Paris landmarks have bundled photos (for tests)
