@@ -1358,5 +1358,16 @@
 "The Boxing Day Test" = "O Boxing Day Test";
 "The New Year Test" = "O Test de Ano-Novo";
 
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "Atravesse a ponte";
+"Crossing %@" = "Atravessando %@";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "Percorra pontes famosas no mapa 3D, da Golden Gate à ponte Mackinac.";
+"%lld of %lld bridges crossed" = "%lld de %lld pontes atravessadas";
+"Crossed" = "Atravessada";
+"Cross it" = "Atravessar";
+"Cross again" = "Atravessar de novo";
+"Bridge Crosser" = "Atravessa-Pontes";
+"Drive across all %@ bridges with Cross the Bridge" = "Atravesse as %@ pontes com Atravesse a ponte";
+"Locked, %lld of %lld" = "Bloqueado, %lld de %lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "Agora não";

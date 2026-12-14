@@ -1358,5 +1358,16 @@
 "The Boxing Day Test" = "节礼日对抗赛";
 "The New Year Test" = "新年对抗赛";
 
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "驶过大桥";
+"Crossing %@" = "正在驶过%@";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "在 3D 地图上驶过著名大桥，从金门大桥到麦基诺大桥。";
+"%lld of %lld bridges crossed" = "已驶过 %lld/%lld 座桥";
+"Crossed" = "已驶过";
+"Cross it" = "驶过";
+"Cross again" = "再驶一次";
+"Bridge Crosser" = "过桥达人";
+"Drive across all %@ bridges with Cross the Bridge" = "用“驶过大桥”驶过全部 %@ 座桥";
+"Locked, %lld of %lld" = "未解锁，%lld/%lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "以后再说";

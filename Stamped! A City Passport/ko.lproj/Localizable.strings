@@ -1358,5 +1358,16 @@
 "The Boxing Day Test" = "박싱 데이 테스트";
 "The New Year Test" = "새해 테스트 매치";
 
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "다리 건너기";
+"Crossing %@" = "%@ 건너는 중";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "3D 지도에서 유명한 다리를 달려 보세요. 금문교부터 매키낙 브리지까지.";
+"%lld of %lld bridges crossed" = "다리 %lld/%lld개 건넘";
+"Crossed" = "건넘";
+"Cross it" = "건너기";
+"Cross again" = "다시 건너기";
+"Bridge Crosser" = "다리 정복자";
+"Drive across all %@ bridges with Cross the Bridge" = "다리 건너기로 다리 %@개를 모두 건너세요";
+"Locked, %lld of %lld" = "잠김, %lld/%lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "나중에";

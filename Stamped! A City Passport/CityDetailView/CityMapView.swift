@@ -26,6 +26,8 @@ struct CityMapView: View {
     @ObservedObject var viewModel: CityDetailViewModel
     /// Set when the map is opened from a trip's "Tour" button: that trip's tour starts on open.
     var tripToTour: String? = nil
+    /// Set when the map is opened from the Bridges list's "Cross it": that bridge's crossing starts on open.
+    var bridgeToCross: String? = nil
     /// False when the map is the Mac window's main view rather than a sheet, so there is nothing to close.
     var showsDoneButton = true
 
@@ -255,6 +257,15 @@ struct CityMapView: View {
                 Task {
                     try? await Task.sleep(for: .seconds(1))
                     startTour(of: trip)
+                }
+            }
+            // Opened from the Bridges list: let the city appear, then drive across
+            if let bridgeID = bridgeToCross,
+               let bridge = buildings.first(where: { $0.id == bridgeID }),
+               let crossing = BridgeCrossing.crossing(for: bridgeID) {
+                Task {
+                    try? await Task.sleep(for: .seconds(1))
+                    cross(crossing, of: bridge)
                 }
             }
             startRequestedTour()
@@ -1232,6 +1243,8 @@ struct CityMapView: View {
                 try? await Task.sleep(for: .seconds(0.5))
             }
             guard !Task.isCancelled else { return }
+            // Made it to the far end: counts toward the Bridges list and the badge
+            progress.recordBridgeCrossing(building.id)
             withAnimation { crossingName = nil }
             tourTask = nil
             flyTo(building, duration: 2)

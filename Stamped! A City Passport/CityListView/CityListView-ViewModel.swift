@@ -240,6 +240,11 @@ extension CityListView {
                               cities: viewModel.allCities.filter { $0 != .minnesota }.map(\.name),
                               topGap: DS.Space.m,
                               onSelectCity: openCity(named:))
+                // Cross the Bridge: all the bridges with a 3D drive, and how many are done
+                BridgesCard(isHighContrast: isHighContrast, topGap: DS.Space.m) {
+                    HapticManager.shared.trigger(.selection)
+                    showingBridges = true
+                }
                 // "Interested in entertainment?" and "Sports fans": themed sets to stamp
                 ForEach(ThemedCollection.all) { theme in
                     ThemedCollectionCard(theme: theme, isHighContrast: isHighContrast, topGap: DS.Space.m) { set in

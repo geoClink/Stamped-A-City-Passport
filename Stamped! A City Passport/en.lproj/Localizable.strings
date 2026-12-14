@@ -465,5 +465,16 @@
 "The Boxing Day Test" = "The Boxing Day Test";
 "The New Year Test" = "The New Year Test";
 
+/* Cross the Bridge: Bridges list and badge */
+"Cross the Bridge" = "Cross the Bridge";
+"Crossing %@" = "Crossing %@";
+"Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge." = "Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge.";
+"%lld of %lld bridges crossed" = "%lld of %lld bridges crossed";
+"Crossed" = "Crossed";
+"Cross it" = "Cross it";
+"Cross again" = "Cross again";
+"Bridge Crosser" = "Bridge Crosser";
+"Drive across all %@ bridges with Cross the Bridge" = "Drive across all %@ bridges with Cross the Bridge";
+"Locked, %lld of %lld" = "Locked, %lld of %lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "Not Now";
