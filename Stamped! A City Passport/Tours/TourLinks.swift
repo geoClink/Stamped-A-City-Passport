@@ -207,26 +207,15 @@ struct CampusVisitSection: View {
         isHighContrast ? .primary : (campus.stampColor(darkMode: colorScheme == .dark) ?? DS.Palette.accent)
     }
 
+    private let hotels = HotelLinkBuilder()
+
     var body: some View {
         if let url = campus.officialVisitURL {
-            VStack(alignment: .leading, spacing: DS.Space.m) {
-                Button {
-                    browserLink = BrowserLink(url: url)
-                } label: {
-                    Label("Official Campus Tour", systemImage: "building.columns.fill")
-                        .tourTile(tint: accent)
-                }
-                .buttonStyle(.plain)
-                Text("Opens the school's own visit page")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Staying overnight?")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    FindHotelsButton(search: HotelSearch(city: campus))
-                        .font(.subheadline.weight(.semibold))
-                        .tint(accent)
+            VStack(alignment: .leading, spacing: DS.Space.l) {
+                // Two matching tiles, each with its own line under it; stacked at large text sizes
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: DS.Space.m) { actions(visitURL: url) }
+                    VStack(alignment: .leading, spacing: DS.Space.m) { actions(visitURL: url) }
                 }
                 Text(CollegeDisclaimer.text)
                     .font(.caption2)
@@ -237,6 +226,47 @@ struct CampusVisitSection: View {
             .dsCard(isHighContrast: isHighContrast)
             .dsPageMargin()
             .inAppBrowser(item: $browserLink)
+        }
+    }
+
+    @ViewBuilder
+    private func actions(visitURL: URL) -> some View {
+        VStack(alignment: .leading, spacing: DS.Space.xs) {
+            Button {
+                browserLink = BrowserLink(url: visitURL)
+            } label: {
+                Label("Official Campus Tour", systemImage: "building.columns.fill")
+                    .tourTile(tint: accent)
+            }
+            .buttonStyle(.plain)
+            Text("Opens the school's own visit page")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+
+        // Hotels for the visit, as a matching tile (FindHotelsButton's link and VoiceOver text)
+        let search = HotelSearch(city: campus)
+        if let hotelURL = hotels.url(for: search) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
+                Button {
+                    browserLink = BrowserLink(url: hotelURL)
+                } label: {
+                    Label("Find Hotels", systemImage: "bed.double.fill")
+                        .tourTile(tint: accent)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(String(
+                    format: NSLocalizedString("Find hotels in %1$@ on %2$@", comment: "Hotel link button, VoiceOver: e.g. \"Find hotels in Duke University on Booking.com\""),
+                    search.destination, hotels.provider.displayName
+                ))
+                .accessibilityHint(NSLocalizedString("Opens the hotel website. Stamped! doesn't handle bookings or payments.", comment: "Hotel link button, VoiceOver hint"))
+                if hotels.earnsCommission {
+                    HotelCommissionNote()
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
