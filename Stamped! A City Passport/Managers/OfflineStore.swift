@@ -48,8 +48,15 @@ nonisolated struct OfflineCityRecord: Codable, Equatable, Sendable, Identifiable
     let byteCount: Int64
     /// File names in images/, so removing a city knows which photos were its own
     let imageFiles: [String]
+    /// The Listen audio pack saved with the city (AudioStoryPlayer.packID), shared with the
+    /// other cities in that pack. nil for cities saved before 2.24, or when it couldn't be saved.
+    var audioPackID: String? = nil
+    /// The audio pack's size, added to `byteCount` when shown
+    var audioByteCount: Int64? = nil
 
     var id: String { cityID }
+    /// Photos, text and audio together
+    var totalByteCount: Int64 { byteCount + (audioByteCount ?? 0) }
 }
 
 nonisolated private struct OfflineManifest: Codable {
@@ -122,7 +129,13 @@ nonisolated final class OfflineStore: @unchecked Sendable {
     }
 
     var totalByteCount: Int64 {
-        lock.withLock { manifest.cities.values.reduce(0) { $0 + $1.byteCount } }
+        lock.withLock {
+            let records = manifest.cities.values
+            // Cities that share an audio pack share its bytes, so each pack counts once
+            var packs: [String: Int64] = [:]
+            for record in records { if let id = record.audioPackID { packs[id] = record.audioByteCount ?? 0 } }
+            return records.reduce(0) { $0 + $1.byteCount } + packs.values.reduce(0, +)
+        }
     }
 
     func summary(forKey key: String) -> SavedSummary? {
@@ -163,7 +176,8 @@ nonisolated final class OfflineStore: @unchecked Sendable {
     /// Photos must already be written with `writeImage`; ones that aren't on disk are left out.
     @discardableResult
     func commit(cityID: String, cityName: String, content: OfflineCityContent,
-                imageURLs: [URL], savedAt: Date = Date()) throws -> OfflineCityRecord {
+                imageURLs: [URL], audioPackID: String? = nil, audioByteCount: Int64? = nil,
+                savedAt: Date = Date()) throws -> OfflineCityRecord {
         try createFolders()
         let contentURL = contentFileURL(forCity: cityID)
         try JSONEncoder().encode(content).write(to: contentURL, options: .atomic)
@@ -179,7 +193,8 @@ nonisolated final class OfflineStore: @unchecked Sendable {
         }
 
         let record = OfflineCityRecord(cityID: cityID, cityName: cityName, savedAt: savedAt,
-                                       byteCount: bytes, imageFiles: files)
+                                       byteCount: bytes, imageFiles: files,
+                                       audioPackID: audioPackID, audioByteCount: audioByteCount)
         try lock.withLock {
             manifest.cities[cityID] = record
             try writeManifestLocked()
@@ -197,6 +212,11 @@ nonisolated final class OfflineStore: @unchecked Sendable {
             pruneImagesLocked()
             reloadLocked()
         }
+    }
+
+    /// Whether a saved city other than `cityID` keeps this audio pack
+    func isAudioPackUsed(_ packID: String, byCityOtherThan cityID: String) -> Bool {
+        lock.withLock { manifest.cities.values.contains { $0.cityID != cityID && $0.audioPackID == packID } }
     }
 
     /// Deletes photos no saved city lists, e.g. left over from a cancelled save.

@@ -1383,3 +1383,8 @@
 
 /* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
 "No old map for this city yet" = "这座城市暂无旧地图";
+
+/* Offline card: Listen audio saved with a city */
+"Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "保存地标照片、维基百科文字和“收听”音频，无需网络即可使用，比如在飞机上。";
+"Includes Listen audio" = "包含“收听”音频";
+"About %@" = "约 %@";

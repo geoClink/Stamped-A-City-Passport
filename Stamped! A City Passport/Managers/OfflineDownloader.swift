@@ -16,6 +16,7 @@
 
 import Foundation
 import Combine
+import BackgroundAssets
 
 @MainActor
 final class OfflineDownloader: ObservableObject {
@@ -82,19 +83,51 @@ final class OfflineDownloader: ObservableObject {
 
     func remove(cityID: String) {
         let store = store
+        let packID = store.record(forCity: cityID)?.audioPackID
         Task {
             let removed = await Task.detached { (try? store.remove(cityID: cityID)) != nil }.value
             savedCities = store.savedCities
             if !removed { status = .failed(cityID: cityID, .storage) }
+            // The audio pack goes too, unless another saved city is in the same pack
+            if removed, let packID, !store.isAudioPackUsed(packID, byCityOtherThan: cityID) {
+                await removeAudio(packID: packID)
+            }
         }
+    }
+
+    // MARK: - Listen audio
+
+    /// Recorded Listen audio comes in Apple-hosted asset packs from iOS 26.4
+    nonisolated static var canSaveAudio: Bool {
+        if #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) { return true }
+        return false
+    }
+
+    /// Downloads the city's audio pack (or finds it already here). nil when it isn't available.
+    private func saveAudio(for city: CityLocation.City) async -> (packID: String, bytes: Int64)? {
+        guard #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) else { return nil }
+        let packID = AudioStoryPlayer.packID(forCity: city.rawValue)
+        do {
+            let pack = try await AssetPackManager.shared.assetPack(withID: packID)
+            try await AssetPackManager.shared.ensureLocalAvailability(of: pack)
+            return (packID, Int64(pack.downloadSize))
+        } catch {
+            return nil
+        }
+    }
+
+    private func removeAudio(packID: String) async {
+        guard #available(iOS 26.4, macOS 26.4, visionOS 26.4, *) else { return }
+        try? await AssetPackManager.shared.remove(assetPackWithID: packID)
     }
 
     // MARK: - Download
 
     private func run(_ city: CityLocation.City) async {
         let buildings = city.buildings
-        // The city's own article counts as one step, then one per landmark
-        let total = buildings.count + 1
+        // The city's own article counts as one step, then one per landmark, then the Listen audio
+        let savesAudio = Self.canSaveAudio
+        let total = buildings.count + 1 + (savesAudio ? 1 : 0)
         status = .saving(cityID: city.id, done: 0, total: total)
 
         var content = OfflineCityContent()
@@ -133,14 +166,26 @@ final class OfflineDownloader: ObservableObject {
 
             try Task.checkCancellation()
 
-            // 3. Record it (file work off the main thread)
+            // 3. The Listen audio pack with this city's recordings. Optional: without it
+            //    (pack not released, older iOS) Listen uses the device voice, which works offline.
+            var audio: (packID: String, bytes: Int64)?
+            if savesAudio {
+                audio = await saveAudio(for: city)
+                try Task.checkCancellation()
+                status = .saving(cityID: city.id, done: total, total: total)
+            }
+
+            // 4. Record it (file work off the main thread)
             let store = store
             let cityID = city.id
             let cityName = city.name
             let finished = content
             let urls = imageURLs
+            let packID = audio?.packID
+            let audioBytes = audio?.bytes
             _ = try await Task.detached {
-                try store.commit(cityID: cityID, cityName: cityName, content: finished, imageURLs: urls)
+                try store.commit(cityID: cityID, cityName: cityName, content: finished, imageURLs: urls,
+                                 audioPackID: packID, audioByteCount: audioBytes)
             }.value
             savedCities = store.savedCities
             status = .idle

@@ -67,7 +67,9 @@ struct OfflineSaveSection: View {
 
     private func notSavedContent(disabled: Bool) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
-            Text("Save the landmark photos and Wikipedia text to use without a connection, like on a flight.")
+            Text(OfflineDownloader.canSaveAudio
+                 ? "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight."
+                 : "Save the landmark photos and Wikipedia text to use without a connection, like on a flight.")
                 .font(.subheadline)
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -84,6 +86,12 @@ struct OfflineSaveSection: View {
             .tint(accent)
             .disabled(disabled)
             .accessibilityHint(Text(String(format: NSLocalizedString("Downloads photos and text for %d landmarks.", comment: "Offline card: VoiceOver hint for Save for Offline"), city.buildings.count)))
+
+            Text(String(format: NSLocalizedString("About %@", comment: "Offline card: estimated download size, e.g. About 7 MB"),
+                        ByteCountFormatter.string(fromByteCount: OfflineSaveSection.estimatedBytes(for: city), countStyle: .file)))
+                .font(.footnote)
+                .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -116,6 +124,11 @@ struct OfflineSaveSection: View {
                     Text(OfflineSaveSection.detail(for: record))
                         .font(.footnote)
                         .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
+                    if record.audioPackID != nil {
+                        Text("Includes Listen audio")
+                            .font(.footnote)
+                            .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
+                    }
                 }
             } icon: {
                 Image(systemName: "checkmark.circle.fill")
@@ -146,9 +159,19 @@ struct OfflineSaveSection: View {
         }
     }
 
+    /// A rough size before saving: one photo of about 420 KB per landmark plus the city's own
+    /// (measured on Asheville, 14 Dec 2026), and about 40 KB of audio per landmark where Listen
+    /// audio is saved. Rounded up to a whole MB so it reads as an estimate.
+    static func estimatedBytes(for city: CityLocation.City, withAudio: Bool = OfflineDownloader.canSaveAudio) -> Int64 {
+        let landmarks = Int64(city.buildings.count)
+        let bytes = (landmarks + 1) * 420_000 + (withAudio ? landmarks * 40_000 : 0)
+        let mb: Int64 = 1_000_000
+        return (bytes + mb - 1) / mb * mb
+    }
+
     /// "4.2 MB, saved Oct 30, 2026", shared with Settings
     static func detail(for record: OfflineCityRecord) -> String {
-        let size = ByteCountFormatter.string(fromByteCount: record.byteCount, countStyle: .file)
+        let size = ByteCountFormatter.string(fromByteCount: record.totalByteCount, countStyle: .file)
         let date = record.savedAt.formatted(date: .abbreviated, time: .omitted)
         return String(format: NSLocalizedString("%1$@, saved %2$@", comment: "Offline copy: size and date, e.g. 4.2 MB, saved Oct 30, 2026"), size, date)
     }

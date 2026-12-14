@@ -1383,3 +1383,8 @@
 
 /* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
 "No old map for this city yet" = "Pas encore de carte ancienne pour cette ville";
+
+/* Offline card: Listen audio saved with a city */
+"Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "Enregistrez les photos, les textes Wikipédia et l'audio Écouter des monuments pour les utiliser sans connexion, comme en avion.";
+"Includes Listen audio" = "Audio Écouter inclus";
+"About %@" = "Environ %@";
