@@ -144,9 +144,9 @@ struct StaysNearbySection: View {
         request.resultTypes = .pointOfInterest
         request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.hotel])
 
-        guard let response = try? await MKLocalSearch(request: request).start() else { return [] }
+        guard let items = await MapSearch.mapItems(for: request) else { return [] }
         let origin = CLLocation(latitude: center.latitude, longitude: center.longitude)
-        return response.mapItems
+        return items
             .compactMap { item -> NearbyHotel? in
                 guard let name = item.name else { return nil }
                 return NearbyHotel(mapItem: item, name: name, meters: location(of: item).distance(from: origin))

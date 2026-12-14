@@ -73,10 +73,10 @@ final class FoursquareService: ObservableObject {
         ])
 
         do {
-            let search = MKLocalSearch(request: request)
-            let response = try await search.start()
+            // Off the main thread: MapKit's search setup stalled the city page as it opened
+            let mapItems = try await MapSearch.search(request)
 
-            let topVenues = response.mapItems.prefix(8).compactMap { item -> FoursquareVenue? in
+            let topVenues = mapItems.prefix(8).compactMap { item -> FoursquareVenue? in
                 guard let name = item.name else { return nil }
                 let lat = item.displayCoordinate.latitude
                 let lon = item.displayCoordinate.longitude

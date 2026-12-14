@@ -1692,7 +1692,7 @@ enum LandmarkLookAround {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = name
         request.region = MKCoordinateRegion(center: coordinate, latitudinalMeters: 600, longitudinalMeters: 600)
-        guard let items = try? await MKLocalSearch(request: request).start().mapItems else { return nil }
+        guard let items = await MapSearch.mapItems(for: request) else { return nil }
         let here = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         return items.first { item in
             let c: CLLocationCoordinate2D

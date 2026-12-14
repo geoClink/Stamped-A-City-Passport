@@ -149,9 +149,17 @@ final class AccessibilityAuditTests: XCTestCase {
             app.launch()
 
             try XCTContext.runActivity(named: "Audit at \(textSize.rawValue) text size") { _ in
+                let navStart = Date()
                 goToScreen(app)
+                let navSeconds = Date().timeIntervalSince(navStart)
                 // Let transitions and images finish so the audit sees the settled screen
                 sleep(2)
+                let auditStart = Date()
+                defer {
+                    // Read by hand when a screen is slow (the audit times out on a busy screen)
+                    print(String(format: "TIMING [%@] %@: open %.1f s, audit %.1f s", textSize.rawValue,
+                                 self.name, navSeconds, Date().timeIntervalSince(auditStart)))
+                }
                 try app.performAccessibilityAudit(for: Self.auditTypes(at: textSize)) { issue in
                     let ignored = self.shouldIgnore(issue, at: textSize)
                     if !ignored {

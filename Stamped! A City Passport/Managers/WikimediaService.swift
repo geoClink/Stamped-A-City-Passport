@@ -27,6 +27,9 @@ actor WikimediaService {
 
     // In-memory cache: building ID (or name, for lookups without one) → summary
     private var cache: [String: WikiSummary] = [:]
+    /// Lookups under way. A landmark page asks twice at once (the photo and the Wikipedia
+    /// card); the second waits for the first instead of repeating every request.
+    private var inFlight: [String: Task<WikiSummary?, Never>] = [:]
 
     private init() {}
 
@@ -45,13 +48,18 @@ actor WikimediaService {
 
         // No connection or a cancelled load: no photo or text for now (the views show their
         // placeholders), and nothing is cached, so the next view of this landmark tries again
-        guard let result = try? await lookUp(buildingName, buildingID: buildingID) else {
-            return WikiSummary(photoURL: nil, extract: nil)
+        let lookup: Task<WikiSummary?, Never>
+        if let running = inFlight[cacheKey] {
+            lookup = running
+        } else {
+            lookup = Task { try? await self.lookUp(buildingName, buildingID: buildingID) }
+            inFlight[cacheKey] = lookup
         }
-        // Leaving a page cancels its loads, which can cut the lookup short without throwing
-        if !Task.isCancelled {
-            cache[cacheKey] = result
-        }
+        let result = await lookup.value
+        inFlight[cacheKey] = nil
+        // The shared lookup isn't cancelled when a page closes, so a result is complete
+        guard let result else { return WikiSummary(photoURL: nil, extract: nil) }
+        cache[cacheKey] = result
         return result
     }
 
