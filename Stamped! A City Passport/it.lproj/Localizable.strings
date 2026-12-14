@@ -1380,3 +1380,6 @@
 "Then" = "Ieri";
 "Built %d" = "Costruito nel %d";
 "Share" = "Condividi";
+
+/* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
+"No old map for this city yet" = "Non c'è ancora una mappa storica di questa città";

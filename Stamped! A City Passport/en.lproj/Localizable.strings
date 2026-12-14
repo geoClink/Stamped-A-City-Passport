@@ -487,3 +487,6 @@
 "Then" = "Then";
 "Built %d" = "Built %d";
 "Share" = "Share";
+
+/* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
+"No old map for this city yet" = "No old map for this city yet";

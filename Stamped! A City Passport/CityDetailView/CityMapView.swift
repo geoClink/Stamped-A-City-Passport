@@ -857,11 +857,15 @@ struct CityMapView: View {
                     .pickerStyle(.menu)
                 }
                 Section {
-                    // Then & Now: fade an old map of the city over today's
-                    Toggle(isOn: $showsOldMap) {
-                        Label("Then & Now", systemImage: "clock.arrow.circlepath")
+                    // Then & Now: fade an old map of the city over today's (and the tour becomes a Time Walk)
+                    if HistoricMap.hasOldMap(cityName) {
+                        Toggle(isOn: $showsOldMap) {
+                            Label("Then & Now", systemImage: "clock.arrow.circlepath")
+                        }
+                        .disabled(lastCamera == nil)
+                    } else {
+                        Text("No old map for this city yet")
                     }
-                    .disabled(lastCamera == nil)
                     Button {
                         useSatellite.toggle()
                     } label: {

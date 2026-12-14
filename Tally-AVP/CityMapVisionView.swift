@@ -125,12 +125,15 @@ struct CityMapVisionView: View {
                 .help("Show restaurants, cafés, museums and more from Apple Maps")
                 .disabled(showsOldMap)
 
-                // Then vs. Now: fade an old map of the city over today's
-                Toggle(isOn: $showsOldMap) {
-                    Label("Then & Now", systemImage: "clock.arrow.circlepath")
+                // Then vs. Now: fade an old map of the city over today's. Left out where
+                // OpenHistoricalMap has nothing to draw (HistoricMap.placesWithoutOldMap).
+                if HistoricMap.hasOldMap(cityName) {
+                    Toggle(isOn: $showsOldMap) {
+                        Label("Then & Now", systemImage: "clock.arrow.circlepath")
+                    }
+                    .help("Fade an old map of the city over today's")
+                    .disabled(currentCamera == nil)
                 }
-                .help("Fade an old map of the city over today's")
-                .disabled(currentCamera == nil)
 
                 Button {
                     showingWishlist = true
