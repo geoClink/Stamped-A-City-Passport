@@ -3781,5 +3781,70 @@
     "nickname": "The Cherry Capital of the World",
     "transportation": "BATA (Bay Area Transportation Authority)",
     "transportationFact": "BATA buses connect downtown Traverse City with the bay beaches and nearby towns, and the TART Trails network lets people bike from the city along the bay shore."
+  },
+  "San Antonio": {
+    "airportCode": "SAT",
+    "airportName": "San Antonio International Airport",
+    "airportInfo": "San Antonio International Airport is about 13 kilometres north of downtown, a short drive or bus ride from the River Walk. Its two terminals are compact and easy to get around.",
+    "currencyCode": "USD",
+    "currencyInfo": "US Dollar ($)",
+    "funFact": "San Antonio's five Spanish missions, including the Alamo, are Texas's only UNESCO World Heritage Site. The River Walk, a path of shops and restaurants a level below the streets, grew from a 1920s flood-control plan.",
+    "language": "English",
+    "languageInfo": "English is spoken everywhere, and Spanish is heard all over the city, where most people have Mexican or other Hispanic roots. Many signs and menus are in both languages.",
+    "nickname": "The Alamo City",
+    "transportation": "VIA buses and river taxis",
+    "transportationFact": "VIA Metropolitan Transit runs the city's buses, and the River Walk has its own river taxis that stop at landings along the way. A cycling and walking trail follows the river south to the missions."
+  },
+  "Santa Fe": {
+    "airportCode": "SAF",
+    "airportName": "Santa Fe Regional Airport",
+    "airportInfo": "Santa Fe Regional Airport is small, with a few daily flights. Many visitors fly into Albuquerque instead, about an hour away, and come up by car or on the New Mexico Rail Runner Express train.",
+    "currencyCode": "USD",
+    "currencyInfo": "US Dollar ($)",
+    "funFact": "Founded around 1610, Santa Fe is the oldest state capital in the United States, and at about 2,100 metres (7,000 feet) it is also the highest. City rules keep most downtown buildings in adobe-coloured Pueblo or Territorial styles.",
+    "language": "English",
+    "languageInfo": "English is spoken everywhere, and New Mexican Spanish has been spoken here for more than four centuries. Tewa and other Pueblo languages are spoken in the Native communities nearby.",
+    "nickname": "The City Different",
+    "transportation": "Santa Fe Trails buses and the Rail Runner",
+    "transportationFact": "The downtown Plaza and Canyon Road galleries are close enough to walk between. The New Mexico Rail Runner Express train links Santa Fe with Albuquerque."
+  },
+  "Liverpool": {
+    "airportCode": "LPL",
+    "airportName": "Liverpool John Lennon Airport",
+    "airportInfo": "Liverpool John Lennon Airport was the first airport in Britain named after a person. Its motto, 'Above us only sky', comes from Lennon's song Imagine, and a statue of him stands in the terminal.",
+    "currencyCode": "GBP",
+    "currencyInfo": "Pound Sterling (£)",
+    "funFact": "The Beatles started out at the Cavern Club in Liverpool, and the city has had more number-one hits than any other. In 1830 it was linked to Manchester by the world's first intercity passenger railway.",
+    "language": "English",
+    "languageInfo": "English is spoken with the strong local Scouse accent, and people from Liverpool are called Scousers. The name comes from scouse, a sailors' stew.",
+    "nickname": "The City of Music",
+    "transportation": "Merseyrail and Mersey Ferries",
+    "transportationFact": "Ferries have crossed the River Mersey for more than 800 years, and the Mersey Ferries still sail from the Pier Head. Merseyrail trains run in tunnels under the city centre and out along the coast."
+  },
+  "Agra": {
+    "airportCode": "AGR",
+    "airportName": "Agra Airport",
+    "airportInfo": "Agra Airport has only a few domestic flights. Most visitors come from Delhi by train, and the fastest trains take under two hours, or by the Yamuna Expressway.",
+    "currencyCode": "INR",
+    "currencyInfo": "Indian Rupee (₹)",
+    "funFact": "Agra was the capital of the Mughal Empire under Akbar, Jahangir and Shah Jahan. It has three UNESCO World Heritage Sites: the Taj Mahal, Agra Fort and nearby Fatehpur Sikri.",
+    "language": "Hindi",
+    "languageInfo": "Hindi is the main language, and Urdu, the language of the Mughal court, shaped many words and the inscriptions on the monuments. English is widely spoken at hotels and sights.",
+    "nickname": "The City of the Taj",
+    "transportation": "Auto-rickshaws and the Agra Metro",
+    "transportationFact": "Petrol vehicles aren't allowed near the Taj Mahal, so electric buses and golf carts carry visitors the last stretch to the gates. The Agra Metro opened its first section in 2024."
+  },
+  "Ankara": {
+    "airportCode": "ESB",
+    "airportName": "Ankara Esenboğa Airport",
+    "airportInfo": "Esenboğa Airport is about 28 kilometres north-east of the city centre and is named after the nearby village of Esenboğa. Havaş buses link it to the city centre and the main bus station.",
+    "currencyCode": "TRY",
+    "currencyInfo": "Turkish Lira (₺)",
+    "funFact": "Ankara became Turkey's capital in 1923, when it was still a small town, and was planned as a modern city around its old castle hill. Its old name, Angora, lives on in Angora cats, goats and rabbits.",
+    "language": "Turkish",
+    "languageInfo": "Turkish is spoken everywhere. As the capital and a university city, Ankara has many English speakers among students and in government areas.",
+    "nickname": "The Heart of Anatolia",
+    "transportation": "Ankara Metro and EGO buses",
+    "transportationFact": "The Ankaray light rail and metro lines meet at Kızılay in the centre. High-speed YHT trains reach Istanbul in about four and a half hours and Konya in under two."
   }
 }

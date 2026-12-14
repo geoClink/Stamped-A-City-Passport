@@ -35,11 +35,11 @@ enum HistoricMap {
     /// cities to OpenHistoricalMap over time; count again before each release
     /// (tools/old-map-coverage/ohm_coverage.py).
     static let placesWithoutOldMap: Set<String> = [
-        "Abu Dhabi", "Anchorage", "Bali", "Batam", "Cairo", "Casablanca",
+        "Abu Dhabi", "Agra", "Anchorage", "Ankara", "Bali", "Batam", "Cairo", "Casablanca",
         "Central Michigan University", "Chandigarh", "Clemson University", "Dakar",
         "Dartmouth College", "Doha", "Dubai", "Guadalajara", "Indiana University Bloomington",
         "Jaipur", "Marrakech", "McGill University", "Mississippi State University", "Montreal",
-        "Muscat", "Nairobi", "Queenstown", "Recife", "Reykjavik", "Riyadh", "Sana'a",
+        "Muscat", "Nairobi", "Queenstown", "Recife", "Reykjavik", "Riyadh", "Sana'a", "Santa Fe",
         "University of Arkansas", "University of California, San Diego",
         "University of Mississippi", "University of North Carolina at Chapel Hill",
         "University of Wisconsin–Madison", "Zanzibar",

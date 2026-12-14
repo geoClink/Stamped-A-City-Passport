@@ -48,6 +48,11 @@ extension CityLocation.City {
         case .anchorage:        return (61.2176, -149.8997)
         case .mackinacIsland:   return (45.8492, -84.6189)
         case .traverseCity:     return (44.7631, -85.6206)
+        case .sanAntonio:       return (29.4241, -98.4936)
+        case .santaFe:          return (35.6870, -105.9378)
+        case .liverpool:        return (53.4084, -2.9916)
+        case .agra:             return (27.1767, 78.0081)
+        case .ankara:           return (39.9334, 32.8597)
         // MARK: Canada
         case .montreal:         return (45.5017, -73.5673)
         case .victoria:         return (48.4284, -123.3656)

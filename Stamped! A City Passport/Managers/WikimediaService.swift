@@ -283,6 +283,7 @@ extension WikimediaService {
     nonisolated static let cityTitleOverrides: [String: String] = [
         "Austin": "Austin, Texas",
         "Bath": "Bath, Somerset",
+        "Santa Fe": "Santa Fe, New Mexico",
         "Buffalo": "Buffalo, New York",
         "Cartagena": "Cartagena, Colombia",
         "Charleston": "Charleston, South Carolina",
@@ -311,6 +312,27 @@ extension WikimediaService {
     /// the landmark. A few articles sit more than 2 km from the registry
     /// coordinates because those coordinates are off (see reports/manual-review.md).
     nonisolated static let titleOverrides: [String: String] = [
+        // San Antonio
+        "sanantonio_alamo": "Alamo Mission",
+        "sanantonio_mission_san_jose": "Mission San José (Texas)",
+        "sanantonio_mission_concepcion": "Mission Concepcion",
+        "sanantonio_san_fernando_cathedral": "Cathedral of San Fernando (San Antonio)",
+        "sanantonio_majestic_theatre": "Majestic Theatre (San Antonio)",
+
+        // Santa Fe
+        "santafe_san_miguel_chapel": "San Miguel Mission",
+
+        // Liverpool
+        "liverpool_st_georges_hall": "St George's Hall, Liverpool",
+        "liverpool_royal_albert_dock": "Royal Albert Dock, Liverpool",
+
+        // Agra
+        "agra_itimad_ud_daulah": "Itmad Ud Daulah",
+        "agra_jama_masjid": "Jama Mosque, Agra",
+
+        // Ankara
+        "ankara_grand_national_assembly": "Grand National Assembly of Turkey",
+
         // Accra
         "accra-ghana-national-museum": "National Museum of Ghana",   // Ghana National Museum
         "accra-kwame-nkrumah-mausoleum": "Kwame Nkrumah Memorial Park", // Kwame Nkrumah Mausoleum and Memorial Park

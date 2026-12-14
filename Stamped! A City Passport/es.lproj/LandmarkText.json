@@ -83,6 +83,45 @@
   "name": "Museo Memorial de los Mártires del Terror Rojo",
   "nameOf": "Red Terror Martyrs' Memorial Museum"
  },
+ "agra_akbars_tomb": {
+  "description": "La tumba del emperador Akbar la construyó su hijo Jahangir entre 1605 y 1613 en Sikandra, en las afueras de Agra. Su gran puerta sur tiene cuatro minaretes de mármol blanco, una idea que después se usó en el Taj Mahal. La tumba se eleva en cinco pisos de arenisca roja y mármol blanco. Ciervos y monos deambulan por las 119 acres de jardines que la rodean.",
+  "source": "2bee44d0fca1",
+  "buildingStyle": "Mogol",
+  "name": "Tumba de Akbar",
+  "nameOf": "Tomb of Akbar"
+ },
+ "agra_buland_darwaza": {
+  "description": "Akbar construyó esta puerta en Fatehpur Sikri, su capital, a unos 40 kilómetros al oeste de Agra, para celebrar su victoria sobre Guyarat. Con unos 54 metros de altura sobre el suelo, escalinata incluida, es una de las puertas más altas del mundo. Da paso al patio de la gran mezquita, la Jama Masjid. Fatehpur Sikri fue abandonada poco después de su construcción y hoy es Patrimonio de la Humanidad de la UNESCO.",
+  "source": "d9d348af838c",
+  "buildingStyle": "Mogol",
+  "nameOf": "Buland Darwaza"
+ },
+ "agra_fort": {
+  "description": "El emperador Akbar reconstruyó este fuerte en arenisca roja entre 1565 y 1573, y su nieto Sha Jahan añadió en su interior palacios y mezquitas de mármol blanco. Sus murallas se extienden unos 2,5 kilómetros junto al Yamuna. Después de que su hijo Aurangzeb tomara el poder, Sha Jahan permaneció aquí recluido hasta su muerte, y desde la torre Musamman Burj podía ver el Taj Mahal. Es Patrimonio Mundial de la UNESCO.",
+  "source": "bc31ac80b266",
+  "buildingStyle": "Mogol",
+  "name": "Fuerte de Agra",
+  "nameOf": "Agra Fort"
+ },
+ "agra_itimad_ud_daulah": {
+  "description": "La emperatriz Nur Jahan construyó esta tumba entre 1622 y 1628 para su padre, que ostentaba el título de I'timād-ud-Daulah, Pilar del Estado. Fue la primera tumba mogola revestida de mármol blanco y decorada con incrustaciones de piedra, por lo que se la conoce como el Baby Taj. Sus muros están cubiertos de motivos geométricos y florales en piedras de colores. Se encuentra en un jardín en la orilla oriental del Yamuna.",
+  "source": "b24d776bfabd",
+  "buildingStyle": "Mogol",
+  "name": "Tumba de I'timād-ud-Daulah",
+  "nameOf": "Tomb of I'timād-ud-Daulah"
+ },
+ "agra_jama_masjid": {
+  "description": "Jahanara Begum, la hija mayor de Shah Jahan, costeó esta mezquita, terminada en 1648. Es la mezquita principal de Agra y se alza cerca del Fuerte de Agra, junto a los animados bazares de la ciudad vieja. Sus tres cúpulas lucen franjas en zigzag de arenisca roja y mármol blanco. Todavía se utiliza para la oración del viernes.",
+  "source": "0654f339ebd8",
+  "buildingStyle": "Mogol",
+  "nameOf": "Jama Masjid"
+ },
+ "agra_taj_mahal": {
+  "description": "El emperador mogol Sha Jahan comenzó esta tumba de mármol blanco en 1632 para su esposa Mumtaz Mahal, fallecida en 1631, y todo el conjunto se terminó hacia 1653. Unos 20.000 obreros la construyeron, y su mármol tiene incrustaciones de piedras semipreciosas con motivos florales. La tumba se alza al final de un jardín formal a orillas del Yamuna. El propio Sha Jahan fue enterrado después a su lado, y es Patrimonio Mundial de la UNESCO.",
+  "source": "1dff5e375ac7",
+  "buildingStyle": "Mogol",
+  "nameOf": "Taj Mahal"
+ },
  "all-saints-cathedral": {
   "description": "Esta catedral es un magnífico ejemplo de arquitectura gótica de la época colonial británica situado en el corazón de Nairobi. Su construcción se prolongó durante varias décadas y dio como resultado una rica combinación de piedra local y elaborada artesanía importada. El interior está bellamente iluminado por impresionantes vidrieras que representan diversos temas religiosos e históricos relacionados con Kenia. Es la sede oficial de la Iglesia anglicana de Kenia y sigue siendo un gran pilar espiritual para la comunidad. Aunque a su alrededor se levantan rascacielos modernos, la catedral continúa siendo un remanso de paz, de conservación histórica e integridad arquitectónica.",
   "source": "351515a516d8",
@@ -251,6 +290,46 @@
   "source": "43687775e2c4",
   "name": "Estación del Ferrocarril de Alaska",
   "nameOf": "Alaska Railroad Depot"
+ },
+ "ankara_anitkabir": {
+  "description": "Anıtkabir es el mausoleo de Mustafa Kemal Atatürk, fundador de la Turquía moderna. Emin Onat y Orhan Arda ganaron el concurso de diseño, y se construyó en lo alto de una colina entre 1944 y 1953. La Avenida de los Leones, flanqueada por 24 estatuas de leones de estilo hitita, conduce a una enorme plaza ceremonial y a la Sala de Honor, rodeada de columnas. En su interior hay un museo dedicado a Atatürk y a la Guerra de Independencia.",
+  "source": "1f0469059207",
+  "buildingStyle": "Segundo Movimiento Arquitectónico Nacional",
+  "nameOf": "Anıtkabir"
+ },
+ "ankara_atakule": {
+  "description": "Inaugurada en 1989, Atakule es una torre de comunicaciones y mirador de 125 metros situada en la colina de Çankaya. Como la colina ya es elevada, en los días despejados se ve desde casi cualquier punto de la ciudad. Un restaurante giratorio en lo alto ofrece vistas de toda Ankara. El centro comercial de su base se reconstruyó en la década de 2010.",
+  "source": "88df73606a27",
+  "buildingStyle": "Moderno",
+  "nameOf": "Atakule"
+ },
+ "ankara_castle": {
+  "description": "Frigios, gálatas y romanos fortificaron esta colina, y las murallas que se ven hoy fueron construidas sobre todo por los bizantinos a partir del siglo VII. Más tarde, selyúcidas y otomanos las repararon. En los muros hay fragmentos de columnas e inscripciones romanas. En el interior, un barrio de casas otomanas restauradas sube hasta la ciudadela, que domina toda la ciudad.",
+  "source": "7a6fa92bc7c8",
+  "buildingStyle": "Bizantino",
+  "name": "Castillo de Ankara",
+  "nameOf": "Ankara Castle"
+ },
+ "ankara_grand_national_assembly": {
+  "description": "El arquitecto austriaco Clemens Holzmeister ganó en 1938 el concurso para el Parlamento de Turquía, y el edificio se terminó en 1961. Sus largas columnatas y su piedra clara le dan un aire severo y monumental. Se alza entre amplios jardines en el barrio gubernamental. Durante el intento de golpe de Estado de julio de 2016 fue bombardeado por aviones, y los daños se repararon después.",
+  "source": "a21f5ffc9898",
+  "buildingStyle": "Modernismo monumental",
+  "name": "Edificio de la Gran Asamblea Nacional",
+  "nameOf": "Grand National Assembly Building"
+ },
+ "ankara_kocatepe_mosque": {
+  "description": "Construida entre 1967 y 1987, Kocatepe es la mayor mezquita de Ankara y se ve desde buena parte del centro de la ciudad. Su diseño, con una cúpula central y cuatro altos alminares, evoca las mezquitas otomanas clásicas de Mimar Sinan. Bajo ella hay un centro comercial y un aparcamiento. Su interior se ilumina con vidrieras y grandes lámparas de araña.",
+  "source": "24db48627603",
+  "buildingStyle": "Neootomano",
+  "name": "Mezquita Kocatepe",
+  "nameOf": "Kocatepe Mosque"
+ },
+ "ankara_museum_anatolian_civilizations": {
+  "description": "El museo ocupa dos edificios otomanos a los pies del Castillo de Ankara: el mercado cubierto de Mahmut Pasha, del siglo XV y coronado por cúpulas, y la posada Kurşunlu Han. Atatürk quería un museo de los hititas, y los edificios se restauraron para ello a partir de los años cuarenta. Sus colecciones abarcan desde la ciudad de la Edad de Piedra de Çatalhöyük hasta los hititas, los frigios y los urartianos. En 1997 fue nombrado Museo Europeo del Año.",
+  "source": "e69687b69df4",
+  "buildingStyle": "Otomano",
+  "name": "Museo de las Civilizaciones de Anatolia",
+  "nameOf": "Museum of Anatolian Civilizations"
  },
  "antwerp_boerentoren": {
   "description": "La «Torre de los Campesinos» debe su apodo a quien la construyó, el Middenkredietbank, que gestionaba el dinero de los agricultores. Diseñada en estilo art déco por Jan Vanhoenacker, Emiel Van Averbeke y Jos Smolderen y terminada a principios de los años treinta, fue uno de los primeros rascacielos de Europa y, en su momento, el segundo edificio más alto del continente. Con 26 plantas, fue el edificio más alto de Bélgica hasta 1960 y de Amberes hasta 2019. Su cubierta se elevó en 1976 y hoy alcanza los 95,8 metros, coronada por el logotipo de KBC.",
@@ -10305,6 +10384,50 @@
   "name": "Museo de Arte Leeum",
   "nameOf": "Leeum Museum of Art"
  },
+ "liverpool_cathedral": {
+  "description": "Giles Gilbert Scott tenía solo 22 años cuando su diseño ganó el concurso en 1903, y la catedral no se terminó hasta 1978, mucho después de su muerte. Construida en arenisca roja local, es la mayor catedral de Gran Bretaña. Su torre de 101 metros alberga el juego de campanas más alto y pesado del mundo. La torre está abierta al público y ofrece vistas de la ciudad y del Mersey.",
+  "source": "23b590ca13d5",
+  "buildingStyle": "Neogótico",
+  "name": "Catedral de Liverpool",
+  "nameOf": "Liverpool Cathedral"
+ },
+ "liverpool_cunard_building": {
+  "description": "Construido entre 1914 y 1917 como sede de la Cunard Line, este edificio parece un palazzo renacentista italiano con las dimensiones de un transatlántico. Aquí compraban sus billetes y esperaban los pasajeros con destino a América. Es la del centro de las Tres Gracias del Pier Head. Hoy alberga oficinas y la British Music Experience, un museo del pop británico.",
+  "source": "ae0303e381f0",
+  "buildingStyle": "Barroco eduardiano",
+  "nameOf": "Cunard Building"
+ },
+ "liverpool_metropolitan_cathedral": {
+  "description": "Edwin Lutyens proyectó aquí una inmensa catedral con cúpula, pero solo se llegó a construir la cripta antes de que se acabara el dinero. Frederick Gibberd ganó un nuevo concurso y levantó esta catedral circular sobre la cripta entre 1962 y 1967. Su altar se sitúa en el centro, bajo una torre linterna con vidrieras de John Piper y Patrick Reyntiens. Los vecinos la apodaron Paddy's Wigwam.",
+  "source": "464147d318bf",
+  "buildingStyle": "Moderno",
+  "name": "Catedral Metropolitana de Liverpool",
+  "nameOf": "Liverpool Metropolitan Cathedral"
+ },
+ "liverpool_port_of_liverpool_building": {
+  "description": "Terminado en 1907 para la Mersey Docks and Harbour Board, fue la primera de las Tres Gracias en construirse. Su gran cúpula central se alza sobre el frente marítimo. En el interior, un vestíbulo octogonal asciende hasta la cúpula, rodeado de decoración de temática marina. Fue la sede de uno de los puertos con más tráfico del mundo.",
+  "source": "9dbe75308fe4",
+  "buildingStyle": "Barroco eduardiano",
+  "nameOf": "Port of Liverpool Building"
+ },
+ "liverpool_royal_albert_dock": {
+  "description": "Inaugurados en 1846, estos almacenes fueron los primeros de Gran Bretaña construidos solo con hierro fundido, ladrillo y piedra, sin madera estructural, para que no pudieran arder. Los barcos descargaban la mercancía directamente en los edificios que rodean la dársena. Tras años de decadencia, se restauraron en la década de 1980. Hoy albergan el Merseyside Maritime Museum, la Tate Liverpool y The Beatles Story, y forman el mayor conjunto de edificios protegidos de grado I de Gran Bretaña.",
+  "source": "8520cef39759",
+  "buildingStyle": "Industrial victoriano",
+  "nameOf": "Royal Albert Dock"
+ },
+ "liverpool_royal_liver_building": {
+  "description": "Terminado en 1911 para la aseguradora Royal Liver Assurance, fue uno de los primeros grandes edificios del mundo construidos con hormigón armado. Sus dos torres del reloj sostienen los Liver Birds, Bella y Bertie, convertidos en símbolos de la ciudad. Las esferas de sus relojes son más anchas que las del Big Ben. Es el más alto de las Tres Gracias del frente marítimo de Liverpool, y hay visitas guiadas que suben a la torre.",
+  "source": "de70925681f0",
+  "buildingStyle": "Barroco eduardiano",
+  "nameOf": "Royal Liver Building"
+ },
+ "liverpool_st_georges_hall": {
+  "description": "Harvey Lonsdale Elmes ganó los concursos para este edificio con 25 años, pero murió antes de verlo terminado, y Charles Cockerell lo completó en 1854. Reúne una gran sala de conciertos y tribunales tras una larga hilera de columnas corintias. El suelo del Great Hall está cubierto por unas 30.000 baldosas Minton, que solo se descubren en ocasiones especiales. A menudo se le considera uno de los mejores edificios neoclásicos de Europa.",
+  "source": "2020b033b323",
+  "buildingStyle": "Neoclásico",
+  "nameOf": "St George's Hall"
+ },
  "lk_galle_face_green": {
   "description": "Paseo urbano de 500 metros frente al océano Índico, creado originalmente por los neerlandeses en 1859. Hoy es el espacio de reunión pública más popular de Colombo, sobre todo al atardecer, cuando las familias vuelan cometas y los vendedores ofrecen isso vadai (buñuelos de gambas) y cocos tiernos.",
   "source": "a5ff825a6115",
@@ -13852,12 +13975,108 @@
   "name": "Ciudad vieja de Saná",
   "nameOf": "Old Sana'a"
  },
+ "sanantonio_alamo": {
+  "description": "Fundada en 1718 como Misión San Antonio de Valero, su iglesia de piedra caliza se empezó en 1756 y nunca llegó a terminarse. En 1836 fue escenario de la batalla de El Álamo, en la que murieron defensores texanos como James Bowie y Davy Crockett. El parapeto curvo que ha hecho famosa su fachada lo añadió el Ejército estadounidense en 1850. Forma parte del sitio Patrimonio Mundial de las Misiones de San Antonio.",
+  "source": "dc19666b5e03",
+  "buildingStyle": "Colonial español",
+  "name": "El Álamo",
+  "nameOf": "The Alamo"
+ },
+ "sanantonio_majestic_theatre": {
+  "description": "Inaugurado en 1929, el Majestic es el teatro atmosférico más antiguo y grande de San Antonio. John Eberson diseñó su interior para que pareciera un patio español al aire libre, con torres, balcones y un techo de estrellas centelleantes y nubes a la deriva. Tiene capacidad para unas 2.264 personas y ocupa la base del Majestic Building. Hoy acoge giras de musicales de Broadway y conciertos.",
+  "source": "19cb6badee4c",
+  "buildingStyle": "Atmosférico (barroco español y morisco)",
+  "nameOf": "Majestic Theatre"
+ },
+ "sanantonio_mission_concepcion": {
+  "description": "La misión se trasladó a San Antonio desde el este de Texas en 1731, y su iglesia de piedra con dos torres se terminó en 1755. A menudo se la considera la iglesia de piedra sin restaurar más antigua de Estados Unidos. Tenues frescos pintados por los frailes y los indígenas de la misión aún cubren parte de sus muros y techos. Forma parte del sitio Patrimonio Mundial de las Misiones de San Antonio.",
+  "source": "7deba325bda1",
+  "buildingStyle": "Colonial español",
+  "name": "Misión Concepción",
+  "nameOf": "Mission Concepción"
+ },
+ "sanantonio_mission_san_jose": {
+  "description": "Fundada en 1720 y conocida como la Reina de las Misiones, la Misión San José es la mayor de las misiones españolas de San Antonio. Su iglesia de piedra se construyó entre 1768 y 1782, y su labrado Rosetón es una de las mejores obras de cantería colonial española de Estados Unidos. Restaurada en la década de 1930, sigue siendo una parroquia activa y forma parte del sitio Patrimonio Mundial de las Misiones de San Antonio.",
+  "source": "0731b319ad40",
+  "buildingStyle": "Barroco colonial español",
+  "name": "Misión San José",
+  "nameOf": "Mission San José"
+ },
+ "sanantonio_san_fernando_cathedral": {
+  "description": "Colonos llegados de las islas Canarias comenzaron esta iglesia en 1738 y la terminaron en 1750, lo que la convierte en una de las catedrales más antiguas de Estados Unidos. En 1836, durante el asedio de El Álamo, Santa Anna izó en su torre una bandera que anunciaba que no habría cuartel. François Giraud añadió la nave neogótica en la década de 1870, conservando tras ella el antiguo santuario. Por las noches se proyectan espectáculos de luz sobre su fachada.",
+  "source": "64398ac941e1",
+  "buildingStyle": "Neogótico",
+  "name": "Catedral de San Fernando",
+  "nameOf": "San Fernando Cathedral"
+ },
+ "sanantonio_spanish_governors_palace": {
+  "description": "La clave sobre su puerta lleva la fecha de 1749, cuando esta era la residencia y oficina del capitán del Presidio de San Antonio de Béxar. Es el último ejemplo en Texas de una casa aristocrática colonial española. Sus gruesos muros de adobe y piedra rodean diez estancias y un umbrío patio ajardinado. La ciudad la restauró en 1929 y en 1970 fue declarada Monumento Histórico Nacional.",
+  "source": "9065e39c1fc8",
+  "buildingStyle": "Colonial español",
+  "name": "Palacio del Gobernador Español",
+  "nameOf": "Spanish Governor's Palace"
+ },
+ "sanantonio_tower_of_the_americas": {
+  "description": "El arquitecto local O'Neil Ford diseñó esta torre de 229 metros (750 pies) como estructura emblemática de la HemisFair '68, la exposición universal de la ciudad. Su fuste de hormigón se vertió in situ, y la parte superior se construyó en el suelo y se elevó a lo largo del fuste mediante gatos. Al inaugurarse era la torre mirador más alta de Estados Unidos. En lo alto, un restaurante giratorio ofrece vistas de toda la ciudad.",
+  "source": "202c14310cc8",
+  "buildingStyle": "Moderno",
+  "name": "Torre de las Américas",
+  "nameOf": "Tower of the Americas"
+ },
  "santa-justa-lift": {
   "description": "Este ascensor neogótico de hierro ofrece una conexión vital y con mucho estilo entre el barrio bajo de la Baixa y la elevada plaza do Carmo. A menudo se compara con la Torre Eiffel por su complejo trabajo de hierro industrial y sus elegantes motivos de filigrana. Cada nivel del ascensor está decorado con distintos motivos góticos que muestran la artesanía de principios del siglo XX. En su interior, las cabinas originales revestidas de madera ofrecen un trayecto nostálgico tanto a quienes lo usan a diario como a los turistas curiosos. Desde el mirador superior se disfruta de una de las vistas más completas de los tejados rojos de Lisboa y de las ruinas del Convento do Carmo.",
   "source": "837d89b8149a",
   "buildingStyle": "Neogótico / Hierro industrial",
   "name": "Elevador de Santa Justa",
   "nameOf": "Santa Justa Lift"
+ },
+ "santafe_la_fonda": {
+  "description": "En esta esquina, al final del Camino de Santa Fe, ha habido una posada desde principios del siglo XIX. El actual hotel de estilo Pueblo Revival abrió en 1922, y John Gaw Meem lo amplió en 1929 para la Fred Harvey Company. Sus muros escalonados color adobe, sus vigas de madera y sus ventanas pintadas a mano lo convirtieron en modelo del estilo de la ciudad. Es miembro de Historic Hotels of America.",
+  "source": "57d7571e0954",
+  "buildingStyle": "Neopueblo",
+  "nameOf": "La Fonda on the Plaza"
+ },
+ "santafe_loretto_chapel": {
+  "description": "Construida a partir de 1873 para las Hermanas de Loreto, esta pequeña capilla neogótica se inspiró en la Sainte-Chapelle de París. Cuando se terminó en 1878 no había forma de subir al coro. Una escalera de caracol construida poco después da dos vueltas completas sin eje central, y la leyenda cuenta que la hizo un misterioso carpintero que se marchó sin cobrar. Hoy la capilla es un museo de propiedad privada.",
+  "source": "a6aec133501d",
+  "buildingStyle": "Neogótico",
+  "name": "Capilla de Loretto",
+  "nameOf": "Loretto Chapel"
+ },
+ "santafe_museum_of_art": {
+  "description": "Inaugurado en 1917, este museo ayudó a definir el estilo Pueblo Revival de Santa Fe. Isaac Hamilton Rapp se basó en su pabellón de Nuevo México para la Exposición Panamá-California de 1915, inspirado en iglesias de misión como la del pueblo de Acoma. Sus muros redondeados, sus balcones de madera y el Auditorio San Francisco hacen que el edificio merezca la visita tanto como su colección. Está a una manzana de la Plaza.",
+  "source": "2294f3b80fe3",
+  "buildingStyle": "Neopueblo",
+  "name": "Museo de Arte de Nuevo México",
+  "nameOf": "New Mexico Museum of Art"
+ },
+ "santafe_palace_of_the_governors": {
+  "description": "Construido hacia 1610 como sede de la colonia española de Nuevo México, este alargado edificio de adobe es el edificio público ocupado de forma continuada más antiguo de Estados Unidos. Los indios pueblo lo tomaron tras la Rebelión de los Pueblo de 1680, y más tarde sirvió a los gobernadores mexicanos y territoriales estadounidenses. Hoy forma parte del Museo de Historia de Nuevo México. Cada día, artistas nativos americanos venden joyas y cerámica bajo su portal.",
+  "source": "2ceef8b393f4",
+  "buildingStyle": "Territorial",
+  "name": "Palacio de los Gobernadores",
+  "nameOf": "Palace of the Governors"
+ },
+ "santafe_san_miguel_chapel": {
+  "description": "Construida por primera vez hacia 1610, San Miguel suele considerarse la iglesia más antigua de los Estados Unidos continentales. Sufrió daños en la Rebelión de los Pueblo de 1680 y se reconstruyó en 1710, quizá aprovechando partes de los muros de adobe originales. En el interior, un retablo de madera de 1798 alberga pinturas más antiguas que el propio retablo. Se dice que su campana es aún más antigua.",
+  "source": "18e964c04951",
+  "buildingStyle": "Colonial español",
+  "name": "Capilla de San Miguel",
+  "nameOf": "San Miguel Chapel"
+ },
+ "santafe_st_francis_cathedral": {
+  "description": "El arzobispo francés Jean-Baptiste Lamy mandó construir esta catedral entre 1869 y 1886 alrededor de la antigua iglesia parroquial de adobe, que después fue derribada. Su piedra caliza dorada y su estilo románico francés la distinguen de los edificios de adobe que la rodean. Las torres debían rematarse con agujas que nunca se construyeron. Una pequeña capilla de la iglesia anterior aún alberga La Conquistadora, una imagen llevada a Santa Fe en 1625.",
+  "source": "0dfbd87333f1",
+  "buildingStyle": "Neorrománico",
+  "name": "Catedral basílica de San Francisco de Asís",
+  "nameOf": "Cathedral Basilica of St. Francis of Assisi"
+ },
+ "santafe_state_capitol": {
+  "description": "Conocido como el Roundhouse, es el único capitolio estatal redondo de Estados Unidos. Terminado en 1966, visto desde arriba tiene la forma del símbolo solar zia de la bandera de Nuevo México. En lugar de cúpula tiene una rotonda con lucernario, y sus detalles de estilo Territorial Revival armonizan con los edificios más antiguos de la ciudad. Sus pasillos albergan una gran colección de arte neomexicano que se puede visitar gratis.",
+  "source": "37ee09d7a3ba",
+  "buildingStyle": "Neoterritorial de Nuevo México",
+  "name": "Capitolio del Estado de Nuevo México",
+  "nameOf": "New Mexico State Capitol"
  },
  "savannah_andrew_low_house": {
   "description": "Terminada en 1849 por John S. Norris, esta casa de dos plantas es el edificio más antiguo de Lafayette Square. Andrew Low y su esposa la tenían como residencia en Estados Unidos. Low era el suegro de Juliette Gordon Low, fundadora de las Girl Scouts of the USA. La casa se encuentra dentro del Distrito Histórico de Savannah y del Distrito Histórico Juliette Gordon Low.",
