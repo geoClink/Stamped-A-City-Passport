@@ -63,6 +63,7 @@ def main():
         }
         path = OUT / "packs" / f"{pid}.json"
         json.dump(manifest, open(path, "w"), indent=1)
+        (OUT / "packs" / f"{pid}.aar").unlink(missing_ok=True)  # ba-package will not overwrite
         subprocess.run(["xcrun", "ba-package", "package", path.name, "--output-path", f"{pid}.aar", "--quiet"],
                        cwd=OUT / "packs", check=True)
     print(f"Archives in {OUT / 'packs'}")
