@@ -1380,3 +1380,6 @@
 "Then" = "昔";
 "Built %d" = "建于 %d 年";
 "Share" = "分享";
+
+/* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
+"No old map for this city yet" = "这座城市暂无旧地图";

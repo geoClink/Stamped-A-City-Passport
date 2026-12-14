@@ -27,6 +27,28 @@ enum HistoricMap {
     static func clampedYear(_ year: Int) -> Int { min(max(year, yearRange.lowerBound), yearRange.upperBound) }
     static let credit = "Old map: © OpenHistoricalMap contributors (CC0)"
     static let creditURL = URL(string: "https://www.openhistoricalmap.org/copyright")!
+
+    /// Places where OpenHistoricalMap has next to nothing to draw: fewer than 100 streets, buildings,
+    /// water and land-use shapes in the nine zoom-13 tiles around the landmarks, where Detroit has
+    /// about 4,000 (counted 14 Dec 2026). The old map
+    /// would be blank paper there, so Then & Now and the Time Walk are left out. Volunteers add
+    /// cities to OpenHistoricalMap over time; count again before each release
+    /// (tools/old-map-coverage/ohm_coverage.py).
+    static let placesWithoutOldMap: Set<String> = [
+        "Abu Dhabi", "Anchorage", "Bali", "Batam", "Cairo", "Casablanca",
+        "Central Michigan University", "Chandigarh", "Clemson University", "Dakar",
+        "Dartmouth College", "Doha", "Dubai", "Guadalajara", "Indiana University Bloomington",
+        "Jaipur", "Marrakech", "McGill University", "Mississippi State University", "Montreal",
+        "Muscat", "Nairobi", "Queenstown", "Recife", "Reykjavik", "Riyadh", "Sana'a",
+        "University of Arkansas", "University of California, San Diego",
+        "University of Mississippi", "University of North Carolina at Chapel Hill",
+        "University of Wisconsin–Madison", "Zanzibar",
+    ]
+
+    /// Whether the city or campus has an old map worth showing
+    static func hasOldMap(_ cityName: String) -> Bool {
+        !placesWithoutOldMap.contains(cityName)
+    }
 }
 
 // MARK: - Map view

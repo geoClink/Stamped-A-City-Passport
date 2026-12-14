@@ -1380,3 +1380,6 @@
 "Then" = "昔";
 "Built %d" = "%d年建造";
 "Share" = "共有";
+
+/* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
+"No old map for this city yet" = "この都市の古地図はまだありません";
