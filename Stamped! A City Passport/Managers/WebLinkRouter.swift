@@ -14,6 +14,18 @@ import Foundation
 enum WebLinkRouter {
     static let host = "georgeclinkscalesdev.com"
 
+    /// The landmark a stamped://landmark/{buildingID} link opens (the Landmark of the day widget),
+    /// with the city or campus it's in, or nil for any other link.
+    static func landmark(from url: URL) -> LandmarkRequest? {
+        guard url.scheme == "stamped", url.host == "landmark" else { return nil }
+        let id = String(url.path.dropFirst())
+        guard !id.isEmpty else { return nil }
+        for (city, buildings) in BuildingRegistry.data where buildings.contains(where: { $0.id == id }) {
+            return LandmarkRequest(city: city, buildingID: id)
+        }
+        return nil
+    }
+
     /// The city or campus a website link points at, or nil for any other page.
     static func city(from url: URL) -> CityLocation.City? {
         // The home screen widget opens its latest city with stamped://city/{rawValue},

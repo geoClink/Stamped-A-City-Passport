@@ -12,5 +12,6 @@ import SwiftUI
 struct PassportWidgetBundle: WidgetBundle {
     var body: some Widget {
         PassportWidget()
+        LandmarkOfDayWidget()
     }
 }
