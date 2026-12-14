@@ -43,7 +43,11 @@ def main():
     args = sys.argv[1:]
     if not args:
         sys.exit(__doc__)
-    report = load(args[0])
+    try:
+        report = load(args[0])
+    except subprocess.CalledProcessError:
+        print("## Tests and code coverage\n\nNo coverage data: the build or tests stopped early. See the Run tests step.")
+        return
     app = next((t for t in report["targets"] if t["name"] == APP_TARGET), None)
     lines = ["## Tests and code coverage", ""]
     counts = test_counts(args[0])
