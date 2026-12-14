@@ -275,8 +275,9 @@ class GlobalProgressManager: ObservableObject {
             // A quiet moment after real use: never on top of a city's celebration
             let finishedCity = !cityBuildings.isEmpty && cityBuildings.allSatisfy { visitedIDs.contains($0.id) }
             if Self.shouldAskForTip(stampCount: visitedIDs.count, finishedCity: finishedCity,
-                                    alreadyAsked: defaults.bool(forKey: tipAskedKey)) {
-                defaults.set(true, forKey: tipAskedKey)
+                                    timesAsked: tipTimesAsked, hasTipped: TipJarStore.hasTipped) {
+                // Count every milestone already passed, so someone who jumps past several asks only once
+                defaults.set(Self.tipPromptStamps.filter { $0 <= visitedIDs.count }.count, forKey: tipTimesAskedKey)
                 tipMoment = Date()
             }
         }
@@ -284,13 +285,22 @@ class GlobalProgressManager: ObservableObject {
 
     // MARK: - Tip prompt
 
-    /// Set once ever, on a stamp at or past `tipPromptStampCount`. TipPromptModifier shows the tip jar.
+    /// Set on a stamp at or past the next milestone in `tipPromptStamps`. TipPromptModifier shows the tip jar.
     @Published private(set) var tipMoment: Date?
-    private let tipAskedKey = "tipPromptAsked"
-    nonisolated static let tipPromptStampCount = 10
+    private let tipTimesAskedKey = "tipPromptTimesAsked"
+    /// Before 2.24 the tip jar was offered once, at 10 stamps, and saved as a yes/no
+    private let oldTipAskedKey = "tipPromptAsked"
+    /// Offer the tip jar at most three times ever, far apart, and never again after a tip
+    nonisolated static let tipPromptStamps = [10, 50, 150]
 
-    nonisolated static func shouldAskForTip(stampCount: Int, finishedCity: Bool, alreadyAsked: Bool) -> Bool {
-        !alreadyAsked && !finishedCity && stampCount >= tipPromptStampCount
+    private var tipTimesAsked: Int {
+        let count = defaults.integer(forKey: tipTimesAskedKey)
+        return count == 0 && defaults.bool(forKey: oldTipAskedKey) ? 1 : count
+    }
+
+    nonisolated static func shouldAskForTip(stampCount: Int, finishedCity: Bool, timesAsked: Int, hasTipped: Bool) -> Bool {
+        guard !hasTipped, !finishedCity, timesAsked < tipPromptStamps.count else { return false }
+        return stampCount >= tipPromptStamps[timesAsked]
     }
 
     // MARK: - Rating prompt

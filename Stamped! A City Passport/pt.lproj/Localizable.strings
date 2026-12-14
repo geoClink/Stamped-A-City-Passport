@@ -1369,3 +1369,5 @@
 "Bridge Crosser" = "Atravessa-Pontes";
 "Drive across all %@ bridges with Cross the Bridge" = "Atravesse as %@ pontes com Atravesse a ponte";
 "Locked, %lld of %lld" = "Bloqueado, %lld de %lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Agora não";

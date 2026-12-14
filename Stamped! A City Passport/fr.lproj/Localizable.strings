@@ -1369,3 +1369,5 @@
 "Bridge Crosser" = "Passeur de ponts";
 "Drive across all %@ bridges with Cross the Bridge" = "Traversez les %@ ponts avec Traverser le pont";
 "Locked, %lld of %lld" = "Verrouillé, %lld sur %lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Pas maintenant";

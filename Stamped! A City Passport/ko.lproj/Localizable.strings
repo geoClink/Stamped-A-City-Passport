@@ -1369,3 +1369,5 @@
 "Bridge Crosser" = "다리 정복자";
 "Drive across all %@ bridges with Cross the Bridge" = "다리 건너기로 다리 %@개를 모두 건너세요";
 "Locked, %lld of %lld" = "잠김, %lld/%lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "나중에";

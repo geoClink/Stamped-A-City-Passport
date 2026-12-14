@@ -476,3 +476,5 @@
 "Bridge Crosser" = "Bridge Crosser";
 "Drive across all %@ bridges with Cross the Bridge" = "Drive across all %@ bridges with Cross the Bridge";
 "Locked, %lld of %lld" = "Locked, %lld of %lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Not Now";

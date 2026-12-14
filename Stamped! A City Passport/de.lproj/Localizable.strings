@@ -1369,3 +1369,5 @@
 "Bridge Crosser" = "Brückenbezwinger";
 "Drive across all %@ bridges with Cross the Bridge" = "Fahre über alle %@ Brücken mit „Über die Brücke“";
 "Locked, %lld of %lld" = "Gesperrt, %lld von %lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Nicht jetzt";

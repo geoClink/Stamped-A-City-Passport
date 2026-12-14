@@ -1369,3 +1369,5 @@
 "Bridge Crosser" = "橋の旅人";
 "Drive across all %@ bridges with Cross the Bridge" = "「橋を渡る」で%@本の橋をすべて渡る";
 "Locked, %lld of %lld" = "ロック中、%lld / %lld";
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "今はしない";

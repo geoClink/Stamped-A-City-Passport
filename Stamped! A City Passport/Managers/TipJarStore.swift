@@ -53,6 +53,15 @@ final class TipJarStore {
 
     private init() {}
 
+    /// Someone has tipped on this device: the tip prompt never shows again (the Settings row stays)
+    private static let hasTippedKey = "tipJarHasTipped"
+    nonisolated static var hasTipped: Bool { UserDefaults.standard.bool(forKey: hasTippedKey) }
+
+    private func sayThanks() {
+        UserDefaults.standard.set(true, forKey: Self.hasTippedKey)
+        purchaseState = .thanks
+    }
+
     // MARK: - Launch
 
     /// Call once at app launch. `Transaction.updates` delivers purchases that finished
@@ -72,7 +81,7 @@ final class TipJarStore {
         guard case .verified(let transaction) = result,
               TipID.all.contains(transaction.productID) else { return }
         await transaction.finish()
-        purchaseState = .thanks
+        sayThanks()
     }
 
     // MARK: - Products
@@ -122,7 +131,7 @@ final class TipJarStore {
             // 2. Nothing to unlock for a tip, so finish it right away.
             //    (A consumable that isn't finished is delivered again on every launch.)
             await transaction.finish()
-            purchaseState = .thanks
+            sayThanks()
         case .pending:
             purchaseState = .pending
         case .userCancelled:
