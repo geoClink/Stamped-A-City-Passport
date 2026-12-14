@@ -739,8 +739,9 @@ private struct PartnerLinksRow: View {
                 linkButton("Find Hotels", systemImage: "bed.double.fill", url: url,
                            hint: "Opens the hotel website. Stamped! doesn't handle bookings or payments.")
             }
-            // Like the iPhone's Booking.com button: only with our ID, never an untracked link
-            if booking.earnsCommission, let url = booking.url(for: hotelSearch) {
+            // Like the iPhone's Booking.com button: only with our ID, never an untracked link,
+            // and only in the US and Canada
+            if booking.earnsCommission, HotelPartner.showsBooking(), let url = booking.url(for: hotelSearch) {
                 linkButton("Compare on Booking.com", systemImage: "magnifyingglass", url: url,
                            hint: "Opens Booking.com. Stamped! doesn't handle bookings or payments.")
             }
