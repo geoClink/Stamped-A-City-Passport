@@ -395,6 +395,21 @@ final class OldFilmTests: XCTestCase {
         XCTAssertFalse(photos.contains(where: OldPhotoSources.needsNoCredit))
     }
 
+    func testEveryChicagoLibraryOfCongressPhotoIsBundledWithItsCredit() throws {
+        let registry = try JSONSerialization.jsonObject(with: Data(contentsOf: XCTUnwrap(
+            Bundle.main.url(forResource: "BuildingRegistry", withExtension: "json")))) as? [String: Any]
+        let chicago = try XCTUnwrap(registry?["Chicago"] as? [[String: Any]])
+        let photos = chicago.compactMap { $0["id"] as? String }.flatMap { CampusArchivePhotos.photos(forBuildingID: $0) }
+            .filter { $0.largeURL.lastPathComponent.hasPrefix("loc_chi_") }
+        XCTAssertEqual(CampusArchivePhotos.chicagoBuildingCount, 3)
+        XCTAssertEqual(photos.count, 3, "each Chicago photo is in the app and matches a landmark")
+        XCTAssertTrue(photos.allSatisfy { $0.credit.hasSuffix(", Library of Congress") && $0.largeURL.isFileURL })
+        XCTAssertTrue(photos.allSatisfy { $0.itemURL.host == "www.loc.gov" })
+        XCTAssertTrue(CampusArchivePhotos.photos(forBuildingID: "chi-14").isEmpty, "Carbide & Carbon photo removed: rights unclear")
+        XCTAssertEqual(CampusArchivePhotos.photos(forBuildingID: "chi-09").count, 1, "the 1933 stereograph replaced the unevaluated 1930 photo")
+        XCTAssertFalse(photos.contains(where: OldPhotoSources.needsNoCredit))
+    }
+
     // MARK: Detroit Publishing Company photos
 
     func testDetroitPublishingTitlesMatchTheRightLandmark() {
