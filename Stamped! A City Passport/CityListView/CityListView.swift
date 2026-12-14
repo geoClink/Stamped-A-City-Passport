@@ -48,6 +48,8 @@ struct CityListView: View {
     @State var showingAchievements = false
     /// A themed set (films, stadiums) picked on a home card
     @State var selectedThemedSet: ThemedCollection.LandmarkSet?
+    /// Cross the Bridge: the list of every bridge with a 3D crossing
+    @State var showingBridges = false
     @State var showingWorldMap = false
     @State var showingMyTrips = false
     @State var showingCollegeList = false
@@ -240,6 +242,12 @@ struct CityListView: View {
         #endif
         .sheet(item: $selectedThemedSet) { set in
             ThemedSetSheet(set: set, isHighContrast: isHighContrast)
+                #if !os(macOS)
+                .presentationSizing(.page)
+                #endif
+        }
+        .sheet(isPresented: $showingBridges) {
+            BridgesSheet(isHighContrast: isHighContrast)
                 #if !os(macOS)
                 .presentationSizing(.page)
                 #endif
@@ -523,7 +531,7 @@ extension CityListView {
     /// On the Mac those screens are windows, and the flags turn straight back to false.
     var isShowingSheet: Bool {
         showingSettings || showingPassport || showingMyJourney || showingMyTrips
-            || showingWorldMap || showingAchievements || showingCollegeList
+            || showingWorldMap || showingAchievements || showingCollegeList || showingBridges
     }
 
     /// The cities in the order the sidebar lists them now: the chosen continent's, or the campuses
