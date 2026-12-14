@@ -3781,5 +3781,70 @@
     "nickname": "La capitale mondiale de la cerise",
     "transportation": "BATA (Bay Area Transportation Authority)",
     "transportationFact": "Les bus BATA relient le centre-ville aux plages de la baie et aux villes voisines, et le réseau de pistes TART permet de longer la baie à vélo."
+  },
+  "San Antonio": {
+    "airportCode": "SAT",
+    "airportInfo": "L'aéroport international de San Antonio se trouve à environ 13 kilomètres au nord du centre-ville, à quelques minutes en voiture ou en bus du River Walk. Ses deux terminaux sont compacts et faciles à parcourir.",
+    "airportName": "San Antonio International Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "Dollar américain ($)",
+    "funFact": "Les cinq missions espagnoles de San Antonio, dont l'Alamo, constituent le seul site du patrimoine mondial de l'UNESCO au Texas. Le River Walk, une promenade bordée de boutiques et de restaurants située un niveau en dessous des rues, est né d'un projet de lutte contre les inondations des années 1920.",
+    "language": "Anglais",
+    "languageInfo": "L'anglais est parlé partout, et l'espagnol s'entend dans toute la ville, où la plupart des habitants ont des origines mexicaines ou hispaniques. De nombreux panneaux et menus sont bilingues.",
+    "nickname": "La ville de l'Alamo",
+    "transportation": "Bus VIA et bateaux-taxis",
+    "transportationFact": "VIA Metropolitan Transit exploite les bus de la ville, et le River Walk dispose de ses propres bateaux-taxis, qui s'arrêtent à différents embarcadères. Une piste cyclable et piétonne longe la rivière vers le sud jusqu'aux missions."
+  },
+  "Santa Fe": {
+    "airportCode": "SAF",
+    "airportInfo": "L'aéroport régional de Santa Fe est petit et n'accueille que quelques vols par jour. De nombreux visiteurs atterrissent plutôt à Albuquerque, à environ une heure de route, puis rejoignent Santa Fe en voiture ou à bord du train New Mexico Rail Runner Express.",
+    "airportName": "Santa Fe Regional Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "Dollar américain ($)",
+    "funFact": "Fondée vers 1610, Santa Fe est la plus ancienne capitale d'État des États-Unis et, à environ 2 100 mètres (7 000 pieds) d'altitude, aussi la plus haute. La réglementation municipale impose à la plupart des bâtiments du centre-ville des styles Pueblo ou Territorial aux teintes d'adobe.",
+    "language": "Anglais",
+    "languageInfo": "L'anglais est parlé partout, et l'espagnol du Nouveau-Mexique y est parlé depuis plus de quatre siècles. Le tewa et d'autres langues pueblos sont parlés dans les communautés amérindiennes voisines.",
+    "nickname": "La ville différente",
+    "transportation": "Bus Santa Fe Trails et Rail Runner",
+    "transportationFact": "La Plaza du centre-ville et les galeries de Canyon Road sont assez proches pour s'y rendre à pied. Le train New Mexico Rail Runner Express relie Santa Fe à Albuquerque."
+  },
+  "Liverpool": {
+    "airportCode": "LPL",
+    "airportInfo": "L'aéroport John Lennon de Liverpool a été le premier aéroport britannique à porter le nom d'une personne. Sa devise, « Above us only sky » (« Au-dessus de nous, seulement le ciel »), est tirée de la chanson Imagine de Lennon, et une statue du musicien se dresse dans le terminal.",
+    "airportName": "Liverpool John Lennon Airport",
+    "currencyCode": "GBP",
+    "currencyInfo": "Livre sterling (£)",
+    "funFact": "Les Beatles ont fait leurs débuts au Cavern Club de Liverpool, et la ville compte plus de tubes numéro un que toute autre. En 1830, elle a été reliée à Manchester par la première ligne ferroviaire interurbaine de voyageurs au monde.",
+    "language": "Anglais",
+    "languageInfo": "On y parle anglais avec le fort accent local, le scouse, et les habitants de Liverpool sont surnommés les Scousers. Ce nom vient du scouse, un ragoût de marins.",
+    "nickname": "La ville de la musique",
+    "transportation": "Merseyrail et Mersey Ferries",
+    "transportationFact": "Des ferries traversent la Mersey depuis plus de 800 ans, et les Mersey Ferries partent toujours du Pier Head. Les trains Merseyrail circulent en tunnel sous le centre-ville, puis le long de la côte."
+  },
+  "Agra": {
+    "airportCode": "AGR",
+    "airportInfo": "L'aéroport d'Agra ne propose que quelques vols intérieurs. La plupart des visiteurs viennent de Delhi en train (les plus rapides mettent moins de deux heures) ou par la Yamuna Expressway.",
+    "airportName": "Agra Airport",
+    "currencyCode": "INR",
+    "currencyInfo": "Roupie indienne (₹)",
+    "funFact": "Agra fut la capitale de l'Empire moghol sous Akbar, Jahangir et Shah Jahan. Elle compte trois sites du patrimoine mondial de l'UNESCO : le Taj Mahal, le fort d'Agra et, tout près, Fatehpur Sikri.",
+    "language": "Hindi",
+    "languageInfo": "L'hindi est la langue principale, et l'ourdou, langue de la cour moghole, a influencé de nombreux mots ainsi que les inscriptions des monuments. L'anglais est largement parlé dans les hôtels et sur les sites touristiques.",
+    "nickname": "La ville du Taj",
+    "transportation": "Auto-rickshaws et métro d'Agra",
+    "transportationFact": "Les véhicules à essence sont interdits aux abords du Taj Mahal : des bus électriques et des voiturettes transportent donc les visiteurs sur le dernier tronçon jusqu'aux portes. Le premier tronçon du métro d'Agra a ouvert en 2024."
+  },
+  "Ankara": {
+    "airportCode": "ESB",
+    "airportInfo": "L'aéroport d'Esenboğa se trouve à environ 28 kilomètres au nord-est du centre-ville et doit son nom au village voisin d'Esenboğa. Les bus Havaş le relient au centre-ville et à la gare routière principale.",
+    "airportName": "Ankara Esenboğa Airport",
+    "currencyCode": "TRY",
+    "currencyInfo": "Livre turque (₺)",
+    "funFact": "Ankara est devenue la capitale de la Turquie en 1923, alors qu'elle n'était encore qu'une petite ville, et a été conçue comme une cité moderne autour de sa colline et de son ancienne citadelle. Son ancien nom, Angora, perdure dans les chats, chèvres et lapins angoras.",
+    "language": "turc",
+    "languageInfo": "Le turc est parlé partout. Capitale et ville universitaire, Ankara compte de nombreux anglophones parmi les étudiants et dans les quartiers administratifs.",
+    "nickname": "Le cœur de l'Anatolie",
+    "transportation": "Métro d'Ankara et bus EGO",
+    "transportationFact": "Le métro léger Ankaray et les lignes de métro se rejoignent à Kızılay, dans le centre. Les trains à grande vitesse YHT rejoignent Istanbul en quatre heures et demie environ et Konya en moins de deux heures."
   }
 }

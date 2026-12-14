@@ -3781,5 +3781,70 @@
     "nickname": "세계 체리의 수도",
     "transportation": "BATA (베이 에어리어 교통국)",
     "transportationFact": "BATA 버스가 도심과 만의 해변, 인근 마을을 잇고, TART 트레일을 따라 도시에서 호숫가를 따라 자전거를 탈 수 있습니다."
+  },
+  "San Antonio": {
+    "airportCode": "SAT",
+    "airportInfo": "San Antonio International Airport는 다운타운에서 북쪽으로 약 13킬로미터 떨어져 있으며, River Walk까지 차나 버스로 금방 갈 수 있습니다. 두 개의 터미널은 규모가 작아 이동하기 편리합니다.",
+    "airportName": "San Antonio International Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "미국 달러($)",
+    "funFact": "Alamo를 포함한 San Antonio의 스페인 선교 시설 다섯 곳은 Texas 유일의 유네스코 세계유산입니다. 거리보다 한 층 아래에 상점과 레스토랑이 늘어선 산책로인 River Walk는 1920년대 홍수 방지 계획에서 비롯되었습니다.",
+    "language": "영어",
+    "languageInfo": "어디서나 영어가 통합니다. 주민 대부분이 멕시코계 또는 기타 히스패닉계인 만큼 도시 곳곳에서 스페인어도 들을 수 있습니다. 많은 표지판과 메뉴가 두 언어로 표기되어 있습니다.",
+    "nickname": "알라모의 도시",
+    "transportation": "VIA 버스와 리버 택시",
+    "transportationFact": "VIA Metropolitan Transit이 시내버스를 운행하며, River Walk에는 곳곳의 선착장에 정차하는 자체 리버 택시가 있습니다. 강을 따라 남쪽의 선교 시설까지 자전거·도보 겸용 트레일이 이어집니다."
+  },
+  "Santa Fe": {
+    "airportCode": "SAF",
+    "airportInfo": "Santa Fe Regional Airport는 소규모 공항으로 하루 운항편이 몇 편뿐입니다. 많은 여행자가 약 1시간 거리의 Albuquerque로 항공편을 이용한 뒤 차나 New Mexico Rail Runner Express 열차로 올라옵니다.",
+    "airportName": "Santa Fe Regional Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "미국 달러($)",
+    "funFact": "1610년경 세워진 Santa Fe는 미국에서 가장 오래된 주도이며, 해발 약 2,100미터(7,000피트)로 가장 높은 곳에 있는 주도이기도 합니다. 시 규정에 따라 다운타운 건물 대부분은 어도비 색조의 푸에블로 양식이나 테리토리얼 양식으로 지어져 있습니다.",
+    "language": "영어",
+    "languageInfo": "어디서나 영어가 통하며, 이곳에서는 400년 넘게 뉴멕시코 스페인어가 사용되어 왔습니다. 인근 원주민 공동체에서는 테와어를 비롯한 푸에블로 언어들이 쓰입니다.",
+    "nickname": "남다른 도시",
+    "transportation": "Santa Fe Trails 버스와 Rail Runner",
+    "transportationFact": "다운타운의 Plaza와 Canyon Road 갤러리 거리는 걸어서 오갈 수 있을 만큼 가깝습니다. New Mexico Rail Runner Express 열차가 Santa Fe와 Albuquerque를 연결합니다."
+  },
+  "Liverpool": {
+    "airportCode": "LPL",
+    "airportInfo": "Liverpool John Lennon Airport는 영국에서 처음으로 사람 이름을 딴 공항입니다. 모토인 'Above us only sky(우리 위엔 오직 하늘뿐)'는 레넌의 노래 'Imagine'에서 따온 것이며, 터미널에는 그의 동상이 서 있습니다.",
+    "airportName": "Liverpool John Lennon Airport",
+    "currencyCode": "GBP",
+    "currencyInfo": "파운드 스털링(£)",
+    "funFact": "비틀스는 Liverpool의 Cavern Club에서 활동을 시작했으며, 이 도시는 다른 어느 도시보다 많은 차트 1위 곡을 배출했습니다. 1830년에는 세계 최초의 도시 간 여객 철도로 Manchester와 연결되었습니다.",
+    "language": "영어",
+    "languageInfo": "영어를 사용하며, 스카우스(Scouse)라 불리는 강한 지역 억양이 특징입니다. Liverpool 사람들은 스카우저(Scouser)라고 불리는데, 이 이름은 뱃사람들이 먹던 스튜인 스카우스(scouse)에서 유래했습니다.",
+    "nickname": "음악의 도시",
+    "transportation": "Merseyrail과 Mersey Ferries",
+    "transportationFact": "800년 넘게 River Mersey를 건너는 페리가 운항해 왔으며, 지금도 Mersey Ferries가 Pier Head에서 출항합니다. Merseyrail 열차는 도심 지하 터널을 달리고 해안을 따라 외곽까지 운행합니다."
+  },
+  "Agra": {
+    "airportCode": "AGR",
+    "airportInfo": "Agra Airport에는 국내선 몇 편만 운항합니다. 대부분의 여행자는 Delhi에서 기차로 오는데, 가장 빠른 열차는 2시간이 채 걸리지 않습니다. Yamuna Expressway를 이용해 차로 올 수도 있습니다.",
+    "airportName": "Agra Airport",
+    "currencyCode": "INR",
+    "currencyInfo": "인도 루피(₹)",
+    "funFact": "Agra는 악바르, 자한기르, 샤 자한 시대에 무굴 제국의 수도였습니다. 이곳에는 Taj Mahal, Agra Fort, 그리고 인근의 Fatehpur Sikri까지 유네스코 세계유산이 세 곳 있습니다.",
+    "language": "Hindi",
+    "languageInfo": "주요 언어는 힌디어이며, 무굴 궁정의 언어였던 우르두어는 많은 어휘와 기념물의 비문에 영향을 주었습니다. 호텔과 관광지에서는 영어가 널리 통합니다.",
+    "nickname": "타지의 도시",
+    "transportation": "오토릭샤와 Agra Metro",
+    "transportationFact": "Taj Mahal 주변에는 휘발유 차량의 진입이 금지되어 있어, 전기 버스와 골프 카트가 입구까지 마지막 구간을 실어 나릅니다. Agra Metro는 2024년에 첫 구간을 개통했습니다."
+  },
+  "Ankara": {
+    "airportCode": "ESB",
+    "airportInfo": "Esenboğa Airport는 도심에서 북동쪽으로 약 28킬로미터 떨어져 있으며, 인근 Esenboğa 마을의 이름을 따서 지어졌습니다. Havaş 버스가 공항과 도심 및 주요 버스 터미널을 연결합니다.",
+    "airportName": "Ankara Esenboğa Airport",
+    "currencyCode": "TRY",
+    "currencyInfo": "터키 리라(₺)",
+    "funFact": "Ankara는 아직 작은 마을이던 1923년에 튀르키예의 수도가 되었으며, 옛 성채 언덕을 중심으로 한 근대 도시로 계획되었습니다. 옛 이름 Angora는 앙고라 고양이, 앙고라 염소, 앙고라 토끼라는 이름 속에 지금도 남아 있습니다.",
+    "language": "터키어",
+    "languageInfo": "어디서나 튀르키예어가 쓰입니다. 수도이자 대학 도시인 Ankara에는 학생들과 관공서 지역을 중심으로 영어를 하는 사람이 많습니다.",
+    "nickname": "아나톨리아의 심장",
+    "transportation": "Ankara Metro와 EGO 버스",
+    "transportationFact": "Ankaray 경전철과 지하철 노선은 도심의 Kızılay에서 만납니다. 고속열차 YHT를 타면 Istanbul까지 약 4시간 30분, Konya까지는 2시간이 채 걸리지 않습니다."
   }
 }

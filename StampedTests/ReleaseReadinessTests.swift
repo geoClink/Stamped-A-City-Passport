@@ -17,7 +17,7 @@ final class ReleaseReadinessTests: XCTestCase {
 
     // The app has 166 cities and 122 campuses, the numbers the App Store text and website use
     func testCityAndCampusCounts() {
-        XCTAssertEqual(CityLocation.City.cityCases.count, 169)
+        XCTAssertEqual(CityLocation.City.cityCases.count, 174)
         XCTAssertEqual(CityLocation.City.campusCases.count, 122)
     }
 

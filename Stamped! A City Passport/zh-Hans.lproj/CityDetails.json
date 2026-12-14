@@ -3781,5 +3781,70 @@
     "nickname": "世界樱桃之都",
     "transportation": "BATA（湾区交通管理局）",
     "transportationFact": "BATA 公交连接市中心、湾畔海滩和周边城镇，沿着 TART 步道网可以从城里沿湖岸骑车。"
+  },
+  "San Antonio": {
+    "airportCode": "SAT",
+    "airportInfo": "San Antonio International Airport位于市中心以北约13公里处，开车或乘公交车不久即可到达River Walk。机场的两座航站楼布局紧凑，通行便捷。",
+    "airportName": "San Antonio International Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "美元 ($)",
+    "funFact": "San Antonio的五座西班牙传教站（包括Alamo）是Texas唯一的联合国教科文组织世界遗产。River Walk是一条比街道低一层的步道，两旁商店和餐厅林立，其前身是20世纪20年代的一项防洪工程。",
+    "language": "英语",
+    "languageInfo": "英语在这里处处通用，西班牙语也随处可闻。这座城市的大多数居民拥有墨西哥或其他西语裔血统，许多标识和菜单都采用双语。",
+    "nickname": "阿拉莫之城",
+    "transportation": "VIA公交车和水上出租船",
+    "transportationFact": "VIA Metropolitan Transit负责运营全市公交，River Walk还有专属的水上出租船，沿途在各码头停靠。一条骑行和步行步道沿河向南延伸，通往各传教站。"
+  },
+  "Santa Fe": {
+    "airportCode": "SAF",
+    "airportInfo": "Santa Fe Regional Airport规模较小，每天仅有少量航班。许多游客选择飞往约一小时车程外的Albuquerque，再开车或乘坐New Mexico Rail Runner Express列车北上。",
+    "airportName": "Santa Fe Regional Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "美元 ($)",
+    "funFact": "Santa Fe建于1610年前后，是美国历史最悠久的州首府，海拔约2100米（7000英尺），也是海拔最高的州首府。根据城市规定，市中心的大多数建筑须采用土坯色调的普韦布洛风格或领地风格。",
+    "language": "英语",
+    "languageInfo": "英语在这里处处通用，新墨西哥西班牙语在此地已流传四个多世纪。附近的原住民社区则使用特瓦语及其他普韦布洛语言。",
+    "nickname": "与众不同之城",
+    "transportation": "Santa Fe Trails公交车和Rail Runner列车",
+    "transportationFact": "市中心的Plaza与Canyon Road的画廊相距不远，步行即可往返。New Mexico Rail Runner Express列车连接Santa Fe与Albuquerque。"
+  },
+  "Liverpool": {
+    "airportCode": "LPL",
+    "airportInfo": "Liverpool John Lennon Airport是英国第一座以人名命名的机场。机场的格言“Above us only sky”（头顶唯有天空）出自列侬的歌曲《Imagine》（想象），航站楼内还立有他的雕像。",
+    "airportName": "Liverpool John Lennon Airport",
+    "currencyCode": "GBP",
+    "currencyInfo": "英镑 (£)",
+    "funFact": "披头士乐队在Liverpool的Cavern Club起步，这座城市诞生的排行榜冠军单曲数量居世界各城市之首。1830年，世界上第一条城际客运铁路将这里与Manchester连接起来。",
+    "language": "英语",
+    "languageInfo": "当地人说英语时带有浓重的Scouse口音，Liverpool人也因此被称为“Scousers”。这个名称源自一种叫scouse的水手炖菜。",
+    "nickname": "音乐之城",
+    "transportation": "Merseyrail和Mersey Ferries",
+    "transportationFact": "River Mersey上的渡轮已运营800多年，Mersey Ferries至今仍从Pier Head启航。Merseyrail列车在市中心地下的隧道中穿行，并沿海岸线向外延伸。"
+  },
+  "Agra": {
+    "airportCode": "AGR",
+    "airportInfo": "Agra Airport仅有少量国内航班。大多数游客从Delhi乘火车前来，最快的列车用时不到两小时；也可经Yamuna Expressway驾车抵达。",
+    "airportName": "Agra Airport",
+    "currencyCode": "INR",
+    "currencyInfo": "印度卢比 (₹)",
+    "funFact": "在阿克巴、贾汉吉尔和沙贾汉统治时期，Agra是莫卧儿帝国的都城。这里拥有三处联合国教科文组织世界遗产：Taj Mahal、Agra Fort以及附近的Fatehpur Sikri。",
+    "language": "Hindi",
+    "languageInfo": "印地语是当地的主要语言。莫卧儿宫廷使用的乌尔都语对许多词汇以及古迹上的铭文都产生了影响。酒店和景点普遍可以使用英语交流。",
+    "nickname": "泰姬之城",
+    "transportation": "电动三轮车和Agra Metro",
+    "transportationFact": "Taj Mahal附近禁止汽油车通行，因此游客需换乘电动巴士或高尔夫球车走完最后一段路抵达大门。Agra Metro的首段线路于2024年开通。"
+  },
+  "Ankara": {
+    "airportCode": "ESB",
+    "airportInfo": "Esenboğa Airport位于市中心东北约28公里处，以附近的Esenboğa村命名。Havaş巴士连接机场与市中心及长途汽车总站。",
+    "airportName": "Ankara Esenboğa Airport",
+    "currencyCode": "TRY",
+    "currencyInfo": "土耳其里拉 (₺)",
+    "funFact": "1923年Ankara成为土耳其首都时还只是一座小城，此后围绕古老的城堡山被规划建设为一座现代化城市。它的旧称Angora（安哥拉）至今仍保留在安哥拉猫、安哥拉山羊和安哥拉兔的名字中。",
+    "language": "土耳其",
+    "languageInfo": "土耳其语在这里处处通用。作为首都和大学城，Ankara的学生群体和政府机关区域中有许多人会说英语。",
+    "nickname": "安纳托利亚之心",
+    "transportation": "Ankara Metro和EGO公交车",
+    "transportationFact": "Ankaray轻轨与各条地铁线路在市中心的Kızılay交汇。乘坐YHT高速列车约四个半小时可达Istanbul，前往Konya则不到两小时。"
   }
 }

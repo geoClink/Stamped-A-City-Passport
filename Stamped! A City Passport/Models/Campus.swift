@@ -49,6 +49,7 @@ extension CityLocation.City {
         .tulsa: ["Oklahoma"], .anchorage: ["Alaska"],
         .mackinacIsland: ["Michigan", "Mackinac", "Mackinaw", "Mackinaw City", "St. Ignace"],
         .traverseCity: ["Michigan", "TC", "Grand Traverse"],
+        .sanAntonio: ["Texas", "The Alamo"], .santaFe: ["New Mexico"],
     ]
 
     /// The name campuses are sorted by: "University of Georgia" sorts as "Georgia",

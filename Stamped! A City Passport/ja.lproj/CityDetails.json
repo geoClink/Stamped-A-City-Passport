@@ -3781,5 +3781,70 @@
     "nickname": "世界のサクランボの首都",
     "transportation": "BATA(ベイエリア交通局)",
     "transportationFact": "BATAのバスが中心部と湾のビーチや近隣の町を結び、TARTトレイルを使えば湾岸沿いに自転車で走れます。"
+  },
+  "San Antonio": {
+    "airportCode": "SAT",
+    "airportInfo": "サンアントニオ国際空港はダウンタウンの北約13キロメートルにあり、リバーウォークから車やバスですぐの距離です。2つのターミナルはコンパクトで、移動しやすくなっています。",
+    "airportName": "San Antonio International Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "米ドル ($)",
+    "funFact": "アラモを含むサンアントニオの5つのスペイン伝道所群は、テキサス州で唯一のユネスコ世界遺産です。通りより一段低い場所にショップやレストランが連なる遊歩道リバーウォークは、1920年代の洪水対策計画から生まれました。",
+    "language": "英語",
+    "languageInfo": "英語はどこでも通じます。住民の多くがメキシコ系をはじめとするヒスパニック系のルーツを持つため、街のいたるところでスペイン語も耳にします。看板やメニューの多くは両方の言語で表記されています。",
+    "nickname": "アラモの街",
+    "transportation": "VIAのバスとリバータクシー",
+    "transportationFact": "市内のバスはVIA Metropolitan Transitが運行しており、リバーウォークには沿岸の乗り場に停まる専用のリバータクシーもあります。川沿いを南へ伝道所群まで続くサイクリング・ウォーキングコースも整備されています。"
+  },
+  "Santa Fe": {
+    "airportCode": "SAF",
+    "airportInfo": "サンタフェ地域空港は小規模で、1日数便のみの運航です。多くの旅行者は約1時間離れたアルバカーキの空港を利用し、車またはNew Mexico Rail Runner Expressの列車でサンタフェへ向かいます。",
+    "airportName": "Santa Fe Regional Airport",
+    "currencyCode": "USD",
+    "currencyInfo": "米ドル ($)",
+    "funFact": "1610年頃に創設されたサンタフェは、アメリカで最も古い州都です。標高約2,100メートル（7,000フィート）と、最も高い場所にある州都でもあります。市の条例により、ダウンタウンの建物の多くはアドビ色のプエブロ様式やテリトリアル様式で統一されています。",
+    "language": "英語",
+    "languageInfo": "英語はどこでも通じます。また、この地では4世紀以上にわたりニューメキシコ・スペイン語が話されてきました。近隣の先住民のコミュニティでは、テワ語をはじめとするプエブロ諸語が話されています。",
+    "nickname": "唯一無二の街",
+    "transportation": "Santa Fe TrailsのバスとRail Runner",
+    "transportationFact": "ダウンタウンのプラザとキャニオン・ロードのギャラリー街は、歩いて行き来できる距離にあります。New Mexico Rail Runner Expressの列車がサンタフェとアルバカーキを結んでいます。"
+  },
+  "Liverpool": {
+    "airportCode": "LPL",
+    "airportInfo": "リバプール・ジョン・レノン空港は、イギリスで初めて人名を冠した空港です。モットーの「Above us only sky（頭上には空だけ）」はレノンの曲「イマジン」の一節に由来し、ターミナルには彼の像が立っています。",
+    "airportName": "Liverpool John Lennon Airport",
+    "currencyCode": "GBP",
+    "currencyInfo": "英ポンド (£)",
+    "funFact": "ビートルズはリバプールのキャヴァーン・クラブから活動を始めました。リバプールは、全英1位のヒット曲を世界のどの都市よりも多く生み出しています。1830年には世界初の都市間旅客鉄道でマンチェスターと結ばれました。",
+    "language": "英語",
+    "languageInfo": "英語が話されていますが、「スカウス」と呼ばれる地元の強い訛りがあります。リバプール出身の人々は「スカウサー」と呼ばれ、この名前は船乗りたちが食べていたシチュー「スカウス」に由来します。",
+    "nickname": "音楽の街",
+    "transportation": "MerseyrailとMersey Ferries",
+    "transportationFact": "マージー川には800年以上前から渡し船が行き交っており、現在もMersey Ferriesがピア・ヘッドから出航しています。Merseyrailの列車は市中心部の地下トンネルを通り、海岸沿いへと延びています。"
+  },
+  "Agra": {
+    "airportCode": "AGR",
+    "airportInfo": "アグラ空港の発着便は国内線がわずかにあるのみです。多くの旅行者はデリーから列車（最速なら2時間以内）か、ヤムナー・エクスプレスウェイを経由して訪れます。",
+    "airportName": "Agra Airport",
+    "currencyCode": "INR",
+    "currencyInfo": "インドルピー (₹)",
+    "funFact": "アグラは、アクバル、ジャハーンギール、シャー・ジャハーンの治世にムガル帝国の首都でした。タージ・マハル、アグラ城、そして近郊のファテープル・シークリーという3つのユネスコ世界遺産があります。",
+    "language": "Hindi",
+    "languageInfo": "主な言語はヒンディー語です。ムガル宮廷の言語であったウルドゥー語は、多くの語彙や建造物の碑文に影響を与えました。ホテルや観光地では英語が広く通じます。",
+    "nickname": "タージの街",
+    "transportation": "オートリキシャとアグラ・メトロ",
+    "transportationFact": "タージ・マハル周辺ではガソリン車の乗り入れが禁止されているため、門までの最後の区間は電気バスやゴルフカートで移動します。アグラ・メトロは2024年に最初の区間が開業しました。"
+  },
+  "Ankara": {
+    "airportCode": "ESB",
+    "airportInfo": "エセンボア空港は市中心部の北東約28キロメートルにあり、近くのエセンボア村にちなんで名付けられました。Havaşのバスが空港と市中心部や主要バスターミナルを結んでいます。",
+    "airportName": "Ankara Esenboğa Airport",
+    "currencyCode": "TRY",
+    "currencyInfo": "トルコリラ (₺)",
+    "funFact": "アンカラは、まだ小さな町だった1923年にトルコの首都となり、古い城のある丘を中心に近代都市として計画されました。旧称の「アンゴラ」は、アンゴラ猫、アンゴラヤギ、アンゴラウサギの名前に今も残っています。",
+    "language": "トルコ語",
+    "languageInfo": "トルコ語はどこでも通じます。首都であり大学都市でもあるアンカラでは、学生や官庁街の人々を中心に英語を話す人も多くいます。",
+    "nickname": "アナトリアの心臓",
+    "transportation": "アンカラ・メトロとEGOのバス",
+    "transportationFact": "Ankarayのライトレールと地下鉄の各路線は、中心部のクズライ駅で交わります。高速鉄道YHTを使えば、イスタンブールまで約4時間半、コンヤまで2時間以内で行けます。"
   }
 }
