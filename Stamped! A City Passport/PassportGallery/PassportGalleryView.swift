@@ -609,7 +609,7 @@ struct MiniPassportStamp: View {
                 .font(.system(size: sealSize))
                 .foregroundColor(accent)
             // Serif like the full stamp; shrinks rather than breaking a name mid-word
-            Text(city.name.uppercased())
+            Text(city.displayName.uppercased())
                 .font(.system(.caption, design: .serif).weight(.bold))
                 .multilineTextAlignment(.center)
                 .foregroundColor(textColor)
@@ -629,7 +629,7 @@ struct MiniPassportStamp: View {
         .rotationEffect(.degrees(highContrast ? 0 : -2))
         // One element: "PARIS, Stamped" rather than the seal and the name separately
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(city.name))
+        .accessibilityLabel(Text(city.displayName))
         .accessibilityValue(Text("Stamped"))
     }
 }
@@ -714,7 +714,7 @@ struct ZoomedStampView: View {
                     Spacer()
                 }
             }
-            .navigationTitle(city.name)
+            .navigationTitle(city.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 AppToolbarItem(placement: .confirmationAction) {

@@ -202,7 +202,7 @@ final class MealRecommendationService: ObservableObject {
                 )
             }
         } catch {
-            print("[MealRecommendationService] Search failed for \(mealType.rawValue) near \(building.name): \(error.localizedDescription)")
+            print("[MealRecommendationService] Search failed for \(mealType.rawValue) near \(building.displayName): \(error.localizedDescription)")
             return []
         }
     }

@@ -108,7 +108,7 @@ struct CollegeRoadTripSheet: View {
                     // The Selected trait below says whether it's checked
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
-                    Text(campus.name)
+                    Text(campus.displayName)
                         // Serif, the style guide's type for destinations
                         .font(.system(.body, design: .serif))
                         .foregroundStyle(.primary)

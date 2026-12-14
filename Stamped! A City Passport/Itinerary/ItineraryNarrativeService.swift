@@ -104,7 +104,7 @@ final class ItineraryNarrativeService: ObservableObject {
             .compactMap { $0 }.joined(separator: ", ")
         let factsText = facts.isEmpty ? "" : " \(facts)."
         let prompt = """
-        One sentence, max 15 words. Why visit \(building.name)?\(factsText) Be specific.
+        One sentence, max 15 words. Why visit \(building.displayName)?\(factsText) Be specific.
         """
 
         do {
@@ -113,7 +113,7 @@ final class ItineraryNarrativeService: ObservableObject {
                 stopDescriptions[building.id] = partial.content
             }
         } catch {
-            print("⚠️ Stop description error for \(building.name): \(error)")
+            print("⚠️ Stop description error for \(building.displayName): \(error)")
         }
     }
  

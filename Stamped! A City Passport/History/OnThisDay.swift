@@ -121,7 +121,7 @@ struct OnThisDayCard: View {
                     ForEach(events) { event in
                         // A tap gesture, not a Button: every Button in a List row fires on any tap in the row
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: "\(event.year) · \(event.landmarkName ?? event.cityName)")
+                            Text(verbatim: "\(event.year) · \(Self.placeLabel(event))")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(DS.Palette.accent)
                             Text(verbatim: event.text)
@@ -154,5 +154,16 @@ struct OnThisDayCard: View {
         .task {
             events = await OnThisDayService.shared.events(on: .now, landmarks: landmarks, cities: cities)
         }
+    }
+}
+
+extension OnThisDayCard {
+    /// The landmark or city the event is about, in the app's language ("ブエノスアイレス")
+    static func placeLabel(_ event: DayEvent) -> String {
+        let city = CityLocation.City(rawValue: event.cityName)
+        if let name = event.landmarkName {
+            return city.flatMap { BuildingRegistry.data[$0]?.first { $0.name == name }?.displayName } ?? name
+        }
+        return city?.displayName ?? event.cityName
     }
 }

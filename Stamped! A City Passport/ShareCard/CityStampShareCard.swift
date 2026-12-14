@@ -29,7 +29,7 @@ struct CityStampShareCard: View {
             PassportStampView(
                 cityName: city.name,
                 dateCompleted: date,
-                funFact: "Master of \(city.name) Architecture",
+                funFact: "Master of \(city.displayName) Architecture",
                 animatesIn: false
             )
             .padding(.horizontal, DS.Space.section)

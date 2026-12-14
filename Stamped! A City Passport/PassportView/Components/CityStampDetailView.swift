@@ -34,7 +34,7 @@ struct CityStampDetailView: View {
                     PassportStampView(
                         cityName: city.name,
                         dateCompleted: date,
-                        funFact: "Master of \(city.name) Architecture"
+                        funFact: "Master of \(city.displayName) Architecture"
                     )
                     .matchedGeometryEffect(id: manualReduceMotion ? nil : city.id, in: namespace)
                     .scaleEffect(stampScale)
@@ -43,7 +43,7 @@ struct CityStampDetailView: View {
                     
                     if sizeClass == .regular {
                         // Extra detail for iPad users
-                        Text("This document certifies that the traveler has successfully discovered and documented all primary architectural landmarks in \(city.name).")
+                        Text("This document certifies that the traveler has successfully discovered and documented all primary architectural landmarks in \(city.displayName).")
                             .font(.system(.body, design: .serif))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.secondary)

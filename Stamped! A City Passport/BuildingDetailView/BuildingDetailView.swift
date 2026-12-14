@@ -250,7 +250,7 @@ extension BuildingDetailView {
                             .scaledToFill()
                             .scaleEffect(photoScale)
                             .offset(photoOffset)
-                            .accessibilityLabel(Text("Your photo of \(building.name)"))
+                            .accessibilityLabel(Text("Your photo of \(building.displayName)"))
                     } else {
                         // WikiBuildingPhoto tries Wikipedia first, falls back to asset catalog
                         WikiBuildingPhoto(building: building, height: height)
@@ -477,7 +477,7 @@ extension BuildingDetailView {
     // MARK: - Global Components
     var titleHeader: some View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
-            Text(building.name)
+            Text(building.displayName)
                 .font(.system(sizeClass == .regular ? .largeTitle : .title, design: .serif))
                 .fontWeight(.bold)
                 .fixedSize(horizontal: false, vertical: true)
@@ -506,7 +506,7 @@ extension BuildingDetailView {
                 if building.hasKnownYear {
                     DSChip(text: "\(L.Building.built) \(building.yearBuilt)", systemImage: "calendar", tint: tint)
                 }
-                if let style = building.knownStyle {
+                if let style = building.displayStyle {
                     DSChip(text: style, systemImage: "building.columns", tint: tint)
                 }
                 if building.height > 0 {
@@ -557,7 +557,7 @@ extension BuildingDetailView {
             Label("Get There", systemImage: "tram.fill")
         }
         .buttonStyle(DSActionTileStyle(tint: brandColor, isHighContrast: isHighContrast))
-        .accessibilityHint("Opens transit directions to \(building.name) in Apple Maps")
+        .accessibilityHint("Opens transit directions to \(building.displayName) in Apple Maps")
     }
  
     var aboutSection: some View {
@@ -585,7 +585,7 @@ extension BuildingDetailView {
             }
             .buttonStyle(DSPillButtonStyle(tint: brandColor, isHighContrast: isHighContrast))
             }
-            Text(building.description)
+            Text(building.displayDescription)
                 .font(.body)
                 .lineSpacing(DS.Space.xs)
                 .fixedSize(horizontal: false, vertical: true)
@@ -986,7 +986,7 @@ extension BuildingDetailView {
             #endif
         }
         .buttonStyle(DSActionTileStyle(tint: brandColor, isHighContrast: isHighContrast))
-        .accessibilityLabel("Look Around — street-level view near \(building.name)")
+        .accessibilityLabel("Look Around — street-level view near \(building.displayName)")
         #if os(macOS)
         .accessibilityHint("Opens Apple Maps")
         .help(LandmarkLookAround.macHelp)
@@ -1010,7 +1010,7 @@ extension BuildingDetailView {
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, DS.Space.s)
                 }
-                .accessibilityLabel("Report an issue with \(building.name)")
+                .accessibilityLabel("Report an issue with \(building.displayName)")
                 .accessibilityHint("Opens your email app")
             }
         }

@@ -215,7 +215,7 @@ struct ArchitectPageView: View {
                     NavigationLink(destination: ArchitectLandmarkDetail(building: landmark.building, city: landmark.city)) {
                         ArchitectLandmarkRow(
                             building: landmark.building,
-                            cityName: landmark.city.name,
+                            cityName: landmark.city.displayName,
                             isVisited: progressManager.visitedIDs.contains(landmark.building.id),
                             isHighContrast: isHighContrast
                         )
@@ -238,11 +238,13 @@ struct ArchitectPageView: View {
 
 /// One landmark on an Architect page: stamped or not, its name, and where it is.
 /// Like `LandmarkRow`, but the subtitle is the city (every row has the same architect).
-private struct ArchitectLandmarkRow: View {
+struct ArchitectLandmarkRow: View {
     let building: Building
     let cityName: String
     let isVisited: Bool
     var isHighContrast = false
+    /// An extra line under the city, such as why the landmark is in a themed set
+    var detail: String? = nil
 
     var body: some View {
         HStack(spacing: DS.Space.l) {
@@ -252,7 +254,7 @@ private struct ArchitectLandmarkRow: View {
                 .foregroundColor(isHighContrast ? .primary : (isVisited ? DS.Palette.accent : Color(UIColor.systemGray3)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: DS.Space.xs) {
-                Text(building.name)
+                Text(building.displayName)
                     .font(isHighContrast ? .headline.bold() : .headline)
                     .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -260,6 +262,12 @@ private struct ArchitectLandmarkRow: View {
                     .font(.caption)
                     .foregroundColor(isHighContrast ? .primary : .secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(.caption)
+                        .foregroundColor(isHighContrast ? .primary : DS.Palette.accent)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Spacer(minLength: DS.Space.s)
             Image(systemName: "chevron.right")
@@ -271,8 +279,8 @@ private struct ArchitectLandmarkRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(isVisited ? L.Landmarks.visited(building.name) : L.Landmarks.notVisited(building.name))
-        .accessibilityValue(cityName)
+        .accessibilityLabel(isVisited ? L.Landmarks.visited(building.displayName) : L.Landmarks.notVisited(building.displayName))
+        .accessibilityValue(detail.map { "\(cityName), \($0)" } ?? cityName)
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -281,7 +289,7 @@ private struct ArchitectLandmarkRow: View {
 
 /// A building page needs a view model for the building's own city, which may not be the
 /// city the visitor came from. Like My Trips' city trips, this view makes one and keeps it.
-private struct ArchitectLandmarkDetail: View {
+struct ArchitectLandmarkDetail: View {
     let building: Building
     // @StateObject creates the view model once (only when this page opens) and keeps it
     @StateObject private var viewModel: CityDetailViewModel

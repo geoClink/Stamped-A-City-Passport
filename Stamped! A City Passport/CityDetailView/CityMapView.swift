@@ -511,7 +511,7 @@ struct CityMapView: View {
         let landmarkPins = filteredBuildings.map { building in
             let visited = progress.isVisited(building.id)
             return HistoricMapView.Pin(
-                id: building.id, title: building.name, coordinate: coordinate(of: building),
+                id: building.id, title: building.displayName, coordinate: coordinate(of: building),
                 systemImage: visited ? "checkmark" : "building.columns",
                 color: visited ? .orange : .gray,
                 photoURL: oldPhotos[building.id]?.thumbnailURL)
@@ -766,7 +766,7 @@ struct CityMapView: View {
         let isVisited = progress.isVisited(building.id)
         // Worked out once: `upNext` walks the whole route
         let isUpNext = building.id == upNext?.id
-        Annotation(building.name, coordinate: coordinate(of: building), anchor: .bottom) {
+        Annotation(building.displayName, coordinate: coordinate(of: building), anchor: .bottom) {
             PinView(
                 isVisited: isVisited,
                 isWishlisted: progress.isWishlisted(building.id),
@@ -777,7 +777,7 @@ struct CityMapView: View {
                 stopTour()
                 flyTo(building)
             }
-            .accessibilityLabel(isVisited ? "\(building.name), stamped" : "\(building.name), not yet visited")
+            .accessibilityLabel(isVisited ? "\(building.displayName), stamped" : "\(building.displayName), not yet visited")
             .accessibilityValue(pinAccessibilityValue(for: building, isUpNext: isUpNext))
             .accessibilityHint("Shows this landmark's card")
             .accessibilityAddTraits(building.id == selectedBuilding?.id ? [.isButton, .isSelected] : .isButton)
@@ -1441,12 +1441,12 @@ private struct MapLandmarkCard: View {
                     .id(building.id)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(building.name)
+                    Text(building.displayName)
                         .font(.headline)
                         // Long names need more lines with very large text
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
                         .minimumScaleFactor(0.85)
-                    Text([building.knownStyle, building.hasKnownYear ? "Built \(String(building.yearBuilt))" : nil]
+                    Text([building.displayStyle, building.hasKnownYear ? "Built \(String(building.yearBuilt))" : nil]
                             .compactMap { $0 }
                             .joined(separator: " · "))
                         .font(.subheadline)
@@ -1485,7 +1485,7 @@ private struct MapLandmarkCard: View {
                     }
                     // A fresh preview per landmark, so it doesn't keep the previous street
                     .id(building.id)
-                    .accessibilityLabel("Look Around preview of \(building.name)")
+                    .accessibilityLabel("Look Around preview of \(building.displayName)")
                     .accessibilityAddTraits(.isButton)
             }
             #endif
@@ -1524,7 +1524,7 @@ private struct MapLandmarkCard: View {
                         .frame(minHeight: 28)
                 }
                 .buttonStyle(MapCardButtonStyle(filled: true))
-                .accessibilityHint("Opens the full page for \(building.name)")
+                .accessibilityHint("Opens the full page for \(building.displayName)")
 
                 // Transit directions in Apple Maps
                 if GetThere.canRoute(to: building) {
@@ -1533,7 +1533,7 @@ private struct MapLandmarkCard: View {
                     }
                     .buttonStyle(MapCardButtonStyle())
                     .accessibilityLabel("Get There")
-                    .accessibilityHint("Opens transit directions to \(building.name) in Apple Maps")
+                    .accessibilityHint("Opens transit directions to \(building.displayName) in Apple Maps")
                 }
 
                 Button(action: onNext) {

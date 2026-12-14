@@ -97,7 +97,7 @@ private struct TimelineCell: View {
                         .opacity(0.3)
                 )
 
-            Text(building.name)
+            Text(building.displayName)
                 .font(.caption2)
                 .fontWeight(isVisited ? .semibold : .regular)
                 .foregroundColor(isVisited ? .primary : .secondary)
@@ -122,8 +122,8 @@ private struct TimelineCell: View {
         .accessibilityElement(children: .combine)
         // Two whole phrases, so "stamped" and "not yet visited" get translated too
         .accessibilityLabel(isVisited
-            ? Text("\(String(building.yearBuilt)), \(building.name), stamped")
-            : Text("\(String(building.yearBuilt)), \(building.name), not yet visited"))
+            ? Text("\(String(building.yearBuilt)), \(building.displayName), stamped")
+            : Text("\(String(building.yearBuilt)), \(building.displayName), not yet visited"))
         .accessibilityHint("Opens the building")
     }
 }

@@ -77,7 +77,7 @@ struct AddTripStopSheet: View {
                     DSSectionHeader("All Landmarks", systemImage: "building.columns", isHighContrast: isHighContrast)
                 }
             }
-            .searchable(text: $searchText, prompt: "Search \(city.name)")
+            .searchable(text: $searchText, prompt: "Search \(city.displayName)")
             .navigationTitle("Add Stops")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -93,7 +93,7 @@ struct AddTripStopSheet: View {
     private func landmarkRow(_ building: Building) -> some View {
         pickerRow(
             name: building.name,
-            detail: building.knownStyle ?? "",
+            detail: building.displayStyle ?? "",
             systemImage: "building.columns.fill",
             kind: .landmark(buildingID: building.id)
         )

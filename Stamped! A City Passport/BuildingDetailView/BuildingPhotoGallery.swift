@@ -37,7 +37,7 @@ struct BuildingPhotoGallery: View {
                                     thumbnail(for: photo)
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel(Text("Photo of \(building.name)"))
+                                .accessibilityLabel(Text("Photo of \(building.displayName)"))
                                 // "Photo 2 of 5", then the credit
                                 .accessibilityValue(Text("Photo \(number) of \(photos.count)") + Text(verbatim: ", \(photo.credit)"))
                                 .accessibilityHint(Text("Opens the photo full screen"))

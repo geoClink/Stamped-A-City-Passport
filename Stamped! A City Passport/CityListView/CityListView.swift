@@ -46,6 +46,8 @@ struct CityListView: View {
     @State var showingMyJourney = false
     @State var showingPassport = false
     @State var showingAchievements = false
+    /// A themed set (films, stadiums) picked on a home card
+    @State var selectedThemedSet: ThemedCollection.LandmarkSet?
     @State var showingWorldMap = false
     @State var showingMyTrips = false
     @State var showingCollegeList = false
@@ -236,6 +238,12 @@ struct CityListView: View {
         .sheet(isPresented: presented($showingMyTrips, fullScreen: false)) { MyTripsView() }
         .fullScreenCover(isPresented: presented($showingMyTrips, fullScreen: true)) { MyTripsView() }
         #endif
+        .sheet(item: $selectedThemedSet) { set in
+            ThemedSetSheet(set: set, isHighContrast: isHighContrast)
+                #if !os(macOS)
+                .presentationSizing(.page)
+                #endif
+        }
         .fullScreenCover(isPresented: $showingPassport) {
             PassportGalleryView(cities: viewModel.allCities)
         }

@@ -218,11 +218,11 @@ struct CityExploreView: View {
                                 .font(.caption)
                                 .accessibilityLabel("Stamped")
                         }
-                        Text(building.name)
+                        Text(building.displayName)
                             .font(.headline)
                             .foregroundStyle(.white)
                     }
-                    Text([building.hasKnownYear ? String(building.yearBuilt) : nil, building.knownStyle]
+                    Text([building.hasKnownYear ? String(building.yearBuilt) : nil, building.displayStyle]
                             .compactMap { $0 }
                             .joined(separator: " · "))
                         .font(.caption)
@@ -713,7 +713,7 @@ final class CityExploreViewModel: ObservableObject {
                 parent.addChild(scan)
                 loadedScans.insert(building.id)
             } catch {
-                print("[CityExplore] Scan load failed for \(building.name): \(error)")
+                print("[CityExplore] Scan load failed for \(building.displayName): \(error)")
             }
         }
     }

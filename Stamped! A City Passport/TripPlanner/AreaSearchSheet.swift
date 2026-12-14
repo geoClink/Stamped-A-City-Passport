@@ -89,15 +89,15 @@ struct AreaSearchSheet: View {
                 await search()
             }
             .confirmationDialog(
-                "\(nearbyChoice?.city.name ?? "This") is a Stamped city",
+                "\(nearbyChoice?.city.displayName ?? "This") is a Stamped city",
                 isPresented: Binding(get: { nearbyChoice != nil }, set: { if !$0 { nearbyChoice = nil } }),
                 titleVisibility: .visible,
                 presenting: nearbyChoice
             ) { choice in
-                Button("Plan in \(choice.city.name)") { createListedTrip(in: choice.city) }
+                Button("Plan in \(choice.city.displayName)") { createListedTrip(in: choice.city) }
                 Button("Plan Anywhere Trip") { createAnywhereTrip(from: choice.item) }
             } message: { choice in
-                Text("Planning in \(choice.city.name) adds its landmarks, stamps and quiz.")
+                Text("Planning in \(choice.city.displayName) adds its landmarks, stamps and quiz.")
             }
         }
         .tint(DS.Palette.accent)

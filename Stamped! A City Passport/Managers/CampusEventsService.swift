@@ -94,7 +94,7 @@ final class CampusEventsService: ObservableObject {
             let upcoming = Self.upcoming(fetched, now: now)
             events = upcoming
             cache[campus] = (upcoming, Date())
-            print("[CampusEvents] Loaded \(upcoming.count) events for \(campus.name)")
+            print("[CampusEvents] Loaded \(upcoming.count) events for \(campus.displayName)")
         }
         isLoading = false
     }

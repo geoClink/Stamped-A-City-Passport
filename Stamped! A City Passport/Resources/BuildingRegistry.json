@@ -1017,6 +1017,24 @@
       "currency": "USD ($)",
       "latitude": 42.29141,
       "longitude": -83.10357
+    },
+    {
+      "id": "detroit_comerica_park",
+      "name": "Comerica Park",
+      "assetName": "detroit_comerica_park",
+      "description": "Comerica Park opened in 2000 as the home of the Detroit Tigers, replacing Tiger Stadium in Corktown. Huge stone tigers guard the gates on Witherell Street, and a tiger on the scoreboard's roof roars after home runs. It faces downtown, so the skyline fills the view past the outfield. The park includes a carousel and a Ferris wheel for kids. Statues of Tiger legends stand on the left-field concourse.",
+      "architect": "Populous (HOK Sport)",
+      "yearBuilt": 2000,
+      "address": "2100 Woodward Ave, Detroit, MI 48201",
+      "oldUse": "Ballpark",
+      "newUse": "Ballpark",
+      "buildingStyle": "Retro-Classic",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 42.3391667,
+      "longitude": -83.0486111
     }
   ],
   "Los Angeles": [
@@ -1349,6 +1367,60 @@
       "currency": "USD ($)",
       "latitude": 34.0730818,
       "longitude": -118.3584146
+    },
+    {
+      "id": "la_memorial_coliseum",
+      "name": "Los Angeles Memorial Coliseum",
+      "assetName": "la_memorial_coliseum",
+      "description": "Opened in 1923 as a memorial to the veterans of the First World War, the Coliseum hosted the Olympic Games in 1932 and 1984 and will host them again in 2028. Its peristyle of arches at the east end holds the Olympic torch. It has been home to USC Trojans football since 1923 and to the Rams and Dodgers in other eras. Two Super Bowls and a papal Mass were held here. It is a National Historic Landmark.",
+      "architect": "John and Donald Parkinson",
+      "yearBuilt": 1923,
+      "address": "3911 S Figueroa St, Los Angeles, CA 90037",
+      "oldUse": "Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "Beaux-Arts / Classical",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 34.014167,
+      "longitude": -118.287778
+    },
+    {
+      "id": "la_dodger_stadium",
+      "name": "Dodger Stadium",
+      "assetName": "la_dodger_stadium",
+      "description": "Opened in 1962 in Chavez Ravine, Dodger Stadium is the third-oldest ballpark in Major League Baseball and the largest by capacity. Its terraced decks are cut into the hillside, so many fans enter at their own level from the parking lots. The wavy roofs over the outfield pavilions are a symbol of mid-century Los Angeles. Palm trees and the San Gabriel Mountains frame the view past center field. Building it displaced the families of the Chavez Ravine neighborhoods, which is part of its story.",
+      "architect": "Emil Praeger",
+      "yearBuilt": 1962,
+      "address": "1000 Vin Scully Ave, Los Angeles, CA 90012",
+      "oldUse": "Ballpark",
+      "newUse": "Ballpark",
+      "buildingStyle": "Mid-Century Modern",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 34.0736111,
+      "longitude": -118.24
+    },
+    {
+      "id": "la_rose_bowl",
+      "name": "Rose Bowl",
+      "assetName": "la_rose_bowl",
+      "description": "The Rose Bowl in Pasadena opened in 1922 and hosts the college football game of the same name every New Year's Day. It held the 1994 FIFA World Cup final, five Super Bowls and the 1984 Olympic football final. Its horseshoe was closed into a bowl in 1928. It sits in the Arroyo Seco with the San Gabriel Mountains behind it. It is a National Historic Landmark and the home of UCLA football.",
+      "architect": "Myron Hunt",
+      "yearBuilt": 1922,
+      "address": "1001 Rose Bowl Dr, Pasadena, CA 91103",
+      "oldUse": "Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "Classical Bowl",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 34.1613889,
+      "longitude": -118.1675
     }
   ],
   "New Orleans": [
@@ -4598,6 +4670,24 @@
       "currency": "USD ($)",
       "latitude": 41.8889,
       "longitude": -87.6264
+    },
+    {
+      "id": "chi_wrigley_field",
+      "name": "Wrigley Field",
+      "assetName": "chi_wrigley_field",
+      "description": "Opened in 1914, Wrigley Field is the second-oldest ballpark in Major League Baseball and the home of the Chicago Cubs since 1916. Ivy planted on the outfield brick walls in 1937 still covers them every summer. The hand-turned center-field scoreboard from the same year is still updated by people inside it. The red marquee over the main gate on Clark Street is one of Chicago's best-known signs. Rooftop bleachers on the neighboring Wrigleyville buildings look straight into the park.",
+      "architect": "Zachary Taylor Davis",
+      "yearBuilt": 1914,
+      "address": "1060 W Addison St, Chicago, IL 60613",
+      "oldUse": "Ballpark",
+      "newUse": "Ballpark",
+      "buildingStyle": "Classic Ballpark",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 41.9480556,
+      "longitude": -87.6555556
     }
   ],
   "Boston": [
@@ -4930,6 +5020,24 @@
       "currency": "USD ($)",
       "latitude": 42.352744,
       "longitude": -71.0533737
+    },
+    {
+      "id": "bos_fenway_park",
+      "name": "Fenway Park",
+      "assetName": "bos_fenway_park",
+      "description": "Fenway Park opened in April 1912 and is the oldest ballpark in Major League Baseball, home of the Boston Red Sox. Its odd shape follows the city block it was squeezed into. The 37-foot left-field wall, the Green Monster, still has a scoreboard worked by hand. A single red seat in the right-field bleachers marks the longest home run hit inside the park, by Ted Williams in 1946. The park is listed on the National Register of Historic Places.",
+      "architect": "James E. McLaughlin",
+      "yearBuilt": 1912,
+      "address": "4 Jersey St, Boston, MA 02215",
+      "oldUse": "Ballpark",
+      "newUse": "Ballpark",
+      "buildingStyle": "Classic Ballpark",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 42.3463889,
+      "longitude": -71.0975
     }
   ],
   "Denver": [
@@ -7585,6 +7693,24 @@
       "currency": "EUR (€)",
       "latitude": 52.5201352,
       "longitude": 13.3993615
+    },
+    {
+      "id": "berlin_olympiastadion",
+      "name": "Olympiastadion Berlin",
+      "assetName": "berlin_olympiastadion",
+      "description": "Built for the 1936 Olympic Games, where Jesse Owens won four gold medals, the Olympiastadion is one of the last large buildings left from the Nazi era. Werner March designed its limestone bowl, sunk partly into the ground. A renovation finished in 2004 added a light roof and turned the running track blue, the color of Hertha BSC. It hosted the 2006 World Cup final and the 2015 Champions League final. The bell tower and Maifeld outside are part of the tour.",
+      "architect": "Werner March",
+      "yearBuilt": 1936,
+      "address": "Olympischer Pl. 3, 14053 Berlin, Germany",
+      "oldUse": "Olympic Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "Monumental Neoclassicism",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR (€)",
+      "latitude": 52.5147222,
+      "longitude": 13.2394444
     }
   ],
   "Amsterdam": [
@@ -10850,6 +10976,24 @@
       "currency": "EUR (€)",
       "latitude": 41.3835104,
       "longitude": 2.1817923
+    },
+    {
+      "id": "barcelona_camp_nou",
+      "name": "Spotify Camp Nou",
+      "assetName": "barcelona_camp_nou",
+      "description": "Camp Nou opened in 1957 as FC Barcelona's home and is the largest stadium in Europe. The club's motto, 'Més que un club', is written across its seats. Its first design came from Francesc Mitjans, Josep Soteras and Lorenzo García-Barbón. A rebuild that started in 2023 adds a roof and raises capacity to about 105,000. It hosted the 1982 World Cup opening match and the 1992 Olympic football final.",
+      "architect": "Francesc Mitjans, Josep Soteras, Lorenzo García-Barbón",
+      "yearBuilt": 1957,
+      "address": "C. d'Arístides Maillol, 12, Les Corts, 08028 Barcelona, Spain",
+      "oldUse": "Football Stadium",
+      "newUse": "Football Stadium",
+      "buildingStyle": "Modernist",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR (€)",
+      "latitude": 41.3808333,
+      "longitude": 2.1227778
     }
   ],
   "Cupertino": [
@@ -13381,6 +13525,24 @@
       "currency": "AUD ($)",
       "latitude": -33.8623951,
       "longitude": 151.2086594
+    },
+    {
+      "id": "sydney_cricket_ground",
+      "name": "Sydney Cricket Ground",
+      "assetName": "sydney_cricket_ground",
+      "description": "Cricket has been played at the SCG since the 1850s, and it is home to the New South Wales Blues and the Sydney Swans. Two Victorian stands survive: the Members Pavilion of 1886 and the Ladies Stand of 1896, with green roofs and iron lace. The ground hosts the New Year Test each January. Its oval has seen rugby, Australian football and football too. The SCG Museum and tours tell its story.",
+      "architect": "Unknown",
+      "yearBuilt": 1848,
+      "address": "Driver Ave, Moore Park NSW 2021, Australia",
+      "oldUse": "Cricket Ground",
+      "newUse": "Stadium",
+      "buildingStyle": "Victorian / Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "AUD ($)",
+      "latitude": -33.8916667,
+      "longitude": 151.2247222
     }
   ],
   "Mexico City": [
@@ -14582,6 +14744,60 @@
       "currency": "USD ($)",
       "latitude": 40.7489457,
       "longitude": -73.9680842
+    },
+    {
+      "id": "nyc_yankee_stadium",
+      "name": "Yankee Stadium",
+      "assetName": "nyc_yankee_stadium",
+      "description": "The current Yankee Stadium opened in 2009 across 161st Street from the 1923 original, which was torn down. Its limestone and granite outer wall and the white frieze along the roof echo the old 'House That Ruth Built'. Monument Park beyond center field honors Yankee greats. The New York Yankees have won more World Series titles than any other team. The stadium is also home to New York City FC.",
+      "architect": "Populous (HOK Sport)",
+      "yearBuilt": 2009,
+      "address": "1 E 161st St, Bronx, NY 10451",
+      "oldUse": "Ballpark",
+      "newUse": "Ballpark",
+      "buildingStyle": "Neoclassical Revival",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 40.829569,
+      "longitude": -73.926392
+    },
+    {
+      "id": "nyc_madison_square_garden",
+      "name": "Madison Square Garden",
+      "assetName": "nyc_madison_square_garden",
+      "description": "Opened in 1968, this is the fourth arena to carry the Madison Square Garden name. It sits on top of Penn Station, on the site of the old station building, whose demolition helped start New York's landmarks preservation movement. Its round shape is held up by a cable-supported roof with no columns blocking the view. The Knicks and the Rangers play here, and it has hosted famous boxing nights and concerts. Many call it the world's most famous arena.",
+      "architect": "Charles Luckman Associates",
+      "yearBuilt": 1968,
+      "address": "4 Pennsylvania Plaza, New York, NY 10001",
+      "oldUse": "Arena",
+      "newUse": "Arena",
+      "buildingStyle": "Modernist",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 40.750501,
+      "longitude": -73.993453
+    },
+    {
+      "id": "nyc_the_belnord",
+      "name": "The Belnord",
+      "assetName": "nyc_the_belnord",
+      "description": "Completed in 1908, the Belnord fills an entire block on the Upper West Side and was once described as the largest apartment building in the world. Its twelve stories wrap around a vast central courtyard with a garden and fountain, entered through arched carriage gates. The Italian Renaissance Revival limestone and brick facades are a New York City landmark. Since 2020 it has played the Arconia, the fictional building at the heart of Only Murders in the Building. Residents live here, so view it from the street.",
+      "architect": "Hiss and Weekes",
+      "yearBuilt": 1908,
+      "address": "225 W 86th St, New York, NY 10024",
+      "oldUse": "Apartments",
+      "newUse": "Apartments",
+      "buildingStyle": "Italian Renaissance Revival",
+      "numberOfStories": 12,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 40.788333,
+      "longitude": -73.976111
     }
   ],
   "San Francisco": [
@@ -19959,6 +20175,42 @@
       "currency": "EUR (€)",
       "latitude": 48.8921627,
       "longitude": 2.2380913
+    },
+    {
+      "id": "paris_stade_de_france",
+      "name": "Stade de France",
+      "assetName": "paris_stade_de_france",
+      "description": "Built for the 1998 World Cup, the Stade de France in Saint-Denis saw France win the final 3–0 against Brazil. Its elliptical roof seems to float above the stands, held up by slim masts. The lower stand can slide back to uncover an athletics track. It hosted the athletics of the 2024 Paris Olympics and Paralympics, and the 2007 and 2023 Rugby World Cup finals. It is France's national stadium.",
+      "architect": "Michel Macary, Aymeric Zublena, Michel Regembal, Claude Constantini",
+      "yearBuilt": 1998,
+      "address": "93216 Saint-Denis, France",
+      "oldUse": "Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR (€)",
+      "latitude": 48.9244444,
+      "longitude": 2.36
+    },
+    {
+      "id": "paris_roland_garros",
+      "name": "Stade Roland-Garros",
+      "assetName": "paris_roland_garros",
+      "description": "Built in 1928 for France's Davis Cup defense, Roland-Garros is home to the French Open, the only Grand Slam played on red clay. It is named after Roland Garros, a pioneering aviator of the First World War. The main court, Court Philippe-Chatrier, gained a retractable roof in 2020. Court Simonne-Mathieu sits among greenhouses of the Jardin des Serres d'Auteuil. Rafael Nadal won 14 titles here, and a statue of him stands on the grounds.",
+      "architect": "Unknown",
+      "yearBuilt": 1928,
+      "address": "2 Av. Gordon Bennett, 75016 Paris, France",
+      "oldUse": "Tennis Stadium",
+      "newUse": "Tennis Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR (€)",
+      "latitude": 48.846282,
+      "longitude": 2.249374
     }
   ],
   "Surabaya": [
@@ -23720,6 +23972,24 @@
       "currency": "CAD ($)",
       "latitude": 45.498171,
       "longitude": -73.57516
+    },
+    {
+      "id": "montreal_bell_centre",
+      "name": "Bell Centre",
+      "assetName": "montreal_bell_centre",
+      "description": "The Bell Centre opened in 1996 as the home of the Montreal Canadiens, the most successful team in NHL history. With about 21,000 seats it is the largest arena in the NHL. It replaced the Montreal Forum, and the Canadiens' Stanley Cup banners moved here. Statues of Canadiens legends stand on the plaza outside. It also hosts major concerts.",
+      "architect": "Unknown",
+      "yearBuilt": 1996,
+      "address": "1909 Av. des Canadiens-de-Montréal, Montréal, QC H3B 5E8, Canada",
+      "oldUse": "Arena",
+      "newUse": "Arena",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "CAD ($)",
+      "latitude": 45.4961111,
+      "longitude": -73.5694444
     }
   ],
   "Toronto": [
@@ -24374,6 +24644,78 @@
       "currency": "GBP (£)",
       "latitude": 51.5142744,
       "longitude": -0.1421067
+    },
+    {
+      "id": "london_wembley_stadium",
+      "name": "Wembley Stadium",
+      "assetName": "london_wembley_stadium",
+      "description": "The new Wembley opened in 2007 on the site of the 1923 stadium where England won the 1966 World Cup and the 1948 Olympics were held. Its 133-metre arch is visible across much of London and carries much of the roof's weight. With 90,000 seats it is the largest stadium in the United Kingdom. It hosts England matches, the FA Cup final and major concerts. A statue of Bobby Moore stands outside on Olympic Way.",
+      "architect": "Foster + Partners and Populous",
+      "yearBuilt": 2007,
+      "address": "Wembley, London HA9 0WS, UK",
+      "oldUse": "Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "High-Tech",
+      "numberOfStories": 0,
+      "height": 133,
+      "foodSpots": [],
+      "currency": "GBP (£)",
+      "latitude": 51.5555556,
+      "longitude": -0.2794444
+    },
+    {
+      "id": "london_lords",
+      "name": "Lord's Cricket Ground",
+      "assetName": "london_lords",
+      "description": "Known as the Home of Cricket, Lord's has been on this St John's Wood site since 1814 and is owned by the Marylebone Cricket Club, which writes the laws of the game. The red-brick Victorian Pavilion of 1890 holds the Long Room, which players walk through on their way to bat. The Media Centre of 1999 looks like a spaceship floating above the stands. The ground has a slope of about two and a half metres from one side to the other. The tiny Ashes urn is kept in the museum here.",
+      "architect": "Thomas Verity (Pavilion)",
+      "yearBuilt": 1814,
+      "address": "St John's Wood Rd, London NW8 8QN, UK",
+      "oldUse": "Cricket Ground",
+      "newUse": "Cricket Ground",
+      "buildingStyle": "Victorian / Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "GBP (£)",
+      "latitude": 51.5294444,
+      "longitude": -0.1727778
+    },
+    {
+      "id": "london_wimbledon",
+      "name": "All England Club (Wimbledon)",
+      "assetName": "london_wimbledon",
+      "description": "The All England Lawn Tennis and Croquet Club has held the Wimbledon Championships at Church Road since 1922, the oldest tennis tournament in the world. Centre Court is used only for two weeks a year and is famous for its grass, which is cut to eight millimetres. Players must wear almost entirely white. A retractable roof was added to Centre Court in 2009. The club's museum is open all year and offers tours.",
+      "architect": "Stanley Peach (Centre Court)",
+      "yearBuilt": 1922,
+      "address": "Church Rd, London SW19 5AE, UK",
+      "oldUse": "Tennis Club",
+      "newUse": "Tennis Club",
+      "buildingStyle": "Edwardian / Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "GBP (£)",
+      "latitude": 51.4344944,
+      "longitude": -0.2144472
+    },
+    {
+      "id": "london_twickenham",
+      "name": "Twickenham Stadium",
+      "assetName": "london_twickenham",
+      "description": "Twickenham has been the home of England rugby union since 1909, when the ground was a cabbage patch, which is why it is still nicknamed the Cabbage Patch. With 82,000 seats it is the largest rugby union stadium in the world. The stands were rebuilt between 1990 and 2008 into a complete bowl. It hosted the 1991 and 2015 Rugby World Cup finals. The World Rugby Museum is inside the stadium.",
+      "architect": "Unknown",
+      "yearBuilt": 1909,
+      "address": "200 Whitton Rd, Twickenham TW2 7BA, UK",
+      "oldUse": "Rugby Stadium",
+      "newUse": "Rugby Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "GBP (£)",
+      "latitude": 51.4561111,
+      "longitude": -0.3416667
     }
   ],
   "Istanbul": [
@@ -25489,6 +25831,42 @@
       "currency": "JPY (¥)",
       "latitude": 35.672325,
       "longitude": 139.765747
+    },
+    {
+      "id": "tokyo_dome",
+      "name": "Tokyo Dome",
+      "assetName": "tokyo_dome",
+      "description": "Opened in 1988, the Tokyo Dome is Japan's first domed stadium and is nicknamed the Big Egg. Its soft fabric roof is held up by air pressure from inside, so visitors pass through revolving doors to keep the air in. It is the home of the Yomiuri Giants baseball team. The stadium also hosts concerts and New Japan Pro-Wrestling events. A baseball hall of fame and amusement rides are next door.",
+      "architect": "Nikken Sekkei and Takenaka Corporation",
+      "yearBuilt": 1988,
+      "address": "1-3-61 Koraku, Bunkyo City, Tokyo 112-0004, Japan",
+      "oldUse": "Stadium",
+      "newUse": "Stadium",
+      "buildingStyle": "Air-Supported Dome",
+      "numberOfStories": 0,
+      "height": 56,
+      "foodSpots": [],
+      "currency": "JPY (¥)",
+      "latitude": 35.7055556,
+      "longitude": 139.7519444
+    },
+    {
+      "id": "tokyo_ryogoku_kokugikan",
+      "name": "Ryōgoku Kokugikan",
+      "assetName": "tokyo_ryogoku_kokugikan",
+      "description": "Ryōgoku Kokugikan is the national sumo hall, home to three of the six grand tournaments each year, in January, May and September. The current hall opened in 1985 near the Sumida River. A green, temple-style roof hangs over the ring, which is rebuilt in clay before every tournament. Sumo stables crowd the nearby streets, and wrestlers in robes are a common sight. A small sumo museum is inside.",
+      "architect": "Kajima Corporation",
+      "yearBuilt": 1985,
+      "address": "1-3-28 Yokoami, Sumida City, Tokyo 130-0015, Japan",
+      "oldUse": "Sumo Hall",
+      "newUse": "Sumo Hall",
+      "buildingStyle": "Japanese Traditional / Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "JPY (¥)",
+      "latitude": 35.696944,
+      "longitude": 139.793333
     }
   ],
   "Seoul": [
@@ -26003,6 +26381,24 @@
       "currency": "ARS ($)",
       "latitude": -34.5959828,
       "longitude": -58.3942623
+    },
+    {
+      "id": "ba_la_bombonera",
+      "name": "La Bombonera",
+      "assetName": "ba_la_bombonera",
+      "description": "Officially the Estadio Alberto J. Armando, La Bombonera has been the home of Boca Juniors since 1940. It got its nickname, the chocolate box, from its shape: three steep stands and one flat side with private boxes, built that way to fit the small plot. Fans say the stands shake when the crowd jumps. The blue and yellow walls are painted with murals of La Boca. Diego Maradona played here, and the club museum is next door.",
+      "architect": "Viktor Sulčič",
+      "yearBuilt": 1940,
+      "address": "Brandsen 805, C1161 La Boca, Buenos Aires, Argentina",
+      "oldUse": "Football Stadium",
+      "newUse": "Football Stadium",
+      "buildingStyle": "Modernist",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "ARS ($)",
+      "latitude": -34.63565,
+      "longitude": -58.36465
     }
   ],
   "Santiago": [
@@ -27590,6 +27986,24 @@
       "currency": "AUD ($)",
       "latitude": -37.8177396,
       "longitude": 144.9691559
+    },
+    {
+      "id": "melbourne_mcg",
+      "name": "Melbourne Cricket Ground",
+      "assetName": "melbourne_mcg",
+      "description": "The MCG has been home to the Melbourne Cricket Club since 1853 and holds about 100,000 people, the largest stadium in Australia. The first Test match was played here in 1877. It was the main stadium of the 1956 Olympics and hosts the AFL Grand Final each September and the Boxing Day Test. Its light towers are a landmark in Yarra Park. The Australian Sports Museum is inside.",
+      "architect": "Unknown",
+      "yearBuilt": 1853,
+      "address": "Brunton Ave, Richmond VIC 3002, Australia",
+      "oldUse": "Cricket Ground",
+      "newUse": "Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "AUD ($)",
+      "latitude": -37.819943,
+      "longitude": 144.983447
     }
   ],
   "Brasília": [
@@ -28995,6 +29409,24 @@
       "currency": "EUR",
       "latitude": 40.4154,
       "longitude": -3.7074
+    },
+    {
+      "id": "madrid_bernabeu",
+      "name": "Santiago Bernabéu Stadium",
+      "assetName": "madrid_bernabeu",
+      "description": "Real Madrid's home opened in 1947 and was later named after Santiago Bernabéu, the club president who built it. It hosted the 1982 World Cup final, and European Cup finals in 1957, 1969, 1980 and 2010. A rebuild finished in 2024 wrapped it in a shining skin of steel strips and added a retractable roof and a pitch that can be stored underground. It stands right on the Paseo de la Castellana. The stadium tour includes the club's trophy museum.",
+      "architect": "Manuel Muñoz Monasterio and Luis Alemany Soler",
+      "yearBuilt": 1947,
+      "address": "Av. de Concha Espina, 1, 28036 Madrid, Spain",
+      "oldUse": "Football Stadium",
+      "newUse": "Football Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR (€)",
+      "latitude": 40.45306,
+      "longitude": -3.68835
     }
   ],
   "Dublin": [
@@ -29102,6 +29534,24 @@
       "currency": "EUR",
       "latitude": 53.346,
       "longitude": -6.2641
+    },
+    {
+      "id": "dublin_croke_park",
+      "name": "Croke Park",
+      "assetName": "dublin_croke_park",
+      "description": "Owned by the GAA since 1913, Croke Park is the headquarters of the Gaelic Athletic Association and the home of Gaelic football and hurling. With about 82,000 places it is one of the largest stadiums in Europe. Its stands were rebuilt between 1993 and 2005. On Bloody Sunday, 21 November 1920, British forces fired on the crowd here, killing 14 people, and the Hogan Stand is named after one of them. The roof walk gives views across Dublin.",
+      "architect": "Gilroy McMahon (redevelopment)",
+      "yearBuilt": 1913,
+      "address": "Jones' Rd, Drumcondra, Dublin 3, D03 P6K7, Ireland",
+      "oldUse": "Sports Ground",
+      "newUse": "Stadium",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "EUR",
+      "latitude": 53.3608333,
+      "longitude": -6.2511111
     }
   ],
   "Osaka": [
@@ -30930,6 +31380,24 @@
       "currency": "NOK",
       "latitude": 59.9169,
       "longitude": 10.7274
+    },
+    {
+      "id": "oslo_holmenkollen",
+      "name": "Holmenkollbakken",
+      "assetName": "oslo_holmenkollen",
+      "description": "Ski jumpers have flown from Holmenkollen hill above Oslo since 1892, and the Holmenkollen Ski Festival is one of the oldest ski events in the world. The current jump, finished in 2010, is a steel ramp that reaches out over the hill. It hosted the 1952 Winter Olympics and several Nordic World Ski Championships. A lift takes visitors to the top for a view over the Oslofjord. The world's oldest ski museum is in the base.",
+      "architect": "JDS Architects",
+      "yearBuilt": 2010,
+      "address": "Kongeveien 5, 0787 Oslo, Norway",
+      "oldUse": "Ski Jump",
+      "newUse": "Ski Jump",
+      "buildingStyle": "Contemporary",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "NOK",
+      "latitude": 59.9638889,
+      "longitude": 10.6677778
     }
   ],
   "Helsinki": [
@@ -50316,6 +50784,24 @@
       "currency": "USD ($)",
       "latitude": 42.275399,
       "longitude": -83.739735
+    },
+    {
+      "id": "campus_umich_michigan_stadium",
+      "name": "Michigan Stadium",
+      "assetName": "campus_umich_michigan_stadium",
+      "description": "Known as the Big House, Michigan Stadium opened in 1927 and is the largest stadium in the United States, with an official capacity of more than 107,000. Much of the bowl is set below ground, so it looks modest from outside. Crowds of over 100,000 have filled it for every home game since 1975. Fielding Yost planned it with room to grow, and it has been expanded several times. The 2014 NHL Winter Classic drew a world-record crowd here.",
+      "architect": "Osborn Engineering",
+      "yearBuilt": 1927,
+      "address": "1201 S Main St, Ann Arbor, MI 48104",
+      "oldUse": "Football Stadium",
+      "newUse": "Football Stadium",
+      "buildingStyle": "Bowl Stadium",
+      "numberOfStories": 0,
+      "height": 0,
+      "foodSpots": [],
+      "currency": "USD ($)",
+      "latitude": 42.265833,
+      "longitude": -83.748611
     }
   ],
   "Illinois Institute of Technology": [

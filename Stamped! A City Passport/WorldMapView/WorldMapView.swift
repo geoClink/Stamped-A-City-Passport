@@ -113,7 +113,7 @@ struct WorldMapView: View {
                 }
             }
             .background(Color(UIColor.systemGroupedBackground))
-            .navigationTitle(city.name)
+            .navigationTitle(city.displayName)
             .navigationBarTitleDisplayMode(.inline)
             #if os(iOS)
             // Full screen can't be swiped away, so it needs a way back to the map
@@ -154,7 +154,7 @@ struct WorldMapView: View {
                     let visited = isVisited(city)
                     let isSelected = selectedCity == city
 
-                    Annotation(city.name, coordinate: cluster.coordinate, anchor: .bottom) {
+                    Annotation(city.displayName, coordinate: cluster.coordinate, anchor: .bottom) {
                         CityMapPin(visited: visited, isSelected: isSelected)
                             .onTapGesture {
                                 HapticManager.shared.trigger(.selection)
@@ -163,7 +163,7 @@ struct WorldMapView: View {
                                 }
                             }
                             // The pin is only shapes and its title is hidden, so VoiceOver needs the name here
-                            .accessibilityLabel(Text(city.name))
+                            .accessibilityLabel(Text(city.displayName))
                             .accessibilityValue(visited ? Text("Visited") : Text("Not yet visited"))
                             .accessibilityHint(isSelected ? Text("Hides this city's card") : Text("Shows this city's card"))
                             .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
@@ -219,7 +219,7 @@ struct WorldMapView: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     // Serif for destination names, as on the city page
-                    Text(city.name)
+                    Text(city.displayName)
                         .font(DS.Typography.display(.headline))
                         .foregroundStyle(.primary)
                     Text(city.country.localizedName)

@@ -210,7 +210,7 @@ struct PassportCard: View {
                     spacing: 6
                 ) {
                     ForEach(displayCities) { city in
-                        Text(city.name)
+                        Text(city.displayName)
                             .font(.system(size: 9, weight: .semibold))
                             .foregroundStyle(Self.orange)
                             .padding(.horizontal, DS.Space.s)
