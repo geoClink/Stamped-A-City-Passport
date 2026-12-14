@@ -11332,7 +11332,7 @@
       "description": "This architectural landmark is notable for its dramatic, soaring roofline that mimics the shape of a large tent. The Mid-Century Modern design was intended to signify a place of refuge and community during the city's post-war expansion. Its interior features a spacious nave with warm wood finishes and mid-century artistic details. The church has stood for decades as a spiritual center amidst the rapidly changing landscape of Silicon Valley. It remains one of the most recognizable historic silhouettes along the busy Stevens Creek corridor.",
       "architect": "Unknown",
       "yearBuilt": 1962,
-      "address": "20880 Lazaneo Dr, Cupertino, CA 95014, USA",
+      "address": "20920 McClellan Rd, Cupertino, CA 95014, USA",
       "oldUse": "Church",
       "newUse": "Church",
       "buildingStyle": "Mid-Century Modern",
@@ -11348,8 +11348,8 @@
         "Subway"
       ],
       "currency": "USD ($)",
-      "latitude": 37.3265556,
-      "longitude": -122.0285427
+      "latitude": 37.3147833,
+      "longitude": -122.0407431
     },
     {
       "id": "cup_apple_results_way",
@@ -13415,8 +13415,8 @@
         "Bistecca"
       ],
       "currency": "AUD ($)",
-      "latitude": -33.8824813,
-      "longitude": 151.2049518
+      "latitude": -33.8711908,
+      "longitude": 151.2083451
     },
     {
       "id": "syd_town_hall",
@@ -17216,8 +17216,8 @@
         "Flower Child"
       ],
       "currency": "USD ($)",
-      "latitude": 30.4757353,
-      "longitude": -97.7646542
+      "latitude": 30.4517745,
+      "longitude": -97.7442783
     },
     {
       "id": "atx-05",
@@ -19411,8 +19411,8 @@
         "Panties Pizza"
       ],
       "currency": "IDR (Rp)",
-      "latitude": 1.08333,
-      "longitude": 104.05
+      "latitude": 1.1305275,
+      "longitude": 104.0543595
     },
     {
       "id": "batam-galang-hospital",
@@ -22043,7 +22043,7 @@
       "description": "The headquarters of the Amazonas Sustainable Foundation is a model for modern tropical architecture and environmental responsibility. The design takes direct inspiration from traditional 'ribeirinho' dwellings, utilizing elevated platforms and porous walls to maximize natural ventilation. By using sustainable materials and local techniques, the building minimizes its carbon footprint while providing a comfortable workspace in the humid climate. Large overhanging roofs protect the interior from intense equatorial sun and heavy tropical rainfall. This site serves as a physical manifesto for the foundation’s mission to preserve the rainforest and support its traditional communities.",
       "architect": "Local Sustainable Design Group",
       "yearBuilt": 2008,
-      "address": "Rua Álvaro Pascoal, 515, Parque Dez de Novembro, Manaus, AM, 69055-030, Brazil",
+      "address": "Rua Álvaro Braga, 351, Parque Dez de Novembro, Manaus, AM, 69055-660, Brazil",
       "oldUse": "N/A",
       "newUse": "Non-Profit Headquarters",
       "buildingStyle": "Sustainable Tropical Modernism",
@@ -22059,8 +22059,8 @@
         "Kanto da Peixada"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.10194,
-      "longitude": -60.025
+      "latitude": -3.0737656,
+      "longitude": -60.0086053
     },
     {
       "id": "mao-palacete-provincial",
@@ -27685,8 +27685,8 @@
         "Don Tito"
       ],
       "currency": "PEN (S/)",
-      "latitude": -12.0872499,
-      "longitude": -76.9960806
+      "latitude": -12.0872109,
+      "longitude": -77.0005667
     },
     {
       "id": "basilica-cathedral-lima",
