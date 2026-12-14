@@ -48,6 +48,8 @@ struct ThenNowShareSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var image: Image?
     @State private var failed = false
+    /// Share was tapped: closing the sheet afterwards is a happy moment for the rating prompt
+    @State private var shared = false
 
     private var shareMessage: String {
         String(format: NSLocalizedString("Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@",
@@ -77,6 +79,7 @@ struct ThenNowShareSheet: View {
                                 .background(DS.Palette.accent, in: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
                         }
                         .buttonStyle(.plain)
+                        .simultaneousGesture(TapGesture().onEnded { shared = true })
                     } else if failed {
                         Label("Image unavailable", systemImage: "photo")
                             .foregroundStyle(.secondary)
@@ -101,6 +104,9 @@ struct ThenNowShareSheet: View {
             }
         }
         .task(id: building.id) { await render() }
+        .onDisappear {
+            if shared { GlobalProgressManager.shared.noteHappyMoment(.sharedThenNow) }
+        }
         #if os(macOS)
         .frame(minWidth: 460, idealWidth: 480, minHeight: 640)
         #endif
@@ -110,6 +116,7 @@ struct ThenNowShareSheet: View {
         guard let then = CampusArchivePhotos.photos(forBuildingID: building.id).first,
               let thenImage = UIImage(contentsOfFile: then.largeURL.path) else {
             failed = true
+            GlobalProgressManager.shared.noteProblem()
             return
         }
         let today = await ThenNowToday.load(for: building)

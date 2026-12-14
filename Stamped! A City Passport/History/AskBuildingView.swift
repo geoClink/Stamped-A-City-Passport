@@ -134,6 +134,7 @@ struct AskBuildingView: View {
                 }
             } catch {
                 answer = String(localized: "Sorry, I couldn't answer that just now.")
+                GlobalProgressManager.shared.noteProblem()
             }
             answers.append((text, answer))
             isThinking = false

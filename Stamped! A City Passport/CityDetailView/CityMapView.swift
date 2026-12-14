@@ -1248,7 +1248,7 @@ struct CityMapView: View {
             }
             guard !Task.isCancelled else { return }
             // Made it to the far end: counts toward the Bridges list and the badge
-            progress.recordBridgeCrossing(building.id)
+            progress.recordBridgeCrossing(building.id, allBridgeIDs: CrossableBridge.all.map(\.id))
             withAnimation { crossingName = nil }
             tourTask = nil
             flyTo(building, duration: 2)
