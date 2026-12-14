@@ -109,6 +109,15 @@ Accessibility
 - Voice: `SoundManager` can speak greetings in localized languages for several countries.
 
 
+Tests
+- Run the unit tests in Xcode with Cmd-U, or from the repo folder:
+  ```bash
+  xcodebuild test -project "Stamped! A City Passport.xcodeproj" -scheme "Stamped! A City Passport" -destination "platform=iOS Simulator,name=iPhone 17" -only-testing:StampedTests -enableCodeCoverage YES -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO
+  ```
+- Coverage from that run: `python3 scripts/ci/coverage-summary.py TestResults.xcresult --files`
+- From a fresh clone, run `scripts/ci/write-placeholder-secrets.sh` first. It writes an empty `Stamped--A-City-Passport-Info.plist`; no real API keys or `Secrets.plist` are needed, and the tests make no network calls.
+- CI: `.github/workflows/tests.yml` runs `StampedTests` on an iPhone simulator for every pull request to `main` and posts a coverage table to the run's summary page. It is skipped when a PR only changes `docs/`, `store-screenshots/`, `Marketing/` or `.md` files. UI tests run only when started by hand (Actions → Tests → Run workflow → "Also run the UI tests").
+
 Contributing
 - Fork the repository and open a PR against `main`.
 - Keep changes small and descriptive — include tests where applicable.

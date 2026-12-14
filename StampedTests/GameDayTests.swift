@@ -8,6 +8,7 @@
 //
 
 import XCTest
+import CoreLocation
 @testable import Stamped_
 
 @MainActor
