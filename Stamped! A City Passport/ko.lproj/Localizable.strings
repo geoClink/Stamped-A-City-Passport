@@ -1357,3 +1357,6 @@
 "The Home of Cricket" = "크리켓의 고향";
 "The Boxing Day Test" = "박싱 데이 테스트";
 "The New Year Test" = "새해 테스트 매치";
+
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "나중에";

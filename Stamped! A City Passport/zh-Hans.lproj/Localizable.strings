@@ -1357,3 +1357,6 @@
 "The Home of Cricket" = "板球之家";
 "The Boxing Day Test" = "节礼日对抗赛";
 "The New Year Test" = "新年对抗赛";
+
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "以后再说";

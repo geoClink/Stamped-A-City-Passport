@@ -1357,3 +1357,6 @@
 "The Home of Cricket" = "A casa do críquete";
 "The Boxing Day Test" = "O Boxing Day Test";
 "The New Year Test" = "O Test de Ano-Novo";
+
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Agora não";

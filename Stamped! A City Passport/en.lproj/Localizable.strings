@@ -464,3 +464,6 @@
 "The Home of Cricket" = "The Home of Cricket";
 "The Boxing Day Test" = "The Boxing Day Test";
 "The New Year Test" = "The New Year Test";
+
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "Not Now";

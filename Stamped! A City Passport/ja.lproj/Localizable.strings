@@ -1357,3 +1357,6 @@
 "The Home of Cricket" = "クリケットの聖地";
 "The Boxing Day Test" = "ボクシング・デー・テスト";
 "The New Year Test" = "ニューイヤー・テスト";
+
+/* Tip prompt and tour links: dismiss button */
+"Not Now" = "今はしない";

@@ -39,13 +39,22 @@ final class TourAndTipPromptTests: XCTestCase {
         XCTAssertEqual(programs.map(\.key), ["engineering", "business_marketing", "biological"])
     }
 
-    func testTipWaitsForTenStamps() {
-        XCTAssertFalse(GlobalProgressManager.shouldAskForTip(stampCount: 9, finishedCity: false, alreadyAsked: false))
-        XCTAssertTrue(GlobalProgressManager.shouldAskForTip(stampCount: 10, finishedCity: false, alreadyAsked: false))
+    private func ask(_ stamps: Int, asked: Int = 0, finished: Bool = false, tipped: Bool = false) -> Bool {
+        GlobalProgressManager.shouldAskForTip(stampCount: stamps, finishedCity: finished, timesAsked: asked, hasTipped: tipped)
     }
 
-    func testTipIsNeverOnACityCelebrationOrRepeated() {
-        XCTAssertFalse(GlobalProgressManager.shouldAskForTip(stampCount: 12, finishedCity: true, alreadyAsked: false))
-        XCTAssertFalse(GlobalProgressManager.shouldAskForTip(stampCount: 12, finishedCity: false, alreadyAsked: true))
+    func testTipAsksAtTenFiftyAndOneFiftyStamps() {
+        XCTAssertFalse(ask(9))
+        XCTAssertTrue(ask(10))
+        XCTAssertFalse(ask(49, asked: 1))
+        XCTAssertTrue(ask(50, asked: 1))
+        XCTAssertFalse(ask(149, asked: 2))
+        XCTAssertTrue(ask(150, asked: 2))
+        XCTAssertFalse(ask(500, asked: 3))
+    }
+
+    func testTipIsNeverOnACityCelebrationOrAfterATip() {
+        XCTAssertFalse(ask(12, finished: true))
+        XCTAssertFalse(ask(60, asked: 1, tipped: true))
     }
 }
