@@ -42,6 +42,15 @@ final class HotelLinksTests: XCTestCase {
 
     // MARK: Booking.com
 
+    func testBookingShowsOnlyInUSAndCanada() {
+        XCTAssertTrue(HotelPartner.showsBooking(regionCode: "US"))
+        XCTAssertTrue(HotelPartner.showsBooking(regionCode: "CA"))
+        XCTAssertTrue(HotelPartner.showsBooking(regionCode: "ca"))
+        XCTAssertFalse(HotelPartner.showsBooking(regionCode: "GB"))
+        XCTAssertFalse(HotelPartner.showsBooking(regionCode: "MX"))
+        XCTAssertFalse(HotelPartner.showsBooking(regionCode: nil))
+    }
+
     func testBookingWithoutDates() throws {
         let url = builder(.booking).url(for: HotelSearch(destination: "Duke University"))
         XCTAssertEqual(url?.absoluteString, "https://www.booking.com/searchresults.html?ss=Duke%20University")
@@ -111,11 +120,17 @@ final class HotelLinksTests: XCTestCase {
         XCTAssertNil(url.query)
     }
 
-    func testHotelsComIgnoresAffiliateID() throws {
-        // The Expedia camref doesn't cover Hotels.com, so an ID must not change the link
+    func testHotelsComUsesItsOwnPartnerizeCamref() throws {
+        // Hotels.com is its own Partnerize campaign: its camref, never Expedia's
         let search = HotelSearch(destination: "Boston, United States")
-        XCTAssertEqual(builder(.hotelsCom).url(for: search), builder(.hotelsCom, affiliateID: "abc").url(for: search))
-        XCTAssertFalse(builder(.hotelsCom, affiliateID: "abc").earnsCommission)
+        let app = HotelLinkBuilder(provider: .hotelsCom, calendar: calendar)
+        XCTAssertTrue(app.earnsCommission)
+        XCTAssertEqual(app.url(for: search)?.absoluteString,
+                       "https://prf.hn/click/camref:1100l6yuAk/destination:https%3A%2F%2Fwww.hotels.com%2FHotel-Search%3Fdestination%3DBoston%252C%2520United%2520States")
+        XCTAssertFalse(builder(.hotelsCom).earnsCommission)
+        // Leaving the ID out uses each site's own
+        XCTAssertEqual(HotelLinkBuilder(provider: .expedia).affiliateID, HotelPartner.expediaCamref)
+        XCTAssertEqual(HotelLinkBuilder(provider: .booking).affiliateID, HotelPartner.bookingAffiliateID)
     }
 
     // MARK: Click labels (Vision Pro)

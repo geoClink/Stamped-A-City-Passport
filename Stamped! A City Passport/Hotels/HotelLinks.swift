@@ -19,8 +19,8 @@ import CoreLocation
 /// The single configuration point for hotel links.
 enum HotelPartner {
     /// Which hotel site the "Find Hotels" and "Check Prices" buttons open.
-    /// Expedia for now: its tracked links work today. Booking.com (applied through CJ,
-    /// 29 Oct 2026) can come back once it's approved, alongside Expedia or instead of it.
+    /// Expedia: its program pays worldwide. Booking.com is a second button next to it
+    /// (`BookingButton`), for the US and Canada only.
     static let provider: HotelProvider = .expedia
 
     /// The affiliate ID for `provider`, or nil for plain public search links.
@@ -41,6 +41,11 @@ enum HotelPartner {
     /// `affiliateID` to this when `provider` is `.expedia`.
     static let expediaCamref = "1110lStp6"
 
+    /// Hotels.com's Partnerize camref (Creator Hub → Search widgets, program us-hcom, 14 Dec 2026).
+    /// A separate campaign from Expedia's. Checked 14 Dec 2026: a search sent through it lands on
+    /// hotels.com's partner network with this camref.
+    static let hotelsComCamref = "1100l6yuAk"
+
     /// Vrbo USA's Partnerize camref (Creator Hub → Search widgets → vrbo.com, 30 Oct 2026).
     /// A separate campaign from Expedia's, so it has its own code. nil hides the Vrbo button.
     static let vrboCamref: String? = "1100l6yuA7"
@@ -53,6 +58,19 @@ enum HotelPartner {
     /// Banners - V1", one that allows deep links. Checked 2 Nov 2026: a hotel search sent
     /// through it lands on the same search with Booking's CJ tracking (aid, utm_source=affnetcj).
     static let bookingCJAdID = "17370148"
+
+    /// Where Booking.com's CJ program pays: "Booking.com North America" serves the US and
+    /// Canada only (terms checked 14 Dec 2026), and its tracking lasts for the visit only.
+    static let bookingRegions: Set<String> = ["US", "CA"]
+
+    /// True when the Booking.com button should show: the device's region (Settings →
+    /// General → Language & Region) is the US or Canada. Everyone else sees Expedia (and Vrbo),
+    /// whose programs pay worldwide. The region, not the language: a French-speaking
+    /// Canadian or a Spanish-speaking American still gets Booking.com.
+    static func showsBooking(regionCode: String? = Locale.current.region?.identifier) -> Bool {
+        guard let regionCode else { return false }
+        return bookingRegions.contains(regionCode.uppercased())
+    }
 }
 
 /// How a provider's affiliate links carry the affiliate ID.
@@ -103,9 +121,17 @@ enum HotelProvider: String, CaseIterable, Identifiable {
         case .expedia:
             .partnerize
         case .hotelsCom:
-            // Hotels.com is a separate Partnerize campaign, so the Expedia camref doesn't
-            // cover it. Until it has its own, a Hotels.com ID is ignored.
-            nil
+            // Its own Partnerize campaign, with its own camref (not Expedia's)
+            .partnerize
+        }
+    }
+
+    /// The app's affiliate ID for this site, used when a link builder isn't given one.
+    var defaultAffiliateID: String? {
+        switch self {
+        case .booking:   HotelPartner.bookingAffiliateID
+        case .expedia:   HotelPartner.expediaCamref
+        case .hotelsCom: HotelPartner.hotelsComCamref
         }
     }
 }
@@ -175,12 +201,14 @@ struct HotelLinkBuilder {
     var clickLabel: String?
 
     /// The app's configuration. Tests pass their own provider and ID instead.
+    /// Leaving out `affiliateID` uses the provider's own (`HotelProvider.defaultAffiliateID`),
+    /// so a Hotels.com link never carries Expedia's camref; passing nil means no ID at all.
     init(provider: HotelProvider = HotelPartner.provider,
-         affiliateID: String? = HotelPartner.affiliateID,
+         affiliateID: String?? = .none,
          calendar: Calendar = HotelLinkBuilder.defaultCalendar,
          clickLabel: String? = nil) {
         self.provider = provider
-        self.affiliateID = affiliateID
+        self.affiliateID = affiliateID ?? provider.defaultAffiliateID
         self.calendar = calendar
         self.clickLabel = clickLabel
     }
@@ -421,7 +449,8 @@ struct VrboButton: View {
 // MARK: - Booking.com
 
 /// "Compare on Booking.com": a second hotel site next to the main (Expedia) button, so people
-/// can pick the one they like. Same place and dates. Hidden until Booking.com's ID is set.
+/// can pick the one they like. Same place and dates. Hidden until Booking.com's ID is set,
+/// and outside the US and Canada (see `HotelPartner.showsBooking`).
 struct BookingButton: View {
     let search: HotelSearch
     /// true: the in-app browser; false: hand the link to the system (Safari or the Booking.com app)
@@ -432,8 +461,9 @@ struct BookingButton: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        // Only with an affiliate ID: an untracked link would send people away for nothing
-        if builder.earnsCommission, let url = builder.url(for: search) {
+        // Only with an affiliate ID (an untracked link would send people away for nothing),
+        // and only in the US and Canada, the only places Booking's CJ program pays
+        if builder.earnsCommission, HotelPartner.showsBooking(), let url = builder.url(for: search) {
             Button {
                 if opensInApp { browserLink = BrowserLink(url: url) } else { openURL(url) }
             } label: {
