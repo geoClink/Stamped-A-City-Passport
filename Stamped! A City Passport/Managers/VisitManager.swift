@@ -102,6 +102,10 @@ class GlobalProgressManager: ObservableObject {
 
         loadImagesFromDisk()
 
+        // Counts app launches, so the rating prompt never shows in the first session
+        launchCount = defaults.integer(forKey: launchCountKey) + 1
+        defaults.set(launchCount, forKey: launchCountKey)
+
         // Pull latest from iCloud then merge into local
         iCloud.synchronize()
         mergeFromICloud()
@@ -266,13 +270,6 @@ class GlobalProgressManager: ObservableObject {
                 visitDates[buildingID] = Date()
                 saveVisitDates()
             }
-            // The 3rd stamp, or one that finished a whole city or campus: a good moment to ask for a rating
-            if Self.shouldAskForReview(cityBuildings: cityBuildings, visited: visitedIDs,
-                                       lastAskedVersion: defaults.string(forKey: reviewAskedVersionKey),
-                                       currentVersion: Self.appVersion) {
-                defaults.set(Self.appVersion, forKey: reviewAskedVersionKey)
-                reviewMoment = Date()
-            }
             // A quiet moment after real use: never on top of a city's celebration
             let finishedCity = !cityBuildings.isEmpty && cityBuildings.allSatisfy { visitedIDs.contains($0.id) }
             if Self.shouldAskForTip(stampCount: visitedIDs.count, finishedCity: finishedCity,
@@ -281,6 +278,9 @@ class GlobalProgressManager: ObservableObject {
                 defaults.set(Self.tipPromptStamps.filter { $0 <= visitedIDs.count }.count, forKey: tipTimesAskedKey)
                 tipMoment = Date()
             }
+            // A new stamp (from the 3rd on) or a finished city or campus: a good moment to ask for a rating.
+            // Checked after the tip jar, so the two never show together.
+            noteHappyMoment(finishedCity ? .finishedCity : .stamp)
         }
     }
 
@@ -306,25 +306,71 @@ class GlobalProgressManager: ObservableObject {
 
     // MARK: - Rating prompt
 
-    /// Set on the `reviewPromptStampCount`th stamp or when a stamp completes a city or campus;
-    /// ReviewPromptModifier asks for an App Store rating when it changes. At most once per app version (Apple also limits it to 3 a year
-    /// and decides itself whether to show the prompt).
+    /// Happy moments when the app may ask for an App Store rating
+    enum ReviewReason {
+        /// A new stamp; counts only from the `reviewPromptStampCount`th stamp on
+        case stamp
+        /// A stamp that finished a whole city or campus
+        case finishedCity
+        /// The last bridge of the Bridges list crossed
+        case finishedBridges
+        /// A Then & Now picture shared
+        case sharedThenNow
+    }
+
+    /// Set at a happy moment that passes `shouldAskForReview`; ReviewPromptModifier asks for a rating when it changes.
+    /// `requestReview` only asks: Apple decides whether to show the prompt.
     @Published private(set) var reviewMoment: Date?
-    private let reviewAskedVersionKey = "reviewPromptAskedVersion"
+    private let reviewAskDatesKey = "reviewPromptAskDates"
+    private let launchCountKey = "appLaunchCount"
+    private var launchCount = 0
+    /// When something last went wrong in front of the user (a failed answer, a missing picture). In memory only.
+    private var lastProblem: Date?
     /// Asking only after a whole city (17–31 stamps) left the app with 2 ratings by Nov 2026.
     nonisolated static let reviewPromptStampCount = 3
+    /// Apple shows the prompt at most 3 times in 365 days; ask no more than that ourselves, far apart
+    nonisolated static let reviewMaxAsksPerYear = 3
+    nonisolated static let reviewMinDaysBetweenAsks = 120
+    /// No rating prompt this soon after an error or the tip jar
+    nonisolated static let reviewQuietAfterProblem: TimeInterval = 10 * 60
+    nonisolated static let reviewQuietAfterTipPrompt: TimeInterval = 24 * 60 * 60
 
     static var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
-    /// True when this version hasn't asked yet and either the user now has at least
-    /// `reviewPromptStampCount` stamps in total or every landmark of the city is stamped.
-    nonisolated static func shouldAskForReview(cityBuildings: [Building], visited: Set<String>,
-                                               lastAskedVersion: String?, currentVersion: String) -> Bool {
-        guard lastAskedVersion != currentVersion else { return false }
-        if visited.count >= reviewPromptStampCount { return true }
-        return !cityBuildings.isEmpty && cityBuildings.allSatisfy { visited.contains($0.id) }
+    /// Call when something fails in front of the user, so the rating prompt waits a while.
+    func noteProblem() {
+        lastProblem = Date()
+    }
+
+    /// Call at a happy moment; asks for a rating if `shouldAskForReview` allows it.
+    func noteHappyMoment(_ reason: ReviewReason) {
+        let now = Date()
+        let pastAsks = (defaults.array(forKey: reviewAskDatesKey) as? [Double] ?? [])
+            .map { Date(timeIntervalSince1970: $0) }
+        guard Self.shouldAskForReview(reason: reason, stampCount: visitedIDs.count, launchCount: launchCount,
+                                      pastAsks: pastAsks, lastProblem: lastProblem,
+                                      lastTipPrompt: tipMoment, now: now) else { return }
+        let kept = pastAsks.filter { now.timeIntervalSince($0) < 365 * 24 * 60 * 60 } + [now]
+        defaults.set(kept.map(\.timeIntervalSince1970), forKey: reviewAskDatesKey)
+        reviewMoment = now
+    }
+
+    /// True only at a happy moment, never in the first session, never soon after an error or the tip jar,
+    /// at most `reviewMaxAsksPerYear` times a year and `reviewMinDaysBetweenAsks` days apart.
+    nonisolated static func shouldAskForReview(reason: ReviewReason, stampCount: Int, launchCount: Int,
+                                               pastAsks: [Date], lastProblem: Date?,
+                                               lastTipPrompt: Date?, now: Date) -> Bool {
+        guard launchCount >= 2 else { return false }
+        if reason == .stamp && stampCount < reviewPromptStampCount { return false }
+        if let lastProblem, now.timeIntervalSince(lastProblem) < reviewQuietAfterProblem { return false }
+        if let lastTipPrompt, now.timeIntervalSince(lastTipPrompt) < reviewQuietAfterTipPrompt { return false }
+        let day: TimeInterval = 24 * 60 * 60
+        let lastYear = pastAsks.filter { now.timeIntervalSince($0) < 365 * day }
+        guard lastYear.count < reviewMaxAsksPerYear else { return false }
+        if let last = pastAsks.max(), now.timeIntervalSince(last) < Double(reviewMinDaysBetweenAsks) * day { return false }
+        return true
     }
 
     private func saveVisitDates() {
@@ -434,10 +480,14 @@ class GlobalProgressManager: ObservableObject {
         crossedBridgeIDs.contains(id)
     }
 
-    /// Called when a Cross the Bridge drive reaches the far end
-    func recordBridgeCrossing(_ id: String) {
+    /// Called when a Cross the Bridge drive reaches the far end. `allBridgeIDs` is the Bridges list:
+    /// crossing the last one of it is a happy moment for the rating prompt.
+    func recordBridgeCrossing(_ id: String, allBridgeIDs: [String] = []) {
         guard !crossedBridgeIDs.contains(id) else { return }
         crossedBridgeIDs.insert(id)
+        if !allBridgeIDs.isEmpty && Set(allBridgeIDs).isSubset(of: crossedBridgeIDs) {
+            noteHappyMoment(.finishedBridges)
+        }
     }
 
     private func saveCrossedBridges() {

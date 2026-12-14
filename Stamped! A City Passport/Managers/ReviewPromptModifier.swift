@@ -2,10 +2,11 @@
 //  ReviewPromptModifier.swift
 //  Stamped! A City Passport
 //
-//  Asks for an App Store rating on the 3rd stamp, or right after a stamp completes a whole
-//  city or campus (GlobalProgressManager.reviewMoment), when someone is enjoying the app.
-//  `requestReview` only asks: Apple decides whether to show the prompt and limits it to
-//  3 times a year, and the app asks at most once per version.
+//  Asks for an App Store rating at a happy moment (GlobalProgressManager.reviewMoment): a new
+//  stamp from the 3rd on, a finished city, campus or Bridges list, or a shared Then & Now picture.
+//  Never in the first session, soon after an error or near the tip jar, and at most 3 times a
+//  year, 120 days apart (GlobalProgressManager.shouldAskForReview). `requestReview` only asks:
+//  Apple decides whether to show the prompt.
 //
 
 import StoreKit
@@ -62,7 +63,7 @@ extension View {
         modifier(TipPromptModifier())
     }
 
-    /// Ask for an App Store rating when a stamp completes a city or campus.
+    /// Ask for an App Store rating at a happy moment (see GlobalProgressManager.noteHappyMoment).
     func reviewPromptAfterCompletingCity() -> some View {
         modifier(ReviewPromptModifier())
     }
