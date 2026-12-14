@@ -2617,8 +2617,8 @@
         "North Spine Food Court"
       ],
       "currency": "SGD (S$)",
-      "latitude": 1.3555658,
-      "longitude": 103.6884216
+      "latitude": 1.3432338,
+      "longitude": 103.6827372
     },
     {
       "id": "sg_duxton_plain",
@@ -6984,8 +6984,8 @@
         "Ocean Island"
       ],
       "currency": "CAD ($)",
-      "latitude": 48.4329875,
-      "longitude": -123.3697294
+      "latitude": 48.4289432,
+      "longitude": -123.3698537
     },
     {
       "id": "vic-14",
@@ -8350,8 +8350,8 @@
         "Morton's"
       ],
       "currency": "CNY (¥)",
-      "latitude": 39.95462,
-      "longitude": 116.5029
+      "latitude": 39.9315656,
+      "longitude": 116.4262847
     },
     {
       "id": "pek_white_mountain",
@@ -8661,8 +8661,8 @@
         "Skinny Genie"
       ],
       "currency": "AED (د.إ)",
-      "latitude": 24.4274827,
-      "longitude": 54.6234876
+      "latitude": 24.4341934,
+      "longitude": 54.6172729
     },
     {
       "id": "auh_qasr_al_watan",
@@ -8995,8 +8995,8 @@
         "Irani Cafe"
       ],
       "currency": "INR (₹)",
-      "latitude": 19.088611,
-      "longitude": 72.868056
+      "latitude": 19.0978385,
+      "longitude": 72.8744188
     },
     {
       "id": "bom_isckon",
@@ -9017,8 +9017,8 @@
         "Gajalee"
       ],
       "currency": "INR (₹)",
-      "latitude": 19.1026,
-      "longitude": 72.8242
+      "latitude": 19.1130692,
+      "longitude": 72.8266734
     },
     {
       "id": "bom_global_vipassana",
@@ -9836,8 +9836,8 @@
         "The Imperial"
       ],
       "currency": "ILS (₪)",
-      "latitude": 32.070539,
-      "longitude": 34.7649717
+      "latitude": 32.086951,
+      "longitude": 34.770772
     },
     {
       "id": "tlv_shalom_meir",
@@ -9902,8 +9902,8 @@
         "Cafe Xoho"
       ],
       "currency": "ILS (₪)",
-      "latitude": 32.0688378,
-      "longitude": 34.7751917
+      "latitude": 32.068193,
+      "longitude": 34.77855
     },
     {
       "id": "tlv_opera_tower",
@@ -12463,8 +12463,8 @@
         "The Ward"
       ],
       "currency": "USD ($)",
-      "latitude": 42.8574845,
-      "longitude": -78.869203
+      "latitude": 42.8602778,
+      "longitude": -78.8555556
     },
     {
       "id": "buf_kleinhans",
@@ -16649,8 +16649,8 @@
         "The Strand Urban Italian"
       ],
       "currency": "USD ($)",
-      "latitude": 33.45654,
-      "longitude": -112.066255
+      "latitude": 33.4502084,
+      "longitude": -112.066
     },
     {
       "id": "phx-11",
@@ -19804,8 +19804,8 @@
         "Giyanti Coffee Roastery"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.21462,
-      "longitude": 106.84513
+      "latitude": -6.1801541,
+      "longitude": 106.8214812
     },
     {
       "id": "jakarta-dharmapala",
@@ -19829,8 +19829,8 @@
         "Plataran Menteng"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.16639,
-      "longitude": 106.78778,
+      "latitude": -6.1982609,
+      "longitude": 106.8380931,
       "_geocoded_by": "opencage-second-pass",
       "_geocode_query": "Jl. Cilacap No.1, Menteng, Jakarta, Indonesia",
       "_geocode_ts": "20260324-134607"
@@ -20763,8 +20763,8 @@
         "Delico"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.125556,
-      "longitude": 106.655833
+      "latitude": -6.120379,
+      "longitude": 106.660107
     },
     {
       "id": "tng-gop-office",
@@ -20813,8 +20813,8 @@
         "Es Kelapa Muda"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.17806,
-      "longitude": 106.63
+      "latitude": -6.1698428,
+      "longitude": 106.6390134
     },
     {
       "id": "tng-ikea-alam-sutera",
@@ -20894,8 +20894,8 @@
         "Haidilao SMS"
       ],
       "currency": "IDR (Rp)",
-      "latitude": -6.31694,
-      "longitude": 106.66417
+      "latitude": -6.2406719,
+      "longitude": 106.6285746
     }
   ],
   "Campinas": [
@@ -21579,8 +21579,8 @@
         "Tea Shop"
       ],
       "currency": "BRL (R$)",
-      "latitude": -25.42778,
-      "longitude": -49.27306
+      "latitude": -25.4347973,
+      "longitude": -49.3161146
     }
   ],
   "Fortaleza": [
@@ -22237,8 +22237,8 @@
         "Sorveteria da Vila"
       ],
       "currency": "BRL (R$)",
-      "latitude": -3.095461,
-      "longitude": -60.0512741
+      "latitude": -3.1015798,
+      "longitude": -60.0365632
     },
     {
       "id": "mao-apple-manauara",
@@ -23330,8 +23330,8 @@
         "Lahan Hotel Buffet"
       ],
       "currency": "KRW (₩)",
-      "latitude": 36.1160689,
-      "longitude": 129.4113453
+      "latitude": 36.0565608,
+      "longitude": 129.3784651
     },
     {
       "id": "pohang-03",
@@ -23356,8 +23356,8 @@
         "Goguryeo BBQ"
       ],
       "currency": "KRW (₩)",
-      "latitude": 35.9863018,
-      "longitude": 129.4803929
+      "latitude": 35.998633,
+      "longitude": 129.3827284
     },
     {
       "id": "pohang-04",
@@ -23511,8 +23511,8 @@
         "Daejam Mansion"
       ],
       "currency": "KRW (₩)",
-      "latitude": 35.9863018,
-      "longitude": 129.4803929
+      "latitude": 35.998633,
+      "longitude": 129.3827284
     },
     {
       "id": "pohang-10",
@@ -27766,8 +27766,8 @@
         "Huaringas"
       ],
       "currency": "PEN (S/)",
-      "latitude": -12.0519212,
-      "longitude": -77.0325043
+      "latitude": -12.0454972,
+      "longitude": -77.0273944
     },
     {
       "id": "utec-campus",
@@ -28088,8 +28088,8 @@
         "Mizu"
       ],
       "currency": "BRL (R$)",
-      "latitude": -15.8161052,
-      "longitude": -47.8392227
+      "latitude": -15.8236111,
+      "longitude": -47.8294444
     },
     {
       "id": "br_alvorada_palace",
@@ -30798,8 +30798,8 @@
         "Totot restaurant"
       ],
       "currency": "ETB",
-      "latitude": 9.0173,
-      "longitude": 38.7636
+      "latitude": 9.0000162,
+      "longitude": 38.7440557
     },
     {
       "id": "addis-red-terror-museum",
@@ -31014,8 +31014,8 @@
         "Fakhr El-Din"
       ],
       "currency": "JOD",
-      "latitude": 31.9466,
-      "longitude": 35.9196
+      "latitude": 31.9456069,
+      "longitude": 35.9271091
     },
     {
       "id": "amman-rainbow-street",
@@ -31890,8 +31890,8 @@
         "Harat Bayt restaurant"
       ],
       "currency": "YER",
-      "latitude": 15.349,
-      "longitude": 44.2083
+      "latitude": 15.3512,
+      "longitude": 44.2159
     },
     {
       "id": "sanaa-dar-al-hajar",
@@ -32202,8 +32202,8 @@
         "Xi'an Restaurant"
       ],
       "currency": "CNY",
-      "latitude": 34.2658,
-      "longitude": 108.9541
+      "latitude": 34.2531039,
+      "longitude": 108.9423179
     },
     {
       "id": "cn_giant_wild_goose_pagoda",
@@ -33188,8 +33188,8 @@
         "Karne Garibaldi (world's fastest service record)"
       ],
       "currency": "MXN",
-      "latitude": 20.677,
-      "longitude": -103.3444
+      "latitude": 20.6771333,
+      "longitude": -103.3469694
     },
     {
       "id": "mx_hospicio_cabanas",
@@ -34060,8 +34060,8 @@
         "Cinnamon Grand hotel restaurants"
       ],
       "currency": "LKR",
-      "latitude": 6.9111,
-      "longitude": 79.8462
+      "latitude": 6.9249607,
+      "longitude": 79.8444586
     }
   ],
   "Dakar": [
