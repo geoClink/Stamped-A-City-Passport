@@ -490,3 +490,8 @@
 
 /* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
 "No old map for this city yet" = "No old map for this city yet";
+
+/* Offline card: Listen audio saved with a city */
+"Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight.";
+"Includes Listen audio" = "Includes Listen audio";
+"About %@" = "About %@";

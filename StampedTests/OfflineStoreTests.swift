@@ -153,4 +153,38 @@ final class OfflineStoreTests: XCTestCase {
         let (data, _) = try await URLSession.shared.data(from: fileURL)
         XCTAssertEqual(data.count, 64)
     }
+
+    // MARK: Listen audio
+
+    // Manifests written before 2.24 have no audio fields and must still load
+    func testOldRecordWithoutAudioDecodes() throws {
+        let json = #"{"cityID":"Rome","cityName":"Rome","savedAt":0,"byteCount":42,"imageFiles":[]}"#
+        let record = try JSONDecoder().decode(OfflineCityRecord.self, from: Data(json.utf8))
+        XCTAssertNil(record.audioPackID)
+        XCTAssertEqual(record.totalByteCount, 42)
+    }
+
+    // Two cities in one audio pack: the pack counts once in the total, and stays while either is saved
+    func testSharedAudioPackCountsOnce() throws {
+        let store = OfflineStore(root: root)
+        let rome = try store.commit(cityID: "Rome", cityName: "Rome", content: OfflineCityContent(), imageURLs: [],
+                                    audioPackID: "LandmarkAudio07", audioByteCount: 5_000)
+        let oslo = try store.commit(cityID: "Oslo", cityName: "Oslo", content: OfflineCityContent(), imageURLs: [],
+                                    audioPackID: "LandmarkAudio07", audioByteCount: 5_000)
+        XCTAssertEqual(rome.totalByteCount, rome.byteCount + 5_000)
+        XCTAssertEqual(store.totalByteCount, rome.byteCount + oslo.byteCount + 5_000)
+        XCTAssertTrue(store.isAudioPackUsed("LandmarkAudio07", byCityOtherThan: "Rome"))
+        try store.remove(cityID: "Oslo")
+        XCTAssertFalse(store.isAudioPackUsed("LandmarkAudio07", byCityOtherThan: "Rome"))
+    }
+
+    // The size shown before saving is a whole number of MB and grows with the landmarks
+    @MainActor
+    func testEstimatedSizeRoundsUpToWholeMB() throws {
+        let city = try XCTUnwrap(CityLocation.City(rawValue: "Asheville"))
+        let bytes = OfflineSaveSection.estimatedBytes(for: city, withAudio: false)
+        XCTAssertEqual(bytes % 1_000_000, 0)
+        XCTAssertGreaterThanOrEqual(bytes, Int64(city.buildings.count + 1) * 420_000)
+        XCTAssertGreaterThanOrEqual(OfflineSaveSection.estimatedBytes(for: city, withAudio: true), bytes)
+    }
 }

@@ -1383,3 +1383,8 @@
 
 /* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
 "No old map for this city yet" = "この都市の古地図はまだありません";
+
+/* Offline card: Listen audio saved with a city */
+"Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "ランドマークの写真、Wikipediaのテキスト、「聴く」の音声を保存して、機内などオフラインで使えます。";
+"Includes Listen audio" = "「聴く」の音声を含む";
+"About %@" = "約%@";

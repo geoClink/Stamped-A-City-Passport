@@ -1383,3 +1383,8 @@
 
 /* Map menu: shown instead of Then & Now where OpenHistoricalMap has no old map */
 "No old map for this city yet" = "이 도시의 옛 지도는 아직 없습니다";
+
+/* Offline card: Listen audio saved with a city */
+"Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "랜드마크 사진, 위키백과 글, 듣기 오디오를 저장해 비행기 안처럼 연결 없이 사용하세요.";
+"Includes Listen audio" = "듣기 오디오 포함";
+"About %@" = "약 %@";
