@@ -11249,7 +11249,7 @@
       "description": "Apple’s primary corporate hub in China is a cutting-edge campus designed to foster high-level technical innovation. Much like the Cupertino headquarters, this facility is powered entirely by one hundred percent renewable energy. The site features lush interior gardens and extensive walking paths that provide employees with space for outdoor collaboration. The architecture emphasizes transparency through massive glass panels and fluid, interconnected indoor-outdoor workspaces. It currently houses thousands of specialized employees working across hardware engineering, software development, and localized AI research teams.",
       "architect": "Internal / Foster + Partners (Consulting)",
       "yearBuilt": 2013,
-      "address": "Building 6, Block C, 88 Maji Road, Waigaoqiao Free Trade Zone, Pudong, Shanghai 200131, China",
+      "address": "Century Metropolis, 1249 Century Avenue, Pudong, Shanghai 200122, China",
       "oldUse": "N/A",
       "newUse": "Corporate Headquarters / R&D Hub",
       "buildingStyle": "Modernist / High-Tech",
@@ -11265,8 +11265,8 @@
         "Manner Coffee"
       ],
       "currency": "CNY (¥)",
-      "latitude": 31.22222,
-      "longitude": 121.45806,
+      "latitude": 31.2314016,
+      "longitude": 121.5240108,
       "_geocoded_by": "manual-suggested-replacement",
       "_geocode_ts": "20260324-140810"
     },
