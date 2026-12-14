@@ -61,6 +61,10 @@ struct GlobalDiscoveryApp: App {
             .tipPromptAfterStamps()
             .task {
                 SpotlightManager.indexAll(cities: CityLocation.City.allCases)
+                #if os(iOS)
+                // The Landmark of the day widget's next 30 days, when it's running short
+                await LandmarkOfDayWriter.refreshIfNeeded()
+                #endif
             }
             .onContinueUserActivity(CSSearchableItemActionType) { activity in
                 if let city = SpotlightManager.city(from: activity) {
@@ -69,7 +73,11 @@ struct GlobalDiscoveryApp: App {
             }
             // Links to a city or campus page on the Stamped! website open it here
             .onOpenURL { url in
-                if let city = WebLinkRouter.city(from: url) {
+                // The Landmark of the day widget: the city opens first, then its page opens the landmark
+                if let request = WebLinkRouter.landmark(from: url) {
+                    navManager.landmarkRequest = request
+                    navManager.spotlightCity = request.city
+                } else if let city = WebLinkRouter.city(from: url) {
                     navManager.spotlightCity = city
                 }
             }

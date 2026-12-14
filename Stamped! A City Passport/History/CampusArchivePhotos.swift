@@ -983,6 +983,21 @@ nonisolated enum CampusArchivePhotos {
         }
     }
 
+    /// Every building with a bundled historic photo, sorted (the widget's Landmark of the day picks from these)
+    static var buildingIDs: [String] {
+        Array(Set(allSources.flatMap(\.keys))).sorted()
+    }
+
+    /// The first bundled photo's file, caption and credit, without building a `HistoricImage`
+    static func firstPhoto(forBuildingID id: String, bundle: Bundle = .main) -> (url: URL, caption: String, credit: String)? {
+        for entry in allSources.flatMap({ $0[id] ?? [] }) {
+            if let url = bundle.url(forResource: entry.file, withExtension: "jpg") {
+                return (url, entry.caption, entry.credit)
+            }
+        }
+        return nil
+    }
+
     /// Whether a building has a bundled historic photo. A dictionary lookup only, no file access.
     static func hasPhotos(forBuildingID id: String) -> Bool {
         allSources.contains { $0[id] != nil }
