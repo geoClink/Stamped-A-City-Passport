@@ -50,9 +50,9 @@ enum HotelPartner {
     /// A separate campaign from Expedia's, so it has its own code. nil hides the Vrbo button.
     static let vrboCamref: String? = "1100l6yuA7"
 
-    /// Our CJ publisher ID (PID), for the "Compare on Booking.com" button shown next to the
+    /// Our CJ property ID (PID, "Stamped! City Architecture Guides", the one Booking approved), for the "Compare on Booking.com" button shown next to the
     /// Expedia one. Booking.com approved the app through CJ on 2 Nov 2026. nil hides the button.
-    static let bookingAffiliateID: String? = "101916315"
+    static let bookingAffiliateID: String? = "101916313"
 
     /// The Booking.com North America ad on CJ that our links go through: "Accommodation
     /// Banners - V1", one that allows deep links. Checked 2 Nov 2026: a hotel search sent

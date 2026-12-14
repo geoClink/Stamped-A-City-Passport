@@ -73,10 +73,10 @@ final class HotelLinksTests: XCTestCase {
 
         // With our CJ publisher ID: a CJ click link through the deep-linkable ad,
         // carrying the whole Booking.com search as "url"
-        let withID = builder(.booking, affiliateID: " 101916315 ")
+        let withID = builder(.booking, affiliateID: " 101916313 ")
         let tracked = try XCTUnwrap(withID.url(for: search))
         XCTAssertEqual(tracked.host, "www.tkqlhce.com")
-        XCTAssertEqual(tracked.path, "/click-101916315-\(HotelPartner.bookingCJAdID)")
+        XCTAssertEqual(tracked.path, "/click-101916313-\(HotelPartner.bookingCJAdID)")
         XCTAssertEqual(try query(tracked)["url"], plain.absoluteString)
         XCTAssertTrue(withID.earnsCommission)
 
@@ -149,9 +149,9 @@ final class HotelLinksTests: XCTestCase {
     func testClickLabelAddsCJSid() throws {
         let search = HotelSearch(destination: "Colosseum, Rome")
         let plain = try XCTUnwrap(builder(.booking).url(for: search))
-        let labelled = HotelLinkBuilder(provider: .booking, affiliateID: "101916315", calendar: calendar, clickLabel: "vision")
+        let labelled = HotelLinkBuilder(provider: .booking, affiliateID: "101916313", calendar: calendar, clickLabel: "vision")
         let url = try XCTUnwrap(labelled.url(for: search))
-        XCTAssertEqual(url.path, "/click-101916315-\(HotelPartner.bookingCJAdID)")
+        XCTAssertEqual(url.path, "/click-101916313-\(HotelPartner.bookingCJAdID)")
         XCTAssertEqual(try query(url)["sid"], "vision")
         XCTAssertEqual(try query(url)["url"], plain.absoluteString)
     }
@@ -169,7 +169,7 @@ final class HotelLinksTests: XCTestCase {
     func testNoClickLabelLeavesLinksUnchanged() throws {
         let search = HotelSearch(destination: "Paris, France")
         for provider in [HotelProvider.expedia, .booking] {
-            let id = provider == .expedia ? "1110lStp6" : "101916315"
+            let id = provider == .expedia ? "1110lStp6" : "101916313"
             let unlabelled = HotelLinkBuilder(provider: provider, affiliateID: id, calendar: calendar)
             let blank = HotelLinkBuilder(provider: provider, affiliateID: id, calendar: calendar, clickLabel: "  ")
             let url = try XCTUnwrap(unlabelled.url(for: search)).absoluteString
