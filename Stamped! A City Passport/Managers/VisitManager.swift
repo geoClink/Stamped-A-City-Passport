@@ -106,6 +106,7 @@ class GlobalProgressManager: ObservableObject {
         iCloud.synchronize()
         mergeFromICloud()
 
+
         // React to changes pushed from another device
         NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
@@ -529,10 +530,32 @@ class GlobalProgressManager: ObservableObject {
         iCloud.set(changesData, forKey: wishlistChangesKey)
     }
 
+    /// Name and city of each stamped landmark, for the home screen widget
+    /// (PassportProgress.swift), which reads them from the App Group instead of
+    /// carrying its own 2.5 MB copy of BuildingRegistry.json
+    private let widgetLandmarksKey = "WidgetStampedLandmarksKey"
+
+    /// Stamps saved by older versions have no widget names yet; the app calls this
+    /// once after launch so the widget can show them
+    func saveWidgetLandmarksIfMissing() {
+        if defaults.dictionary(forKey: widgetLandmarksKey) == nil { saveWidgetLandmarks() }
+    }
+
+    private func saveWidgetLandmarks() {
+        var landmarks: [String: [String]] = [:]
+        for id in visitedIDs {
+            guard let building = LandmarkIndex.building(withID: id),
+                  let city = LandmarkIndex.city(ofBuilding: id) else { continue }
+            landmarks[id] = [building.name, city.rawValue]
+        }
+        defaults.set(landmarks, forKey: widgetLandmarksKey)
+    }
+
     private func save() {
         let arr = Array(visitedIDs)
         defaults.set(arr, forKey: saveKey)
         iCloud.set(arr, forKey: saveKey)
+        saveWidgetLandmarks()
         // The home screen widget reads this key from the App Group; ask it to redraw now
         // instead of waiting for its hourly refresh. Runs for stamps, iCloud merges and reset.
         WidgetCenter.shared.reloadTimelines(ofKind: "PassportWidget")

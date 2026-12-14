@@ -104,8 +104,9 @@ final class ReleaseReadinessTests: XCTestCase {
         }
     }
 
-    // The widget carries its own copy of the landmark registry, which it needs to turn stamps into city names
-    func testWidgetBundlesTheRegistry() throws {
-        XCTAssertNotNil(try widgetBundle().url(forResource: "BuildingRegistry", withExtension: "json"))
+    // The widget gets stamp names and cities from the App Group (WidgetStampedLandmarksKey,
+    // written by GlobalProgressManager), so it must not carry a 2.5 MB copy of the registry
+    func testWidgetDoesNotBundleTheRegistry() throws {
+        XCTAssertNil(try widgetBundle().url(forResource: "BuildingRegistry", withExtension: "json"))
     }
 }
