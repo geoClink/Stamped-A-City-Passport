@@ -1371,3 +1371,12 @@
 "Locked, %lld of %lld" = "ロック中、%lld / %lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "今はしない";
+
+/* Then & Now share card */
+"Share Then & Now" = "今と昔を共有";
+"Makes a picture of the old photo beside today's to share" = "昔の写真と今の写真を並べた画像を作って共有します";
+"Then and now picture of %@" = "%@の今と昔の画像";
+"Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@" = "今と昔：%1$@（%2$@）、Stamped!で。アプリはこちら：%3$@";
+"Then" = "昔";
+"Built %d" = "%d年建造";
+"Share" = "共有";

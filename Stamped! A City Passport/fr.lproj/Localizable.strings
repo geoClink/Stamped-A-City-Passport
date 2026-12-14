@@ -1371,3 +1371,12 @@
 "Locked, %lld of %lld" = "Verrouillé, %lld sur %lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "Pas maintenant";
+
+/* Then & Now share card */
+"Share Then & Now" = "Partager Avant / Après";
+"Makes a picture of the old photo beside today's to share" = "Crée une image de la photo ancienne à côté de celle d'aujourd'hui à partager";
+"Then and now picture of %@" = "Image avant / après de %@";
+"Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@" = "Avant / Après : %1$@, %2$@, sur Stamped! Téléchargez l'app : %3$@";
+"Then" = "Avant";
+"Built %d" = "Construit en %d";
+"Share" = "Partager";

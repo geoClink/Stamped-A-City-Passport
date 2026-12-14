@@ -1371,3 +1371,12 @@
 "Locked, %lld of %lld" = "잠김, %lld/%lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "나중에";
+
+/* Then & Now share card */
+"Share Then & Now" = "그때와 지금 공유";
+"Makes a picture of the old photo beside today's to share" = "옛 사진과 오늘 사진을 나란히 놓은 이미지를 만들어 공유합니다";
+"Then and now picture of %@" = "%@의 그때와 지금 이미지";
+"Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@" = "그때와 지금: %1$@, %2$@, Stamped!에서. 앱 받기: %3$@";
+"Then" = "그때";
+"Built %d" = "%d년 건축";
+"Share" = "공유";

@@ -1371,3 +1371,12 @@
 "Locked, %lld of %lld" = "未解锁，%lld/%lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "以后再说";
+
+/* Then & Now share card */
+"Share Then & Now" = "分享今昔对比";
+"Makes a picture of the old photo beside today's to share" = "生成老照片与今日照片并排的图片以便分享";
+"Then and now picture of %@" = "%@的今昔对比图";
+"Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@" = "今昔对比：%1$@，%2$@，来自 Stamped!。下载应用：%3$@";
+"Then" = "昔";
+"Built %d" = "建于 %d 年";
+"Share" = "分享";
