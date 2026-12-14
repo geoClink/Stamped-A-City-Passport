@@ -883,7 +883,7 @@
 "Yes" = "是";
 "Partly" = "部分";
 "No" = "否";
-"Mapped by OpenStreetMap volunteers and may be out of date. Check with the venue before you go." = "由 OpenStreetMap 志愿者标注，可能已过时。出行前请向场馆确认。";
+"Mapped by OpenStreetMap volunteers, so it may be out of date or wrong. Stamped! can't guarantee it and isn't responsible for mistakes. Check with the venue before you go." = "由 OpenStreetMap 志愿者标注，可能已过时或有误。Stamped! 不保证其准确性，也不对错误承担责任。出行前请向场馆确认。";
 "View on OpenStreetMap" = "在 OpenStreetMap 上查看";
 "Opens this place on openstreetmap.org" = "在 openstreetmap.org 上打开此地点";
 

@@ -7,7 +7,7 @@
 //  with strollers and anyone who'd rather avoid steps.
 //
 //  Shows nothing at all when OSM has no wheelchair tag for the landmark. The wording
-//  says it's community data that may be out of date, and links to the OSM feature so
+//  says it's community data that may be out of date or wrong, that Stamped! isn't responsible for mistakes, and links to the OSM feature so
 //  people can check it (or fix it).
 //
 
@@ -46,7 +46,7 @@ struct LandmarkAccessibilitySection: View {
                     )
                 }
 
-                Text("Mapped by OpenStreetMap volunteers and may be out of date. Check with the venue before you go.")
+                Text("Mapped by OpenStreetMap volunteers, so it may be out of date or wrong. Stamped! can't guarantee it and isn't responsible for mistakes. Check with the venue before you go.")
                     .font(.caption)
                     .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
