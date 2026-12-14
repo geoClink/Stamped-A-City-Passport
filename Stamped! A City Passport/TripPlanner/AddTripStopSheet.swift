@@ -93,7 +93,7 @@ struct AddTripStopSheet: View {
     private func landmarkRow(_ building: Building) -> some View {
         pickerRow(
             name: building.name,
-            detail: building.knownStyle ?? "",
+            detail: building.displayStyle ?? "",
             systemImage: "building.columns.fill",
             kind: .landmark(buildingID: building.id)
         )

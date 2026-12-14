@@ -506,7 +506,7 @@ struct BasicStopRow: View {
                         }
                     }
                     Text(shortDescription).font(.caption).foregroundColor(.secondary)
-                    if let style = building.knownStyle {
+                    if let style = building.displayStyle {
                         Text(style).font(.caption2).foregroundColor(.secondary.opacity(0.7)).italic()
                     }
                     if stop.travelMinsFromPrev > 0 {

@@ -1446,7 +1446,7 @@ private struct MapLandmarkCard: View {
                         // Long names need more lines with very large text
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
                         .minimumScaleFactor(0.85)
-                    Text([building.knownStyle, building.hasKnownYear ? "Built \(String(building.yearBuilt))" : nil]
+                    Text([building.displayStyle, building.hasKnownYear ? "Built \(String(building.yearBuilt))" : nil]
                             .compactMap { $0 }
                             .joined(separator: " · "))
                         .font(.subheadline)

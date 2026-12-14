@@ -222,7 +222,7 @@ struct CityExploreView: View {
                             .font(.headline)
                             .foregroundStyle(.white)
                     }
-                    Text([building.hasKnownYear ? String(building.yearBuilt) : nil, building.knownStyle]
+                    Text([building.hasKnownYear ? String(building.yearBuilt) : nil, building.displayStyle]
                             .compactMap { $0 }
                             .joined(separator: " · "))
                         .font(.caption)

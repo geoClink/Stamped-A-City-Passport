@@ -506,7 +506,7 @@ extension BuildingDetailView {
                 if building.hasKnownYear {
                     DSChip(text: "\(L.Building.built) \(building.yearBuilt)", systemImage: "calendar", tint: tint)
                 }
-                if let style = building.knownStyle {
+                if let style = building.displayStyle {
                     DSChip(text: style, systemImage: "building.columns", tint: tint)
                 }
                 if building.height > 0 {
@@ -585,7 +585,7 @@ extension BuildingDetailView {
             }
             .buttonStyle(DSPillButtonStyle(tint: brandColor, isHighContrast: isHighContrast))
             }
-            Text(building.description)
+            Text(building.displayDescription)
                 .font(.body)
                 .lineSpacing(DS.Space.xs)
                 .fixedSize(horizontal: false, vertical: true)

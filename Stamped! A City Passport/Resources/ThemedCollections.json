@@ -1,0 +1,515 @@
+{
+  "themes": [
+    {
+      "id": "screen",
+      "prompt": "Interested in entertainment?",
+      "subtitle": "Stamp the real buildings from films and TV.",
+      "symbol": "film",
+      "sets": [
+        {
+          "id": "batman",
+          "title": "The Batman films",
+          "items": [
+            {
+              "landmark": "chi-11",
+              "note": "Wayne Enterprises in Batman Begins (2005)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chicago_Board_of_Trade_Building"
+              ]
+            },
+            {
+              "landmark": "battersea-power-station",
+              "note": "Filmed for The Dark Knight (2008)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Battersea_Power_Station",
+                "https://en.wikipedia.org/wiki/The_Dark_Knight"
+              ]
+            },
+            {
+              "landmark": "detroit_michigan_central",
+              "note": "Fight scene in Batman v Superman (2016)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Michigan_Central_Station"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "only_murders",
+          "title": "Only Murders in the Building",
+          "items": [
+            {
+              "landmark": "nyc_the_belnord",
+              "note": "The Arconia's exterior, seasons 1–5",
+              "sources": [
+                "https://en.wikipedia.org/wiki/The_Belnord",
+                "https://en.wikipedia.org/wiki/Only_Murders_in_the_Building"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transformers",
+          "title": "Transformers",
+          "items": [
+            {
+              "landmark": "detroit_michigan_central",
+              "note": "Transformers (2007) and The Last Knight (2017)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Michigan_Central_Station",
+                "https://en.wikipedia.org/wiki/Transformers_(film)"
+              ]
+            },
+            {
+              "landmark": "detroit_packard_plant",
+              "note": "Transformers: The Last Knight (2017)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Packard_Automotive_Plant",
+                "https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight"
+              ]
+            },
+            {
+              "landmark": "chi-11",
+              "note": "Transformers: Dark of the Moon (2011)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chicago_Board_of_Trade_Building"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "new_york_on_film",
+          "title": "New York on film",
+          "items": [
+            {
+              "landmark": "nyc_un_hq",
+              "note": "North by Northwest (1959)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Headquarters_of_the_United_Nations",
+                "https://en.wikipedia.org/wiki/North_by_Northwest"
+              ]
+            },
+            {
+              "landmark": "nyc-10",
+              "note": "North by Northwest (1959)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/North_by_Northwest"
+              ]
+            },
+            {
+              "landmark": "nyc_twa_flight_center",
+              "note": "Catch Me If You Can (2002)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/TWA_Flight_Center",
+                "https://en.wikipedia.org/wiki/Catch_Me_If_You_Can"
+              ]
+            },
+            {
+              "landmark": "nyc-04",
+              "note": "The Daily Bugle in Spider-Man (2002)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Flatiron_Building",
+                "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hollywood_classics",
+          "title": "Los Angeles on film",
+          "items": [
+            {
+              "landmark": "la_bradbury_building",
+              "note": "Blade Runner (1982) and (500) Days of Summer (2009)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bradbury_Building",
+                "https://en.wikipedia.org/wiki/Blade_Runner"
+              ]
+            },
+            {
+              "landmark": "la_eastern_columbia",
+              "note": "(500) Days of Summer (2009)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Eastern_Columbia_Building"
+              ]
+            },
+            {
+              "landmark": "la_griffith_observatory",
+              "note": "Rebel Without a Cause (1955)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Griffith_Observatory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "london_on_film",
+          "title": "London on film",
+          "items": [
+            {
+              "landmark": "battersea-power-station",
+              "note": "The Dark Knight (2008)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Battersea_Power_Station",
+                "https://en.wikipedia.org/wiki/The_Dark_Knight"
+              ]
+            },
+            {
+              "landmark": "natural-history-museum",
+              "note": "Paddington (2014)",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Natural_History_Museum,_London"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "prompt": "Sports fans",
+      "subtitle": "Stamp the great stadiums, ballparks and arenas.",
+      "symbol": "sportscourt",
+      "sets": [
+        {
+          "id": "olympic",
+          "title": "Olympic stadiums",
+          "items": [
+            {
+              "landmark": "athens-panathenaic",
+              "note": "Athens 1896",
+              "sources": []
+            },
+            {
+              "landmark": "la_memorial_coliseum",
+              "note": "Los Angeles 1932, 1984 and 2028",
+              "sources": []
+            },
+            {
+              "landmark": "berlin_olympiastadion",
+              "note": "Berlin 1936",
+              "sources": []
+            },
+            {
+              "landmark": "melbourne_mcg",
+              "note": "Melbourne 1956",
+              "sources": []
+            },
+            {
+              "landmark": "yoyogi-gymnasium",
+              "note": "Tokyo 1964",
+              "sources": []
+            },
+            {
+              "landmark": "munich_olympiastadion",
+              "note": "Munich 1972",
+              "sources": []
+            },
+            {
+              "landmark": "olympic-stadium",
+              "note": "Montreal 1976",
+              "sources": []
+            },
+            {
+              "landmark": "pek_birds_nest",
+              "note": "Beijing 2008",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "world_cup_finals",
+          "title": "World Cup finals",
+          "items": [
+            {
+              "landmark": "rio-maracana",
+              "note": "1950 and 2014",
+              "sources": []
+            },
+            {
+              "landmark": "london_wembley_stadium",
+              "note": "1966, on the old stadium's site",
+              "sources": []
+            },
+            {
+              "landmark": "mex_estadio_azteca",
+              "note": "1970 and 1986",
+              "sources": []
+            },
+            {
+              "landmark": "munich_olympiastadion",
+              "note": "1974",
+              "sources": []
+            },
+            {
+              "landmark": "madrid_bernabeu",
+              "note": "1982",
+              "sources": []
+            },
+            {
+              "landmark": "la_rose_bowl",
+              "note": "1994",
+              "sources": []
+            },
+            {
+              "landmark": "paris_stade_de_france",
+              "note": "1998",
+              "sources": []
+            },
+            {
+              "landmark": "berlin_olympiastadion",
+              "note": "2006",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "ballparks",
+          "title": "Ballparks",
+          "items": [
+            {
+              "landmark": "bos_fenway_park",
+              "note": "Boston Red Sox, 1912",
+              "sources": []
+            },
+            {
+              "landmark": "chi_wrigley_field",
+              "note": "Chicago Cubs, 1914",
+              "sources": []
+            },
+            {
+              "landmark": "la_dodger_stadium",
+              "note": "Los Angeles Dodgers, 1962",
+              "sources": []
+            },
+            {
+              "landmark": "baltimore_camden_yards",
+              "note": "Baltimore Orioles, 1992",
+              "sources": []
+            },
+            {
+              "landmark": "detroit_comerica_park",
+              "note": "Detroit Tigers, 2000",
+              "sources": []
+            },
+            {
+              "landmark": "sf-15",
+              "note": "San Francisco Giants, 2000",
+              "sources": []
+            },
+            {
+              "landmark": "san_diego_petco_park",
+              "note": "San Diego Padres, 2004",
+              "sources": []
+            },
+            {
+              "landmark": "nyc_yankee_stadium",
+              "note": "New York Yankees, 2009",
+              "sources": []
+            },
+            {
+              "landmark": "tokyo_dome",
+              "note": "Yomiuri Giants, 1988",
+              "sources": []
+            },
+            {
+              "landmark": "hiroshima_mazda_stadium",
+              "note": "Hiroshima Carp, 2009",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "college_football",
+          "title": "College football cathedrals",
+          "items": [
+            {
+              "landmark": "campus_umich_michigan_stadium",
+              "note": "The Big House",
+              "sources": []
+            },
+            {
+              "landmark": "campus_ohiostate_ohio_stadium",
+              "note": "The Horseshoe",
+              "sources": []
+            },
+            {
+              "landmark": "campus_utk_neyland_stadium",
+              "note": "Tennessee",
+              "sources": []
+            },
+            {
+              "landmark": "campus_lsu_tiger_stadium",
+              "note": "Death Valley, LSU",
+              "sources": []
+            },
+            {
+              "landmark": "campus_unl_memorial_stadium",
+              "note": "Nebraska",
+              "sources": []
+            },
+            {
+              "landmark": "campus_vt_lane_stadium",
+              "note": "Virginia Tech",
+              "sources": []
+            },
+            {
+              "landmark": "campus_fsu_doak_campbell",
+              "note": "Florida State",
+              "sources": []
+            },
+            {
+              "landmark": "campus_michstate_spartan_stadium",
+              "note": "Michigan State",
+              "sources": []
+            },
+            {
+              "landmark": "la_rose_bowl",
+              "note": "The Granddaddy of Them All",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "football_grounds",
+          "title": "Football grounds",
+          "items": [
+            {
+              "landmark": "barcelona_camp_nou",
+              "note": "FC Barcelona",
+              "sources": []
+            },
+            {
+              "landmark": "madrid_bernabeu",
+              "note": "Real Madrid",
+              "sources": []
+            },
+            {
+              "landmark": "ba_la_bombonera",
+              "note": "Boca Juniors",
+              "sources": []
+            },
+            {
+              "landmark": "mil_san_siro",
+              "note": "AC Milan and Inter",
+              "sources": []
+            },
+            {
+              "landmark": "munich_allianz_arena",
+              "note": "Bayern Munich",
+              "sources": []
+            },
+            {
+              "landmark": "bilbao_san_mames_stadium",
+              "note": "Athletic Club",
+              "sources": []
+            },
+            {
+              "landmark": "marseille_stade_velodrome",
+              "note": "Olympique de Marseille",
+              "sources": []
+            },
+            {
+              "landmark": "poa-beira-rio",
+              "note": "Internacional",
+              "sources": []
+            },
+            {
+              "landmark": "dublin_croke_park",
+              "note": "Gaelic football and hurling",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "grand_slams_cricket",
+          "title": "Tennis and cricket",
+          "items": [
+            {
+              "landmark": "london_wimbledon",
+              "note": "Wimbledon",
+              "sources": []
+            },
+            {
+              "landmark": "paris_roland_garros",
+              "note": "The French Open",
+              "sources": []
+            },
+            {
+              "landmark": "london_lords",
+              "note": "The Home of Cricket",
+              "sources": []
+            },
+            {
+              "landmark": "melbourne_mcg",
+              "note": "The Boxing Day Test",
+              "sources": []
+            },
+            {
+              "landmark": "sydney_cricket_ground",
+              "note": "The New Year Test",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "ancient_arenas",
+          "title": "Ancient arenas",
+          "items": [
+            {
+              "landmark": "rom_colosseum",
+              "note": "Gladiators, 80 AD",
+              "sources": []
+            },
+            {
+              "landmark": "athens-panathenaic",
+              "note": "Built around 330 BC",
+              "sources": []
+            }
+          ]
+        },
+        {
+          "id": "indoor_icons",
+          "title": "Arenas and icons",
+          "items": [
+            {
+              "landmark": "nyc_madison_square_garden",
+              "note": "Knicks and Rangers",
+              "sources": []
+            },
+            {
+              "landmark": "montreal_bell_centre",
+              "note": "Montreal Canadiens",
+              "sources": []
+            },
+            {
+              "landmark": "tokyo_ryogoku_kokugikan",
+              "note": "Sumo",
+              "sources": []
+            },
+            {
+              "landmark": "nola_superdome",
+              "note": "New Orleans Saints",
+              "sources": []
+            },
+            {
+              "landmark": "hou-05",
+              "note": "The first domed stadium",
+              "sources": []
+            },
+            {
+              "landmark": "oslo_holmenkollen",
+              "note": "Ski jumping since 1892",
+              "sources": []
+            },
+            {
+              "landmark": "london_twickenham",
+              "note": "England rugby",
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
