@@ -25,7 +25,6 @@ final class TourStopsTests: XCTestCase {
         // Sharma Springs is a house on the Green School campus
         // Not checked yet: OpenStreetMap had no match for these, so they still need real coordinates
         "cup_le_petit_trianon+cup_vpac_de_anza": "needs checking",
-        "tng-al-adzhom+tng-boen-tek-bio": "needs checking",
         "pohang-03+pohang-09": "needs checking",
     ]
 
