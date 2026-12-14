@@ -527,7 +527,7 @@ final class OldFilmTests: XCTestCase {
             XCTAssertGreaterThan(photo.caption.count, 5)
             XCTAssertFalse(photo.credit.isEmpty)
             XCTAssertLessThanOrEqual(Int(photo.year) ?? .max, 1950, "\(photo.file) is an old view")
-            XCTAssertEqual(photo.link.host, "commons.wikimedia.org")
+            XCTAssertTrue(["commons.wikimedia.org", "www.loc.gov"].contains(photo.link.host ?? ""), "\(photo.file) links to Commons or the Library of Congress")
         }
     }
 
