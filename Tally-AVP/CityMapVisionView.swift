@@ -706,6 +706,7 @@ private struct PartnerLinksRow: View {
     private let booking = HotelLinkBuilder(provider: .booking,
                                            affiliateID: HotelPartner.bookingAffiliateID,
                                            clickLabel: Self.clickLabel)
+    private let hotelsCom = HotelLinkBuilder(provider: .hotelsCom, clickLabel: Self.clickLabel)
     private let vrbo = VrboLinkBuilder(clickLabel: Self.clickLabel)
     private let getYourGuide = TourLinkBuilder(campaign: Self.clickLabel)
     private let viator = ViatorLinkBuilder(campaign: Self.clickLabel)
@@ -744,6 +745,10 @@ private struct PartnerLinksRow: View {
             if booking.earnsCommission, HotelPartner.showsBooking(), let url = booking.url(for: hotelSearch) {
                 linkButton("Compare on Booking.com", systemImage: "magnifyingglass", url: url,
                            hint: "Opens Booking.com. Stamped! doesn't handle bookings or payments.")
+            }
+            if hotelsCom.earnsCommission, let url = hotelsCom.url(for: hotelSearch) {
+                linkButton("Compare on Hotels.com", systemImage: "building.2.fill", url: url,
+                           hint: "Opens Hotels.com. Stamped! doesn't handle bookings or payments.")
             }
             if let url = vrbo.url(for: hotelSearch) {
                 linkButton("Vacation Rentals on Vrbo", systemImage: "house.fill", url: url,

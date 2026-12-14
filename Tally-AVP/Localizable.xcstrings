@@ -4837,6 +4837,59 @@
         }
       }
     },
+    "Compare on Hotels.com" : {
+      "comment" : "Hotel links: opens Hotels.com's hotel search for the same place and dates, next to the main hotel button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Hotels.com vergleichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparar en Hotels.com"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer sur Hotels.com"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confronta su Hotels.com"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotels.comで比較"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotels.com에서 비교"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparar no Hotels.com"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Hotels.com 上比较"
+          }
+        }
+      }
+    },
     "Contemporary" : {
       "comment" : "Architectural style of a landmark (from BuildingRegistry.json buildingStyle).",
       "extractionState" : "manual",
@@ -9062,6 +9115,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开 Booking.com。Stamped! 不处理预订或付款。"
+          }
+        }
+      }
+    },
+    "Opens Hotels.com. Stamped! doesn't handle bookings or payments." : {
+      "comment" : "Hotels.com button, VoiceOver hint",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet Hotels.com. Stamped! wickelt keine Buchungen oder Zahlungen ab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Hotels.com. Stamped! no gestiona reservas ni pagos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Hotels.com. Stamped! ne gère ni les réservations ni les paiements."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre Hotels.com. Stamped! non gestisce prenotazioni né pagamenti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotels.comを開きます。Stamped!は予約や支払いを扱いません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotels.com을 엽니다. Stamped!는 예약이나 결제를 처리하지 않습니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o Hotels.com. O Stamped! não processa reservas nem pagamentos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Hotels.com。Stamped! 不处理预订或付款。"
           }
         }
       }

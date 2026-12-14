@@ -66,6 +66,7 @@ struct StaysNearbySection: View {
                     // Same link-card look as Tours & Tickets and OpenTable
                     VStack(spacing: DS.Space.s) {
                         BookingButton(search: HotelSearch(destination: cityName, coordinate: coordinate))
+                        HotelsComButton(search: HotelSearch(destination: cityName, coordinate: coordinate))
                         // Whole homes nearby, for families and groups
                         VrboButton(search: HotelSearch(destination: rentalSearchName ?? cityName, coordinate: coordinate))
                     }
