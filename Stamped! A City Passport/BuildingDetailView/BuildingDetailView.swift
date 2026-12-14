@@ -14,7 +14,10 @@ import CloudKit
 struct BuildingDetailView: View {
     // MARK: - Properties
     let building: Building
-    @ObservedObject var viewModel: CityDetailViewModel
+    /// Not observed: the page only needs `city` (fixed) and `toggleVisited`. Observing it redrew
+    /// the whole page on every exchange-rate update the city page made while this one opened.
+    /// Stamping still refreshes the page through `progressManager`.
+    let viewModel: CityDetailViewModel
     // Watched so the wishlist heart updates when tapped
     @ObservedObject private var progressManager = GlobalProgressManager.shared
 
@@ -46,7 +49,9 @@ struct BuildingDetailView: View {
     @State private var nearbyVenues: [(name: String, category: String, meters: CLLocationDistance, mapItem: MKMapItem)] = []
     /// The nearby restaurant whose Apple place card is open.
     @State private var tappedPlace: TappedApplePlace?
-    @State private var isLoadingVenues = false
+    /// True until the restaurant search has run: the section starts as its loading row, and
+    /// that row's task runs the search once it scrolls near (see `localFlavorsSection`)
+    @State private var isLoadingVenues = true
     @State private var lookAroundScene: MKLookAroundScene? = nil
     @State private var showingLookAround = false
     @State private var showingModelViewer = false
@@ -87,6 +92,9 @@ struct BuildingDetailView: View {
     
     // MARK: - Main Body
     var body: some View {
+        #if DEBUG
+        let _ = LandmarkOpenTiming.bodyStarted(building.id)
+        #endif
         Group {
             if sizeClass == .regular {
                 iPadLayout
@@ -160,6 +168,9 @@ struct BuildingDetailView: View {
                     .dsLargeSheet()
             }
         }
+        #if DEBUG
+        .onAppear { LandmarkOpenTiming.appeared(building.id) }
+        #endif
         // The story stops when you leave the landmark, so it never keeps talking on another page
         .onDisappear { AudioStoryPlayer.shared.stop() }
         .fullScreenCover(isPresented: $showingPast) {
@@ -171,10 +182,11 @@ struct BuildingDetailView: View {
             }
         }
         .task(id: building.id) {
-            async let venues: () = fetchNearbyVenues()
-            async let lookAround: () = fetchLookAroundScene()
-            async let scan: () = checkForExistingScan()
-            _ = await (venues, lookAround, scan)
+            // Only what the first screen needs: the Look Around button. Restaurants load
+            // when their section scrolls near.
+            await fetchLookAroundScene()
+            // The 3D section is hidden while scans are switched off: no CloudKit query then
+            if BuildingScanService.isEnabled { await checkForExistingScan() }
         }
     }
 
@@ -191,8 +203,10 @@ struct BuildingDetailView: View {
     }
 
     private func fetchNearbyVenues() async {
-        guard let lat = building.latitude, let lon = building.longitude else { return }
-        isLoadingVenues = true
+        guard let lat = building.latitude, let lon = building.longitude else {
+            isLoadingVenues = false
+            return
+        }
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = "restaurant"
         request.region = MKCoordinateRegion(
@@ -204,9 +218,9 @@ struct BuildingDetailView: View {
         request.pointOfInterestFilter = MKPointOfInterestFilter(including: [
             .restaurant, .cafe, .bakery, .brewery, .winery, .foodMarket, .nightlife
         ])
-        if let response = try? await MKLocalSearch(request: request).start() {
+        if let items = await MapSearch.mapItems(for: request) {
             let origin = CLLocationCoordinate2D(latitude: lat, longitude: lon)
-            nearbyVenues = response.mapItems.prefix(6).compactMap { item in
+            nearbyVenues = items.prefix(6).compactMap { item in
                 guard let name = item.name else { return nil }
                 return (name: name,
                         category: DiningPlaceLabel.category(for: item),
@@ -215,6 +229,8 @@ struct BuildingDetailView: View {
             }
             .sorted { $0.meters < $1.meters }
         }
+        // Scrolled away mid-search: keep the loading row, so the search runs again when it's back
+        guard !Task.isCancelled else { return }
         isLoadingVenues = false
     }
     
@@ -435,7 +451,10 @@ extension BuildingDetailView {
     /// Everything under the photo, shared by iPhone and iPad: name and facts, the
     /// stamp button, then the reading sections.
     private var detailContent: some View {
-        VStack(alignment: .leading, spacing: DS.Space.section) {
+        // Lazy: the sections below the first screen (gallery, old photos, timeline, food,
+        // hotels) are built, and start their downloads, only as they scroll near. A plain
+        // VStack built them all on open and started a dozen network loads at once.
+        LazyVStack(alignment: .leading, spacing: DS.Space.section) {
             // Everything you can do here sits together under the name: stamp, save, look,
             // book a tour, get there. The reading sections follow.
             VStack(alignment: .leading, spacing: DS.Space.l) {
@@ -617,6 +636,7 @@ extension BuildingDetailView {
         // or if there are legacy hardcoded spots to fall back on.
         if isLoadingVenues {
             DSLoadingRow(text: "Finding nearby spots…")
+                .task(id: building.id) { await fetchNearbyVenues() }
         } else if !nearbyVenues.isEmpty {
             VStack(alignment: .leading, spacing: DS.Space.m) {
                 DSSectionHeader("building.localFlavors", systemImage: "fork.knife", isHighContrast: isHighContrast)
@@ -1146,3 +1166,36 @@ private struct LookAroundViewer: UIViewControllerRepresentable {
         if vc.scene !== scene { vc.scene = scene }
     }
 }
+
+// MARK: - Open timing (Debug builds only)
+
+#if DEBUG
+import os
+
+/// Debug-only timing for opening a landmark page: how long from its first `body` to being on
+/// screen. Read it with `log stream --predicate 'category == "LandmarkOpen"'` (Console works too).
+@MainActor
+enum LandmarkOpenTiming {
+    private static let log = Logger(subsystem: "Stamped", category: "LandmarkOpen")
+    private static var started: [String: (wall: CFAbsoluteTime, cpu: Double)] = [:]
+
+    /// The main thread's own CPU time, in seconds: tells work apart from waiting
+    private static var threadCPU: Double {
+        var time = timespec()
+        clock_gettime(CLOCK_THREAD_CPUTIME_ID, &time)
+        return Double(time.tv_sec) + Double(time.tv_nsec) / 1e9
+    }
+
+    /// Called from `body`: notes the first time this landmark's page is built
+    static func bodyStarted(_ id: String) {
+        if started[id] == nil { started[id] = (CFAbsoluteTimeGetCurrent(), threadCPU) }
+    }
+
+    static func appeared(_ id: String) {
+        guard let start = started.removeValue(forKey: id) else { return }
+        let wall = Int((CFAbsoluteTimeGetCurrent() - start.wall) * 1000)
+        let cpu = Int((threadCPU - start.cpu) * 1000)
+        log.notice("\(id, privacy: .public): body to on screen \(wall) ms, main thread busy \(cpu) ms of it")
+    }
+}
+#endif

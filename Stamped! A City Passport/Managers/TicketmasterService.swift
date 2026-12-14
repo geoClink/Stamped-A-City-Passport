@@ -224,7 +224,7 @@ final class TicketmasterService: ObservableObject {
                 print("[Ticketmaster] Bad status: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
                 return nil
             }
-            let raw = try JSONDecoder().decode(TMResponse.self, from: data)._embedded?.events ?? []
+            let raw = try await BackgroundJSON.decode(TMResponse.self, from: data)._embedded?.events ?? []
             return (raw.compactMap(makeEvent), raw.count)
         } catch {
             print("[Ticketmaster] Error: \(error.localizedDescription)")
@@ -339,7 +339,7 @@ final class TicketmasterService: ObservableObject {
         guard let url = comps.url,
               let (data, response) = try? await URLSession.shared.data(from: url),
               (response as? HTTPURLResponse)?.statusCode == 200,
-              let decoded = try? JSONDecoder().decode(TMResponse.self, from: data)
+              let decoded = try? await BackgroundJSON.decode(TMResponse.self, from: data)
         else { return [] }
 
         return (decoded._embedded?.events ?? []).compactMap(makeEvent)
@@ -398,45 +398,52 @@ final class TicketmasterService: ObservableObject {
             )
     }
 
-    private func startDate(_ day: String, _ time: String) -> Date? {
+    // Made once: a DateFormatter is slow to create, and each event used five of them, all on
+    // the main thread while the city page (and a landmark opened from it) was loading
+    private static let startParser: DateFormatter = {
         let parser = DateFormatter()
         parser.locale = Locale(identifier: "en_US_POSIX")
         parser.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        return parser.date(from: "\(day) \(time.isEmpty ? "00:00:00" : time)")
+        return parser
+    }()
+    private static let dayParser = formatter("yyyy-MM-dd")
+    private static let dayOutput = formatter("EEE, MMM d")
+    private static let timeParser = formatter("HH:mm:ss")
+    private static let timeOutput = formatter("h:mm a")
+    private static func formatter(_ format: String) -> DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateFormat = format
+        return formatter
+    }
+
+    private func startDate(_ day: String, _ time: String) -> Date? {
+        Self.startParser.date(from: "\(day) \(time.isEmpty ? "00:00:00" : time)")
     }
 
     private func formatDate(_ iso: String) -> String {
         guard !iso.isEmpty else { return "" }
-        let parser = DateFormatter()
-        parser.dateFormat = "yyyy-MM-dd"
-        guard let date = parser.date(from: iso) else { return iso }
-        let out = DateFormatter()
-        out.dateFormat = "EEE, MMM d"
-        return out.string(from: date)
+        guard let date = Self.dayParser.date(from: iso) else { return iso }
+        return Self.dayOutput.string(from: date)
     }
 
     private func formatTime(_ raw: String) -> String {
         guard !raw.isEmpty else { return "" }
-        let parser = DateFormatter()
-        parser.dateFormat = "HH:mm:ss"
-        guard let date = parser.date(from: raw) else { return "" }
-        let out = DateFormatter()
-        out.dateFormat = "h:mm a"
-        return out.string(from: date)
+        guard let date = Self.timeParser.date(from: raw) else { return "" }
+        return Self.timeOutput.string(from: date)
     }
 }
 
 // MARK: - Ticketmaster API response shapes
 
-private struct TMResponse: Decodable {
+nonisolated private struct TMResponse: Decodable {
     let _embedded: TMEmbedded?
 }
 
-private struct TMEmbedded: Decodable {
+nonisolated private struct TMEmbedded: Decodable {
     let events: [TMEvent]?
 }
 
-private struct TMEvent: Decodable {
+nonisolated private struct TMEvent: Decodable {
     let id: String?
     let name: String?
     let url: String?
@@ -447,39 +454,39 @@ private struct TMEvent: Decodable {
     let _embedded: TMEventEmbedded?
 }
 
-private struct TMDates: Decodable {
+nonisolated private struct TMDates: Decodable {
     let start: TMStart?
 }
 
-private struct TMStart: Decodable {
+nonisolated private struct TMStart: Decodable {
     let localDate: String?
     let localTime: String?
 }
 
-private struct TMClassification: Decodable {
+nonisolated private struct TMClassification: Decodable {
     let segment: TMSegment?
 }
 
-private struct TMSegment: Decodable {
+nonisolated private struct TMSegment: Decodable {
     let name: String?
 }
 
-private struct TMPriceRange: Decodable {
+nonisolated private struct TMPriceRange: Decodable {
     let min: Double?
     let max: Double?
 }
 
-private struct TMImage: Decodable {
+nonisolated private struct TMImage: Decodable {
     let url: String?
     let ratio: String?
     let width: Int?
 }
 
-private struct TMEventEmbedded: Decodable {
+nonisolated private struct TMEventEmbedded: Decodable {
     let venues: [TMVenue]?
 }
 
-private struct TMVenue: Decodable {
+nonisolated private struct TMVenue: Decodable {
     let name: String?
 }
 
@@ -514,7 +521,7 @@ extension TicketmasterService {
             if let url = comps.url,
                let (data, response) = try? await URLSession.shared.data(from: url),
                (response as? HTTPURLResponse)?.statusCode == 200,
-               let decoded = try? JSONDecoder().decode(TMResponse.self, from: data) {
+               let decoded = try? await BackgroundJSON.decode(TMResponse.self, from: data) {
                 ticketmaster = (decoded._embedded?.events ?? []).compactMap(makeEvent)
             }
         }

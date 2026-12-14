@@ -123,6 +123,11 @@ struct LandmarkSection: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Landmarks in \(viewModel.city.displayName)")
         .inAppBrowser(item: $browserLink)
+        // Photos and Wikipedia text of these landmarks, fetched quietly in list order, so a
+        // tapped landmark opens with them already there. Stops when the city page goes away.
+        .task(id: viewModel.city.name, priority: .low) {
+            await LandmarkPrefetch.warm(viewModel.city.buildings)
+        }
         .sheet(isPresented: $showingAddPlace) {
             if let center = cityCenter {
                 // A search with a long list of results: a big sheet on iPad

@@ -144,7 +144,18 @@ final class WeatherManager: ObservableObject {
     }
 
     /// WeatherKit returns outline symbols ("cloud.sun"); prefer the filled variant when one exists.
+    /// Answers already worked out. Checking a symbol loads its image, about 3 ms each on the
+    /// main thread, and a forecast asks for the same few symbols again and again.
+    private static var filledSymbolNames: [String: String] = [:]
+
     private func filledSymbol(_ name: String) -> String {
+        if let known = Self.filledSymbolNames[name] { return known }
+        let answer = checkedFilledSymbol(name)
+        Self.filledSymbolNames[name] = answer
+        return answer
+    }
+
+    private func checkedFilledSymbol(_ name: String) -> String {
         let filled = name.hasSuffix(".fill") ? name : name + ".fill"
         #if canImport(UIKit)
         return UIImage(systemName: filled) != nil ? filled : name

@@ -20,34 +20,25 @@ struct WikiBuildingPhoto: View {
 
     @State private var photoURL: URL? = nil
     @State private var loaded = false
+    /// The decoded photo, from `LandmarkPhotoCache` (memory) or the network
+    @State private var image: UIImage? = nil
+    @State private var imageFailed = false
 
     @ScaledMetric(relativeTo: .largeTitle) private var fallbackIconSize: CGFloat = 44
 
     var body: some View {
         ZStack {
-            if let url = photoURL {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .frame(maxWidth: .infinity)
-                            .frame(height: height)
-                            .clipped()
-                            .accessibilityLabel(accessibilityLabelText ?? String(localized: "Photo of \(building.displayName)"))
-                    case .failure:
-                        assetFallback
-                    case .empty:
-                        shimmerPlaceholder
-                    @unknown default:
-                        assetFallback
-                    }
-                }
-                // Frame on AsyncImage itself prevents layout shift when image loads
-                .frame(maxWidth: .infinity)
-                .frame(height: height)
-                .clipped()
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: height)
+                    .clipped()
+                    .accessibilityLabel(accessibilityLabelText ?? String(localized: "Photo of \(building.displayName)"))
+            } else if photoURL != nil {
+                // Downloading; a failed download shows the same fallback as no photo
+                if imageFailed { assetFallback } else { shimmerPlaceholder }
             } else if loaded {
                 assetFallback
             } else {
@@ -60,8 +51,19 @@ struct WikiBuildingPhoto: View {
         .task {
             let summary = await WikimediaService.shared.summary(for: building.name, buildingID: building.id)
             // A city saved for offline use loads its saved photo file instead
-            photoURL = OfflineStore.shared.displayURL(for: summary.photoURL)
+            let url = OfflineStore.shared.displayURL(for: summary.photoURL)
+            // Already in memory (opened before, or prefetched by the city page): no shimmer at all
+            if let url, let cached = LandmarkPhotoCache.shared.image(for: url) {
+                image = cached
+            }
+            photoURL = url
             loaded = true
+            guard let url, image == nil else { return }
+            if let fetched = await LandmarkPhotoCache.shared.load(url) {
+                image = fetched
+            } else if !Task.isCancelled {
+                imageFailed = true
+            }
         }
     }
 
@@ -153,6 +155,63 @@ struct WikiDescriptionCard: View {
                 extract = summary.extract
             }
             isLoading = false
+        }
+    }
+}
+
+// MARK: - Photo cache
+
+/// Landmark photos kept in memory once decoded, so going back to a landmark (or opening one the
+/// city page prefetched) shows its photo at once. `AsyncImage` keeps nothing: it downloaded and
+/// decoded the photo again every time. Decoding runs off the main thread.
+nonisolated final class LandmarkPhotoCache: @unchecked Sendable {
+    static let shared = LandmarkPhotoCache()
+
+    private let cache: NSCache<NSURL, UIImage> = {
+        let cache = NSCache<NSURL, UIImage>()
+        cache.totalCostLimit = 80 * 1024 * 1024   // decoded bytes, about 20 hero photos
+        return cache
+    }()
+
+    func image(for url: URL) -> UIImage? {
+        cache.object(forKey: url as NSURL)
+    }
+
+    /// Downloads (through the shared URL cache) and decodes the photo, then keeps it.
+    /// Nil when the download or decoding fails.
+    @concurrent func load(_ url: URL) async -> UIImage? {
+        if let cached = image(for: url) { return cached }
+        guard let (data, _) = try? await URLSession.shared.data(from: url),
+              let decoded = UIImage(data: data) else { return nil }
+        #if canImport(UIKit)
+        // Decode now, here, rather than on the main thread when it's first drawn
+        let image = await decoded.byPreparingForDisplay() ?? decoded
+        let cost = Int(image.size.width * image.size.height * image.scale * image.scale * 4)
+        #else
+        let image = decoded
+        let cost = Int(image.size.width * image.size.height * 4)
+        #endif
+        cache.setObject(image, forKey: url as NSURL, cost: cost)
+        return image
+    }
+}
+
+/// Gets a city's landmark pages ready while the city page is open: each landmark's Wikipedia
+/// summary (hero photo and description) and its photo, one at a time at low priority, so a
+/// tapped landmark opens with its photo and text already there.
+enum LandmarkPrefetch {
+    static func warm(_ buildings: [Building]) async {
+        // Let the city page's own loads go first
+        try? await Task.sleep(for: .seconds(1.5))
+        // The architect links on a landmark page need this index; building it here keeps
+        // it off the first landmark tap
+        ArchitectIndex.warmUp()
+        for building in buildings {
+            guard !Task.isCancelled else { return }
+            let summary = await WikimediaService.shared.summary(for: building.name, buildingID: building.id)
+            if let url = OfflineStore.shared.displayURL(for: summary.photoURL) {
+                _ = await LandmarkPhotoCache.shared.load(url)
+            }
         }
     }
 }

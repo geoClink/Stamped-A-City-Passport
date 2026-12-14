@@ -62,7 +62,7 @@ enum SeatGeekService {
                 print("[SeatGeek] Bad status: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
                 return nil
             }
-            let decoded = try JSONDecoder().decode(SGResponse.self, from: data)
+            let decoded = try await BackgroundJSON.decode(SGResponse.self, from: data)
             return decoded.events.compactMap(makeEvent)
         } catch {
             print("[SeatGeek] Error: \(error.localizedDescription)")
@@ -72,25 +72,36 @@ enum SeatGeekService {
 
     // MARK: - Helpers
 
+    // Made once: a DateFormatter is slow to create, and this ran three per event
+    private static let localParser: DateFormatter = {
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return parser
+    }()
+    private static let dayOutput: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEE, MMM d"
+        return formatter
+    }()
+    private static let timeOutput: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "h:mm a"
+        return formatter
+    }()
+
     private static func makeEvent(_ raw: SGEvent) -> TicketmasterEvent? {
         guard let name = raw.title ?? raw.short_title else { return nil }
 
         // datetime_local is the venue's own clock, like Ticketmaster's localDate/localTime
-        let parser = DateFormatter()
-        parser.locale = Locale(identifier: "en_US_POSIX")
-        parser.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
-        let start = raw.datetime_local.flatMap(parser.date(from:))
+        let start = raw.datetime_local.flatMap(localParser.date(from:))
 
         var date = ""
         var time = ""
         if let start, raw.date_tbd != true {
-            let dayOut = DateFormatter()
-            dayOut.dateFormat = "EEE, MMM d"
-            date = dayOut.string(from: start)
+            date = dayOutput.string(from: start)
             if raw.time_tbd != true {
-                let timeOut = DateFormatter()
-                timeOut.dateFormat = "h:mm a"
-                time = timeOut.string(from: start)
+                time = timeOutput.string(from: start)
             }
         }
 
@@ -139,11 +150,11 @@ enum SeatGeekService {
 
 // MARK: - SeatGeek API response shapes
 
-private struct SGResponse: Decodable {
+nonisolated private struct SGResponse: Decodable {
     let events: [SGEvent]
 }
 
-private struct SGEvent: Decodable {
+nonisolated private struct SGEvent: Decodable {
     let id: Int
     let title: String?
     let short_title: String?
@@ -158,19 +169,19 @@ private struct SGEvent: Decodable {
     let stats: SGStats?
 }
 
-private struct SGTaxonomy: Decodable {
+nonisolated private struct SGTaxonomy: Decodable {
     let name: String?
 }
 
-private struct SGVenue: Decodable {
+nonisolated private struct SGVenue: Decodable {
     let name: String?
 }
 
-private struct SGPerformer: Decodable {
+nonisolated private struct SGPerformer: Decodable {
     let image: String?
 }
 
-private struct SGStats: Decodable {
+nonisolated private struct SGStats: Decodable {
     let lowest_price: Double?
     let highest_price: Double?
 }

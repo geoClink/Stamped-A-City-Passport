@@ -59,6 +59,9 @@ enum ArchitectIndex {
             .map { ArchitectName(key: key(for: $0), displayName: index.displayNames[key(for: $0)] ?? $0) }
     }
 
+    /// Builds the index now (it's built on first use otherwise, which would be a landmark tap)
+    static func warmUp() { _ = index.standaloneKeys.count }
+
     /// Every landmark by this architect, oldest first (undated ones last).
     static func landmarks(by architect: ArchitectName) -> [(building: Building, city: ArchitectCity)] {
         (index.landmarks[architect.key] ?? []).sorted { first, second in

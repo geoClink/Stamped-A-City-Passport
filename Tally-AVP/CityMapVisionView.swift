@@ -550,7 +550,9 @@ struct LandmarkCard: View {
     @Environment(\.openImmersiveSpace) private var openImmersiveSpace
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        // Lazy: old photos, the timeline and partner links are built (and start their
+        // downloads) only as they scroll into view, not all at once when the card opens
+        LazyVStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(building.name).font(DS.Typography.display(.title2))
@@ -671,10 +673,11 @@ struct LandmarkCard: View {
         request.region = MKCoordinateRegion(center: coordinate,
                                             latitudinalMeters: 1000,
                                             longitudinalMeters: 1000)
-        guard let response = try? await MKLocalSearch(request: request).start() else { return nil }
+        // Off the main thread: MapKit's search setup otherwise stalls the card as it opens
+        guard let mapItems = await MapSearch.mapItems(for: request) else { return nil }
 
         let pin = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        let nearest = response.mapItems.min { first, second in
+        let nearest = mapItems.min { first, second in
             first.placemark.location?.distance(from: pin) ?? .infinity
                 < second.placemark.location?.distance(from: pin) ?? .infinity
         }

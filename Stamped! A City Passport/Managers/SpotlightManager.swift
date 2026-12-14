@@ -11,8 +11,19 @@ import CoreSpotlight
 
 enum SpotlightManager {
 
+    /// What was last indexed (build, cities, landmarks), so a launch with nothing new skips it
+    nonisolated private static let indexedSignatureKey = "spotlight_indexed_signature"
+
     // Call once at launch — subsequent calls are cheap (CoreSpotlight deduplicates).
     static func indexAll(cities: [CityLocation.City]) {
+        // The landmarks ship with the app, so the index only changes with a new build (or a
+        // registry with a different number of landmarks). Building thousands of entries on the
+        // main thread at every launch held up the first screen.
+        let landmarkCount = cities.reduce(0) { $0 + $1.buildings.count }
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        let signature = "\(build)-\(cities.count)-\(landmarkCount)"
+        guard UserDefaults.standard.string(forKey: indexedSignatureKey) != signature else { return }
+
         var items: [CSSearchableItem] = []
 
         for city in cities {
@@ -46,6 +57,7 @@ enum SpotlightManager {
                 print("[Spotlight] Indexing error: \(error)")
             } else {
                 print("[Spotlight] ✅ Indexed \(items.count) items")
+                UserDefaults.standard.set(signature, forKey: indexedSignatureKey)
             }
         }
     }
