@@ -53,18 +53,21 @@ struct PassportProgress {
     // Keys written by GlobalProgressManager
     private static let visitedKey = "GlobalVisitedBuildingsKey"
     private static let visitDatesKey = "GlobalVisitDatesKey"
+    /// Landmark ID → [name, city], written by GlobalProgressManager with every save
+    private static let landmarksKey = "WidgetStampedLandmarksKey"
 
     static func load() -> PassportProgress {
         let defaults = UserDefaults(suiteName: "group.stamped.passport") ?? .standard
         let visitedIDs = (defaults.array(forKey: visitedKey) as? [String]) ?? []
         let timestamps = (defaults.dictionary(forKey: visitDatesKey) as? [String: Double]) ?? [:]
 
-        // Landmark IDs don't say which city they're in, so look each one up in the registry
+        // Landmark IDs don't say which city they're in; the app saves name and city for each
+        let landmarks = (defaults.dictionary(forKey: landmarksKey) as? [String: [String]]) ?? [:]
         let stamps = visitedIDs.compactMap { id -> WidgetStamp? in
-            guard let landmark = LandmarkIndex.shared[id] else { return nil }
+            guard let landmark = landmarks[id], landmark.count == 2 else { return nil }
             return WidgetStamp(
-                landmarkName: landmark.name,
-                cityName: landmark.cityName,
+                landmarkName: landmark[0],
+                cityName: landmark[1],
                 date: timestamps[id].map { Date(timeIntervalSince1970: $0) }
             )
         }
@@ -85,36 +88,4 @@ struct PassportProgress {
             recentStamps: Array(sorted.prefix(5))
         )
     }
-}
-
-/// Landmark ID → name and city, from the app's BuildingRegistry.json
-/// (the widget target bundles the same file; see the project's membership exceptions).
-enum LandmarkIndex {
-    struct Entry {
-        let name: String
-        let cityName: String
-    }
-
-    /// Only the two fields the widget needs, so decoding skips the rest of each landmark
-    private struct RegistryLandmark: Decodable {
-        let id: String
-        let name: String
-    }
-
-    /// A `static let` is built once, the first time it's used, and kept while the
-    /// widget's process stays alive
-    static let shared: [String: Entry] = {
-        guard let url = Bundle.main.url(forResource: "BuildingRegistry", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let registry = try? JSONDecoder().decode([String: [RegistryLandmark]].self, from: data)
-        else { return [:] }
-
-        var index: [String: Entry] = [:]
-        for (cityName, landmarks) in registry {
-            for landmark in landmarks {
-                index[landmark.id] = Entry(name: landmark.name, cityName: cityName)
-            }
-        }
-        return index
-    }()
 }

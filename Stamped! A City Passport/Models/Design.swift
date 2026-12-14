@@ -171,11 +171,11 @@ extension View {
         #endif
     }
 
-    /// A single photo with its caption: on iPhone it opens as a half sheet (the photo and its
-    /// credit fit, and the page behind stays in view) and drags up to full height; a big sheet on iPad.
+    /// A single photo with its caption: on iPhone it opens at 75% height (the photo, its
+    /// caption and credit fit, and the page behind stays in view) and drags up to full height; a big sheet on iPad.
     func dsPhotoSheet() -> some View {
         #if os(iOS)
-        presentationDetents([.medium, .large])
+        presentationDetents([.fraction(0.75), .large])
             .presentationDragIndicator(.visible)
             .presentationSizing(.page)
         #else

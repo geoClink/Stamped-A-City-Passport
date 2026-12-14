@@ -64,6 +64,8 @@ struct GlobalDiscoveryApp: App {
                 #if os(iOS)
                 // The Landmark of the day widget's next 30 days, when it's running short
                 await LandmarkOfDayWriter.refreshIfNeeded()
+                // The stamps widget's landmark names, for stamps saved by older versions
+                GlobalProgressManager.shared.saveWidgetLandmarksIfMissing()
                 #endif
             }
             .onContinueUserActivity(CSSearchableItemActionType) { activity in

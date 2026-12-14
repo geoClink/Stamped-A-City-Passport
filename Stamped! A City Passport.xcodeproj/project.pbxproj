@@ -875,7 +875,6 @@
 		DE2C6FB1304CB5B000F657DA /* Exceptions for "Stamped! A City Passport" folder in "PassportWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Resources/BuildingRegistry.json,
 				Widgets/LandmarkOfDaySchedule.swift,
 			);
 			target = DE2C6F87304CB5AF00F657DA /* PassportWidgetExtension */;
