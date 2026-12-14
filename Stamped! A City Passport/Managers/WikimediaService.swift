@@ -63,6 +63,60 @@ actor WikimediaService {
         return result
     }
 
+    // MARK: - The reader's language
+
+    // "ja|Tokyo Tower" → that article's opening in Japanese (nil: no article in that language)
+    private var localizedCache: [String: String?] = [:]
+
+    /// The opening of the same article in the app's language, for the "From Wikipedia" card.
+    /// nil in English, when that Wikipedia has no article on it, or offline: the card then
+    /// shows the English opening. Everything else (photos, the timeline, campus history,
+    /// saving for offline) keeps using the English article.
+    func localizedExtract(englishTitle: String) async -> String? {
+        guard let language = Self.wikipediaLanguage else { return nil }
+        let key = "\(language.code)|\(englishTitle)"
+        if let cached = localizedCache[key] { return cached }
+
+        // Wikipedia's own link from the English article to the same article in another language
+        var components = URLComponents(string: "https://en.wikipedia.org/w/api.php")!
+        components.queryItems = [
+            .init(name: "action", value: "query"), .init(name: "format", value: "json"),
+            .init(name: "formatversion", value: "2"), .init(name: "redirects", value: "1"),
+            .init(name: "prop", value: "langlinks"), .init(name: "lllang", value: language.code),
+            .init(name: "titles", value: englishTitle),
+        ]
+        guard let linksURL = components.url,
+              let (linksData, _) = try? await URLSession.shared.data(for: wikiRequest(linksURL)) else {
+            return nil  // offline: not cached, so the next visit tries again
+        }
+        let links = try? JSONDecoder().decode(LangLinksResponse.self, from: linksData)
+        guard let localTitle = links?.query?.pages?.first?.langlinks?.first?.title else {
+            localizedCache[key] = .some(nil)
+            return nil
+        }
+
+        guard let url = URL(string: "https://\(language.code).wikipedia.org/api/rest_v1/page/summary/\(encodedTitle(localTitle))") else {
+            return nil
+        }
+        var request = wikiRequest(url)
+        // Chinese Wikipedia serves either script; the app is in Simplified Chinese
+        if let variant = language.variant { request.setValue(variant, forHTTPHeaderField: "Accept-Language") }
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        let decoded = try? JSONDecoder().decode(WikiAPIResponse.self, from: data)
+        let extract = decoded?.type == "disambiguation" ? nil : decoded?.extract.flatMap { $0.isEmpty ? nil : $0 }
+        if !Task.isCancelled { localizedCache[key] = .some(extract) }
+        return extract
+    }
+
+    /// The Wikipedia matching the language the app is shown in; nil for English
+    nonisolated static var wikipediaLanguage: (code: String, variant: String?)? {
+        let app = Bundle.main.preferredLocalizations.first ?? "en"
+        if app.hasPrefix("en") { return nil }
+        if app.hasPrefix("zh") { return ("zh", "zh-hans") }
+        return (String(app.prefix { $0 != "-" && $0 != "_" }), nil)
+    }
+
     /// The Wikipedia lookup itself. Throws only on a network error or a server that
     /// couldn't answer (URLError).
     private func lookUp(_ buildingName: String, buildingID: String?) async throws -> WikiSummary {
@@ -893,4 +947,12 @@ nonisolated private struct WikiMediaList: Decodable {
     struct Source: Decodable {
         let src: String
     }
+}
+
+/// The langlinks answer: the same article's title in another language's Wikipedia
+nonisolated private struct LangLinksResponse: Decodable {
+    struct Query: Decodable { let pages: [Page]? }
+    struct Page: Decodable { let langlinks: [Link]? }
+    struct Link: Decodable { let title: String }
+    let query: Query?
 }

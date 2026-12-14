@@ -96,7 +96,7 @@ private struct LandmarkDraggable: ViewModifier {
     func body(content: Content) -> some View {
         if hasRoomForWideLayout {
             content.draggable(LandmarkDragItem(buildingID: building.id)) {
-                Label(building.name, systemImage: "mappin.circle.fill")
+                Label(building.displayName, systemImage: "mappin.circle.fill")
                     .font(.headline)
                     .padding(.horizontal, DS.Space.m)
                     .padding(.vertical, DS.Space.s)

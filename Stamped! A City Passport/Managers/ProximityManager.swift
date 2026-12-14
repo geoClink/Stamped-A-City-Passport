@@ -122,7 +122,7 @@ final class ProximityManager: NSObject, ObservableObject {
     private func sendNearbyNotification(for building: Building) {
         let content = UNMutableNotificationContent()
         content.title = "You're nearby!"
-        content.body = "You're within 100m of \(building.name). Tap to check it off your passport."
+        content.body = "You're within 100m of \(building.displayName). Tap to check it off your passport."
         content.sound = .default
 
         let request = UNNotificationRequest(
@@ -151,7 +151,7 @@ extension ProximityManager: CLLocationManagerDelegate {
             guard let building = self.monitoredBuildings[region.identifier] else { return }
             self.nearbyBuilding = building
             self.sendNearbyNotification(for: building)
-            print("[Proximity] Entered region: \(building.name)")
+            print("[Proximity] Entered region: \(building.displayName)")
         }
     }
 

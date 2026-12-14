@@ -68,7 +68,7 @@ struct TripPlannerView: View {
             Button("Create") { createTrip() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Give your \(city.name) trip a name.")
+            Text("Give your \(city.displayName) trip a name.")
         }
         // File > New Trip (Command-N) starts a trip in this city while the planner is frontmost
         .focusedSceneValue(\.newTripAction, NewTripAction(perform: promptNewTrip))
@@ -104,7 +104,7 @@ struct TripPlannerView: View {
             }
         }
         #if os(macOS)
-        .navigationTitle("\(city.name) Trips")
+        .navigationTitle("\(city.displayName) Trips")
         #else
         // A short title that fits the sidebar; the city name shows in the section header
         .navigationTitle("Your Trips")
@@ -137,7 +137,7 @@ struct TripPlannerView: View {
         ContentUnavailableView {
             Label("No Trips Yet", systemImage: "suitcase")
         } description: {
-            Text("Plan your days in \(city.name): pick landmarks and saved places, then put them in walking order.")
+            Text("Plan your days in \(city.displayName): pick landmarks and saved places, then put them in walking order.")
         } actions: {
             Button("Plan a Trip") { promptNewTrip() }
                 .buttonStyle(.borderedProminent)
@@ -162,7 +162,7 @@ struct TripPlannerView: View {
         EmptyView() // the Mac window's title already names the city
         #else
         // Interpolated so the city name shows as is, not looked up as a key
-        DSSectionHeader("\(city.name)", systemImage: "building.2.fill", isHighContrast: isHighContrast)
+        DSSectionHeader("\(city.displayName)", systemImage: "building.2.fill", isHighContrast: isHighContrast)
         #endif
     }
 

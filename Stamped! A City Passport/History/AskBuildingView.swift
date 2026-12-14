@@ -86,7 +86,7 @@ struct AskBuildingView: View {
 
                     HStack {
                         // The keyboard's microphone dictates the question
-                        TextField("Ask \(building.name) a question", text: $question)
+                        TextField("Ask \(building.displayName) a question", text: $question)
                             .textFieldStyle(.roundedBorder)
                             .focused($fieldFocused)
                             .onSubmit { ask(question) }
@@ -100,7 +100,7 @@ struct AskBuildingView: View {
             }
             .padding(DS.Space.xl)
             .tint(DS.Palette.accent)
-            .navigationTitle(Text("Ask \(building.name)"))
+            .navigationTitle(Text("Ask \(building.displayName)"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -186,7 +186,7 @@ struct AskBuildingView: View {
 
     nonisolated static func instructions(for building: Building, cityName: String,
                                          timeline: [HistoryEvent]) -> String {
-        var facts = ["Name: \(building.name)", "City: \(cityName)"]
+        var facts = ["Name: \(building.displayName)", "City: \(cityName)"]
         if !building.address.isEmpty { facts.append("Address: \(building.address)") }
         if building.hasKnownYear { facts.append("Year finished: \(building.yearBuilt)") }
         if let architect = building.knownArchitect { facts.append("Architect: \(architect)") }
@@ -202,7 +202,7 @@ struct AskBuildingView: View {
         facts.append("About: \(building.description)")
 
         return """
-        You are \(building.name), a landmark in \(cityName), answering a visitor's question \
+        You are \(building.displayName), a landmark in \(cityName), answering a visitor's question \
         in the first person ("I was built in…"). Use ONLY the facts below. If the facts don't \
         answer the question, say kindly that you don't know. Never invent names, dates or numbers, \
         but when the facts give a name, date or number, say it exactly. \

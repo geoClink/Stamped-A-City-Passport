@@ -215,7 +215,7 @@ struct ArchitectPageView: View {
                     NavigationLink(destination: ArchitectLandmarkDetail(building: landmark.building, city: landmark.city)) {
                         ArchitectLandmarkRow(
                             building: landmark.building,
-                            cityName: landmark.city.name,
+                            cityName: landmark.city.displayName,
                             isVisited: progressManager.visitedIDs.contains(landmark.building.id),
                             isHighContrast: isHighContrast
                         )
@@ -254,7 +254,7 @@ struct ArchitectLandmarkRow: View {
                 .foregroundColor(isHighContrast ? .primary : (isVisited ? DS.Palette.accent : Color(UIColor.systemGray3)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: DS.Space.xs) {
-                Text(building.name)
+                Text(building.displayName)
                     .font(isHighContrast ? .headline.bold() : .headline)
                     .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -279,7 +279,7 @@ struct ArchitectLandmarkRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(isVisited ? L.Landmarks.visited(building.name) : L.Landmarks.notVisited(building.name))
+        .accessibilityLabel(isVisited ? L.Landmarks.visited(building.displayName) : L.Landmarks.notVisited(building.displayName))
         .accessibilityValue(detail.map { "\(cityName), \($0)" } ?? cityName)
         .accessibilityAddTraits(.isButton)
     }

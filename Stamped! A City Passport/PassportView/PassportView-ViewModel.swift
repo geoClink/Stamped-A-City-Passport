@@ -94,7 +94,7 @@ extension PassportView {
         return VStack(alignment: .leading, spacing: DS.Space.m) {
             HStack {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
-                    Text(city.name)
+                    Text(city.displayName)
                         .font(.system(.title3, design: .serif).bold())
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
@@ -105,7 +105,7 @@ extension PassportView {
                 Spacer()
                 
                 if isDone {
-                    NavigationLink(destination: CityStampDetailView(city: city, date: UserDefaults.standard.string(forKey: "date_completed_\(city.name)") ?? "", namespace: stampAnimation)) {
+                    NavigationLink(destination: CityStampDetailView(city: city, date: UserDefaults.standard.string(forKey: "date_completed_\(city.displayName)") ?? "", namespace: stampAnimation)) {
                         Image(systemName: "checkmark.seal.fill")
                             .font(.largeTitle)
                             .foregroundColor(brandColor)
@@ -113,7 +113,7 @@ extension PassportView {
                     }
                     .buttonStyle(.plain)
                     // Icon-only link: name the stamp it opens
-                    .accessibilityLabel(L.Stamp.accessibilityLabel(city.name))
+                    .accessibilityLabel(L.Stamp.accessibilityLabel(city.displayName))
                 } else {
                     Image(systemName: visitedCount > 0 ? "hourglass" : "lock.fill")
                         .foregroundColor(.secondary.opacity(0.4))

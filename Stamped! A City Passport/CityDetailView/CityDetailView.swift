@@ -56,7 +56,7 @@ struct CityDetailView: View {
     
     init(city: CityLocation.City) {
         _viewModel = StateObject(wrappedValue: CityDetailViewModel(city: city))
-        self._highScore = AppStorage(wrappedValue: 0, "high_score_\(city.name)")
+        self._highScore = AppStorage(wrappedValue: 0, "high_score_\(city.displayName)")
     }
     
     private var cityMap: some View {
@@ -395,7 +395,7 @@ struct CityDetailView: View {
                         .fontWeight(isHighContrast ? .black : .regular)
                         .foregroundColor(brandColor)
                 }
-                .accessibilityLabel("Explore \(viewModel.city.name) in AR")
+                .accessibilityLabel("Explore \(viewModel.city.displayName) in AR")
                 .accessibilityHint("Places a 3D city model in your space")
             }
         }
@@ -417,7 +417,7 @@ struct CityDetailView: View {
                     .fontWeight(isHighContrast ? .black : .regular)
                     .foregroundColor(brandColor)
             }
-            .accessibilityLabel("View \(viewModel.city.name) map")
+            .accessibilityLabel("View \(viewModel.city.displayName) map")
             .accessibilityHint("Shows all landmarks on a map")
         }
 

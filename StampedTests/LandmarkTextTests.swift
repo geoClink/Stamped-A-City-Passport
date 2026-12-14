@@ -18,6 +18,8 @@ final class LandmarkTextTests: XCTestCase {
         let description: String?
         let buildingStyle: String?
         let source: String
+        let name: String?
+        let nameOf: String?
     }
 
     private let languages = ["de", "es", "fr", "it", "ja", "ko", "pt", "zh-Hans"]
@@ -48,12 +50,31 @@ final class LandmarkTextTests: XCTestCase {
                 XCTAssertEqual(entry.source, sourceHash(building),
                                "\(language): \(id) was translated from older English; rerun tools/translate_landmarks.py \(language)")
                 XCTAssertFalse(entry.description?.isEmpty ?? false, "\(language): \(id) has an empty description")
+                if let name = entry.name {
+                    XCTAssertFalse(name.isEmpty, "\(language): \(id) has an empty name")
+                    XCTAssertEqual(entry.nameOf, building.name,
+                                   "\(language): \(id)'s name was made from an older English name; rerun the script")
+                }
                 if building.knownStyle == nil {
                     XCTAssertNil(entry.buildingStyle, "\(language): \(id) translates a style the app hides")
                 }
             }
         }
         XCTAssertGreaterThan(checked, 0, "No LandmarkText.json found; German should have one")
+    }
+
+    /// Every language names every city, and only real cities (a key that's no longer a
+    /// City case would never be shown, and a missing one shows the English name)
+    func testEveryLanguageNamesEveryCity() throws {
+        let cities = Set(CityLocation.City.allCases.map(\.rawValue))
+        for language in languages {
+            let url = Bundle.main.bundleURL.appendingPathComponent("\(language).lproj/CityNames.strings")
+            let names = try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String],
+                                      "\(language) has no CityNames.strings; run tools/translate_landmarks.py \(language)")
+            XCTAssertEqual(Set(names.keys).subtracting(cities), [], "\(language): names for cities the app doesn't have")
+            XCTAssertEqual(cities.subtracting(names.keys), [], "\(language): cities without a name")
+            XCTAssertFalse(names.values.contains(""), "\(language): an empty city name")
+        }
     }
 
     func testGermanOverridesAndEnglishFallsBack() throws {

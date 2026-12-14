@@ -26,7 +26,7 @@ struct OpenNearbyIntent: AppIntent {
            landmark.distance <= Self.walkingDistance {
             navigation.landmarkRequest = LandmarkRequest(city: landmark.city, buildingID: landmark.building.id)
             navigation.spotlightCity = landmark.city
-            return .result(dialog: "\(landmark.building.name) is \(Self.formatted(landmark.distance)) away.")
+            return .result(dialog: "\(landmark.building.displayName) is \(Self.formatted(landmark.distance)) away.")
         }
 
         guard let city = NearbyLocator.nearestCity(to: here) else {

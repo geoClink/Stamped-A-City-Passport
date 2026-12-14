@@ -33,7 +33,7 @@ struct StepIntoPastView: View {
     var body: some View {
         VStack(spacing: DS.Space.m) {
             HStack {
-                Text(building.name)
+                Text(building.displayName)
                     .font(.headline)
                 Spacer()
                 Button {

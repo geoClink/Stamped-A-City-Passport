@@ -127,7 +127,7 @@ struct MyTripsView: View {
                     tripRows(group.trips, showsPlace: false)
                 } header: {
                     // Interpolated so the city name shows as is, not looked up as a key
-                    DSSectionHeader("\(group.city.name)", systemImage: "building.2.fill", isHighContrast: isHighContrast)
+                    DSSectionHeader("\(group.city.displayName)", systemImage: "building.2.fill", isHighContrast: isHighContrast)
                 }
             }
         }

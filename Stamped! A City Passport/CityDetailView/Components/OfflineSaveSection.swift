@@ -35,7 +35,7 @@ struct OfflineSaveSection: View {
             .dsCard(isHighContrast: isHighContrast)
             .dsPageMargin()
         }
-        .confirmationDialog(Text("Remove the offline copy of \(city.name)?"), isPresented: $confirmingRemove, titleVisibility: .visible) {
+        .confirmationDialog(Text("Remove the offline copy of \(city.displayName)?"), isPresented: $confirmingRemove, titleVisibility: .visible) {
             Button("Remove", role: .destructive) { downloader.remove(cityID: city.id) }
         }
     }

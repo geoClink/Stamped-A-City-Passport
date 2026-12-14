@@ -139,7 +139,7 @@ class CityDetailViewModel: ObservableObject {
             // Persist completion date and expose a one-shot flag for the view
             handleCompletion()
             self.didJustComplete = true
-            print("[CityDetailViewModel] Detected completion for city: \(city.name)")
+            print("[CityDetailViewModel] Detected completion for city: \(city.displayName)")
         } else if !currentlyCompleted {
             // Reset flag so we can fire again if user resets progress and completes again
             previouslyCompleted = false
@@ -173,7 +173,7 @@ class CityDetailViewModel: ObservableObject {
         guard isCompleted else { return }
         let dateString = Date().formatted(date: .abbreviated, time: .omitted)
         self.completionDate = dateString
-        UserDefaults.standard.set(dateString, forKey: "date_completed_\(city.name)")
+        UserDefaults.standard.set(dateString, forKey: "date_completed_\(city.displayName)")
     }
 
     // MARK: - Currency Conversion
@@ -250,7 +250,7 @@ class CityDetailViewModel: ObservableObject {
         for building in city.buildings {
             progressManager.visitedIDs.remove(building.id)
         }
-        UserDefaults.standard.removeObject(forKey: "date_completed_\(city.name)")
+        UserDefaults.standard.removeObject(forKey: "date_completed_\(city.displayName)")
         self.completionDate = ""
     }
     
@@ -265,22 +265,22 @@ class CityDetailViewModel: ObservableObject {
     
     func getConfirmationMessage(for type: ResetType) -> String {
         switch type {
-        case .quiz: return "This will reset your high score for \(city.name)."
+        case .quiz: return "This will reset your high score for \(city.displayName)."
         case .passport: return "This will remove all visited landmarks and your stamp for this city."
         case .photos: return "This will delete all custom landmark photos and revert to originals."
-        case .everything: return "This will wipe your scores, photos, and progress for \(city.name)."
+        case .everything: return "This will wipe your scores, photos, and progress for \(city.displayName)."
         default: return ""
         }
     }
     
     private func loadInitialProgress() {
-        self.completionDate = UserDefaults.standard.string(forKey: "date_completed_\(city.name)") ?? ""
+        self.completionDate = UserDefaults.standard.string(forKey: "date_completed_\(city.displayName)") ?? ""
     }
     
     private func updateCompletionStatus() {
         if !isCompleted {
             self.completionDate = ""
-            UserDefaults.standard.removeObject(forKey: "date_completed_\(city.name)")
+            UserDefaults.standard.removeObject(forKey: "date_completed_\(city.displayName)")
         }
     }
     

@@ -21,7 +21,7 @@ struct CityStampShareButton<ButtonLabel: View>: View {
     var body: some View {
         Group {
             if let image = shareImage {
-                ShareLink(item: image, message: Text(shareMessage), preview: SharePreview(city.name, image: image)) {
+                ShareLink(item: image, message: Text(shareMessage), preview: SharePreview(city.displayName, image: image)) {
                     label()
                 }
             } else {
@@ -36,7 +36,7 @@ struct CityStampShareButton<ButtonLabel: View>: View {
     private func renderShareImage() {
         let visitedIDs = GlobalProgressManager.shared.visitedIDs
         let stampedCount = city.buildings.filter { visitedIDs.contains($0.id) }.count
-        let date = UserDefaults.standard.string(forKey: "date_completed_\(city.name)") ?? ""
+        let date = UserDefaults.standard.string(forKey: "date_completed_\(city.displayName)") ?? ""
         shareImage = ShareCardRenderer.image(of: CityStampShareCard(city: city, stampedCount: stampedCount, date: date))
     }
 }

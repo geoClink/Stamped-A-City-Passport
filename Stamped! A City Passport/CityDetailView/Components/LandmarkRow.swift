@@ -30,10 +30,10 @@ struct LandmarkRow: View {
                     isHighContrast ? .primary : (isVisited ? DS.Palette.accent : Color.secondary.opacity(0.6))
                 )
                 .accessibilityHidden(true)
-                .accessibilityLabel(isVisited ? "Visited, \(building.name)" : "Next goal: \(building.name)")
+                .accessibilityLabel(isVisited ? "Visited, \(building.displayName)" : "Next goal: \(building.displayName)")
             
             VStack(alignment: .leading, spacing: DS.Space.xs) {
-                Text(building.name)
+                Text(building.displayName)
                     .font(isHighContrast ? .headline.bold() : .headline)
                     .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -67,7 +67,7 @@ struct LandmarkRow: View {
                 .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
         )
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(isVisited ? "Visited, \(building.name)" : "Not visited, \(building.name)")
+        .accessibilityLabel(isVisited ? "Visited, \(building.displayName)" : "Not visited, \(building.displayName)")
         .accessibilityValue(building.knownArchitect.map { "Architect: \($0)" } ?? "")
         .accessibilityAddTraits(.isButton)
         .accessibilityHint("Double tap to view building details and history.")

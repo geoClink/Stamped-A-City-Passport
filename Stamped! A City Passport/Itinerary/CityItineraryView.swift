@@ -499,7 +499,7 @@ struct BasicStopRow: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
-                        Text(building.name).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
+                        Text(building.displayName).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
                         if isLunchStop {
                             Image(systemName: "fork.knife").font(.caption2).foregroundColor(brandColor)
                                 .accessibilityLabel("Lunch stop")
@@ -531,7 +531,7 @@ struct BasicStopRow: View {
                             .foregroundColor(brandColor.opacity(0.7))
                     }
                     .padding(.top, 2)
-                    .accessibilityLabel(Text("Walking directions to \(building.name)"))
+                    .accessibilityLabel(Text("Walking directions to \(building.displayName)"))
                 }
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
@@ -612,7 +612,7 @@ struct TimelineBar: View {
                         .buttonStyle(.plain)
                         .offset(x: x - (isSelected ? 6 : 4), y: isSelected ? -4 : -2)
                         .animation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.7), value: isSelected)
-                        .accessibilityLabel("\(String(building.yearBuilt)), \(building.name)")
+                        .accessibilityLabel("\(String(building.yearBuilt)), \(building.displayName)")
                         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                     }
                 }
@@ -651,7 +651,7 @@ struct TimelineBar: View {
                     // Building info
                     HStack(spacing: 6) {
                         Circle().fill(brandColor).frame(width: 6, height: 6)
-                        Text("\(String(building.yearBuilt)) · \(building.name)")
+                        Text("\(String(building.yearBuilt)) · \(building.displayName)")
                             .font(.caption2).fontWeight(.semibold)
                             .foregroundColor(.primary)
                             // Wraps instead of cutting the name off with very large text
@@ -949,7 +949,7 @@ struct ItineraryStopRow: View {
                 .padding(.top, 2)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(building.name).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
+                    Text(building.displayName).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
                     if let desc = description {
                         Text(desc).font(.caption).foregroundColor(.secondary)
                     } else if isGenerating {
@@ -978,7 +978,7 @@ struct ItineraryStopRow: View {
                             .foregroundColor(brandColor.opacity(0.7))
                     }
                     .padding(.top, 2)
-                    .accessibilityLabel(Text("Walking directions to \(building.name)"))
+                    .accessibilityLabel(Text("Walking directions to \(building.displayName)"))
                 }
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)

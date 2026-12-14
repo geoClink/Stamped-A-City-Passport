@@ -121,7 +121,7 @@ struct LandmarkSection: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Landmarks in \(viewModel.city.name)")
+        .accessibilityLabel("Landmarks in \(viewModel.city.displayName)")
         .inAppBrowser(item: $browserLink)
         .sheet(isPresented: $showingAddPlace) {
             if let center = cityCenter {

@@ -24,7 +24,7 @@ struct ResolvedTripStop: Identifiable, Hashable {
         switch stop.kind {
         case .landmark(let buildingID):
             let building = buildings.first { $0.id == buildingID }
-            name = building?.name ?? "Unknown landmark"
+            name = building?.displayName ?? "Unknown landmark"
             subtitle = building?.displayStyle
             systemImage = "building.columns.fill"
             isLandmark = true

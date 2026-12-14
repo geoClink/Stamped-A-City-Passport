@@ -3,11 +3,13 @@
 //  Stamped! A City Passport
 //
 //  Landmark descriptions and styles in the visitor's language, from
-//  {lang}.lproj/LandmarkText.json (made by tools/translate_landmarks.py).
+//  {lang}.lproj/LandmarkText.json, and landmark and city names, from LandmarkText.json and
+//  {lang}.lproj/CityNames.strings (both made by tools/translate_landmarks.py).
 //
 //  Building itself stays English on purpose: Listen plays English recordings matched to the
 //  exact English text, and Ask the building is given English facts. Only screens that show
-//  the text use `displayDescription` / `displayStyle`, which fall back to English.
+//  the text use `displayName` / `displayDescription` / `displayStyle`, which fall back to English.
+//  Search matches both the English and the translated names.
 //
 
 import Foundation
@@ -16,6 +18,10 @@ enum LandmarkTextStore {
     struct Entry: Decodable {
         let description: String?
         let buildingStyle: String?
+        /// The name in this language, when it differs from the English
+        var name: String? = nil
+        /// The English name `name` was made from (a renamed landmark shows English until retranslated)
+        var nameOf: String? = nil
     }
 
     private static var cache: [String: Entry]?
@@ -55,5 +61,21 @@ extension Building {
     var displayStyle: String? {
         guard let style = knownStyle else { return nil }
         return LandmarkTextStore.entries[id]?.buildingStyle ?? style
+    }
+}
+
+extension Building {
+    /// The name in the visitor's language ("バタシー発電所"), or the English name
+    var displayName: String {
+        guard let entry = LandmarkTextStore.entries[id], entry.nameOf == name, let local = entry.name else { return name }
+        return local
+    }
+}
+
+extension CityLocation.City {
+    /// The city, region or university name in the visitor's language ("ロンドン", "München"),
+    /// or the English name. `name` stays English: it's also the city's key in saved data.
+    var displayName: String {
+        Bundle.main.localizedString(forKey: rawValue, value: rawValue, table: "CityNames")
     }
 }

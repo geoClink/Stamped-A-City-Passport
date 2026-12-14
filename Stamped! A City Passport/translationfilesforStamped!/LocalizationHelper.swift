@@ -282,16 +282,19 @@ extension CityLocation.Continent {
 extension GlobalProgressManager {
     func localizedMastery(for buildings: [Building]) -> (tier: String, color: SwiftUI.Color, progress: Double, count: Int) {
         let result = getMastery(for: buildings)
-        let localizedTier: String
-        switch result.tier {
-        case "Tourist":           localizedTier = L.Mastery.tourist
-        case "Explorer":          localizedTier = L.Mastery.explorer
-        case "Urban Insider":     localizedTier = L.Mastery.urbanInsider
-        case "Local Legend":      localizedTier = L.Mastery.localLegend
-        case "Master Collector":  localizedTier = L.Mastery.masterCollector
-        default:                  localizedTier = result.tier
+        return (Self.localizedTier(result.tier), result.color, result.progress, result.count)
+    }
+
+    /// "Tourist" → the tier's name in the app's language
+    static func localizedTier(_ tier: String) -> String {
+        switch tier {
+        case "Tourist":           return L.Mastery.tourist
+        case "Explorer":          return L.Mastery.explorer
+        case "Urban Insider":     return L.Mastery.urbanInsider
+        case "Local Legend":      return L.Mastery.localLegend
+        case "Master Collector":  return L.Mastery.masterCollector
+        default:                  return tier
         }
-        return (localizedTier, result.color, result.progress, result.count)
     }
 }
 

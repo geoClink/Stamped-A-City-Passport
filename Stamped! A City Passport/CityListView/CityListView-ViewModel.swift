@@ -47,7 +47,8 @@ private struct SearchIndex {
         var places: [Place] = []
         var landmarks: [Landmark] = []
         for city in CityLocation.City.allCases {
-            let ownNames = ([city.name] + city.searchAliases).map { $0.lowercased() }
+            // The English name, any aliases, and the name in the app's language ("ロンドン")
+            let ownNames = ([city.name, city.displayName] + city.searchAliases).map { $0.lowercased() }
             places.append(Place(
                 city: city,
                 subtitle: city.details.nickname,
@@ -58,9 +59,10 @@ private struct SearchIndex {
             for building in city.buildings {
                 landmarks.append(Landmark(
                     city: city,
-                    title: building.name,
-                    subtitle: building.knownArchitect.map { "Designed by \($0)" } ?? city.name,
-                    text: [building.name.lowercased(), Self.altSpelling(building.name.lowercased())]
+                    title: building.displayName,
+                    subtitle: building.knownArchitect.map { "Designed by \($0)" } ?? city.displayName,
+                    // English and translated names both find it
+                    text: [building.name.lowercased(), Self.altSpelling(building.name.lowercased()), building.displayName.lowercased()]
                         + (building.knownArchitect.map { [$0.lowercased()] } ?? []),
                     buildingID: building.id
                 ))
@@ -732,7 +734,7 @@ struct CityRow: View {
             .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 2) {
-                Text(city.name)
+                Text(city.displayName)
                     .font(.headline)
                 Text(city.details.nickname)
                     .font(.caption)
@@ -747,8 +749,8 @@ struct CityRow: View {
         .hoverEffect(.highlight)
         .accessibilityElement(children: .combine)
         // Two whole phrases, so "Completed" and "Not visited" get translated too
-        .accessibilityLabel(isCompleted ? Text("\(city.name), Completed") : Text("\(city.name), Not visited"))
-        .accessibilityHint("Shows architectural details for \(city.name)")
+        .accessibilityLabel(isCompleted ? Text("\(city.displayName), Completed") : Text("\(city.displayName), Not visited"))
+        .accessibilityHint("Shows architectural details for \(city.displayName)")
     }
 }
 

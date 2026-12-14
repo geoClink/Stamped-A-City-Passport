@@ -167,7 +167,7 @@ def run_batch(client, requests, state_path: Path) -> dict[str, str]:
 def run(lproj: str, limit: int | None, now: bool) -> None:
     language = LANGUAGES[lproj]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    buildings = {b["id"]: b for city in registry.values() for b in city}
+    buildings = {b["id"]: {**b, "city": city} for city, items in registry.items() for b in items}
     out_path = APP / f"{lproj}.lproj" / "LandmarkText.json"
     existing = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
 
@@ -194,7 +194,96 @@ def run(lproj: str, limit: int | None, now: bool) -> None:
                 entry["buildingStyle"] = style_map[b["buildingStyle"]]
             done[b["id"]] = entry
         print(f"  {len(todo) - missing} translated, {missing} left for the next run")
+
+    # Names: "name" is kept only when it differs from the English; "nameOf" is the English
+    # name it was made from, so renaming a landmark asks again
+    name_todo = [b for b in buildings.values() if b["id"] in done and done[b["id"]].get("nameOf") != b["name"]][:limit]
+    if name_todo:
+        client = anthropic.Anthropic()
+        got = translate_names(client, language, [(b["id"], b["name"], b["city"]) for b in name_todo], "landmark")
+        for b in name_todo:
+            if b["id"] not in got:
+                continue
+            entry = done[b["id"]]
+            entry.pop("name", None)
+            if got[b["id"]] != b["name"]:
+                entry["name"] = got[b["id"]]
+            entry["nameOf"] = b["name"]
+        print(f"  names: {len(got)} of {len(name_todo)} done")
     out_path.write_text(json.dumps(dict(sorted(done.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    translate_city_names(lproj)
+
+
+# MARK: - Names
+
+NAMES_PER_REQUEST = 150
+
+
+def names_prompt(language: str, kind: str) -> str:
+    what = ("landmark names (each with its city)" if kind == "landmark"
+            else "names of cities, regions and universities")
+    return f"""You give the {language} names of {what} for Stamped! A City Passport, a travel app, as they would appear in a {language} travel guide.
+
+You get a JSON list of items with an id, the English name and sometimes context. Return every item with the same id and its {language} name.
+
+- Use the established name readers of {language} know, such as the title of the {language} Wikipedia article (for example "Kölner Dom", "Torre Eiffel", "東京タワー", "ハーバード大学", "München").
+- If there is no established {language} name: in Japanese, Korean and Chinese, write the name the usual way for that language (transliterate the proper name, translate generic words such as Station, Museum, Bridge, Cathedral, University); in other languages, keep the original name, translating only a generic word when guidebooks normally do.
+- Keep brand-like and proper names that are normally left as they are (stadium sponsor names, hotel and shop names, "Wrigley Field").
+- Translate the whole name and keep every part of it: a part in parentheses stays (translated) in parentheses, and words such as Gatehouse, Tower, Wing, Main Building or Headquarters stay. Never shorten it to a broader place or swap in a different building's name.
+- Keep the short everyday form: "New York" stays the city name, not "New York City"; do not add the country or state.
+- Return only the name, without the city or notes."""
+
+
+def translate_names(client, language: str, items: list[tuple[str, str, str | None]], kind: str) -> dict[str, str]:
+    """{id: name}, sent right away (a whole language is only a few requests)."""
+    from concurrent.futures import ThreadPoolExecutor
+    chunks = [items[i:i + NAMES_PER_REQUEST] for i in range(0, len(items), NAMES_PER_REQUEST)]
+
+    def one(chunk):
+        payload = json.dumps([{"id": i, "text": n, **({"city": c} if c else {})} for i, n, c in chunk], ensure_ascii=False)
+        params = {
+            "model": MODEL, "max_tokens": 16000,
+            "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+            "system": [{"type": "text", "text": names_prompt(language, kind), "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": f"Give the {language} names:\n{payload}"}],
+        }
+        return parse(client.messages.create(**params), [i for i, _, _ in chunk])
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for got in pool.map(one, chunks):
+            out.update(got)
+    return out
+
+
+CITY_NAMES = "CityNames.strings"
+
+
+def city_names() -> list[str]:
+    """Every City case's English name (its raw value) from Model.swift."""
+    import re
+    source = (APP / "Models" / "Model.swift").read_text(encoding="utf-8")
+    start = source.index("public enum City:")
+    return re.findall(r'= "([^"]+)"', source[start:source.index("var id: String", start)])
+
+
+def translate_city_names(lproj: str) -> None:
+    """{lang}.lproj/CityNames.strings: "English name" = "Local name"; (looked up by City.displayName)."""
+    import re
+    path = APP / f"{lproj}.lproj" / CITY_NAMES
+    existing = {}
+    if path.exists():
+        for key, value in re.findall(r'^"((?:[^"\\]|\\.)*)" = "((?:[^"\\]|\\.)*)";$', path.read_text(encoding="utf-8"), re.M):
+            existing[key.replace('\\"', '"')] = value.replace('\\"', '"')
+    names = city_names()
+    todo = [n for n in names if n not in existing]
+    if todo:
+        got = translate_names(anthropic.Anthropic(), LANGUAGES[lproj], [(n, n, None) for n in todo], "city")
+        existing.update(got)
+        print(f"  city names: {len(got)} of {len(todo)} done")
+    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    lines = [f'"{esc(n)}" = "{esc(existing[n])}";' for n in names if n in existing]
+    path.write_text("/* City, region and university names (tools/translate_landmarks.py) */\n" + "\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -222,7 +222,7 @@ private struct CollegeListRow: View {
         let stamped = buildings.filter { progress.isVisited($0.id) }.count
 
         VStack(alignment: .leading, spacing: DS.Space.xs) {
-            Text(campus.name)
+            Text(campus.displayName)
                 // Serif, the style guide's type for destinations
                 .font(.system(.headline, design: .serif))
                 .fontWeight(isHighContrast ? .black : .semibold)

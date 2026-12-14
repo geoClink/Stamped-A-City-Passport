@@ -59,7 +59,7 @@ struct CityHeroHeader: View {
         }
         .dsPageMargin()
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(city.name) Overview")
+        .accessibilityLabel("\(city.displayName) Overview")
         .task(id: city.id) {
             isExpanded = false
             let summary = await WikimediaService.shared.citySummary(for: city.name)
@@ -67,7 +67,16 @@ struct CityHeroHeader: View {
             // portrait, a seal or a logo, so campuses use their own landmark photo instead
             // (a city saved for offline use loads its saved photo file instead)
             photoURL = city.isCampus ? nil : OfflineStore.shared.displayURL(for: summary.photoURL)
-            if let extract = summary.extract, !extract.isEmpty {
+            // The same article in the reader's language when there is one
+            var local: String? = nil
+            if summary.extract != nil, let title = summary.articleTitle {
+                local = await WikimediaService.shared.localizedExtract(englishTitle: title)
+            }
+            if let local, local.contains("。") {
+                // Chinese and Japanese end sentences with "。": keep the first two
+                let blurb = local.components(separatedBy: "。").filter { !$0.isEmpty }.prefix(2).joined(separator: "。") + "。"
+                withAnimation(.easeIn(duration: 0.3)) { cityBlurb = blurb }
+            } else if let extract = local ?? summary.extract, !extract.isEmpty {
                 // Keep only the first two sentences for a tight blurb
                 let sentences = extract.components(separatedBy: ". ")
                 let blurb = sentences.prefix(2).joined(separator: ". ")
@@ -113,7 +122,7 @@ struct CityHeroHeader: View {
                     // A second line at the largest text sizes: on one line it was still cut off
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
-                Text(city.name)
+                Text(city.displayName)
                     .font(.system(.largeTitle, design: .serif).bold())
                     .foregroundStyle(.white)
                     .lineLimit(3)
@@ -186,7 +195,7 @@ struct CityHeroHeader: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Exploration Progress")
-        .accessibilityValue("\(Int(progress * 100)) percent complete. Mastery level: \(masteryTier)")
+        .accessibilityValue("\(Int(progress * 100)) percent complete. Mastery level: \(GlobalProgressManager.localizedTier(masteryTier))")
     }
 
     private var progressRing: some View {
@@ -205,7 +214,7 @@ struct CityHeroHeader: View {
 
     private var rankText: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(masteryTier.capitalized)
+            Text(GlobalProgressManager.localizedTier(masteryTier))
                 .font(.headline)
                 .foregroundStyle(.primary)
             Text(String(format: NSLocalizedString("%d of %d landmarks stamped", comment: "City page: progress under the photo"),

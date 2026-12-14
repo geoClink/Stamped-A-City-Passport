@@ -51,7 +51,7 @@ struct ScanNudgeSheet: View {
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
 
-            Text("\(building.name) doesn't have a community 3D scan yet. If you're nearby, take 20–40 photos and we'll build the model — it'll appear for every Stamped user who explores this city.")
+            Text("\(building.displayName) doesn't have a community 3D scan yet. If you're nearby, take 20–40 photos and we'll build the model — it'll appear for every Stamped user who explores this city.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

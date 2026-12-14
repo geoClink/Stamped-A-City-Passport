@@ -77,7 +77,7 @@ struct AddTripStopSheet: View {
                     DSSectionHeader("All Landmarks", systemImage: "building.columns", isHighContrast: isHighContrast)
                 }
             }
-            .searchable(text: $searchText, prompt: "Search \(city.name)")
+            .searchable(text: $searchText, prompt: "Search \(city.displayName)")
             .navigationTitle("Add Stops")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

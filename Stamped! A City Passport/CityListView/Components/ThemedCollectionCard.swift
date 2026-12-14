@@ -167,7 +167,7 @@ struct ThemedSetSheet: View {
                             NavigationLink(destination: ArchitectLandmarkDetail(building: landmark.building,
                                                                                 city: landmark.city)) {
                                 ArchitectLandmarkRow(building: landmark.building,
-                                                     cityName: landmark.city.name,
+                                                     cityName: landmark.city.displayName,
                                                      isVisited: progress.isVisited(landmark.id),
                                                      isHighContrast: isHighContrast,
                                                      detail: landmark.note)

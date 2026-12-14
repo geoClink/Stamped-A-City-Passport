@@ -23,7 +23,6 @@ final class TourStopsTests: XCTestCase {
         // The Apple store is inside the tower
         "tlv_apple_sarona+tlv_sarona_tower": "same building",
         // Sharma Springs is a house on the Green School campus
-        "bali-green-school+bali-sharma-springs": "same campus",
         // Not checked yet: OpenStreetMap had no match for these, so they still need real coordinates
         "cup_le_petit_trianon+cup_vpac_de_anza": "needs checking",
         "tng-al-adzhom+tng-boen-tek-bio": "needs checking",

@@ -35,7 +35,7 @@ struct WikiBuildingPhoto: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: height)
                             .clipped()
-                            .accessibilityLabel(accessibilityLabelText ?? String(localized: "Photo of \(building.name)"))
+                            .accessibilityLabel(accessibilityLabelText ?? String(localized: "Photo of \(building.displayName)"))
                     case .failure:
                         assetFallback
                     case .empty:
@@ -83,7 +83,7 @@ struct WikiBuildingPhoto: View {
         .frame(height: height)
         .background(DS.Palette.accent.opacity(0.12))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabelText == nil ? String(localized: "No photo available for \(building.name)") : String(localized: "No photo available"))
+        .accessibilityLabel(accessibilityLabelText == nil ? String(localized: "No photo available for \(building.displayName)") : String(localized: "No photo available"))
         .onAppear { onUnavailable?() }
     }
 
@@ -133,7 +133,7 @@ struct WikiDescriptionCard: View {
                         Button("Read more") { withAnimation(DS.Motion.quick) { expanded = true } }
                             .font(.caption.bold())
                             .foregroundColor(isHighContrast ? .primary : DS.Palette.accent)
-                            .accessibilityLabel("Read more about \(building.name)")
+                            .accessibilityLabel("Read more about \(building.displayName)")
                             .accessibilityHint("Expands the full Wikipedia description")
                     }
                 }
@@ -145,7 +145,13 @@ struct WikiDescriptionCard: View {
         .animation(DS.Motion.fadeIn, value: isLoading)
         .task {
             let summary = await WikimediaService.shared.summary(for: building.name, buildingID: building.id)
-            extract = summary.extract
+            // The same article in the reader's language when there is one, else the English
+            if summary.extract != nil, let title = summary.articleTitle,
+               let local = await WikimediaService.shared.localizedExtract(englishTitle: title) {
+                extract = local
+            } else {
+                extract = summary.extract
+            }
             isLoading = false
         }
     }

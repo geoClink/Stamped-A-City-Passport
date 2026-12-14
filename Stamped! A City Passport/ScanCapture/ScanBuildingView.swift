@@ -32,7 +32,7 @@ struct ScanBuildingView: View {
                 }
             }
             .animation(.easeInOut, value: vm.phase == .intro)
-            .navigationTitle("Scan \(building.name)")
+            .navigationTitle("Scan \(building.displayName)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 AppToolbarItem(placement: .navigationBarLeading) {
@@ -60,7 +60,7 @@ struct ScanBuildingView: View {
                     Text("Create a 3D Model")
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
-                    Text("Take 20–40 photos of \(building.name) from all angles, then select them here. Your model will be shared with all Stamped users.")
+                    Text("Take 20–40 photos of \(building.displayName) from all angles, then select them here. Your model will be shared with all Stamped users.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -236,7 +236,7 @@ struct ScanBuildingView: View {
                 Text("Scan Uploaded!")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("\(building.name) is now available in 3D for every Stamped user.")
+                Text("\(building.displayName) is now available in 3D for every Stamped user.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
