@@ -883,7 +883,7 @@
 "Yes" = "Sì";
 "Partly" = "In parte";
 "No" = "No";
-"Mapped by OpenStreetMap volunteers and may be out of date. Check with the venue before you go." = "Dati inseriti dai volontari di OpenStreetMap, potrebbero non essere aggiornati. Verifica con la struttura prima di andare.";
+"Mapped by OpenStreetMap volunteers, so it may be out of date or wrong. Stamped! can't guarantee it and isn't responsible for mistakes. Check with the venue before you go." = "Dati inseriti dai volontari di OpenStreetMap, potrebbero essere non aggiornati o errati. Stamped! non li garantisce e non è responsabile di eventuali errori. Verifica con la struttura prima di andare.";
 "View on OpenStreetMap" = "Visualizza su OpenStreetMap";
 "Opens this place on openstreetmap.org" = "Apre questo luogo su openstreetmap.org";
 

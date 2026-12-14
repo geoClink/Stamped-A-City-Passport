@@ -883,7 +883,7 @@
 "Yes" = "はい";
 "Partly" = "一部のみ";
 "No" = "いいえ";
-"Mapped by OpenStreetMap volunteers and may be out of date. Check with the venue before you go." = "OpenStreetMapのボランティアが登録した情報のため、最新でない場合があります。訪問前に施設へご確認ください。";
+"Mapped by OpenStreetMap volunteers, so it may be out of date or wrong. Stamped! can't guarantee it and isn't responsible for mistakes. Check with the venue before you go." = "OpenStreetMapのボランティアが登録した情報のため、古い情報や誤りがある場合があります。Stamped!は内容を保証せず、誤りについて責任を負いません。訪問前に施設へご確認ください。";
 "View on OpenStreetMap" = "OpenStreetMapで見る";
 "Opens this place on openstreetmap.org" = "この場所をopenstreetmap.orgで開きます";
 

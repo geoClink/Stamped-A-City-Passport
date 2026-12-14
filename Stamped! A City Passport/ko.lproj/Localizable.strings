@@ -883,7 +883,7 @@
 "Yes" = "예";
 "Partly" = "일부";
 "No" = "아니요";
-"Mapped by OpenStreetMap volunteers and may be out of date. Check with the venue before you go." = "OpenStreetMap 자원봉사자가 입력한 정보로, 최신이 아닐 수 있습니다. 방문 전에 장소에 확인하세요.";
+"Mapped by OpenStreetMap volunteers, so it may be out of date or wrong. Stamped! can't guarantee it and isn't responsible for mistakes. Check with the venue before you go." = "OpenStreetMap 자원봉사자가 입력한 정보로, 최신이 아니거나 틀릴 수 있습니다. Stamped!는 이 정보를 보증하지 않으며 오류에 대해 책임지지 않습니다. 방문 전에 장소에 확인하세요.";
 "View on OpenStreetMap" = "OpenStreetMap에서 보기";
 "Opens this place on openstreetmap.org" = "openstreetmap.org에서 이 장소를 엽니다";
 
