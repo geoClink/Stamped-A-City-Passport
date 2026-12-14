@@ -478,3 +478,12 @@
 "Locked, %lld of %lld" = "Locked, %lld of %lld";
 /* Tip prompt and tour links: dismiss button */
 "Not Now" = "Not Now";
+
+/* Then & Now share card */
+"Share Then & Now" = "Share Then & Now";
+"Makes a picture of the old photo beside today's to share" = "Makes a picture of the old photo beside today's to share";
+"Then and now picture of %@" = "Then and now picture of %@";
+"Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@" = "Then & Now: %1$@, %2$@, on Stamped! Get the app: %3$@";
+"Then" = "Then";
+"Built %d" = "Built %d";
+"Share" = "Share";

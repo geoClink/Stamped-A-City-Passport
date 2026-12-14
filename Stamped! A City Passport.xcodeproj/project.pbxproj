@@ -146,6 +146,7 @@
 				PassportView/Components/CityStampDetailView.swift,
 				ShareCard/PassportShareCardView.swift,
 				ShareCard/ShareCardParts.swift,
+				ShareCard/ThenNowShareCard.swift,
 				ArchitectView/ArchitectIndex.swift,
 				ArchitectView/ArchitectWikiService.swift,
 				BuildingDetailView/HistoryTimelineSection.swift,

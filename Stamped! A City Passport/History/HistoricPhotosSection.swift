@@ -74,6 +74,8 @@ struct HistoricPhotosSection: View {
                     }
                 }
             }
+            // Landmarks with a bundled archive photo can share it beside today's
+            ThenNowShareButton(building: building, cityName: cityName, isHighContrast: isHighContrast)
         }
         .sheet(item: $selected) { image in
             HistoricImageViewer(image: image, buildingName: building.name, isHighContrast: isHighContrast)

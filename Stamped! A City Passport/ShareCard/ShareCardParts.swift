@@ -11,10 +11,14 @@ enum ShareCardLink {
 }
 
 enum ShareCardRenderer {
-    /// Draws a share card into a picture at the screen's pixel density
+    /// Draws a share card into a picture at the screen's pixel density, or at `scale`
+    /// for a card with photos that should stay sharp when opened full size
     @MainActor
-    static func image(of card: some View) -> Image? {
+    static func image(of card: some View, scale: CGFloat? = nil) -> Image? {
         let renderer = ImageRenderer(content: card)
+        if let scale {
+            renderer.scale = scale
+        } else {
         #if os(visionOS)
         renderer.scale = 2.0
         #elseif os(macOS)
@@ -22,6 +26,7 @@ enum ShareCardRenderer {
         #else
         renderer.scale = UIScreen.main.scale
         #endif
+        }
         guard let uiImage = renderer.uiImage else { return nil }
         return Image(uiImage: uiImage)
     }
