@@ -805,6 +805,10 @@
 "Compare on Booking.com" = "Comparar no Booking.com";
 "Opens Booking.com. Stamped! doesn't handle bookings or payments." = "Abre o Booking.com. O Stamped! não processa reservas nem pagamentos.";
 
+/* Hotels.com button next to the main hotel button */
+"Compare on Hotels.com" = "Comparar no Hotels.com";
+"Opens Hotels.com. Stamped! doesn't handle bookings or payments." = "Abre o Hotels.com. O Stamped! não processa reservas nem pagamentos.";
+
 /* Text sent with a shared passport picture; %@ is the App Store link */
 "My Stamped! passport. Get the app: %@" = "Meu passaporte do Stamped!. Baixe o app: %@";
 

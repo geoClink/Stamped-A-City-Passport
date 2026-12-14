@@ -83,6 +83,9 @@ struct ApplePlaceSheet: View {
                 BookingButton(search: hotelSearch)
                     .font(.subheadline.weight(.semibold))
                     .tint(.adventureOrange)
+                HotelsComButton(search: hotelSearch)
+                    .font(.subheadline.weight(.semibold))
+                    .tint(.adventureOrange)
             }
             // Side by side when they fit; stacked with large text instead of wrapping inside the buttons
             ViewThatFits(in: .horizontal) {

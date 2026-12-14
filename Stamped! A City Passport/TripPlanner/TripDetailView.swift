@@ -118,6 +118,8 @@ struct TripDetailView: View {
                         .tint(DS.Palette.accent)
                     BookingButton(search: search, opensInApp: false)
                         .tint(DS.Palette.accent)
+                    HotelsComButton(search: search, opensInApp: false)
+                        .tint(DS.Palette.accent)
                     VrboButton(search: search, opensInApp: false)
                         .tint(DS.Palette.accent)
                 }

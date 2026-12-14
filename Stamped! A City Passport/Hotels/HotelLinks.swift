@@ -476,6 +476,35 @@ struct BookingButton: View {
     }
 }
 
+// MARK: - Hotels.com
+
+/// "Compare on Hotels.com": another hotel site next to the main (Expedia) one, through its own
+/// Partnerize campaign. Same place and dates. Shown everywhere, like Expedia; hidden while
+/// Hotels.com has no camref.
+struct HotelsComButton: View {
+    let search: HotelSearch
+    /// true: the in-app browser; false: hand the link to the system (Safari or the Hotels.com app)
+    var opensInApp = true
+
+    private let builder = HotelLinkBuilder(provider: .hotelsCom)
+    @State private var browserLink: BrowserLink?
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        // Only with our camref: an untracked link would send people away for nothing
+        if builder.earnsCommission, let url = builder.url(for: search) {
+            Button {
+                if opensInApp { browserLink = BrowserLink(url: url) } else { openURL(url) }
+            } label: {
+                Label(NSLocalizedString("Compare on Hotels.com", comment: "Hotel links: opens Hotels.com's hotel search for the same place and dates, next to the main hotel button"),
+                      systemImage: "building.2.fill")
+            }
+            .accessibilityHint(NSLocalizedString("Opens Hotels.com. Stamped! doesn't handle bookings or payments.", comment: "Hotels.com button, VoiceOver hint"))
+            .inAppBrowser(item: $browserLink)
+        }
+    }
+}
+
 /// The affiliate disclosure. Only shown when links carry an affiliate ID.
 struct HotelCommissionNote: View {
     var body: some View {
