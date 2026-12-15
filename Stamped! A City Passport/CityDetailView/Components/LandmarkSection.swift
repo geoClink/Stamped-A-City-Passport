@@ -48,7 +48,7 @@ struct LandmarkSection: View {
                 DSSectionHeader("Landmarks", systemImage: "building.columns.fill", isHighContrast: isHighContrast)
                     .dsPageMargin()
             
-                VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+                VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                     ForEach(viewModel.city.buildings) { building in
                         let isVisited = progressManager.visitedIDs.contains(building.id)
                         NavigationLink(destination: BuildingDetailView(building: building, viewModel: viewModel)) {
@@ -64,7 +64,7 @@ struct LandmarkSection: View {
                                     withAnimation(.spring()) {
                                         viewModel.toggleVisited(for: building)
                                     }
-                                    HapticManager.shared.trigger(.success)
+                                    DS.Haptics.play(.success)
                                 } label: {
                                     Label(
                                         isVisited ? "Remove Stamp" : "Mark as Visited",
@@ -73,7 +73,7 @@ struct LandmarkSection: View {
                                 }
                                 Button {
                                     withAnimation(.spring()) { progressManager.toggleWishlist(building.id) }
-                                    HapticManager.shared.trigger(.selection)
+                                    DS.Haptics.play(.selection)
                                 } label: {
                                     let isSaved = progressManager.isWishlisted(building.id)
                                     Label(isSaved ? "Remove from Want to Visit" : "Want to Visit",
@@ -84,7 +84,7 @@ struct LandmarkSection: View {
                                     if let url = URL(string: "maps://?ll=\(lat),\(lon)&q=\(encoded)") {
                                         Button {
                                             UIApplication.shared.open(url)
-                                            HapticManager.shared.trigger(.selection)
+                                            DS.Haptics.play(.selection)
                                         } label: {
                                             Label("Open in Maps", systemImage: "map")
                                         }
@@ -154,7 +154,7 @@ struct LandmarkSection: View {
                     .frame(width: placeIconSize, height: placeIconSize)
                     .background(isHighContrast ? Color.primary : DS.Palette.wishlist, in: Circle())
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(place.name).font(.headline).foregroundStyle(.primary)
                     if let address = place.address {
                         Text(address).font(.caption).foregroundStyle(isHighContrast ? .primary : .secondary).lineLimit(2)
@@ -205,7 +205,7 @@ struct LandmarkSection: View {
             }
             .dsPageMargin()
 
-            VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+            VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                 ForEach(wishlistBuildings) { building in
                     NavigationLink(destination: BuildingDetailView(building: building, viewModel: viewModel)) {
                         LandmarkRow(

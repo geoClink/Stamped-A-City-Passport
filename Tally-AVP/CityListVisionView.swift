@@ -165,7 +165,7 @@ private struct CityRow: View {
     let total: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
             HStack {
                 Text(cityName).font(.headline)
                 Spacer()
@@ -184,7 +184,7 @@ private struct CityRow: View {
                 .tint(DS.Palette.accent)
                 .accessibilityHidden(true)   // same number as the text above
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, DS.Space.xs)
         // One row reads "Chicago, 3 of 12 landmarks stamped"
         .accessibilityElement(children: .combine)
     }

@@ -162,7 +162,7 @@ struct ThemedSetSheet: View {
                         .font(.subheadline)
                         .foregroundStyle(isHighContrast ? .primary : .secondary)
                     // Same rows as an architect's page: stamp state, name, city, and here the reason
-                    VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+                    VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                         ForEach(landmarks) { landmark in
                             NavigationLink(destination: ArchitectLandmarkDetail(building: landmark.building,
                                                                                 city: landmark.city)) {
@@ -176,7 +176,7 @@ struct ThemedSetSheet: View {
                             .hoverEffect(.highlight)
 
                             if !isHighContrast && landmark.id != landmarks.last?.id {
-                                Divider().padding(.leading, 60)
+                                Divider().padding(.leading, DS.Space.rowIndent)
                                     .accessibilityHidden(true)
                             }
                         }

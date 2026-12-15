@@ -175,7 +175,7 @@ struct TripPlannerView: View {
 
     private func createTrip() {
         let trip = store.createTrip(name: newTripName, cityName: city.name)
-        HapticManager.shared.trigger(.success)
+        DS.Haptics.play(.success)
         selectedTripID = trip.id
     }
 

@@ -43,7 +43,7 @@ struct CityHeroHeader: View {
                     } label: {
                         Text(isExpanded ? "Show less" : "Read more")
                             // 44 pt tall, Apple's smallest comfortable tap target (the text alone is 18)
-                            .frame(minHeight: 44, alignment: .leading)
+                            .frame(minHeight: DS.Size.tapTarget, alignment: .leading)
                             .contentShape(Rectangle())
                     }
                     .font(.subheadline.weight(.semibold))
@@ -213,7 +213,7 @@ struct CityHeroHeader: View {
     }
 
     private var rankText: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: DS.Space.xxs) {
             Text(GlobalProgressManager.localizedTier(masteryTier))
                 .font(.headline)
                 .foregroundStyle(.primary)

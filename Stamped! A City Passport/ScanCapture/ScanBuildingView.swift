@@ -48,15 +48,15 @@ struct ScanBuildingView: View {
 
     private var introView: some View {
         ScrollView {
-            VStack(spacing: 28) {
+            VStack(spacing: DS.Space.xlPlus) {
                 Spacer(minLength: 20)
 
                 Image(systemName: "camera.aperture")
-                    .font(.system(size: 64))
+                    .dsSymbolFont(DS.SymbolSize.jumbo)
                     .foregroundStyle(Color.adventureOrange)
                     .accessibilityHidden(true)
 
-                VStack(spacing: 10) {
+                VStack(spacing: DS.Space.sPlus) {
                     Text("Create a 3D Model")
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
@@ -68,7 +68,7 @@ struct ScanBuildingView: View {
                 }
 
                 // Tips card
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
                     Text("HOW TO GET A GOOD SCAN")
                         // A text style, so it grows with Dynamic Type
                         .font(.caption2.weight(.black))
@@ -110,7 +110,7 @@ struct ScanBuildingView: View {
     }
 
     private func tipRow(icon: String, text: String) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.m) {
             Image(systemName: icon)
                 .font(.body)
                 .foregroundStyle(Color.adventureOrange)
@@ -124,15 +124,15 @@ struct ScanBuildingView: View {
     // MARK: - Selected
 
     private var selectedView: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: DS.Space.xlPlus) {
             Spacer()
 
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
+                .dsSymbolFont(DS.SymbolSize.jumbo)
                 .foregroundStyle(Color.adventureOrange)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 Text("\(vm.selectedCount) Photos Selected")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -145,7 +145,7 @@ struct ScanBuildingView: View {
                     .padding(.horizontal, DS.Space.section)
             }
 
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 Button("Build 3D Model") { vm.buildModel() }
                     .font(.headline.bold())
                     .foregroundStyle(.white)
@@ -175,15 +175,15 @@ struct ScanBuildingView: View {
     // MARK: - Processing
 
     private var processingView: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: DS.Space.xl) {
             Spacer()
 
             ProgressView(value: vm.processingProgress)
                 .tint(Color.adventureOrange)
                 .scaleEffect(x: 1, y: 2)
-                .padding(.horizontal, 48)
+                .padding(.horizontal, DS.Space.xxxl)
 
-            VStack(spacing: 6) {
+            VStack(spacing: DS.Space.xsPlus) {
                 Text("Building 3D Model")
                     .font(.title3.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -204,7 +204,7 @@ struct ScanBuildingView: View {
     // MARK: - Uploading
 
     private var uploadingView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: DS.Space.l) {
             Spacer()
             ProgressView()
                 .tint(Color.adventureOrange)
@@ -224,15 +224,15 @@ struct ScanBuildingView: View {
     // MARK: - Done
 
     private var doneView: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: DS.Space.xl) {
             Spacer()
 
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 64))
+                .dsSymbolFont(DS.SymbolSize.jumbo)
                 .foregroundStyle(Color.adventureOrange)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 Text("Scan Uploaded!")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -258,15 +258,15 @@ struct ScanBuildingView: View {
     // MARK: - Unsupported Device
 
     private var unsupportedView: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: DS.Space.xl) {
             Spacer()
 
             Image(systemName: "iphone.slash")
-                .font(.system(size: 64))
+                .dsSymbolFont(DS.SymbolSize.jumbo)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 Text("LiDAR Required")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -292,11 +292,11 @@ struct ScanBuildingView: View {
     // MARK: - Failed
 
     private func failedView(_ message: String) -> some View {
-        VStack(spacing: 20) {
+        VStack(spacing: DS.Space.gutter) {
             Spacer()
 
             Image(systemName: "xmark.circle.fill")
-                .font(.system(size: 64))
+                .dsSymbolFont(DS.SymbolSize.jumbo)
                 .foregroundStyle(.red)
                 .accessibilityHidden(true)
 
@@ -310,7 +310,7 @@ struct ScanBuildingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, DS.Space.section)
 
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 Button("Try Again") { vm.phase = .intro }
                     .font(.headline.bold())
                     .foregroundStyle(.white)

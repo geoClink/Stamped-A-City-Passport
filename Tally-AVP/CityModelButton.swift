@@ -45,7 +45,7 @@ struct CityModelButton: View {
             }
 
         case .downloading(let fraction):
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Space.m) {
                 ProgressView(value: fraction)
                     .frame(width: 120)
                     .accessibilityLabel(Text("Downloading \(cityName) in 3D…"))

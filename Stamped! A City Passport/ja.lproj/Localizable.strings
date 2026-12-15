@@ -1392,3 +1392,8 @@
 "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "ランドマークの写真、Wikipediaのテキスト、「聴く」の音声を保存して、機内などオフラインで使えます。";
 "Includes Listen audio" = "「聴く」の音声を含む";
 "About %@" = "約%@";
+
+/* Timeline, landmark page: shows every dated moment (count) */
+"Show all (%lld)" = "すべて表示（%lld）";
+/* On This Day card, home: shows the other events (count) */
+"%lld more" = "ほか%lld件";

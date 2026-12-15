@@ -50,7 +50,7 @@ struct OpenTableButton: View {
 
     var body: some View {
         if let latitude, let longitude, let url = builder.url(latitude: latitude, longitude: longitude) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Button {
                     browserLink = BrowserLink(url: url)
                 } label: {

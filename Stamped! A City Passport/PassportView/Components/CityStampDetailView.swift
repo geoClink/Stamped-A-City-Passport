@@ -66,7 +66,7 @@ struct CityStampDetailView: View {
                                 .foregroundStyle(DS.Palette.accent)
                                 .padding(.vertical, DS.Space.l)
                                 .padding(.horizontal, DS.Space.m)
-                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
                                 .background(
                                     RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                                         .fill(DS.Palette.accent.opacity(0.12))

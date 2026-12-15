@@ -107,7 +107,7 @@ struct VisionArchitectLink: View {
 
     private var linkLabel: some View {
         Label {
-            HStack(spacing: 6) {
+            HStack(spacing: DS.Space.xsPlus) {
                 Text(building.architect)
                 Image(systemName: "chevron.right").font(.caption.bold())
             }
@@ -135,16 +135,16 @@ struct VisionArchitectPage: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: 20) {
+                HStack(spacing: DS.Space.gutter) {
                     if let url = summary?.photoURL {
                         AsyncImage(url: url) { image in
                             image.resizable().scaledToFill()
                         } placeholder: {
                             // The app's one missing/loading-photo look
-                            DSPlaceholder(systemImage: "person.fill", cornerRadius: 16)
+                            DSPlaceholder(systemImage: "person.fill", cornerRadius: DS.Radius.card)
                         }
                         .frame(width: 110, height: 138)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card))
                         .accessibilityLabel(Text("Photo of \(architect.displayName)"))
                     }
                     Text(architect.displayName)
@@ -154,7 +154,7 @@ struct VisionArchitectPage: View {
                 if isLoading {
                     DSLoadingRow(text: "Loading…")
                 } else if let summary {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: DS.Space.s) {
                         Label("From Wikipedia", systemImage: "w.circle.fill")
                             .font(.caption.bold())
                             .foregroundStyle(.secondary)
@@ -190,12 +190,12 @@ struct VisionArchitectPage: View {
                         // The landmark's Wikipedia photo, with the stamp on its corner once visited
                         WikiBuildingPhoto(building: landmark.building, height: 72)
                             .frame(width: 96)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.medium))
                             .overlay(alignment: .topTrailing) {
                                 if isVisited {
                                     Image(systemName: "checkmark.seal.fill")
                                         .foregroundStyle(.white, DS.Palette.accent)
-                                        .padding(4)
+                                        .padding(DS.Space.xs)
                                 }
                             }
                     }
@@ -217,7 +217,7 @@ struct VisionArchitectPage: View {
 /// A Label with a photo for its icon: photo and text side by side, centred on each other
 private struct PhotoRowLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 16) {
+        HStack(spacing: DS.Space.l) {
             configuration.icon
             configuration.title
         }

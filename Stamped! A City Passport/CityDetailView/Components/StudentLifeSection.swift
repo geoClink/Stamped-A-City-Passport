@@ -47,7 +47,7 @@ struct StudentLifeSection: View {
                         .dsPageMargin()
 
                     // Same list card as the traditions: hairline dividers, or bordered rows in high contrast
-                    VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+                    VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                         ForEach(group.spots) { spot in
                             row(spot)
                             if !isHighContrast && spot.id != group.spots.last?.id {

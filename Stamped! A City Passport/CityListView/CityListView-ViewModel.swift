@@ -121,9 +121,9 @@ extension CityListView {
     }
     
     var emptySearchContent: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: DS.Space.gutter) {
             Image(systemName: "mappin.slash.circle.fill")
-                .font(.system(size: 40))
+                .dsSymbolFont(DS.SymbolSize.xl)
                 .accessibleSecondary(isHighContrast: isHighContrast).opacity(0.6)
                 .accessibilityHidden(true)
             Text("No Results")
@@ -134,7 +134,7 @@ extension CityListView {
                  .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 40)
+        .padding(.top, DS.Space.hero)
         .listRowBackground(Color.clear)
     }
     
@@ -142,7 +142,7 @@ extension CityListView {
         let isExpanded = Binding {
             expandedCountries[country, default: false]
         } set: { newValue in
-            if newValue { HapticManager.shared.trigger(.selection) }
+            if newValue { DS.Haptics.play(.selection) }
             expandedCountries[country] = newValue
         }
         return citySection(
@@ -158,7 +158,7 @@ extension CityListView {
         let isExpanded = Binding {
             expandedCampusGroups[group.id, default: false]
         } set: { newValue in
-            if newValue { HapticManager.shared.trigger(.selection) }
+            if newValue { DS.Haptics.play(.selection) }
             expandedCampusGroups[group.id] = newValue
         }
         let isMastered = viewModel.isCampusGroupMastered(group)
@@ -211,7 +211,7 @@ extension CityListView {
                         isHighContrast: isHighContrast)
         }
         .onTapGesture {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             selectedCity = city
         }
         // A tap gesture, not a Button, so VoiceOver needs telling that the row opens something
@@ -226,12 +226,12 @@ extension CityListView {
                 ZeroProgressHeader(isHighContrast: isHighContrast)
             } else {
                 ProgressHeaderView(viewModel: viewModel, isHighContrast: isHighContrast) {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     showingPassport = true
                 }
             }
             // My College List now leads the Campuses filter below, so it no longer has a card here
-            VStack(spacing: 0) {
+            VStack(spacing: DS.Space.none) {
                 quickActions
                 // Hidden unless today's events involve one of the app's places
                 OnThisDayCard(landmarks: Dictionary(viewModel.allCities.map { ($0.name, $0.buildings.map(\.name)) },
@@ -242,7 +242,7 @@ extension CityListView {
                               onSelectCity: openCity(named:))
                 // Cross the Bridge: all the bridges with a 3D drive, and how many are done
                 BridgesCard(isHighContrast: isHighContrast, topGap: DS.Space.m) {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     showingBridges = true
                 }
                 // "Interested in entertainment?" and "Sports fans": themed sets to stamp
@@ -283,7 +283,7 @@ extension CityListView {
                              action: @escaping () -> Void) -> some View {
         // Not a Button: inside a List row, every Button in the row fires on any tap,
         // so tapping World Map opened all four screens. A tap gesture on each tile doesn't.
-        VStack(spacing: 6) {
+        VStack(spacing: DS.Space.xsPlus) {
             Image(systemName: systemImage)
                 .font(.title3)
                 .foregroundStyle(brandColor)
@@ -296,7 +296,7 @@ extension CityListView {
         }
         .padding(.horizontal, DS.Space.xs)
         .frame(maxWidth: .infinity, minHeight: 52)
-        .padding(.vertical, 6)
+        .padding(.vertical, DS.Space.xsPlus)
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                 .fill(isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground)
@@ -309,7 +309,7 @@ extension CityListView {
         // Lifts under the iPad pointer and the Mac's mouse
         .hoverEffect(.lift)
         .onTapGesture {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             action()
         }
         .accessibilityElement(children: .combine)
@@ -321,25 +321,25 @@ extension CityListView {
     }
 
     var welcomePlaceholder: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: DS.Space.xl) {
             ZStack {
                 Circle()
                     .fill(isHighContrast ? .secondary : Color.adventureOrange.opacity(0.1))
                     .frame(width: 120, height: 120)
                 Image(systemName: "map.fill")
-                    .font(.system(size: 60))
+                    .dsSymbolFont(DS.SymbolSize.hero)
                     .foregroundColor(isHighContrast ? .primary : Color.adventureOrange.opacity(0.8))
             }
             .accessibilityHidden(true)
             
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 Text("Start Exploring")
                     .font(.title2.bold())
                 Text("Select a city from the sidebar to view its landmarks and earn your passport stamp.")
                     .font(.body)
                     .accessibleSecondary(isHighContrast: isHighContrast)
                      .multilineTextAlignment(.center)
-                     .padding(.horizontal, 40)
+                     .padding(.horizontal, DS.Space.hero)
             }
         }
     }
@@ -350,7 +350,7 @@ extension CityListView {
     var sidebarToolbar: some ToolbarContent {
         AppToolbarItem(placement: .navigationBarLeading) {
             Button {
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 showingSettings = true
             } label: {
                 Label("Settings", systemImage: "gearshape.fill")
@@ -377,7 +377,7 @@ extension CityListView {
         AppToolbarItem(placement: .navigationBarLeading) {
             if hasRoomForWideLayout && columnVisibility == .detailOnly {
                 Button {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     withAnimation(.spring()) { columnVisibility = .all }
                 } label: {
                     Label("Show Sidebar", systemImage: "sidebar.left")
@@ -393,29 +393,29 @@ extension CityListView {
 
     var passportFloatingButton: some View {
         Button(action: {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             showingPassport = true
         }) {
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Space.m) {
                 Image(systemName: passportStampCount > 0 ? "book.pages.fill" : "book.closed.fill")
                     .accessibilityHidden(true)
                 Text("My Passport").fontWeight(.bold)
                 Text("\(passportStampCount)")
                     .font(.caption2.bold())
-                    .padding(6)
+                    .padding(DS.Space.xsPlus)
                     .background(isHighContrast ? Color(UIColor.systemBackground) : .white.opacity(0.2))
                     .foregroundColor(isHighContrast ? .primary : .white)
                     .clipShape(Circle())
                     // Read as the button's value instead of a bare number
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, hasRoomForWideLayout ? 18 : 14)
-            .padding(.horizontal, hasRoomForWideLayout ? 32 : 24)
+            .padding(.vertical, hasRoomForWideLayout ? DS.Space.lPlus : DS.Space.mPlus)
+            .padding(.horizontal, hasRoomForWideLayout ? DS.Space.section : DS.Space.xl)
             .background(isHighContrast ? Color.primary : Color.adventureOrange)
             .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : .white)
-            .cornerRadius(isHighContrast ? 4 : 30)
+            .cornerRadius(isHighContrast ? DS.Radius.tiny : DS.Radius.xl)
             .overlay(
-                RoundedRectangle(cornerRadius: isHighContrast ? 4 : 30)
+                RoundedRectangle(cornerRadius: isHighContrast ? DS.Radius.tiny : DS.Radius.xl)
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
             )
         }
@@ -445,7 +445,7 @@ extension CityListView {
     }
     
     private func collapseAll() {
-        HapticManager.shared.trigger(.impact)
+        DS.Haptics.play(.impact)
         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
             for key in expandedContinents.keys { expandedContinents[key] = false }
             for key in expandedCountries.keys { expandedCountries[key] = false }
@@ -480,7 +480,7 @@ struct CountryHeaderLabel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
             if isMastered {
                 Text(congratsMessage)
                     // A text style, so it grows with Dynamic Type (was a fixed 10 pt)
@@ -489,7 +489,7 @@ struct CountryHeaderLabel: View {
                     .tracking(1.2)
             }
             
-            HStack(alignment: .center, spacing: 8) {
+            HStack(alignment: .center, spacing: DS.Space.s) {
                 Text(title)
                     .font(.subheadline)
                     .fontWeight(isHighContrast ? .black : .bold)
@@ -510,14 +510,14 @@ struct CountryHeaderLabel: View {
                     .padding(.vertical, DS.Space.xs)
                     .background(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.15))
                     .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : Color.adventureOrange)
-                    .cornerRadius(4)
+                    .cornerRadius(DS.Radius.tiny)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 4)
+                        RoundedRectangle(cornerRadius: DS.Radius.tiny)
                             .stroke(isHighContrast ? .clear : Color.adventureOrange.opacity(0.3), lineWidth: 1)
                     )
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, DS.Space.sPlus)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     
@@ -553,7 +553,7 @@ struct ZeroProgressHeader: View {
     /// A slim banner, not a full card: new users should see the cities and campuses
     /// right away, not a screen-sized welcome message.
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: DS.Space.mPlus) {
             ZStack {
                 Circle()
                     .fill(accent.opacity(isHighContrast ? 0 : 0.1))
@@ -564,7 +564,7 @@ struct ZeroProgressHeader: View {
             }
             .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: DS.Space.micro) {
                 // Same eyebrow voice as the section headers (DSSectionHeader)
                 Text("YOUR ODYSSEY AWAITS")
                     .font(DS.Typography.label)
@@ -581,7 +581,7 @@ struct ZeroProgressHeader: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(14)
+        .padding(DS.Space.mPlus)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(cardBG)
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
@@ -614,13 +614,13 @@ struct ProgressHeaderView: View {
     
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: DS.Space.gutter) {
                 // Stacked at accessibility text sizes: beside the percentage, the title was cut off
                 let titleLayout = dynamicTypeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xs))
                     : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
                 titleLayout {
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("WORLD EXPLORER")
                             .font(DS.Typography.label)
                             .tracking(1.2)
@@ -643,7 +643,7 @@ struct ProgressHeaderView: View {
                         .foregroundColor(.secondary)
                 }
                 
-                VStack(spacing: 10) {
+                VStack(spacing: DS.Space.sPlus) {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule()
@@ -667,7 +667,7 @@ struct ProgressHeaderView: View {
                     if progressPercentage < 100 {
                         // Stacked at accessibility text sizes so the city and campus counts don't squeeze
                         let countsLayout = dynamicTypeSize.isAccessibilitySize
-                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xs))
                             : AnyLayout(HStackLayout())
                         countsLayout {
                             Text("Only: \(viewModel.totalCities - viewModel.masteredCount) more cities")
@@ -721,8 +721,8 @@ struct CityRow: View {
         // At accessibility sizes the code circle sits above the name, so "Montreal"
         // gets the full width instead of breaking as "Mont-real"
         let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 12))
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.s))
+            : AnyLayout(HStackLayout(spacing: DS.Space.m))
         layout {
             ZStack {
                 Circle()
@@ -738,7 +738,7 @@ struct CityRow: View {
             .fixedSize()
             .accessibilityHidden(true)
             
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(city.displayName)
                     .font(.headline)
                 Text(city.details.nickname)
@@ -784,7 +784,7 @@ struct PassportHintOverlayView: View {
             ZStack {
                 backgroundDimmer
                 
-                VStack(spacing: 0) {
+                VStack(spacing: DS.Space.none) {
                     ScrollView(showsIndicators: false) {
                         adaptiveLayout(useWideLayout: useWideLayout)
                     }
@@ -792,9 +792,9 @@ struct PassportHintOverlayView: View {
                     stickyFooterButton
                 }
                 .background(Color(UIColor.systemBackground))
-                .cornerRadius(isHighContrast ? 0 : 40)
+                .cornerRadius(isHighContrast ? DS.Radius.none : DS.Radius.xxl)
                 .overlay(modalStroke)
-                .padding(isHighContrast ? 0 : 20)
+                .padding(isHighContrast ? DS.Space.none : DS.Space.gutter)
                 .frame(maxWidth: modalWidth)
                 .frame(maxHeight: isVertical ? .infinity : 850)
             }
@@ -805,29 +805,29 @@ struct PassportHintOverlayView: View {
     @ViewBuilder
     private func adaptiveLayout(useWideLayout: Bool) -> some View {
         if useWideLayout {
-            HStack(alignment: .center, spacing: 48) {
+            HStack(alignment: .center, spacing: DS.Space.xxxl) {
                 stampView
                     .layoutPriority(1)
                 
-                VStack(alignment: .leading, spacing: 32) {
+                VStack(alignment: .leading, spacing: DS.Space.section) {
                     headerTextSection(isCentered: false)
                     milestoneList
                 }
             }
-            .padding(48)
+            .padding(DS.Space.xxxl)
         } else {
-            VStack(spacing: 40) {
+            VStack(spacing: DS.Space.hero) {
                 stampView
                 headerTextSection(isCentered: true)
                 milestoneList
             }
-            .padding(.horizontal, horizontalClass == .regular ? 80 : 24) // More padding for iPad
-            .padding(.vertical, 40)
+            .padding(.horizontal, horizontalClass == .regular ? (DS.Space.hero + DS.Space.hero) : DS.Space.xl) // More padding for iPad
+            .padding(.vertical, DS.Space.hero)
         }
     }
 
     private func headerTextSection(isCentered: Bool) -> some View {
-        VStack(alignment: isCentered ? .center : .leading, spacing: 12) {
+        VStack(alignment: isCentered ? .center : .leading, spacing: DS.Space.m) {
             Text("Unlock Your Collection")
                 // Text styles (about the old 34 / 22 pt), so the title grows with Dynamic Type
                 .font(.system(horizontalClass == .regular ? .largeTitle : .title2, design: .rounded, weight: .black))
@@ -843,14 +843,14 @@ struct PassportHintOverlayView: View {
     
     private var stampView: some View {
         let isWide = horizontalClass == .regular
-        return VStack(spacing: isWide ? 24 : 16) {
+        return VStack(spacing: isWide ? DS.Space.xl : DS.Space.l) {
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: isWide ? 80 : 54))
+                .dsSymbolFont(isWide ? DS.SymbolSize.display : DS.SymbolSize.xxlPlus)
                 .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                 .modifier(PulseEffectModifier(isActive: true))
                 .accessibilityHidden(true)
 
-            VStack(spacing: 8) {
+            VStack(spacing: DS.Space.s) {
                 Text("PASSPORT STAMPED")
                     .font(.system(isWide ? .subheadline : .caption2, weight: .black))
                     .tracking(2)
@@ -864,7 +864,7 @@ struct PassportHintOverlayView: View {
                     .foregroundColor(isHighContrast ? .primary : .secondary)
             }
 
-            VStack(spacing: 6) {
+            VStack(spacing: DS.Space.xsPlus) {
                 Text("DID YOU KNOW?")
                     .font(.system(isWide ? .caption : .caption2, weight: .heavy))
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
@@ -876,7 +876,7 @@ struct PassportHintOverlayView: View {
             }
             .padding(.top, DS.Space.s)
         }
-        .padding(isWide ? 44 : 30)
+        .padding(isWide ? (DS.Space.hero + DS.Space.xs) : DS.Space.xlPlus)
         .frame(width: isWide ? 400 : 300)
         .background(stampBackground)
         .rotationEffect(.degrees(isHighContrast ? 0 : -2.5))
@@ -888,12 +888,12 @@ struct PassportHintOverlayView: View {
         ZStack {
             RoundedRectangle(cornerRadius: DS.Radius.large).fill(Color(UIColor.systemBackground))
             RoundedRectangle(cornerRadius: DS.Radius.large).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.2), lineWidth: 1)
-            RoundedRectangle(cornerRadius: 22).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange, style: StrokeStyle(lineWidth: isHighContrast ? 4 : 3, dash: isHighContrast ? [] : [8, 4])).padding(6)
+            RoundedRectangle(cornerRadius: DS.Radius.button).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange, style: StrokeStyle(lineWidth: isHighContrast ? 4 : 3, dash: isHighContrast ? [] : [8, 4])).padding(DS.Space.xsPlus)
         }
     }
 
     private var milestoneList: some View {
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             milestoneRow(icon: "map.fill", title: "Visit Landmarks", detail: "Mark buildings as discovered to reach 100% completion.")
             milestoneRow(icon: "camera.fill", title: "Capture the View", detail: "Add personal photos to create a custom gallery.")
             milestoneRow(icon: "checkmark.seal.fill", title: "Collect the Stamp", detail: "Complete a city to earn its official Passport seal.")
@@ -913,10 +913,10 @@ struct PassportHintOverlayView: View {
                 .font(.headline.bold())
                 .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : .white)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 20)
+                .padding(.vertical, DS.Space.gutter)
                 .background(isHighContrast ? Color.primary : Color.adventureOrange)
-                .cornerRadius(20)
-                .padding(.horizontal, horizontalClass == .regular ? 60 : 24)
+                .cornerRadius(DS.Radius.pill)
+                .padding(.horizontal, horizontalClass == .regular ? DS.Space.rowIndent : DS.Space.xl)
                 .padding(.vertical, DS.Space.xl)
         }
         .background(Color(UIColor.systemBackground).shadow(color: .black.opacity(0.08), radius: 10, y: -5))
@@ -929,14 +929,14 @@ struct PassportHintOverlayView: View {
     }
 
     private func milestoneRow(icon: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 20) {
+        HStack(alignment: .top, spacing: DS.Space.gutter) {
             ZStack {
                 Circle().fill(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.1)).frame(width: 48, height: 48)
-                Image(systemName: icon).font(.system(size: 20, weight: .bold))
+                Image(systemName: icon).dsSymbolFont(DS.SymbolSize.large, weight: .bold)
                     .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : Color.adventureOrange)
             }
             .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(title).font(.headline.bold())
                 Text(detail).font(.footnote).accessibleSecondary(isHighContrast: isHighContrast)
                      .fixedSize(horizontal: false, vertical: true)
@@ -955,12 +955,12 @@ struct PassportHintOverlayView: View {
     }
 
     private var modalStroke: some View {
-        RoundedRectangle(cornerRadius: isHighContrast ? 0 : 40)
+        RoundedRectangle(cornerRadius: isHighContrast ? DS.Radius.none : DS.Radius.xxl)
             .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 4)
     }
 
     private func dismissHint() {
-        HapticManager.shared.trigger(.heavy)
+        DS.Haptics.play(.heavy)
         withAnimation(DS.Motion.gentle) {
             hasSeenHint = true
             // Do not auto-select San Francisco on first-run. Instead, leave the detail pane showing the

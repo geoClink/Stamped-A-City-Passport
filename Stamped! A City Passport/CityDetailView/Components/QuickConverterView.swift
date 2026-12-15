@@ -46,14 +46,14 @@ struct QuickConverterView: View {
                             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                                 .stroke(Color.primary, lineWidth: isHighContrast ? 2 : 0)
                         )
-                        .frame(minHeight: 44)
+                        .frame(minHeight: DS.Size.tapTarget)
                         .accessibilityLabel("Amount to convert")
                 }
                 
                 Button {
                     withAnimation(reduceMotion || systemReduceMotion ? .none : .spring(response: 0.3, dampingFraction: 0.6)) {
                         viewModel.isSwapped.toggle()
-                        HapticManager.shared.trigger(.impact)
+                        DS.Haptics.play(.impact)
                     }
                     let from = viewModel.isSwapped ? viewModel.city.details.currencyCode : viewModel.selectedHomeCurrency
                     let to = viewModel.isSwapped ? viewModel.selectedHomeCurrency : viewModel.city.details.currencyCode
@@ -80,7 +80,7 @@ struct QuickConverterView: View {
                         .foregroundColor(accentColor)
                         .frame(maxWidth: .infinity, alignment: .trailing)
                         // A minimum, so the amount isn't clipped at large text sizes
-                        .frame(minHeight: 44)
+                        .frame(minHeight: DS.Size.tapTarget)
                         .padding(.horizontal, DS.Space.xs)
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Converted amount")

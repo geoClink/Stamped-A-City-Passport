@@ -499,3 +499,8 @@
 "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight.";
 "Includes Listen audio" = "Includes Listen audio";
 "About %@" = "About %@";
+
+/* Timeline, landmark page: shows every dated moment (count) */
+"Show all (%lld)" = "Show all (%lld)";
+/* On This Day card, home: shows the other events (count) */
+"%lld more" = "%lld more";

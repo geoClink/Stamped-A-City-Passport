@@ -64,7 +64,7 @@ struct TravelInfoSection: View {
 
     @ViewBuilder
     private var iphoneLayout: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             travelDisclosure(title: "Language", value: viewModel.city.details.language, icon: "bubble.left", info: viewModel.city.details.languageInfo, subTitle: "Greeting: \(viewModel.city.country.localGreeting)", isLanguage: true)
             customDivider
             travelDisclosure(title: "Airport", value: viewModel.city.details.airportCode, icon: "airplane", info: viewModel.city.details.airportInfo, subTitle: viewModel.city.details.airportName)
@@ -92,7 +92,7 @@ struct TravelInfoSection: View {
     
     @ViewBuilder
     private func infoTile(title: String, value: String, icon: String, info: String, subTitle: String? = nil, isLanguage: Bool = false, binding: Binding<String>? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(title.uppercased())
@@ -173,7 +173,7 @@ struct TravelInfoSection: View {
             HStack(spacing: DS.Space.l) {
                 Image(systemName: icon).font(.title3.bold()).foregroundColor(accentColor).frame(width: 24)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(title).font(.caption.bold()).foregroundColor(descriptiveText)
                     Text(value).font(.body.bold()).foregroundColor(primaryText)
                     if let sub = subTitle {

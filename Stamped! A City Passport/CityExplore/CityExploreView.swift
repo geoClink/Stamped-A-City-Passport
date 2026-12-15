@@ -91,7 +91,7 @@ struct CityExploreView: View {
             // Building info card — shown in both Object and AR modes
             if let building = vm.selectedBuilding {
                 buildingCard(building)
-                    .padding(.bottom, 100)
+                    .padding(.bottom, (DS.Space.rowIndent + DS.Space.hero))
                     // Slides up, or just fades in with Reduce Motion
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
@@ -138,7 +138,7 @@ struct CityExploreView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             HStack {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
@@ -163,11 +163,11 @@ struct CityExploreView: View {
                     .opacity(0)
                     .accessibilityHidden(true)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 60)
+            .padding(.horizontal, DS.Space.gutter)
+            .padding(.top, DS.Space.rowIndent)
             .padding(.bottom, DS.Space.m)
 
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 // AR / Object picker
                 Picker("Mode", selection: $mode) {
                     Text("Object").tag(CityExploreMode.object)
@@ -208,10 +208,10 @@ struct CityExploreView: View {
     // MARK: - Building card
 
     private func buildingCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
+            HStack(alignment: .top, spacing: DS.Space.m) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
+                    HStack(spacing: DS.Space.xsPlus) {
                         if visitedIDs.contains(building.id) {
                             Image(systemName: "checkmark.seal.fill")
                                 .foregroundStyle(Color.adventureOrange)
@@ -231,7 +231,7 @@ struct CityExploreView: View {
                         Label("User Scan", systemImage: "camera.viewfinder")
                             .font(.caption2.bold())
                             .foregroundStyle(Color.adventureOrange)
-                            .padding(.top, 2)
+                            .padding(.top, DS.Space.xxs)
                     }
                 }
                 Spacer()
@@ -252,7 +252,7 @@ struct CityExploreView: View {
                         .font(.subheadline.bold())
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, DS.Space.sPlus)
                         .background(Color.adventureOrange, in: RoundedRectangle(cornerRadius: DS.Radius.small))
                 }
                 .buttonStyle(.plain)
@@ -571,7 +571,7 @@ struct CityARView: View {
             }
 
             if !vm.cityLoaded {
-                statusBadge.padding(.bottom, 48).transition(.opacity)
+                statusBadge.padding(.bottom, DS.Space.xxxl).transition(.opacity)
             }
         }
         .animation(.easeOut(duration: 0.4), value: vm.cityLoaded)
@@ -603,20 +603,20 @@ struct CityARView: View {
         if vm.modelMissing {
             Label("No 3D model for \(cityName) yet", systemImage: "cube.transparent")
                 .font(.subheadline.bold()).foregroundStyle(.white)
-                .padding(.horizontal, 20).padding(.vertical, DS.Space.m)
+                .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.m)
                 .background(.ultraThinMaterial, in: Capsule())
         } else if vm.isLoading {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Space.sPlus) {
                 ProgressView().tint(.white).scaleEffect(0.85)
                 Text("Loading…").font(.subheadline).foregroundStyle(.white)
             }
             .accessibilityElement(children: .combine)
-            .padding(.horizontal, 20).padding(.vertical, DS.Space.m)
+            .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.m)
             .background(.ultraThinMaterial, in: Capsule())
         } else {
             Label("Point at a flat surface", systemImage: "arrow.down.to.line")
                 .font(.subheadline.bold()).foregroundStyle(.white)
-                .padding(.horizontal, 20).padding(.vertical, DS.Space.m)
+                .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.m)
                 .background(.ultraThinMaterial, in: Capsule())
         }
     }

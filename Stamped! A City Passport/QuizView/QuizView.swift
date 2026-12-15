@@ -43,7 +43,7 @@ struct QuizView: View {
                 ZStack {
                     backgroundLayer
                     
-                    VStack(spacing: 0) {
+                    VStack(spacing: DS.Space.none) {
                         if viewModel.isGameOver {
                             resultsView
                                 .transition(reduceMotion ? .opacity : .asymmetric(insertion: .scale, removal: .opacity))
@@ -91,7 +91,7 @@ private extension QuizView {
     func stackedLayout(_ building: Building, isPortrait: Bool) -> some View {
         ScrollViewReader { scroller in
             ScrollView {
-                VStack(spacing: 32) {
+                VStack(spacing: DS.Space.section) {
                     headerView(useSideBySide: false)
                         .id(ScrollTarget.top)
 
@@ -99,13 +99,13 @@ private extension QuizView {
                         .tint(brandColor)
                         .scaleEffect(x: 1, y: 1.5)
                         .accessibilityValue(Text("\(viewModel.questionCount) of \(viewModel.maxQuestions)"))
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, DS.Space.gutter)
 
                     dossierCard(building)
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, DS.Space.gutter)
                 
                     voiceControlSection(useSideBySide: false)
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, DS.Space.gutter)
                 
                     interactionArea(useSideBySide: false, isPortrait: isPortrait)
 
@@ -143,8 +143,8 @@ private extension QuizView {
     }
     
     func ipadLandscapeLayout(_ building: Building) -> some View {
-        HStack(spacing: 0) {
-            VStack(spacing: 30) {
+        HStack(spacing: DS.Space.none) {
+            VStack(spacing: DS.Space.xlPlus) {
                 headerView(useSideBySide: true)
                 
                 ProgressView(value: Double(viewModel.questionCount), total: Double(viewModel.maxQuestions))
@@ -158,7 +158,7 @@ private extension QuizView {
                 
                 voiceControlSection(useSideBySide: true)
             }
-            .padding(40)
+            .padding(DS.Space.hero)
             .frame(width: 450)
             
             ZStack {
@@ -166,16 +166,16 @@ private extension QuizView {
                     .ignoresSafeArea()
                 
                 interactionArea(useSideBySide: true, isPortrait: false)
-                    .padding(60)
+                    .padding(DS.Space.rowIndent)
             }
         }
     }
     
     func interactionArea(useSideBySide: Bool, isPortrait: Bool) -> some View {
-        VStack(spacing: 32) {
+        VStack(spacing: DS.Space.section) {
             if useSideBySide { Spacer() }
             
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 Text("FIELD INQUIRY")
                     .font(.caption2.bold())
                     .foregroundColor(brandColor)
@@ -193,7 +193,7 @@ private extension QuizView {
 
             if viewModel.selectedOption != nil {
                 answerFollowUp
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, DS.Space.gutter)
                     .transition(.opacity)
             }
 
@@ -214,7 +214,7 @@ private extension QuizView {
 
     func headerView(useSideBySide: Bool) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text("LOG \(viewModel.questionCount) OF \(viewModel.maxQuestions)")
                     .font(.system(.caption, design: .monospaced).bold())
                     .foregroundColor(.secondary)
@@ -228,11 +228,11 @@ private extension QuizView {
                 streakBadge
             }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, DS.Space.gutter)
     }
 
     var streakBadge: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DS.Space.xsPlus) {
             Image(systemName: "flame.fill")
                 .accessibilityHidden(true)
             Text("\(viewModel.currentStreak)")
@@ -252,17 +252,17 @@ private extension QuizView {
     func answerButtonSection(useSideBySide: Bool, isPortrait: Bool) -> some View {
         Group {
             if hasRoomForWideLayout && !isPortrait {
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 20), GridItem(.flexible(), spacing: 20)], spacing: 16) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: DS.Space.gutter), GridItem(.flexible(), spacing: DS.Space.gutter)], spacing: DS.Space.l) {
                     buttonsContent
                 }
             } else {
-                VStack(spacing: 16) {
+                VStack(spacing: DS.Space.l) {
                     buttonsContent
                 }
             }
         }
         .modifier(ShakeEffect(animatableData: viewModel.shakeTrigger))
-        .padding(.horizontal, 20)
+        .padding(.horizontal, DS.Space.gutter)
     }
 
     @ViewBuilder
@@ -273,7 +273,7 @@ private extension QuizView {
                     viewModel.processAnswer(option, reduceMotion: reduceMotion)
                 }
             } label: {
-                HStack(spacing: 12) {
+                HStack(spacing: DS.Space.m) {
                     Text(option)
                         .font(.system(hasRoomForWideLayout ? .title3 : .body, design: .rounded))
                         .fontWeight(isHighContrast ? .black : .bold)
@@ -287,7 +287,7 @@ private extension QuizView {
                     selectionIcon(for: option)
                 }
                 .padding(.horizontal, DS.Space.xl)
-                .padding(.vertical, 18)
+                .padding(.vertical, DS.Space.lPlus)
                 .frame(maxWidth: .infinity)
                 // Fixed height normally; grows with the text at accessibility sizes
                 .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : (hasRoomForWideLayout ? 80 : 70))
@@ -355,7 +355,7 @@ private extension QuizView {
     }
 
     func dossierCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: DS.Space.lPlus) {
                 HStack {
                     Label("FIELD DATA", systemImage: "antenna.radiowaves.left.and.right")
                         .font(.system(size: tagLabelSize, weight: .black))
@@ -389,7 +389,7 @@ private extension QuizView {
                     .id(building.id)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
                 } else {
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: DS.Space.mPlus) {
                         if let style = building.knownStyle {
                             dossierRow(label: "STYLE", value: style, icon: "fossil.shell", hide: viewModel.currentQuestionType == .style)
                         }
@@ -414,7 +414,7 @@ private extension QuizView {
     }
 
     func dossierRow(label: LocalizedStringKey, value: String, icon: String, hide: Bool) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.m) {
             Image(systemName: icon)
                 .font(.footnote)
                 .frame(width: 24, height: 24)
@@ -423,7 +423,7 @@ private extension QuizView {
                 .clipShape(Circle())
                 .accessibilityHidden(true)
             
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(label).font(.system(size: tagLabelSize, weight: .black)).foregroundColor(.secondary)
                 Text(hide ? "CLASSIFIED" : value)
                     .font(.system(hasRoomForWideLayout ? .headline : .subheadline, design: .rounded).bold())
@@ -436,11 +436,11 @@ private extension QuizView {
 
     var resultsView: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: DS.Space.section) {
                 Spacer(minLength: 40)
 
                 // Stars
-                HStack(spacing: 10) {
+                HStack(spacing: DS.Space.sPlus) {
                     ForEach(0..<3, id: \.self) { i in
                         let earned = i < viewModel.starCount
                         StarShape()
@@ -457,7 +457,7 @@ private extension QuizView {
                 .accessibilityLabel(Text("\(viewModel.starCount) of 3 stars"))
 
                 // Score
-                VStack(spacing: 6) {
+                VStack(spacing: DS.Space.xsPlus) {
                     Text("\(viewModel.score)/\(viewModel.maxQuestions)")
                         .font(.system(size: resultScoreSize, weight: .black, design: .rounded))
                         .foregroundColor(brandColor)
@@ -476,12 +476,12 @@ private extension QuizView {
                     Label("New Personal Best!", systemImage: "trophy.fill")
                         .font(.headline.bold())
                         .foregroundColor(.white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
+                        .padding(.horizontal, DS.Space.gutter)
+                        .padding(.vertical, DS.Space.sPlus)
                         .background(brandColor)
                         .clipShape(Capsule())
                 } else {
-                    VStack(spacing: 4) {
+                    VStack(spacing: DS.Space.xs) {
                         Text("Best: \(viewModel.highScore)/\(viewModel.maxQuestions)")
                             .font(.subheadline)
                             .foregroundColor(.secondary)
@@ -499,7 +499,7 @@ private extension QuizView {
                     Text("RETURN TO CITY")
                         .font(.headline)
                         .frame(maxWidth: 300)
-                        .padding(.vertical, 20)
+                        .padding(.vertical, DS.Space.gutter)
                         .background(brandColor)
                         .foregroundColor(.white)
                         .clipShape(Capsule())
@@ -507,7 +507,7 @@ private extension QuizView {
 
                 Spacer(minLength: 40)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, DS.Space.gutter)
         }
     }
 
@@ -604,11 +604,11 @@ private extension QuizView {
     }
 
     var hintSection: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: DS.Space.l) {
             Button(action: { withAnimation(reduceMotion ? nil : .default) { viewModel.showHint.toggle() } }) {
                 Label(viewModel.showHint ? "Conceal Hint" : "Request Hint", systemImage: "lightbulb.fill")
                     .font(.caption.bold())
-                    .padding(.horizontal, 20).padding(.vertical, 10)
+                    .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.sPlus)
                     .background(Capsule().stroke(viewModel.showHint ? brandColor : Color.secondary.opacity(0.3)))
             }
             .foregroundColor(viewModel.showHint ? brandColor : .secondary)
@@ -617,13 +617,13 @@ private extension QuizView {
                 Text(viewModel.getHintText())
                     .padding()
                     .background(RoundedRectangle(cornerRadius: DS.Radius.small).fill(brandColor.opacity(0.15)))
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, DS.Space.gutter)
             }
         }
     }
 
     func voiceControlSection(useSideBySide: Bool) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: DS.Space.s) {
             Button(action: {
                 if viewModel.isListening { viewModel.stopVoiceInput() }
                 else { viewModel.startVoiceInput(reduceMotion: reduceMotion) }
@@ -660,8 +660,8 @@ private extension QuizView {
     var streakCelebrationOverlay: some View {
         ZStack {
             Color.black.opacity(0.92).ignoresSafeArea()
-            VStack(spacing: 30) {
-                Image(systemName: "flame.fill").font(.system(size: 120))
+            VStack(spacing: DS.Space.xlPlus) {
+                Image(systemName: "flame.fill").dsSymbolFont(DS.SymbolSize.giant)
                     .foregroundStyle(LinearGradient(colors: [.orange, .red], startPoint: .top, endPoint: .bottom))
                     .accessibilityHidden(true)
                 Text("\(viewModel.streakMilestone) IN A ROW").font(.system(.largeTitle, weight: .black)).foregroundColor(.white)

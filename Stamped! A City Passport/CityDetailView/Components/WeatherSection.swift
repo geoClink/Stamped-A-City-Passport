@@ -21,7 +21,7 @@ struct WeatherSection: View {
                 .dsPageMargin()
 
             // One card that holds current conditions + forecast strip (or the loading/failed state)
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: DS.Space.none) {
                 if weather.isLoading {
                     DSLoadingRow(text: "Fetching weather…")
                         .padding(DS.Space.l)
@@ -47,7 +47,7 @@ struct WeatherSection: View {
                             .font(.system(size: weatherIconSize))
                             .weatherSymbolStyle(weather.symbolName)
 
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DS.Space.xxs) {
                             Text(weather.temperature)
                                 .font(.title).fontWeight(.bold).foregroundColor(.primary)
                             Text(weather.conditionDescription)
@@ -67,7 +67,7 @@ struct WeatherSection: View {
 
                         // Forecast — fixed-width cells in a scroll view, edge to edge inside the card
                         ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 0) {
+                            HStack(spacing: DS.Space.none) {
                                 ForEach(weather.forecast) { day in
                                     ForecastDayCell(day: day, brandColor: brandColor)
                                 }

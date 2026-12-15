@@ -95,13 +95,13 @@ struct PastImmersiveView: View {
         }
         .frame(width: 1280, height: 760)
         .background(.black)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large))
     }
 
     // MARK: - Panel
 
     private var panel: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: DS.Space.sPlus) {
             if let place {
                 Text(place.building.name).font(DS.Typography.display(.title2))
             }
@@ -129,7 +129,7 @@ struct PastImmersiveView: View {
                 Label("Exit", systemImage: "xmark")
             }
         }
-        .padding(24)
+        .padding(DS.Space.xl)
         .frame(maxWidth: 520)
         .glassBackgroundEffect()
     }

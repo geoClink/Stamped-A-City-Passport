@@ -50,7 +50,7 @@ struct AskBuildingView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: DS.Space.l) {
                 if !isAvailable {
                     ContentUnavailableView(
                         "Apple Intelligence Is Off",
@@ -59,9 +59,9 @@ struct AskBuildingView: View {
                     )
                 } else {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 14) {
+                        VStack(alignment: .leading, spacing: DS.Space.mPlus) {
                             ForEach(answers.indices, id: \.self) { index in
-                                VStack(alignment: .leading, spacing: 6) {
+                                VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
                                     Text(answers[index].question).font(.headline)
                                     Text(answers[index].answer).font(.body)
                                 }

@@ -23,7 +23,7 @@ extension CityDetailView {
     @ViewBuilder
     func travelDisclosure(title: String, value: String, icon: String, info: String, subTitle: String? = nil) -> some View {
         DisclosureGroup {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: DS.Space.m) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(subTitle ?? "Information")
                         .font(.caption.bold())
@@ -54,13 +54,13 @@ extension CityDetailView {
             }
             .padding(.vertical, DS.Space.s)
         } label: {
-            HStack(alignment: .center, spacing: 12) {
+            HStack(alignment: .center, spacing: DS.Space.m) {
                 Image(systemName: icon)
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                     .font(.subheadline)
                     .frame(width: 20)
                 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(title)
                         .font(.subheadline)
                         .foregroundColor(isHighContrast ? .primary : .secondary)
@@ -96,9 +96,9 @@ private extension CityDetailView {
                 soundManager.speakGreeting(cleanGreeting, for: viewModel.city.country)
             }
             
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
         }) {
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Space.s) {
                 Image(systemName: soundManager.isSpeaking ? "speaker.wave.3.circle.fill" : "speaker.wave.2.circle.fill")
                     .modifier(BounceEffectModifier(shouldBounce: soundManager.isSpeaking))
                 Text("Hear Greeting")
@@ -114,7 +114,7 @@ private extension CityDetailView {
             withAnimation(.spring()) {
                 viewModel.isSwapped.toggle()
             }
-            HapticManager.shared.trigger(.impact)
+            DS.Haptics.play(.impact)
         }) {
             Label(viewModel.isSwapped ? "Local → Home" : "Home → Local", systemImage: "arrow.left.arrow.right.circle")
                 .font(.caption.bold())
@@ -125,10 +125,10 @@ private extension CityDetailView {
     }
     
     var currencyConverterStack: some View {
-        VStack(spacing: 8) {
-            HStack(alignment: .center, spacing: 12) {
+        VStack(spacing: DS.Space.s) {
+            HStack(alignment: .center, spacing: DS.Space.m) {
                 // Input Side
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(viewModel.isSwapped ? "Local (\(viewModel.city.details.currencyCode))" : "Home (\(viewModel.selectedHomeCurrency))")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
@@ -141,7 +141,7 @@ private extension CityDetailView {
                         .padding(DS.Space.s)
                         .background(isHighContrast ? Color.clear : Color(.systemGray6))
                         .overlay(isHighContrast ? Rectangle().stroke(Color.primary, lineWidth: 2) : nil)
-                        .cornerRadius(8)
+                        .cornerRadius(DS.Radius.chip)
                 }
                 
                 Image(systemName: "equal")
@@ -149,7 +149,7 @@ private extension CityDetailView {
                     .font(.body.bold())
                     .padding(.top, DS.Space.l)
                 
-                VStack(alignment: .trailing, spacing: 4) {
+                VStack(alignment: .trailing, spacing: DS.Space.xs) {
                     Text(viewModel.isSwapped ? "Home (\(viewModel.selectedHomeCurrency))" : "Local (\(viewModel.city.details.currencyCode))")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
@@ -169,7 +169,7 @@ private extension CityDetailView {
         .padding(DS.Space.m)
         .background(isHighContrast ? Color.clear : Color.adventureOrange.opacity(0.05))
         .overlay(isHighContrast ? RoundedRectangle(cornerRadius: DS.Radius.small).stroke(Color.primary, lineWidth: 2) : nil)
-        .cornerRadius(12)
+        .cornerRadius(DS.Radius.medium)
     }
 }
 

@@ -90,7 +90,7 @@ private struct AccessibilityFactRow: View {
                 .font(.body.weight(isHighContrast ? .bold : .regular))
                 .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(label)
                     .font(.caption.weight(.semibold))
                     .textCase(.uppercase)

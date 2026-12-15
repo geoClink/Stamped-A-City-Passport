@@ -31,13 +31,13 @@ struct BuildingTimelineSection: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 // Lazy, so photos load as the strip scrolls instead of all at once
-                LazyHStack(alignment: .top, spacing: 0) {
+                LazyHStack(alignment: .top, spacing: DS.Space.none) {
                     ForEach(Array(sorted.enumerated()), id: \.element.id) { index, building in
                         let isVisited = visitedIDs.contains(building.id)
                         let isLast = index == sorted.count - 1
 
                         // Top-aligned so the connector's top padding lands it on the dots
-                        HStack(alignment: .top, spacing: 0) {
+                        HStack(alignment: .top, spacing: DS.Space.none) {
                             NavigationLink(destination: BuildingDetailView(building: building, viewModel: viewModel)) {
                                 TimelineCell(building: building, isVisited: isVisited, isHighContrast: isHighContrast)
                             }
@@ -48,7 +48,7 @@ struct BuildingTimelineSection: View {
                                     .fill(isHighContrast ? Color.primary.opacity(0.4) : Color.secondary.opacity(0.25))
                                     .frame(width: 20, height: 1)
                                     // Line up the connector with the dot under the photo and year
-                                    .padding(.top, photoHeight + 46)
+                                    .padding(.top, photoHeight + (DS.Space.hero + DS.Space.xsPlus))
                             }
                         }
                     }

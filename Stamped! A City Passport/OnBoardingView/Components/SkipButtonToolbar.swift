@@ -24,7 +24,7 @@ struct SkipButton: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                         // A full 44pt target, not just the glyphs
-                        .frame(minWidth: 44, minHeight: 44)
+                        .frame(minWidth: DS.Size.tapTarget, minHeight: DS.Size.tapTarget)
                         .padding(.horizontal, DS.Space.s)
                         .contentShape(Rectangle())
                 }
@@ -35,7 +35,7 @@ struct SkipButton: View {
                 .accessibilityHint(L.Onboarding.skipAccessibilityHint)
             }
         }
-        .frame(minHeight: 44)
+        .frame(minHeight: DS.Size.tapTarget)
         .padding(.horizontal, DS.Space.page - DS.Space.s)
     }
 }

@@ -351,7 +351,7 @@ struct CityMapView: View {
                 legendButton
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
-                    .padding(.bottom, 36)
+                    .padding(.bottom, (DS.Space.section + DS.Space.xs))
                 #else
                 legendButton
                     .frame(maxWidth: .infinity, alignment: .trailing)
@@ -363,22 +363,22 @@ struct CityMapView: View {
             if filteredBuildings.isEmpty && category == .landmarks {
                 Text("No landmarks match this filter")
                     .font(.subheadline.bold())
-                    .padding(.horizontal, DS.Space.l).padding(.vertical, 10)
+                    .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.sPlus)
                     .background(.regularMaterial, in: Capsule())
                     .padding(.top, DS.Space.m)
             }
         }
         .overlay(alignment: .top) {
             if let banner = tripTourDayBanner {
-                VStack(spacing: 2) {
+                VStack(spacing: DS.Space.xxs) {
                     Text(touringTrip?.name ?? "")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                     Text(banner)
                         .font(.title3.bold())
                 }
-                .padding(.horizontal, 22)
-                .padding(.vertical, 10)
+                .padding(.horizontal, (DS.Space.gutter + DS.Space.xxs))
+                .padding(.vertical, DS.Space.sPlus)
                 .background(.regularMaterial, in: Capsule())
                 .padding(.top, DS.Space.m)
                 .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
@@ -386,7 +386,7 @@ struct CityMapView: View {
             }
         }
         // Category chips sit above the map, like Apple Maps; the compass moves down to make room
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaInset(edge: .top, spacing: DS.Space.none) {
             topBar
         }
         .animation(.spring(duration: 0.35), value: selectionKey)
@@ -483,7 +483,7 @@ struct CityMapView: View {
         }
         .font(.footnote.weight(.semibold))
         .padding(.horizontal, DS.Space.m)
-        .padding(.vertical, 6)
+        .padding(.vertical, DS.Space.xsPlus)
         .background(Capsule().fill(.regularMaterial))
         .transition(.opacity)
     }
@@ -502,7 +502,7 @@ struct CityMapView: View {
     /// the name of the sound playing under a tour
     @ViewBuilder
     private var topBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: DS.Space.s) {
             if showsOldMap {
                 HistoricMapControls(year: $oldMapYear, opacity: $oldMapOpacity,
                                     showsPhotoCredit: !oldPhotos.isEmpty)
@@ -574,7 +574,7 @@ struct CityMapView: View {
     }
 
     private func citySoundCredit(_ sound: CitySound) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: DS.Space.s) {
             Text("Sound: \(sound.name) by \(sound.author), CC0, Freesound")
                 .font(.caption2)
                 .lineLimit(2)
@@ -587,7 +587,7 @@ struct CityMapView: View {
             .accessibilityLabel(Text("Turn Off City Sounds"))
         }
         .padding(.horizontal, DS.Space.m)
-        .padding(.vertical, 6)
+        .padding(.vertical, DS.Space.xsPlus)
         .background(.regularMaterial, in: Capsule())
         .padding(.horizontal, DS.Space.m)
     }
@@ -959,7 +959,7 @@ struct CityMapView: View {
         .accessibilityLabel("Map key")
         .popover(isPresented: $showingLegend) {
             legend
-                .padding(6)
+                .padding(DS.Space.xsPlus)
                 .presentationCompactAdaptation(.popover)
         }
         .onAppear {
@@ -971,7 +971,7 @@ struct CityMapView: View {
     }
 
     private var legend: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
             LegendRow(color: .adventureOrange, label: "Stamped")
             LegendRow(color: .secondary, label: "Not yet visited")
             if upNext != nil {
@@ -981,7 +981,7 @@ struct CityMapView: View {
                 LegendRow(color: DS.Palette.wishlist, label: "Your places")
             }
         }
-        .padding(10)
+        .padding(DS.Space.sPlus)
         .background {
             RoundedRectangle(cornerRadius: DS.Radius.small)
                 .fill(reduceTransparency
@@ -994,12 +994,12 @@ struct CityMapView: View {
 
     private func stamp(_ building: Building) {
         withAnimation(.spring()) { viewModel.toggleVisited(for: building) }
-        if hapticsEnabled { HapticManager.shared.trigger(progress.isVisited(building.id) ? .success : .warning) }
+        if hapticsEnabled { DS.Haptics.play(progress.isVisited(building.id) ? .success : .warning) }
     }
 
     private func toggleWishlist(_ building: Building) {
         withAnimation(.spring()) { progress.toggleWishlist(building.id) }
-        if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+        if hapticsEnabled { DS.Haptics.play(.selection) }
     }
 
     /// Moves the card to the previous/next landmark in walking order.
@@ -1342,14 +1342,14 @@ private struct BikeDockPin: View {
     private var isEmpty: Bool { !station.isRenting || station.bikes == 0 }
 
     var body: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: DS.Space.micro) {
             Image(systemName: "bicycle")
                 .font(.caption2.weight(.bold))
             Text(station.isRenting ? "\(station.bikes)" : "–")
                 .font(.caption.weight(.bold).monospacedDigit())
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 7)
+        .padding(.horizontal, (DS.Space.xs + DS.Space.micro))
         .padding(.vertical, DS.Space.xs)
         .background(Capsule().fill(isEmpty ? Color.gray : Color.green.mix(with: .black, by: 0.15)))
         .overlay(Capsule().stroke(.white, lineWidth: 1.5))
@@ -1403,7 +1403,7 @@ private struct PinView: View {
                 Image(systemName: "heart.fill")
                     .font(.system(size: pinIconSize * 0.8))
                     .foregroundStyle(.white, DS.Palette.wishlist)
-                    .padding(3)
+                    .padding(DS.Space.micro)
                     .background(DS.Palette.wishlist, in: Circle())
                     .offset(x: 6, y: -6)
             }
@@ -1448,8 +1448,8 @@ private struct MapLandmarkCard: View {
     #endif
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            HStack(alignment: .top, spacing: DS.Space.m) {
                 WikiBuildingPhoto(building: building, height: Self.photoSize)
                     .frame(width: Self.photoSize)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small))
@@ -1457,7 +1457,7 @@ private struct MapLandmarkCard: View {
                     // keeping the previous landmark's image when the card switches
                     .id(building.id)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(building.displayName)
                         .font(.headline)
                         // Long names need more lines with very large text
@@ -1527,7 +1527,7 @@ private struct MapLandmarkCard: View {
                     #endif
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Space.s) {
                 Button(action: onPrevious) {
                     Image(systemName: "chevron.left").frame(width: 28, height: 28)
                 }
@@ -1602,7 +1602,7 @@ private struct QuickAction: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: DS.Space.xs) {
                 Image(systemName: systemImage)
                     .font(.title3)
                     // Same height for every symbol, so the tiles line up (the suitcase is taller)
@@ -1641,7 +1641,7 @@ private struct MapCardButtonStyle: ButtonStyle {
         configuration.label
             .font(filled ? .body.weight(.semibold) : nil)
             .padding(.horizontal, DS.Space.s)
-            .padding(.vertical, 6)
+            .padding(.vertical, DS.Space.xsPlus)
             .foregroundStyle(filled ? Color.white : tint)
             // Off: the solid card surface (as DSActionTileStyle), which stays crisp over the map
             .background(shape.fill(filled ? tint : DS.Palette.cardBackground))
@@ -1660,11 +1660,11 @@ private struct QuickActionRow<Content: View>: View {
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: DS.Space.s), GridItem(.flexible(), spacing: DS.Space.s)], spacing: DS.Space.s) {
                 content()
             }
         } else {
-            HStack(spacing: 8) { content() }
+            HStack(spacing: DS.Space.s) { content() }
         }
     }
 }
@@ -1816,15 +1816,15 @@ private struct CustomPlaceCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            HStack(alignment: .top, spacing: DS.Space.m) {
                 Image(systemName: CustomPlace.icon(forCategory: place.category))
                     .font(.title2)
                     .foregroundStyle(.white)
                     .frame(width: 52, height: 52)
                     .background(DS.Palette.wishlist, in: RoundedRectangle(cornerRadius: DS.Radius.small))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(place.name).font(.headline).lineLimit(2)
                     if let address = place.address {
                         Text(address).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
@@ -1867,7 +1867,7 @@ private struct CustomPlaceCard: View {
             PlaceEventsView(coordinate: place.coordinate, placeName: place.name,
                             onOpenTickets: onOpenWebPage)
 
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Space.s) {
                 Button(action: onAddToTrip) {
                     Label("Add to Trip", systemImage: "suitcase.rolling")
                         .frame(maxWidth: .infinity)
@@ -1903,7 +1903,7 @@ private struct LegendRow: View {
     var isRing = false
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DS.Space.xsPlus) {
             if isRing {
                 Circle().stroke(color, lineWidth: 2).frame(width: 10, height: 10)
             } else {

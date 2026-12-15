@@ -79,7 +79,7 @@ struct PanoramaImmersiveView: View {
     // MARK: - Floating panel
 
     private var infoPanel: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: DS.Space.mPlus) {
             Text(panorama?.landmarkName ?? "")
                 .font(.title2.bold())
                 .multilineTextAlignment(.center)
@@ -87,7 +87,7 @@ struct PanoramaImmersiveView: View {
 
             switch loadState {
             case .loading:
-                HStack(spacing: 10) {
+                HStack(spacing: DS.Space.sPlus) {
                     ProgressView()
                     Text("Loading 360° view…").font(.subheadline)
                 }
@@ -125,9 +125,9 @@ struct PanoramaImmersiveView: View {
             .buttonStyle(.bordered)
             .tint(.red)
         }
-        .padding(24)
+        .padding(DS.Space.xl)
         .frame(width: 440)
-        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 24))
+        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.large))
     }
 }
 

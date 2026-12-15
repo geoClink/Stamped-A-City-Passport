@@ -211,7 +211,7 @@ struct GlobeVolumeView: View {
             Label("Pick a City", systemImage: "globe.americas.fill")
         }
         .accessibilityValue(Text("\(stampedCount) of \(cities.count) cities stamped"))
-        .padding(12)
+        .padding(DS.Space.m)
         .glassBackgroundEffect()
     }
 
@@ -300,7 +300,7 @@ private struct GlobeCityCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: DS.Space.sPlus) {
             HStack {
                 Text(cityName).font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -315,7 +315,7 @@ private struct GlobeCityCard: View {
                 .accessibilityLabel(Text("\(stampedCount) of \(total) landmarks stamped"))
             Button("Show in Main Window", systemImage: "map", action: onShow)
         }
-        .padding(20)
+        .padding(DS.Space.gutter)
         .frame(width: 320)
         .glassBackgroundEffect()
     }

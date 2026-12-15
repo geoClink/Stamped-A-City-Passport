@@ -22,7 +22,7 @@ struct ListenButton: View {
         let playing = player.isPlaying(building)
         VStack(alignment: .leading, spacing: DS.Space.s) {
             Button {
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 player.toggle(building)
                 if !voiceTipDismissed && !player.hasRecording(building) && AudioStoryPlayer.hasOnlyBasicVoice {
                     showVoiceTip = true

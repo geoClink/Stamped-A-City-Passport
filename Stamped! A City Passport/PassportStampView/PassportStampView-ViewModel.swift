@@ -164,7 +164,7 @@ extension StampCelebrationView {
     
     var actionButton: some View {
         Button(action: {
-            if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.selection) }
             dismiss()
         }) {
             Text("Add to Passport")
@@ -183,7 +183,7 @@ extension StampCelebrationView {
     
     func triggerCelebrationEffects() {
         if hapticsEnabled {
-            HapticManager.shared.trigger(.success)
+            DS.Haptics.play(.success)
         }
 
         if soundEnabled {

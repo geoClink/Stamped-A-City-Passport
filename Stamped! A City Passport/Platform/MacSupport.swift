@@ -34,7 +34,7 @@ struct MacCityWorkspace: View {
         )
         .inspector(isPresented: $showingDetails) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: DS.Space.none) {
                     // The itinerary is in the city page's Plan tab
                     CityDetailView(city: city)
                 }

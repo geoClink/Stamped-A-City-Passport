@@ -66,7 +66,7 @@ struct CampusTraditionsSection: View {
             }
 
             // Same list card as Landmarks: hairline dividers, or bordered rows in high contrast
-            VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+            VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                 ForEach(traditions) { tradition in
                     row(tradition)
                     if !isHighContrast && tradition.id != traditions.last?.id {
@@ -102,7 +102,7 @@ struct CampusTraditionsSection: View {
         return HStack(alignment: .top, spacing: DS.Space.m) {
             Button {
                 withAnimation(reduceMotion ? nil : .spring()) { progressManager.toggleTradition(tradition.id) }
-                HapticManager.shared.trigger(isDone ? .selection : .success)
+                DS.Haptics.play(isDone ? .selection : .success)
             } label: {
                 Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
                     .font(.title2)

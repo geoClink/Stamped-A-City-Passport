@@ -132,7 +132,7 @@ struct TripDetailView: View {
             Section {
                 Button {
                     store.addDay(to: trip.id)
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                 } label: {
                     Label("Add Day", systemImage: "calendar.badge.plus")
                 }
@@ -461,7 +461,7 @@ struct TripDetailView: View {
                     withAnimation {
                         store.reorderStops(order, inDay: day.id, in: trip.id)
                     }
-                    HapticManager.shared.trigger(.success)
+                    DS.Haptics.play(.success)
                 },
                 onRemove: {
                     withAnimation {

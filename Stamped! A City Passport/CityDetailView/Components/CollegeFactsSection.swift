@@ -163,7 +163,7 @@ struct CollegeFactsSection: View {
 
     /// A big number with its label under it, read by VoiceOver as one item
     private func fact(value: String, label: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: DS.Space.xxs) {
             Text(value)
                 .font(.title3.monospacedDigit().bold())
                 .foregroundColor(accent)

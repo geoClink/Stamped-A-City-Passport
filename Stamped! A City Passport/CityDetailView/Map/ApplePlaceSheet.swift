@@ -64,7 +64,7 @@ struct ApplePlaceSheet: View {
 
     /// Want to Visit + Add to Trip (and Check Prices for a hotel), pinned under Apple's card.
     private var actionBar: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: DS.Space.s) {
             if isHotel {
                 FindHotelsButton(
                     search: hotelSearch,
@@ -89,12 +89,12 @@ struct ApplePlaceSheet: View {
             }
             // Side by side when they fit; stacked with large text instead of wrapping inside the buttons
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) { primaryActions }
-                VStack(spacing: 8) { primaryActions }
+                HStack(spacing: DS.Space.sPlus) { primaryActions }
+                VStack(spacing: DS.Space.s) { primaryActions }
             }
         }
         .padding(.horizontal, DS.Space.l)
-        .padding(.vertical, 10)
+        .padding(.vertical, DS.Space.sPlus)
         .background(.bar)
     }
 
@@ -110,7 +110,7 @@ struct ApplePlaceSheet: View {
                 .font(.headline)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+                .padding(.vertical, DS.Space.xsPlus)
         }
         .buttonStyle(.bordered)
         .tint(.adventureOrange)
@@ -126,7 +126,7 @@ struct ApplePlaceSheet: View {
                 .lineLimit(1)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+                .padding(.vertical, DS.Space.xsPlus)
         }
         // Only one filled button per card: Check Prices on a hotel, Want to Visit everywhere else
         Group {
@@ -146,11 +146,11 @@ struct ApplePlaceSheet: View {
     private func toggleSaved() {
         if let savedPlace {
             withAnimation { progress.removeCustomPlace(savedPlace.id) }
-            if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.selection) }
             return
         }
         save()
-        if hapticsEnabled { HapticManager.shared.trigger(.success) }
+        if hapticsEnabled { DS.Haptics.play(.success) }
     }
 
     /// Adds this place to Want to Visit and returns the saved copy.

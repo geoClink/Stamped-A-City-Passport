@@ -17,6 +17,8 @@ struct ThenNowShareButton: View {
     let building: Building
     let cityName: String
     var isHighContrast = false
+    /// Just the share icon, for a section header
+    var iconOnly = false
 
     @State private var showingCard = false
 
@@ -25,9 +27,20 @@ struct ThenNowShareButton: View {
             Button {
                 showingCard = true
             } label: {
-                Label("Share Then & Now", systemImage: "square.and.arrow.up")
-                    .font(.subheadline.bold())
+                if iconOnly {
+                    Label("Share Then & Now", systemImage: "square.and.arrow.up")
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        // 44 pt, Apple's smallest comfortable tap target
+                        .frame(minWidth: DS.Size.tapTarget, minHeight: DS.Size.tapTarget)
+                        .contentShape(Rectangle())
+                        .padding(.vertical, -DS.Space.m)
+                } else {
+                    Label("Share Then & Now", systemImage: "square.and.arrow.up")
+                        .font(.subheadline.bold())
+                }
             }
+            .accessibilityLabel(Text("Share Then & Now"))
             .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
             .accessibilityHint(Text("Makes a picture of the old photo beside today's to share"))
             .sheet(isPresented: $showingCard) {
@@ -255,11 +268,11 @@ struct ThenNowCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
             ShareCardBrandBar()
                 .background(DS.Palette.accent)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(verbatim: building.displayName)
                     .font(.system(size: 20, weight: .bold, design: .serif))
                     .foregroundStyle(.black)
@@ -275,18 +288,18 @@ struct ThenNowCard: View {
             .padding(.top, DS.Space.l)
             .padding(.bottom, DS.Space.m)
 
-            HStack(spacing: 4) {
+            HStack(spacing: DS.Space.xs) {
                 photo(thenImage, label: thenLabel)
                 if let todayImage {
                     photo(todayImage, label: nowLabel)
                 }
             }
             .frame(height: Self.photoHeight)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
             .padding(.horizontal, DS.Space.l)
 
             // Each photo's credit and licence, as its archive or Commons asks
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: DS.Space.micro) {
                 creditLine(NSLocalizedString("Then", comment: "Then & Now share picture: label on the old photo"), thenCredit)
                 if todayImage != nil, let todayCredit {
                     creditLine(NSLocalizedString("Now", comment: "Then & Now share picture: label on today's photo"), todayCredit)
@@ -327,10 +340,10 @@ struct ThenNowCard: View {
                     .font(.system(size: 9, weight: .heavy))
                     .tracking(1)
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 3)
+                    .padding(.horizontal, DS.Space.xsPlus)
+                    .padding(.vertical, DS.Space.micro)
                     .background(.black.opacity(0.6), in: Capsule())
-                    .padding(6)
+                    .padding(DS.Space.xsPlus)
             }
     }
 

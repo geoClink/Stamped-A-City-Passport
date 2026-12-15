@@ -35,7 +35,7 @@ struct CampusEventsSection: View {
                         .dsPageMargin()
                 }
 
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: DS.Space.none) {
                     if service.isLoading {
                         DSLoadingRow(text: campus.isCampus ? LocalizedStringKey("Finding campus events…") : "Finding local events…")
                             .padding(DS.Space.l)
@@ -44,7 +44,7 @@ struct CampusEventsSection: View {
                             HStack(alignment: .top, spacing: DS.Space.m) {
                                 ForEach(service.events) { event in
                                     CampusEventCard(event: event, brandColor: brandColor, isHighContrast: isHighContrast) {
-                                        HapticManager.shared.trigger(.selection)
+                                        DS.Haptics.play(.selection)
                                         browserLink = BrowserLink(url: event.url)
                                     }
                                 }

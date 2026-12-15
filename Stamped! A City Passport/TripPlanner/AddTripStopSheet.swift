@@ -103,7 +103,7 @@ struct AddTripStopSheet: View {
         let isAdded = kindsOnDay.contains(kind)
         return Button {
             store.addStop(kind, toDay: dayID, in: tripID)
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
         } label: {
             HStack(spacing: DS.Space.m) {
                 Image(systemName: systemImage)
