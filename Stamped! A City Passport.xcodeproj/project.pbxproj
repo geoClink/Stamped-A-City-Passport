@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DE008D3C305244CD0003C067 /* detroit.obj in Resources */ = {isa = PBXBuildFile; fileRef = DE008D39305244CD0003C067 /* detroit.obj */; };
 		DE2C6F8B304CB5AF00F657DA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE2C6F8A304CB5AF00F657DA /* WidgetKit.framework */; };
 		DE2C6F8D304CB5AF00F657DA /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE2C6F8C304CB5AF00F657DA /* SwiftUI.framework */; };
 		DE2C6F9C304CB5B000F657DA /* PassportWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE2C6F88304CB5AF00F657DA /* PassportWidgetExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -15,7 +14,6 @@
 		DE2C6FCC304D070300F657DA /* ProgressAndDetailsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2C6FB7304D059900F657DA /* ProgressAndDetailsTests.swift */; };
 		DE2C6FCD304D070900F657DA /* RegistryDecodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2C6FB8304D059900F657DA /* RegistryDecodeTests.swift */; };
 		DE2C6FE8304D222900F657DA /* WeatherKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE2C6FE7304D222900F657DA /* WeatherKit.framework */; };
-		DE57C156305351770036884C /* detroit.usdz in Resources */ = {isa = PBXBuildFile; fileRef = DE57C155305351770036884C /* detroit.usdz */; };
 		DEA370C33050AE24004BA2BB /* RealityKitContent in Frameworks */ = {isa = PBXBuildFile; productRef = DEA370C23050AE24004BA2BB /* RealityKitContent */; };
 		DED7D0013060000000A1B012 /* DetroitDownloader.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = DED7D0013060000000A1B001 /* DetroitDownloader.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DED7D0013060000000A1B002 /* DetroitDownloader.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = DED7D0013060000000A1B001 /* DetroitDownloader.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -104,7 +102,6 @@
 
 /* Begin PBXFileReference section */
 		9B2C60AEAFB8EE603E37D690 /* StampedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StampedUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		DE008D39305244CD0003C067 /* detroit.obj */ = {isa = PBXFileReference; lastKnownFileType = text; path = detroit.obj; sourceTree = "<group>"; };
 		DE2C6F88304CB5AF00F657DA /* PassportWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PassportWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE2C6F8A304CB5AF00F657DA /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		DE2C6F8C304CB5AF00F657DA /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -115,7 +112,6 @@
 		DE2C6FC2304D06E700F657DA /* StampedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StampedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE2C6FE7304D222900F657DA /* WeatherKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WeatherKit.framework; path = System/Library/Frameworks/WeatherKit.framework; sourceTree = SDKROOT; };
 		DE4ECE2C2F4F65D600D107CF /* Stamped!.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stamped!.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		DE57C155305351770036884C /* detroit.usdz */ = {isa = PBXFileReference; lastKnownFileType = text; path = detroit.usdz; sourceTree = "<group>"; };
 		DEA370BE3050AE24004BA2BB /* Tally-AVP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tally-AVP.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DEA370C13050AE24004BA2BB /* RealityKitContent */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RealityKitContent; sourceTree = "<group>"; };
 		DEA370CF3050AE53004BA2BB /* Tally-AVPTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tally-AVPTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1003,15 +999,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		DE008D3B305244CD0003C067 /* output */ = {
-			isa = PBXGroup;
-			children = (
-				DE57C155305351770036884C /* detroit.usdz */,
-				DE008D39305244CD0003C067 /* detroit.obj */,
-			);
-			path = output;
-			sourceTree = "<group>";
-		};
 		DE2C6F89304CB5AF00F657DA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -1075,7 +1062,6 @@
 		DEA370C03050AE24004BA2BB /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				DE008D3B305244CD0003C067 /* output */,
 				DEA370C13050AE24004BA2BB /* RealityKitContent */,
 			);
 			path = Packages;
@@ -1331,8 +1317,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DE57C156305351770036884C /* detroit.usdz in Resources */,
-				DE008D3C305244CD0003C067 /* detroit.obj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -20,10 +20,3 @@ if [ ! -f "Stamped--A-City-Passport-Info.plist" ]; then
 fi
 # Secrets.plist files are optional: Secrets.swift returns nil when missing.
 
-# The app target lists two gitignored model files as resources. They are
-# empty (0 bytes) on the release Mac too and nothing loads them, so empty
-# stand-ins are enough for the build.
-mkdir -p Packages/output
-for f in Packages/output/detroit.usdz Packages/output/detroit.obj; do
-  [ -f "$f" ] || { : > "$f"; echo "Wrote empty $f"; }
-done
