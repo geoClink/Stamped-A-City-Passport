@@ -14,9 +14,9 @@ import Testing
 @MainActor
 struct VisionReleaseTests {
 
-    /// All 166 cities and 122 campuses load (a single bad entry would empty the whole list)
+    /// All 174 cities and 122 campuses load (a single bad entry would empty the whole list)
     @Test func everyCityAndCampusLoads() {
-        #expect(VisionStore.shared.cityNames.count == 166 + 122)
+        #expect(VisionStore.shared.cityNames.count == 174 + 122)
     }
 
     /// Every city has at least 4 landmarks, enough for a quiz's 4 answers
