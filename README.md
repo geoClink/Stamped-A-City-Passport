@@ -116,7 +116,7 @@ Tests
   ```
 - Coverage from that run: `python3 scripts/ci/coverage-summary.py TestResults.xcresult --files`
 - From a fresh clone, run `scripts/ci/write-placeholder-secrets.sh` first. It writes an empty `Stamped--A-City-Passport-Info.plist`; no real API keys or `Secrets.plist` are needed, and the tests make no network calls.
-- CI: `.github/workflows/tests.yml` runs `StampedTests` on an iPhone simulator for every pull request to `main` and posts a coverage table to the run's summary page. It is skipped when a PR only changes `docs/`, `store-screenshots/`, `Marketing/` or `.md` files. UI tests run only when started by hand (Actions → Tests → Run workflow → "Also run the UI tests").
+- CI: `.github/workflows/tests.yml` runs `StampedTests` on an iPhone simulator for every pull request to `main` and posts a coverage table to the run's summary page. It is skipped when a PR only changes `docs/`, `store-screenshots/`, `Marketing/` or `.md` files. A second job, "Vision Pro tests", runs `Tally-AVPTests` (scheme `Tally-AVP`) on a Vision Pro simulator at the same time. UI tests run only when started by hand (Actions → Tests → Run workflow → "Also run the UI tests").
 
 Contributing
 - Fork the repository and open a PR against `main`.

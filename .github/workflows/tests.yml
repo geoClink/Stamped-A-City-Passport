@@ -116,3 +116,75 @@ jobs:
             TestResults.xcresult
             xcodebuild.log
           retention-days: 7
+
+  vision-tests:
+    name: Vision Pro tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Pick a Vision Pro simulator
+        id: sim
+        run: |
+          pick() {
+            xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          xr = sorted((k for k in d if ".xrOS-" in k and d[k]),
+                      key=lambda k: [int(x) for x in k.split(".xrOS-")[1].split("-")])
+          if xr:
+              print(d[xr[-1]][0]["udid"])'
+          }
+          UDID=$(pick)
+          if [ -z "$UDID" ]; then
+            echo "No visionOS simulator on this runner; downloading the platform (several minutes)."
+            xcodebuild -downloadPlatform visionOS
+            UDID=$(pick)
+          fi
+          [ -n "$UDID" ] || { echo "Still no visionOS simulator"; exit 1; }
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices available | grep "$UDID"
+
+      - name: Placeholder secrets (no real API keys in CI)
+        run: scripts/ci/write-placeholder-secrets.sh
+
+      - name: Run tests
+        run: |
+          set +e
+          xcodebuild test \
+            -project "Stamped! A City Passport.xcodeproj" \
+            -scheme "Tally-AVP" \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            -resultBundlePath VisionResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            > xcodebuild.log 2>&1
+          status=$?
+          grep -i -E 'error:|test case .*failed|✘|^\*\* ' xcodebuild.log | tail -60
+          exit $status
+
+      - name: Test summary
+        if: always() && hashFiles('VisionResults.xcresult/Info.plist') != ''
+        run: |
+          xcrun xcresulttool get test-results summary --path VisionResults.xcresult \
+            | python3 -c 'import json, sys; s = json.load(sys.stdin); print("## Vision Pro tests\n\n**%s**: %d passed, %d failed, %d skipped" % (s["result"], s["passedTests"], s["failedTests"], s["skippedTests"]))' \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: vision-test-results
+          path: |
+            VisionResults.xcresult
+            xcodebuild.log
+          retention-days: 7
