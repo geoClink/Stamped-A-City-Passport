@@ -6,7 +6,7 @@ model is an Apple-hosted **asset pack** called `Detroit3D`. When someone opens
 Detroit's map, the toolbar shows "Download Detroit in 3D (≈38 MB)". One tap
 and the system downloads the pack from Apple (code: `Tally-AVP/CityModelStore.swift`).
 
-The iPhone/iPad app still bundles the full model from `Packages/output/`.
+The iPhone/iPad app doesn't bundle the model. `Packages/output/` (git-ignored) is only where `shrink_detroit.py` looks for the original by default.
 
 ## Files
 

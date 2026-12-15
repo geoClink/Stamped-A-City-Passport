@@ -29,7 +29,7 @@ The Europeana key must not ship. Remove it from both gitignored `Secrets.plist` 
 
 ## 5. Archive and upload
 
-This Mac can do release builds. Schemes: "Stamped! A City Passport" (iOS and native Mac) and "Tally-AVP" (Vision Pro). Export with `-allowProvisioningUpdates` and no `-authenticationKey` flags: the API key fails with a cloud signing error, and the Apple account in Xcode works. The 0-byte `detroit.usdz` is harmless.
+This Mac can do release builds. Schemes: "Stamped! A City Passport" (iOS and native Mac) and "Tally-AVP" (Vision Pro). Export with `-allowProvisioningUpdates` and no `-authenticationKey` flags: the API key fails with a cloud signing error, and the Apple account in Xcode works.
 
 ## 6. Store text and screenshots
 
