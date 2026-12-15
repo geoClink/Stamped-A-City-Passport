@@ -109,6 +109,7 @@ struct OnThisDayCard: View {
     let onSelectCity: (String) -> Void
 
     @State private var events: [DayEvent] = []
+    @State private var showsAll = false
 
     var body: some View {
         Group {
@@ -117,10 +118,27 @@ struct OnThisDayCard: View {
                 Color.clear.frame(height: 0)
             } else {
                 VStack(alignment: .leading, spacing: DS.Space.m) {
-                    DSSectionHeader("On This Day", systemImage: "calendar")
-                    ForEach(events) { event in
+                    // The header combines its parts for VoiceOver, so the toggle sits beside it
+                    HStack(alignment: .center, spacing: DS.Space.s) {
+                        DSSectionHeader("On This Day", systemImage: "calendar")
+                        // One event at first; the others one tap away. A tap gesture, not a
+                        // Button, for the same List-row reason as the events below.
+                        if events.count > 1 {
+                            Text(showsAll ? "Show less" : "\(events.count - 1) more")
+                                .font(.footnote.weight(.semibold))
+                                .textCase(nil)
+                                .foregroundStyle(DS.Palette.accent)
+                                // 44 pt to tap, without making the header row taller
+                                .frame(minHeight: DS.Size.tapTarget)
+                                .contentShape(Rectangle())
+                                .padding(.vertical, -DS.Space.m)
+                                .onTapGesture { withAnimation(DS.Motion.quick) { showsAll.toggle() } }
+                                .accessibilityAddTraits(.isButton)
+                        }
+                    }
+                    ForEach(showsAll ? events : Array(events.prefix(1))) { event in
                         // A tap gesture, not a Button: every Button in a List row fires on any tap in the row
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DS.Space.xxs) {
                             Text(verbatim: "\(event.year) · \(Self.placeLabel(event))")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(DS.Palette.accent)

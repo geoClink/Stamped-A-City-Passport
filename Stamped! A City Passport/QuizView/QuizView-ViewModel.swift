@@ -215,7 +215,7 @@ class QuizViewModel: ObservableObject {
             if currentStreak > bestStreak { bestStreak = currentStreak }
             if score == 10 { hasPerfectScore = true }
 
-            HapticManager.shared.trigger(.success)
+            DS.Haptics.play(.success)
             playSound(named: 1057)
 
             if currentStreak == 5 || currentStreak == 10 {
@@ -233,7 +233,7 @@ class QuizViewModel: ObservableObject {
                                        isPhoto: isPhotoQuestion, correctAnswer: correct, givenAnswer: selected))
             }
 
-            HapticManager.shared.trigger(.error)
+            DS.Haptics.play(.error)
 
             if !reduceMotion {
                 withAnimation(.default) { shakeTrigger += 1 }

@@ -64,7 +64,7 @@ private extension SettingsView {
                             .fontWeight(viewModel.highContrast ? .black : .medium)
                             .foregroundColor(viewModel.highContrast ? .primary : DS.Palette.accent)
                             // The chevron alone is 18 pt wide; 44 is Apple's smallest comfortable tap target
-                            .frame(minWidth: 44, minHeight: 44)
+                            .frame(minWidth: DS.Size.tapTarget, minHeight: DS.Size.tapTarget)
                             .contentShape(Rectangle())
                     }
                     // Icon-only, so VoiceOver needs the word
@@ -416,7 +416,7 @@ private extension SettingsView {
     }
 
     func rowText(title: Text, subtitle: Text) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: DS.Space.xxs) {
             title
                 .fontWeight(viewModel.highContrast ? .bold : .medium)
             subtitle

@@ -1388,3 +1388,8 @@
 "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "保存地标照片、维基百科文字和“收听”音频，无需网络即可使用，比如在飞机上。";
 "Includes Listen audio" = "包含“收听”音频";
 "About %@" = "约 %@";
+
+/* Timeline, landmark page: shows every dated moment (count) */
+"Show all (%lld)" = "显示全部（%lld）";
+/* On This Day card, home: shows the other events (count) */
+"%lld more" = "另外 %lld 条";

@@ -201,12 +201,12 @@ struct MapClusterBubble: View {
 
     var body: some View {
         Text(title ?? "\(count)")
-            .font(.system(size: 12, weight: .bold, design: .rounded))
+            .dsSymbolFont(DS.SymbolSize.small, weight: .bold, design: .rounded, scales: false)
             .monospacedDigit()
             .foregroundStyle(foreground)
             .lineLimit(1)
             // A circle for a number; a longer title stretches it into a capsule
-            .padding(.horizontal, title == nil ? 0 : 6)
+            .padding(.horizontal, title == nil ? DS.Space.none : DS.Space.xsPlus)
             .frame(minWidth: diameter, minHeight: diameter, maxHeight: diameter)
             .background(Capsule().fill(fill))
             .overlay(Capsule().stroke(stroke, lineWidth: strokeWidth))

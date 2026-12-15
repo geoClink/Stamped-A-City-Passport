@@ -24,7 +24,7 @@ struct TripStopRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: DS.Space.m) {
             StopNumberBadge(number: number, isLandmark: stop.isLandmark)
-                .padding(.top, 1)
+                .padding(.top, DS.Space.hairline)
                 .accessibilityHidden(true)
 
             Image(systemName: stop.systemImage)

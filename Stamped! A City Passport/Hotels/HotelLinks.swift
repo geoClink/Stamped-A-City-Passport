@@ -367,7 +367,7 @@ struct FindHotelsButton: View {
 
     var body: some View {
         if let url = builder.url(for: search) {
-            VStack(alignment: fillsWidth ? .center : .leading, spacing: 4) {
+            VStack(alignment: fillsWidth ? .center : .leading, spacing: DS.Space.xs) {
                 Button {
                     if opensInApp {
                         browserLink = BrowserLink(url: url)
@@ -377,7 +377,7 @@ struct FindHotelsButton: View {
                 } label: {
                     Label(title, systemImage: "bed.double.fill")
                         .frame(maxWidth: fillsWidth ? .infinity : nil)
-                        .padding(.vertical, fillsWidth ? 6 : 0)
+                        .padding(.vertical, fillsWidth ? DS.Space.xsPlus : DS.Space.none)
                 }
                 .accessibilityLabel(accessibilityText ?? String(
                     format: NSLocalizedString("Find hotels in %1$@ on %2$@", comment: "Hotel link button, VoiceOver: e.g. \"Find hotels in Duke University on Booking.com\""),

@@ -19,7 +19,7 @@ struct TopEatsSection: View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             DSSectionHeader("Nearby Dining", systemImage: "fork.knife.circle.fill", isHighContrast: isHighContrast)
 
-            VStack(spacing: 0) {
+            VStack(spacing: DS.Space.none) {
                 if service.isLoading {
                     DSLoadingRow(text: "Finding nearby spots…")
                         .padding(DS.Space.l)
@@ -88,7 +88,7 @@ private struct VenueRow: View {
 
     var body: some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             onTap()
         } label: {
             rowContent

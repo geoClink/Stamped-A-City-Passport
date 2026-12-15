@@ -63,9 +63,9 @@ struct PassportProgressSnippet: View {
     let progress: PassportProgress
 
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: DS.Space.l) {
             ProgressRing(fraction: progress.fraction)
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
                 StatRow(
                     label: "Landmarks stamped",
                     value: "\(progress.stampedLandmarks.formatted()) / \(progress.totalLandmarks.formatted())"

@@ -67,7 +67,7 @@ struct PassportView: View {
             .toolbar {
                 AppToolbarItem(placement: .primaryAction) {
                     Button {
-                        HapticManager.shared.trigger(.selection) // Add this
+                        DS.Haptics.play(.selection) // Add this
                         withAnimation(reduceMotion ? nil : .spring()) { showingProgressDetails.toggle() }
                     } label: {
                         Label("Stats", systemImage: showingProgressDetails ? "chart.pie.fill" : "chart.pie")

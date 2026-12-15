@@ -24,13 +24,13 @@ struct CollegeListButton: View {
             withAnimation(reduceMotion ? .default : .spring(response: 0.3, dampingFraction: 0.6)) {
                 store.toggle(campus)
             }
-            HapticManager.shared.trigger(isOnList ? .success : .selection)
+            DS.Haptics.play(isOnList ? .success : .selection)
         } label: {
             Image(systemName: isOnList ? "heart.fill" : "heart")
                 .font(.title3.weight(isHighContrast ? .bold : .semibold))
                 .foregroundStyle(isOnList && !isHighContrast ? DS.Palette.accent : Color.primary)
                 .contentTransition(.symbolEffect(.replace))
-                .frame(minWidth: 44, minHeight: 44)
+                .frame(minWidth: DS.Size.tapTarget, minHeight: DS.Size.tapTarget)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -308,7 +308,7 @@ private extension PassportGalleryView {
                             MiniPassportStamp(city: city, highContrast: highContrast)
                                 .contentShape(Rectangle())
                                 .onTapGesture {
-                                    if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+                                    if hapticsEnabled { DS.Haptics.play(.selection) }
                                     selectedCity = city
                                 }
                                 .accessibilityAddTraits(.isButton)
@@ -443,7 +443,7 @@ private extension PassportGalleryView {
                             MiniPassportStamp(city: city, highContrast: highContrast)
                                 .contentShape(Rectangle())
                                 .onTapGesture {
-                                    if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+                                    if hapticsEnabled { DS.Haptics.play(.selection) }
                                     selectedCity = city
                                 }
                                 .accessibilityAddTraits(.isButton)
@@ -474,7 +474,7 @@ private extension PassportGalleryView {
                                 MiniPassportStamp(city: campus, highContrast: highContrast)
                                     .contentShape(Rectangle())
                                     .onTapGesture {
-                                        if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+                                        if hapticsEnabled { DS.Haptics.play(.selection) }
                                         selectedCity = campus
                                     }
                                     .accessibilityAddTraits(.isButton)
@@ -509,7 +509,7 @@ private extension PassportGalleryView {
                         MiniPassportStamp(city: campus, highContrast: highContrast)
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+                                if hapticsEnabled { DS.Haptics.play(.selection) }
                                 selectedCity = campus
                             }
                             .accessibilityAddTraits(.isButton)

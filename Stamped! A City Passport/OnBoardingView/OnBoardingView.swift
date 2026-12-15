@@ -45,7 +45,7 @@ struct OnboardingView: View {
                     shouldReduceMotion: shouldReduceMotion
                 )
                 
-                VStack(spacing: 0) {
+                VStack(spacing: DS.Space.none) {
                     // Skip lives in the page itself rather than an empty, transparent
                     // navigation bar, so nothing sits on top of it and eats its taps
                     SkipButton(viewModel: viewModel, isHighContrast: isHighContrast)

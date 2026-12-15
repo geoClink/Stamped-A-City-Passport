@@ -30,7 +30,7 @@ struct HistoricPhotosSection: View {
     var body: some View {
         // The lookup runs on this always-present container, so showing the bundled photos
         // straight away doesn't cancel the archive searches still running
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             if !images.isEmpty { section }
         }
         .task(id: building.id) { await load() }
@@ -49,7 +49,14 @@ struct HistoricPhotosSection: View {
 
     private var section: some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
-            DSSectionHeader(includesDrawings ? "Historic Photos & Drawings" : "Old Photos", systemImage: "photo.on.rectangle.angled", isHighContrast: isHighContrast)
+            // Then & Now: the old photos (and drawings) against today's hero photo above.
+            // Sharing sits in the header as an icon, not a line of its own under the row.
+            // (beside the header, not in it: the header combines its parts for VoiceOver)
+            HStack(alignment: .center, spacing: DS.Space.s) {
+                DSSectionHeader("Then & Now", systemImage: "photo.on.rectangle.angled", isHighContrast: isHighContrast)
+                // Landmarks with a bundled archive photo can share it beside today's
+                ThenNowShareButton(building: building, cityName: cityName, isHighContrast: isHighContrast, iconOnly: true)
+            }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 // Lazy, so thumbnails further along the row load only when scrolled to
@@ -64,18 +71,17 @@ struct HistoricPhotosSection: View {
                             .buttonStyle(.plain)
                             .accessibilityLabel(image.accessibilityText)
                             .accessibilityHint(Text("Shows the image larger"))
-                            // Every photo keeps its own credit in view; the large view has it in full
+                            // Every photo keeps its own credit in view, on one line; the large view has it in full
                             Text(verbatim: image.credit)
                                 .font(.caption2)
                                 .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
-                                .lineLimit(2)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
                                 .frame(width: thumbnailHeight * 1.3, alignment: .leading)
                         }
                     }
                 }
             }
-            // Landmarks with a bundled archive photo can share it beside today's
-            ThenNowShareButton(building: building, cityName: cityName, isHighContrast: isHighContrast)
         }
         .sheet(item: $selected) { image in
             HistoricImageViewer(image: image, buildingName: building.name, isHighContrast: isHighContrast)

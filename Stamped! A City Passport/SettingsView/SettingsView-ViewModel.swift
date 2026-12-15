@@ -42,7 +42,7 @@ class SettingsViewModel: ObservableObject {
     
     // MARK: - Data Management
     func resetAllContent() {
-        HapticManager.shared.trigger(HapticStyle.success)
+        DS.Haptics.play(HapticStyle.success)
         if let domain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: domain)
         }

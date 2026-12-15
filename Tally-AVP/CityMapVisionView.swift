@@ -88,10 +88,10 @@ struct CityMapVisionView: View {
             if let citySound {
                 Text("Sound: \(citySound.name) by \(citySound.author), CC0, Freesound")
                     .font(.caption2)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, DS.Space.mPlus)
+                    .padding(.vertical, DS.Space.xsPlus)
                     .background(.thinMaterial, in: Capsule())
-                    .padding(.bottom, 12)
+                    .padding(.bottom, DS.Space.m)
             }
         }
         .navigationTitle(cityName)
@@ -310,7 +310,7 @@ struct CityMapVisionView: View {
             ForEach(store.customPlaces(in: cityName)) { place in
                 Annotation(place.name, coordinate: place.coordinate, anchor: .bottom) {
                     Image(systemName: CustomPlace.icon(forCategory: place.category))
-                        .font(.system(size: 14, weight: .bold))
+                        .dsSymbolFont(DS.SymbolSize.body, weight: .bold)
                         .foregroundStyle(.white)
                         .frame(width: 34, height: 34)
                         .background(DS.Palette.wishlist, in: Circle())
@@ -505,15 +505,15 @@ private struct LandmarkPin: View {
                 .frame(width: isSelected ? 44 : 34, height: isSelected ? 44 : 34)
                 .shadow(radius: 4)
             Image(systemName: isVisited ? "checkmark" : "building.columns")
-                .font(.system(size: isSelected ? 18 : 14, weight: .bold))
+                .dsSymbolFont(isSelected ? DS.SymbolSize.medium : DS.SymbolSize.body, weight: .bold)
                 .foregroundStyle(.white)
         }
         .overlay(alignment: .topTrailing) {
             if isWishlisted {
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 10))
+                    .dsSymbolFont(DS.SymbolSize.tiny)
                     .foregroundStyle(.white)
-                    .padding(4)
+                    .padding(DS.Space.xs)
                     .background(DS.Palette.wishlist, in: Circle())
                     .offset(x: 6, y: -6)
             }
@@ -555,9 +555,9 @@ struct LandmarkCard: View {
     var body: some View {
         // Lazy: old photos, the timeline and partner links are built (and start their
         // downloads) only as they scroll into view, not all at once when the card opens
-        LazyVStack(alignment: .leading, spacing: 12) {
+        LazyVStack(alignment: .leading, spacing: DS.Space.m) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(building.name).font(DS.Typography.display(.title2))
                         .accessibilityAddTraits(.isHeader)
                     if let subtitle = building.styleAndYear {
@@ -602,7 +602,7 @@ struct LandmarkCard: View {
             if lookAroundScene != nil {
                 LookAroundPreview(initialScene: lookAroundScene)
                     .frame(height: 200)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card))
                     .accessibilityLabel(Text("Look Around"))
             }
 
@@ -617,7 +617,7 @@ struct LandmarkCard: View {
             Divider()
             PartnerLinksRow(building: building, cityName: cityName)
         }
-        .padding(24)
+        .padding(DS.Space.xl)
         .task(id: building.id) { await fetchLookAroundScene() }
         .sheet(isPresented: $showingAsk) {
             AskBuildingView(building: building, cityName: cityName)
@@ -721,7 +721,7 @@ private struct PartnerLinksRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             HStack {
                 staysMenu
                 toursMenu

@@ -22,7 +22,7 @@ struct FoodToursButton: View {
         // Cities only, the same rule as the Tours & Tickets button: a campus search
         // lands on unrelated tours.
         if !city.isCampus, let url = builder.foodToursURL(place: city.hotelSearchName) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Button {
                     browserLink = BrowserLink(url: url)
                 } label: {

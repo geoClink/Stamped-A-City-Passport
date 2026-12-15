@@ -45,7 +45,7 @@ struct SoundCreditsView: View {
     var body: some View {
         NavigationStack {
             List(credits) { credit in
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(credit.role)
                         .font(.caption.bold())
                         .foregroundStyle(.secondary)
@@ -57,7 +57,7 @@ struct SoundCreditsView: View {
                         .foregroundStyle(.secondary)
                     // License and link side by side; stacked at accessibility sizes so the link isn't squeezed
                     let layout = dynamicTypeSize.isAccessibilitySize
-                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xxs))
                         : AnyLayout(HStackLayout())
                     layout {
                         Text(credit.license)
@@ -70,7 +70,7 @@ struct SoundCreditsView: View {
                             .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
                             .truncationMode(.middle)
                     }
-                    .padding(.top, 2)
+                    .padding(.top, DS.Space.xxs)
                 }
                 .padding(.vertical, DS.Space.xs)
                 // One stop per credit for VoiceOver instead of five

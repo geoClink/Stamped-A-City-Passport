@@ -123,7 +123,7 @@ private struct GalleryFullScreenView: View {
             Color.black.ignoresSafeArea()
 
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 0) {
+                LazyHStack(spacing: DS.Space.none) {
                     ForEach(photos) { photo in
                         page(for: photo)
                             .containerRelativeFrame([.horizontal, .vertical])

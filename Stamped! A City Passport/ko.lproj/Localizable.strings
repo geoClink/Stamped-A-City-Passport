@@ -1388,3 +1388,8 @@
 "Save the landmark photos, Wikipedia text and Listen audio to use without a connection, like on a flight." = "랜드마크 사진, 위키백과 글, 듣기 오디오를 저장해 비행기 안처럼 연결 없이 사용하세요.";
 "Includes Listen audio" = "듣기 오디오 포함";
 "About %@" = "약 %@";
+
+/* Timeline, landmark page: shows every dated moment (count) */
+"Show all (%lld)" = "모두 보기(%lld)";
+/* On This Day card, home: shows the other events (count) */
+"%lld more" = "%lld개 더 보기";

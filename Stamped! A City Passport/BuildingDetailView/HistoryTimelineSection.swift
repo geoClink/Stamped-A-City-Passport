@@ -22,6 +22,12 @@ struct HistoryTimelineSection: View {
     @State private var searchingPapers = false
     /// National Register and UNESCO World Heritage listings
     @State private var heritage = Heritage()
+    @State private var showsAllEvents = false
+
+    private static let collapsedCount = 3
+    private var shownEvents: [HistoryEvent] {
+        showsAllEvents ? events : Array(events.prefix(Self.collapsedCount))
+    }
 
     var body: some View {
         Group {
@@ -59,10 +65,23 @@ struct HistoryTimelineSection: View {
                     HeritageBadges(heritage: heritage, isHighContrast: isHighContrast)
                 }
                 if !events.isEmpty {
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(events) { event in
-                            TimelineRow(event: event, isLast: event.id == events.last?.id, isHighContrast: isHighContrast)
+                    VStack(alignment: .leading, spacing: DS.Space.none) {
+                        ForEach(shownEvents) { event in
+                            TimelineRow(event: event, isLast: event.id == shownEvents.last?.id, isHighContrast: isHighContrast)
                         }
+                    }
+                    // Long timelines open at three moments; the rest behind one tap
+                    if events.count > Self.collapsedCount {
+                        Button {
+                            withAnimation(DS.Motion.quick) { showsAllEvents.toggle() }
+                        } label: {
+                            Text(showsAllEvents ? "Show less" : "Show all (\(events.count))")
+                                .frame(minHeight: DS.Size.tapTarget, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
+                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -111,7 +130,7 @@ private struct TimelineRow: View {
         // ("Dec 24, 1895") never wrap in a narrow column
         HStack(alignment: .top, spacing: DS.Space.m) {
             // The dot and the line down to the next one
-            VStack(spacing: 0) {
+            VStack(spacing: DS.Space.none) {
                 Image(systemName: icon)
                     .font(.caption.bold())
                     .foregroundStyle(.white)
@@ -126,7 +145,7 @@ private struct TimelineRow: View {
             }
             .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(dateText)
                     .font(DS.Typography.data)
                     .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
@@ -134,8 +153,8 @@ private struct TimelineRow: View {
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.top, 2)
-            .padding(.bottom, isLast ? 0 : DS.Space.l)
+            .padding(.top, DS.Space.xxs)
+            .padding(.bottom, isLast ? DS.Space.none : DS.Space.l)
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)

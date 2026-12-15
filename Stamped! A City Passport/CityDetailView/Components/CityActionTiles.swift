@@ -50,7 +50,7 @@ struct CityActionTiles: View {
 
     private func button(for tile: CityActionTile, wide: Bool) -> some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             tile.action()
         } label: {
             Group {

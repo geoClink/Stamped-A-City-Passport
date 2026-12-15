@@ -159,7 +159,7 @@ struct AchievementsView: View {
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 1)
+            .padding(.horizontal, DS.Space.hairline)
         }
     }
 

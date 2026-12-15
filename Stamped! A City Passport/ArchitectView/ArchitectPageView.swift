@@ -68,9 +68,11 @@ struct ArchitectLink: View {
         }
         .foregroundColor(isHighContrast ? .primary : DS.Palette.accent)
         .underline(isHighContrast)
-        // At least 44 pt tall, Apple's smallest comfortable tap target (one line of text is 18)
-        .frame(minHeight: 44, alignment: .leading)
+        // The tap area reaches 14 pt above and below the line (about 46 pt, past Apple's 44)
+        // without taking that room in the layout, so the gaps around it match the page's
+        .padding(.vertical, DS.Space.mPlus)
         .contentShape(Rectangle())
+        .padding(.vertical, -DS.Space.mPlus)
         .accessibilityHint(L.Architect.openHint)
     }
 }
@@ -210,7 +212,7 @@ struct ArchitectPageView: View {
                 Text("\(landmarks.count)")
                     .monospacedDigit()
             }
-            VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+            VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                 ForEach(landmarks, id: \.building.id) { landmark in
                     NavigationLink(destination: ArchitectLandmarkDetail(building: landmark.building, city: landmark.city)) {
                         ArchitectLandmarkRow(
@@ -224,7 +226,7 @@ struct ArchitectPageView: View {
                     .hoverEffect(.highlight)
 
                     if !isHighContrast && landmark.building.id != landmarks.last?.building.id {
-                        Divider().padding(.leading, 60)
+                        Divider().padding(.leading, DS.Space.rowIndent)
                             .accessibilityHidden(true)
                     }
                 }

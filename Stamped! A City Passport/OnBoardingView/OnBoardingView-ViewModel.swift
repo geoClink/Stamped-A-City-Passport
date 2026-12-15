@@ -37,7 +37,7 @@ public class OnboardingViewModel: ObservableObject {
         if !isLastPage {
             let animation: Animation? = reduceMotion ? .none : .spring(response: 0.5, dampingFraction: 0.8)
             withAnimation(animation) { currentPage += 1 }
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
         } else {
             completeOnboarding()
         }
@@ -46,7 +46,7 @@ public class OnboardingViewModel: ObservableObject {
     public func skip() { completeOnboarding() }
  
     private func completeOnboarding() {
-        HapticManager.shared.trigger(.success)
+        DS.Haptics.play(.success)
         hasSeenOnboarding = true
     }
 }

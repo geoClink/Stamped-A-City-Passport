@@ -76,7 +76,7 @@ struct CityItineraryIntelligenceView: View {
     @StateObject private var mealService = MealRecommendationService()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
             Group {
                 if narrativeService.isGenerating {
                     HStack(spacing: DS.Space.xs) {
@@ -95,7 +95,7 @@ struct CityItineraryIntelligenceView: View {
             .dsPageMargin()
             .padding(.bottom, DS.Space.s)
 
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: DS.Space.none) {
                 ForEach(Array(service.itinerary.enumerated()), id: \.offset) { dayIndex, stops in
                     ItineraryDaySection(
                         dayIndex: dayIndex,
@@ -154,8 +154,8 @@ struct CityItineraryBasicView: View {
     @StateObject private var mealService = MealRecommendationService()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
+            VStack(alignment: .leading, spacing: DS.Space.none) {
                 ForEach(Array(service.itinerary.enumerated()), id: \.offset) { dayIndex, stops in
                     BasicDaySection(
                         dayIndex: dayIndex,
@@ -200,15 +200,15 @@ struct ItineraryLoadingView: View {
     let brandColor: Color
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
+            VStack(spacing: DS.Space.l) {
                 ProgressView().scaleEffect(0.9)
                 Text("Planning your itinerary...")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 40)
+            .padding(.vertical, DS.Space.hero)
             .background(DS.Palette.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
             .dsPageMargin()
@@ -224,8 +224,8 @@ struct ItineraryErrorView: View {
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
+            VStack(spacing: DS.Space.m) {
                 Image(systemName: "exclamationmark.triangle")
                     .font(.title)
                     .foregroundColor(.secondary)
@@ -237,13 +237,13 @@ struct ItineraryErrorView: View {
                 Button(action: onRetry) {
                     Text("Try Again")
                         .font(.caption).fontWeight(.semibold).foregroundColor(.white)
-                        .padding(.horizontal, 20).padding(.vertical, DS.Space.s)
-                        .background(brandColor).cornerRadius(20)
+                        .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.s)
+                        .background(brandColor).cornerRadius(DS.Radius.pill)
                 }
                 .padding(.top, DS.Space.xs)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 40)
+            .padding(.vertical, DS.Space.hero)
             .background(DS.Palette.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
             .dsPageMargin()
@@ -326,12 +326,12 @@ struct BasicDaySection: View {
     var dayMeals: DayMeals? { mealService.mealsByDay[dayIndex + 1] }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
             Button {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
             } label: {
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.mPlus) {
                     ZStack {
                         Circle()
                             .fill(isExpanded ? brandColor : brandColor.opacity(0.3))
@@ -341,10 +341,10 @@ struct BasicDaySection: View {
                     }
                     // "Day 1" right beside it already says the number
                     .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: DS.Space.micro) {
                         Text("Day \(dayIndex + 1)")
                             .font(.headline).fontWeight(.bold).foregroundColor(.primary)
-                        HStack(spacing: 6) {
+                        HStack(spacing: DS.Space.xsPlus) {
                             Text("\(stops.count) stops").font(.caption).foregroundColor(.secondary)
                             Text("·").font(.caption).foregroundColor(.secondary).accessibilityHidden(true)
                             Text("\(totalDayMins / 60)h \(totalDayMins % 60)m").font(.caption).foregroundColor(.secondary)
@@ -362,19 +362,19 @@ struct BasicDaySection: View {
                         .animation(reduceMotion ? nil : DS.Motion.snappy, value: isExpanded)
                         .accessibilityHidden(true)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.vertical, 14)
+                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.mPlus)
             }
             .buttonStyle(.plain)
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
 
             if isExpanded {
-                HStack(spacing: 8) {
+                HStack(spacing: DS.Space.s) {
                     if let spotlight = architectSpotlight {
                         InfoPill(icon: "pencil.and.ruler.fill", text: spotlight, brandColor: brandColor)
                     }
                     InfoPill(icon: "clock.fill", text: "Starts 9:00 AM", brandColor: brandColor)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.bottom, 10)
+                .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                 .transition(rowTransition)
 
                 TimelineBar(stops: stops, service: service, brandColor: brandColor)
@@ -419,13 +419,13 @@ struct InfoPill: View {
     let brandColor: Color
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: DS.Space.xs) {
             Image(systemName: icon).font(.caption2.weight(.semibold)).foregroundColor(brandColor)
                 .accessibilityHidden(true)
             Text(text).font(.caption2.weight(.medium)).foregroundColor(.secondary)
         }
         .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
-        .background(brandColor.opacity(0.08)).cornerRadius(8)
+        .background(brandColor.opacity(0.08)).cornerRadius(DS.Radius.chip)
     }
 }
 
@@ -470,11 +470,11 @@ struct BasicStopRow: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 14) {
+        VStack(spacing: DS.Space.none) {
+            HStack(alignment: .top, spacing: DS.Space.mPlus) {
                 // Time column: fixedSize keeps "10:15 AM" on one line, and the
                 // min width lines the rows up while still growing with Dynamic Type
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(arrivalTime)
                         .font(.caption).fontWeight(.bold).foregroundColor(brandColor)
                         .lineLimit(1).fixedSize()
@@ -486,19 +486,19 @@ struct BasicStopRow: View {
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Arrive \(arrivalTime), stay \(stop.visitDurationMins) minutes"))
-                .padding(.top, 3)
+                .padding(.top, DS.Space.micro)
 
                 ZStack {
-                    RoundedRectangle(cornerRadius: 8)
+                    RoundedRectangle(cornerRadius: DS.Radius.chip)
                         .fill(brandColor.opacity(0.1)).frame(width: 32, height: 32)
                     Image(systemName: buildingTypeIcon)
-                        .font(.system(size: 13, weight: .semibold)).foregroundColor(brandColor)
+                        .dsSymbolFont(DS.SymbolSize.compact, weight: .semibold).foregroundColor(brandColor)
                 }
-                .padding(.top, 2)
+                .padding(.top, DS.Space.xxs)
                 .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
+                    HStack(spacing: DS.Space.xsPlus) {
                         Text(building.displayName).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
                         if isLunchStop {
                             Image(systemName: "fork.knife").font(.caption2).foregroundColor(brandColor)
@@ -516,7 +516,7 @@ struct BasicStopRow: View {
                         )
                         .font(.caption2)
                         .foregroundColor(stop.requiresTransit ? .orange : .secondary)
-                        .padding(.top, 2)
+                        .padding(.top, DS.Space.xxs)
                     }
                 }
                 // Name, description and walk time read as one stop
@@ -530,13 +530,13 @@ struct BasicStopRow: View {
                             .font(.system(size: directionsIconSize))
                             .foregroundColor(brandColor.opacity(0.7))
                     }
-                    .padding(.top, 2)
+                    .padding(.top, DS.Space.xxs)
                     .accessibilityLabel(Text("Walking directions to \(building.displayName)"))
                 }
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
 
-            if !isLast { Divider().padding(.leading, 86) }
+            if !isLast { Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.xl + DS.Space.xxs)) }
         }
     }
 }
@@ -579,7 +579,7 @@ struct TimelineBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
             Text("TIMELINE")
                 .font(DS.Typography.label).foregroundColor(.secondary).tracking(1.2)
                 .accessibilityAddTraits(.isHeader)
@@ -597,7 +597,7 @@ struct TimelineBar: View {
                         let isSelected = idx == selectedIndex
 
                         Button {
-                            HapticManager.shared.trigger(.selection)
+                            DS.Haptics.play(.selection)
                             withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
                                 selectedIndex = idx
                             }
@@ -616,7 +616,7 @@ struct TimelineBar: View {
                         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                     }
                 }
-                .frame(height: 4).padding(.top, 6)
+                .frame(height: 4).padding(.top, DS.Space.xsPlus)
             }
             .frame(height: 16)
 
@@ -630,10 +630,10 @@ struct TimelineBar: View {
 
             // Callout + prev/next navigation
             if let building = selected {
-                HStack(spacing: 8) {
+                HStack(spacing: DS.Space.s) {
                     // Prev
                     Button {
-                        HapticManager.shared.trigger(.selection)
+                        DS.Haptics.play(.selection)
                         withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
                             selectedIndex = max(0, selectedIndex - 1)
                         }
@@ -649,7 +649,7 @@ struct TimelineBar: View {
                     .accessibilityLabel("Previous building")
 
                     // Building info
-                    HStack(spacing: 6) {
+                    HStack(spacing: DS.Space.xsPlus) {
                         Circle().fill(brandColor).frame(width: 6, height: 6)
                         Text("\(String(building.yearBuilt)) · \(building.displayName)")
                             .font(.caption2).fontWeight(.semibold)
@@ -661,13 +661,13 @@ struct TimelineBar: View {
                             .font(.caption2).foregroundColor(.secondary)
                     }
                     .accessibilityElement(children: .combine)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(brandColor.opacity(0.1)))
+                    .padding(.horizontal, DS.Space.sPlus)
+                    .padding(.vertical, DS.Space.xsPlus)
+                    .background(RoundedRectangle(cornerRadius: DS.Radius.chip).fill(brandColor.opacity(0.1)))
 
                     // Next
                     Button {
-                        HapticManager.shared.trigger(.selection)
+                        DS.Haptics.play(.selection)
                         withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
                             selectedIndex = min(sorted.count - 1, selectedIndex + 1)
                         }
@@ -743,7 +743,7 @@ private struct MealTypeRow: View {
                     if let url = meal.mapsURL {
                         Link(destination: url) {
                             HStack(spacing: DS.Space.s) {
-                                VStack(alignment: .leading, spacing: 1) {
+                                VStack(alignment: .leading, spacing: DS.Space.hairline) {
                                     Text(meal.name)
                                         .font(.subheadline).foregroundColor(.primary)
                                         .multilineTextAlignment(.leading)
@@ -755,7 +755,7 @@ private struct MealTypeRow: View {
                                     .font(.footnote.weight(.semibold)).foregroundColor(.secondary)
                                     .accessibilityHidden(true)
                             }
-                            .frame(minHeight: 44)
+                            .frame(minHeight: DS.Size.tapTarget)
                             .contentShape(Rectangle())
                         }
                     }
@@ -816,12 +816,12 @@ struct ItineraryDaySection: View {
     var dayMeals: DayMeals? { mealService.mealsByDay[dayIndex + 1] }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
             Button {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
             } label: {
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.mPlus) {
                     ZStack {
                         Circle()
                             .fill(isExpanded ? brandColor : brandColor.opacity(0.3))
@@ -831,10 +831,10 @@ struct ItineraryDaySection: View {
                     }
                     // "Day 1" right beside it already says the number
                     .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xxs) {
                         Text("Day \(dayIndex + 1)")
                             .font(.headline).fontWeight(.bold).foregroundColor(.primary)
-                        HStack(spacing: 6) {
+                        HStack(spacing: DS.Space.xsPlus) {
                             Text("\(stops.count) stops").font(.caption).foregroundColor(.secondary)
                             Text("·").font(.caption).foregroundColor(.secondary).accessibilityHidden(true)
                             Text("\(totalDayMins / 60)h \(totalDayMins % 60)m").font(.caption).foregroundColor(.secondary)
@@ -848,7 +848,7 @@ struct ItineraryDaySection: View {
                         .animation(reduceMotion ? nil : DS.Motion.snappy, value: isExpanded)
                         .accessibilityHidden(true)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.vertical, 14)
+                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.mPlus)
             }
             .buttonStyle(.plain)
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
@@ -857,24 +857,24 @@ struct ItineraryDaySection: View {
                 if let narrative = narrativeService.dayNarratives[dayIndex + 1] {
                     Text(narrative)
                         .font(.subheadline).foregroundColor(.primary.opacity(0.85))
-                        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(UIColor.tertiarySystemBackground)).cornerRadius(12)
-                        .padding(.horizontal, DS.Space.l).padding(.bottom, 10)
+                        .padding(DS.Space.mPlus).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(UIColor.tertiarySystemBackground)).cornerRadius(DS.Radius.medium)
+                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                         .transition(rowTransition)
                 } else if narrativeService.isGenerating {
                     RoundedRectangle(cornerRadius: DS.Radius.small)
                         .fill(Color(UIColor.tertiarySystemBackground)).frame(height: 60)
-                        .padding(.horizontal, DS.Space.l).padding(.bottom, 10)
+                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                         .shimmering().transition(.opacity)
                 }
 
                 if let spotlight = architectSpotlight {
-                    HStack(spacing: 8) {
+                    HStack(spacing: DS.Space.s) {
                         Image(systemName: "pencil.and.ruler.fill").font(.caption).foregroundColor(brandColor)
                             .accessibilityHidden(true)
                         Text(spotlight).font(.caption).foregroundColor(.secondary)
                     }
-                    .padding(.horizontal, DS.Space.l).padding(.bottom, 10)
+                    .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                     .transition(rowTransition)
                 }
 
@@ -882,7 +882,7 @@ struct ItineraryDaySection: View {
                     .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                     .transition(rowTransition)
 
-                Divider().padding(.leading, 66)
+                Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.xsPlus))
 
                 ForEach(stops, id: \.id) { stop in
                     if let building = service.building(for: stop) {
@@ -930,11 +930,11 @@ struct ItineraryStopRow: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 14) {
+        VStack(spacing: DS.Space.none) {
+            HStack(alignment: .top, spacing: DS.Space.mPlus) {
                 // Time column: fixedSize keeps "10:15 AM" on one line, and the
                 // min width lines the rows up while still growing with Dynamic Type
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(arrivalTime)
                         .font(.caption).fontWeight(.semibold).foregroundColor(brandColor)
                         .lineLimit(1).fixedSize()
@@ -946,14 +946,14 @@ struct ItineraryStopRow: View {
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Arrive \(arrivalTime), stay \(stop.visitDurationMins) minutes"))
-                .padding(.top, 2)
+                .padding(.top, DS.Space.xxs)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(building.displayName).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
                     if let desc = description {
                         Text(desc).font(.caption).foregroundColor(.secondary)
                     } else if isGenerating {
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: DS.Radius.compact)
                             .fill(Color.secondary.opacity(0.1)).frame(height: 12).frame(maxWidth: 200).shimmering()
                     }
                     if stop.travelMinsFromPrev > 0 {
@@ -963,7 +963,7 @@ struct ItineraryStopRow: View {
                         )
                         .font(.caption2)
                         .foregroundColor(stop.requiresTransit ? .orange : .secondary)
-                        .padding(.top, 2)
+                        .padding(.top, DS.Space.xxs)
                     }
                 }
                 // Name, description and walk time read as one stop
@@ -977,13 +977,13 @@ struct ItineraryStopRow: View {
                             .font(.system(size: directionsIconSize))
                             .foregroundColor(brandColor.opacity(0.7))
                     }
-                    .padding(.top, 2)
+                    .padding(.top, DS.Space.xxs)
                     .accessibilityLabel(Text("Walking directions to \(building.displayName)"))
                 }
             }
             .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
 
-            if !isLast { Divider().padding(.leading, 82) }
+            if !isLast { Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.gutter + DS.Space.xxs)) }
         }
     }
 }

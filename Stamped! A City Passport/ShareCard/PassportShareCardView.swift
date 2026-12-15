@@ -134,7 +134,7 @@ struct PassportCard: View {
     private var extraCount: Int { max(0, visitedCities.count - 14) }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             topBand
             bottomSection
         }
@@ -148,11 +148,11 @@ struct PassportCard: View {
     // MARK: - Orange top band
 
     private var topBand: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             ShareCardBrandBar()
 
             // Big stamp count
-            VStack(spacing: 6) {
+            VStack(spacing: DS.Space.xsPlus) {
                 Text("\(stampCount)")
                     .font(.system(size: 88, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
@@ -168,7 +168,7 @@ struct PassportCard: View {
             .padding(.bottom, DS.Space.xl)
 
             // Cities / countries row
-            HStack(spacing: 0) {
+            HStack(spacing: DS.Space.none) {
                 statBlock(value: cityCount, label: "CITIES")
                 Rectangle()
                     .fill(.white.opacity(0.3))
@@ -181,7 +181,7 @@ struct PassportCard: View {
     }
 
     private func statBlock(value: Int, label: String) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: DS.Space.xxs) {
             Text("\(value)")
                 .font(.system(size: 28, weight: .black, design: .rounded))
                 .foregroundStyle(.white)
@@ -206,8 +206,8 @@ struct PassportCard: View {
                     .padding(.horizontal, DS.Space.l)
 
                 LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 74, maximum: 120), spacing: 6)],
-                    spacing: 6
+                    columns: [GridItem(.adaptive(minimum: 74, maximum: 120), spacing: DS.Space.xsPlus)],
+                    spacing: DS.Space.xsPlus
                 ) {
                     ForEach(displayCities) { city in
                         Text(city.displayName)

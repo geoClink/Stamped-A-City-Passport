@@ -129,37 +129,60 @@ struct ToursButton: View {
 
     var body: some View {
         if let url = builder.url(landmark: landmark, place: place) {
+            let viatorURL = ViatorLinkBuilder().url(landmark: landmark, place: place)
             VStack(alignment: .leading, spacing: DS.Space.s) {
-                Button {
-                    browserLink = BrowserLink(url: url)
-                } label: {
-                    styleLabel(AnyView(
-                        Label(NSLocalizedString("Find Tours & Tickets", comment: "Landmark page button: opens GetYourGuide's tours and tickets for this landmark"),
-                              systemImage: "ticket.fill")
-                    ))
-                }
-                .accessibilityLabel(String(
-                    format: NSLocalizedString("Find tours and tickets for %@ on GetYourGuide", comment: "Tours button, VoiceOver: e.g. \"Find tours and tickets for Colosseum on GetYourGuide\""),
-                    landmark
-                ))
-                .accessibilityHint(NSLocalizedString("Opens GetYourGuide. Stamped! doesn't handle bookings or payments.", comment: "Tours button, VoiceOver hint"))
-
-                // A second tours site: Viator sometimes has tours GetYourGuide doesn't
-                if let viatorURL = ViatorLinkBuilder().url(landmark: landmark, place: place) {
-                    Button {
-                        browserLink = BrowserLink(url: viatorURL)
-                    } label: {
-                        styleLabel(AnyView(
+                if let viatorURL {
+                    // Two tours sites behind one row: a menu of both, with the commission note
+                    // inside it rather than as a line under the row
+                    Menu {
+                        Button {
+                            browserLink = BrowserLink(url: url)
+                        } label: {
+                            Label(NSLocalizedString("Find Tours & Tickets", comment: "Landmark page button: opens GetYourGuide's tours and tickets for this landmark"),
+                                  systemImage: "ticket.fill")
+                        }
+                        .accessibilityHint(NSLocalizedString("Opens GetYourGuide. Stamped! doesn't handle bookings or payments.", comment: "Tours button, VoiceOver hint"))
+                        Button {
+                            browserLink = BrowserLink(url: viatorURL)
+                        } label: {
                             Label(NSLocalizedString("More tours on Viator", comment: "Landmark page: link under Tours & Tickets that opens Viator's tours for this landmark"),
                                   systemImage: "binoculars")
+                        }
+                        .accessibilityHint(NSLocalizedString("Opens Viator. Stamped! doesn't handle bookings or payments.", comment: "Viator link, VoiceOver hint"))
+                        if builder.earnsCommission {
+                            Section {
+                                Text(NSLocalizedString("Stamped! may earn a commission.", comment: "Hotel links: disclosure shown under hotel buttons when an affiliate ID is configured"))
+                            }
+                        }
+                    } label: {
+                        styleLabel(AnyView(
+                            Label(NSLocalizedString("Find Tours & Tickets", comment: "Landmark page button: opens GetYourGuide's tours and tickets for this landmark"),
+                                  systemImage: "ticket.fill")
                         ))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint(NSLocalizedString("Opens Viator. Stamped! doesn't handle bookings or payments.", comment: "Viator link, VoiceOver hint"))
-                }
+                    .accessibilityLabel(String(
+                        format: NSLocalizedString("Find tours and tickets for %@ on GetYourGuide", comment: "Tours button, VoiceOver: e.g. \"Find tours and tickets for Colosseum on GetYourGuide\""),
+                        landmark
+                    ))
+                } else {
+                    Button {
+                        browserLink = BrowserLink(url: url)
+                    } label: {
+                        styleLabel(AnyView(
+                            Label(NSLocalizedString("Find Tours & Tickets", comment: "Landmark page button: opens GetYourGuide's tours and tickets for this landmark"),
+                                  systemImage: "ticket.fill")
+                        ))
+                    }
+                    .accessibilityLabel(String(
+                        format: NSLocalizedString("Find tours and tickets for %@ on GetYourGuide", comment: "Tours button, VoiceOver: e.g. \"Find tours and tickets for Colosseum on GetYourGuide\""),
+                        landmark
+                    ))
+                    .accessibilityHint(NSLocalizedString("Opens GetYourGuide. Stamped! doesn't handle bookings or payments.", comment: "Tours button, VoiceOver hint"))
 
-                if builder.earnsCommission {
-                    HotelCommissionNote()
+                    if builder.earnsCommission {
+                        HotelCommissionNote()
+                    }
                 }
             }
             .inAppBrowser(item: $browserLink)
@@ -278,7 +301,7 @@ private extension View {
             .foregroundColor(tint)
             .padding(.vertical, DS.Space.m)
             .padding(.horizontal, DS.Space.s)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
             .background(
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                     .fill(tint.opacity(0.12))

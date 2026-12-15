@@ -33,7 +33,7 @@ struct VisionQuizView: View {
                     ContentUnavailableView("Not enough landmarks for a quiz", systemImage: "questionmark.circle")
                 }
             }
-            .padding(40)
+            .padding(DS.Space.hero)
             .navigationTitle("\(cityName) Quiz")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -47,7 +47,7 @@ struct VisionQuizView: View {
     // MARK: - Question
 
     private func question(for building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: DS.Space.xl) {
             HStack {
                 Text("Question \(quiz.questionNumber) of \(QuizRound.length)")
                     .font(.headline)
@@ -64,7 +64,7 @@ struct VisionQuizView: View {
                 .accessibilityHidden(true)   // "Question 3 of 10" above says the same
 
             // A clue card about the building (hides whatever is being asked)
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: DS.Space.s) {
                 if quiz.type != .name { Text(building.name).font(DS.Typography.display(.title2)) }
                 Text(building.description)
                     .font(.body)
@@ -72,9 +72,9 @@ struct VisionQuizView: View {
                     // At the largest text sizes four lines cut the clue short
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 4)
             }
-            .padding(24)
+            .padding(DS.Space.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 24))
+            .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.large))
 
             // `prompt` is a plain String from the shared QuestionType, so wrap it in
             // LocalizedStringKey to look it up in Localizable.xcstrings.
@@ -82,7 +82,7 @@ struct VisionQuizView: View {
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
 
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DS.Space.l) {
                 ForEach(quiz.options, id: \.self) { option in
                     Button {
                         quiz.answer(option)
@@ -125,9 +125,9 @@ struct VisionQuizView: View {
     // MARK: - Results
 
     private var results: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: DS.Space.gutter) {
             Image(systemName: quiz.score >= 8 ? "rosette" : "checkmark.seal")
-                .font(.system(size: 80))
+                .dsSymbolFont(DS.SymbolSize.display)
                 .foregroundStyle(DS.Palette.accent)
                 .accessibilityHidden(true)   // decoration; the score is read below
             Text("\(quiz.score) out of \(QuizRound.length)")

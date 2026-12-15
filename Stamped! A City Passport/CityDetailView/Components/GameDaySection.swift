@@ -93,7 +93,7 @@ struct GameDaySection: View {
                 .font(.headline)
                 .dsPageMargin()
 
-            VStack(spacing: 0) {
+            VStack(spacing: DS.Space.none) {
                 ForEach(homeGames) { game in
                     gameRow(game)
                     if game.id != homeGames.last?.id {
@@ -153,7 +153,7 @@ struct GameDaySection: View {
             }
             Spacer(minLength: 0)
             if game.ticketURL != nil {
-                HStack(spacing: 2) {
+                HStack(spacing: DS.Space.xxs) {
                     Text("Get Tickets")
                     Image(systemName: "arrow.up.right")
                         .accessibilityHidden(true)
@@ -167,7 +167,7 @@ struct GameDaySection: View {
 
         if let url = game.ticketURL {
             Link(destination: url) { row }
-                .simultaneousGesture(TapGesture().onEnded { HapticManager.shared.trigger(.selection) })
+                .simultaneousGesture(TapGesture().onEnded { DS.Haptics.play(.selection) })
                 .accessibilityElement(children: .combine)
                 .accessibilityHint("Opens \(game.sellerName) to buy tickets")
         } else {
@@ -247,7 +247,7 @@ struct GameDaySection: View {
 
             VStack(alignment: .leading, spacing: DS.Space.m) {
                 ForEach(championships.titles, id: \.self) { title in
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xxs) {
                         Text(NSLocalizedString(title.sport, comment: "Game Day: a sport with national titles"))
                             .font(.subheadline.weight(.semibold))
                         Text(yearsText(title))

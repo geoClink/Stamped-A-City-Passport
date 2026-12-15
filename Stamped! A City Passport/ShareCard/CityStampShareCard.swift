@@ -19,7 +19,7 @@ struct CityStampShareCard: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             ShareCardBrandBar()
                 .background(DS.Palette.accent)
 

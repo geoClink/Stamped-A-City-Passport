@@ -20,7 +20,7 @@ struct TipJarView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: DS.Space.xl) {
                 header
                 statusMessage
                 tipSection
@@ -65,7 +65,7 @@ struct TipJarView: View {
     // MARK: - Pieces
 
     private var header: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: DS.Space.m) {
             Image(systemName: "heart.circle.fill")
                 .font(.system(size: heartSize))
                 .foregroundStyle(.tint)
@@ -107,7 +107,7 @@ struct TipJarView: View {
             ProgressView("Loading tips…")
                 .padding()
         case .unavailable:
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 Text("Tips aren't available right now")
                     .font(.headline)
                 Text("Please check your connection and try again later.")
@@ -121,7 +121,7 @@ struct TipJarView: View {
             }
             .padding()
         case .ready:
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 ForEach(store.tips) { product in
                     tipButton(for: product)
                 }
@@ -141,7 +141,7 @@ struct TipJarView: View {
         } label: {
             // Name and price side by side; stacked at accessibility sizes so neither gets cut off
             let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xs))
                 : AnyLayout(HStackLayout())
             layout {
                 Text(tipName(for: product))
@@ -184,12 +184,12 @@ private struct StatusCard: View {
     let message: LocalizedStringKey
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: DS.Space.m) {
             Image(systemName: icon)
                 .font(.title2)
                 .foregroundStyle(.tint)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 if let title {
                     Text(title).font(.headline)
                 }

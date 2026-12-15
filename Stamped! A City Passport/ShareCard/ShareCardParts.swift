@@ -40,7 +40,7 @@ struct ShareCardBrandBar: View {
                 Image(systemName: "globe.americas.fill")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.white)
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: DS.Space.none) {
                     Text("STAMPED!")
                         .font(.system(.headline, design: .rounded))
                         .fontWeight(.black)

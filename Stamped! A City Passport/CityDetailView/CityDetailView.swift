@@ -123,7 +123,7 @@ struct CityDetailView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .dsPageMargin()
-                .onChange(of: selectedTab) { _, _ in HapticManager.shared.trigger(.selection) }
+                .onChange(of: selectedTab) { _, _ in DS.Haptics.play(.selection) }
 
                 switch selectedTab {
                 case .landmarks:
@@ -248,7 +248,7 @@ struct CityDetailView: View {
         .onReceive(viewModel.$didJustComplete) { justCompleted in
             if justCompleted {
                 // One-shot presentation for the celebration overlay
-                HapticManager.shared.trigger(.success)
+                DS.Haptics.play(.success)
                 SoundManager.shared.playStampSound()
                 showingCelebration = true
                 // Reset the flag so it can fire again for future completions

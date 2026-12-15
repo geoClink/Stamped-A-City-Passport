@@ -12,7 +12,7 @@ struct ContinentHeader: View {
     let isExpanded: Bool
     
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.m) {
             Image(systemName: continent.iconName)
                 .symbolRenderingMode(.hierarchical)
                 .font(.title3)
@@ -46,7 +46,7 @@ struct CampusSectionHeader: View {
     let isExpanded: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: DS.Space.m) {
             Image(systemName: "graduationcap.fill")
                 .symbolRenderingMode(.hierarchical)
                 .font(.title3)

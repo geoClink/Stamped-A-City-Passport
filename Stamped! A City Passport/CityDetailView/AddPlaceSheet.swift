@@ -69,13 +69,13 @@ struct AddPlaceSheet: View {
         return Button {
             save(item)
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Space.m) {
                 Image(systemName: icon(for: item))
                     .font(.title3)
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
                     .background(DS.Palette.wishlist, in: Circle())
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(name).font(.headline).foregroundStyle(.primary)
                     if let address = address(of: item) {
                         Text(address).font(.caption).foregroundStyle(.secondary).lineLimit(2)
@@ -123,7 +123,7 @@ struct AddPlaceSheet: View {
             category: item.pointOfInterestCategory?.rawValue
         )
         withAnimation { progress.addCustomPlace(place) }
-        if hapticsEnabled { HapticManager.shared.trigger(.success) }
+        if hapticsEnabled { DS.Haptics.play(.success) }
     }
 
     // MARK: - Helpers

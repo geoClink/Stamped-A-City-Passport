@@ -122,7 +122,7 @@ struct AddToTripSheet: View {
 
     private func add(to dayID: String, in trip: Trip, dayNumber: Int) {
         store.addStop(stop, toDay: dayID, in: trip.id)
-        if hapticsEnabled { HapticManager.shared.trigger(.success) }
+        if hapticsEnabled { DS.Haptics.play(.success) }
         let destination = String(localized: "\(trip.name), Day \(dayNumber)")
         withAnimation(reduceMotion ? .easeInOut : .spring) { addedTo = destination }
         // The confirmation is only on screen briefly, so VoiceOver says it out loud

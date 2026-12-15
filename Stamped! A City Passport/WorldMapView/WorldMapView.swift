@@ -70,7 +70,7 @@ struct WorldMapView: View {
             ZStack(alignment: .bottom) {
                 map
 
-                VStack(spacing: 0) {
+                VStack(spacing: DS.Space.none) {
                     Spacer()
                     if let city = selectedCity {
                         cityCallout(city: city)
@@ -108,7 +108,7 @@ struct WorldMapView: View {
     private func cityPage(_ city: CityLocation.City) -> some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: DS.Space.none) {
                     CityDetailView(city: city)
                 }
             }
@@ -157,7 +157,7 @@ struct WorldMapView: View {
                     Annotation(city.displayName, coordinate: cluster.coordinate, anchor: .bottom) {
                         CityMapPin(visited: visited, isSelected: isSelected)
                             .onTapGesture {
-                                HapticManager.shared.trigger(.selection)
+                                DS.Haptics.play(.selection)
                                 withAnimation(DS.Motion.snappy) {
                                     selectedCity = (selectedCity == city) ? nil : city
                                 }
@@ -187,7 +187,7 @@ struct WorldMapView: View {
 
     /// Tapping a bubble zooms in until its pins come apart.
     private func zoom(into cluster: MapCluster<CityLocation.City>) {
-        HapticManager.shared.trigger(.selection)
+        DS.Haptics.play(.selection)
         let region = cluster.zoomRegion(coordinateOf: Self.coordinate(of:), minimumSpan: 0.6)
         // With Reduce Motion the map jumps straight there
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.6)) {
@@ -203,7 +203,7 @@ struct WorldMapView: View {
         let stamped = visitedStampCount(city)
         let total = city.buildings.count
 
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             calloutHeaderLayout {
                 ZStack {
                     Circle()
@@ -217,7 +217,7 @@ struct WorldMapView: View {
                 // The stamp count below already says whether the city is visited
                 .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: DS.Space.micro) {
                     // Serif for destination names, as on the city page
                     Text(city.displayName)
                         .font(DS.Typography.display(.headline))
@@ -232,7 +232,7 @@ struct WorldMapView: View {
                     Spacer()
                 }
 
-                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
+                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: DS.Space.xxs) {
                     Text("\(stamped)/\(total)")
                         .font(.title3.monospacedDigit().bold())
                         .foregroundStyle(visited ? DS.Palette.accent : Color.secondary)
@@ -252,7 +252,7 @@ struct WorldMapView: View {
             Divider().padding(.horizontal, DS.Space.l)
 
             Button {
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 #if os(macOS)
                 // Mac: show the city in the main window, like picking it in the sidebar,
                 // and close the map so the main window comes forward
@@ -273,7 +273,7 @@ struct WorldMapView: View {
                 .foregroundStyle(DS.Palette.accent)
                 .padding(.horizontal, DS.Space.l)
                 .padding(.vertical, DS.Space.m)
-                .frame(minHeight: 44)
+                .frame(minHeight: DS.Size.tapTarget)
                 .contentShape(Rectangle())
             }
         }
@@ -296,15 +296,15 @@ struct WorldMapView: View {
     /// where the name would otherwise be squeezed to a word per line.
     private var calloutHeaderLayout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 16))
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.s))
+            : AnyLayout(HStackLayout(spacing: DS.Space.l))
     }
 
     // MARK: - Stats Bar
 
     private func statCount(_ visited: Int, of total: Int, label: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .lastTextBaseline, spacing: 4) {
+        VStack(alignment: .leading, spacing: DS.Space.xxs) {
+            HStack(alignment: .lastTextBaseline, spacing: DS.Space.xs) {
                 Text("\(visited)")
                     .font(.title2.bold())
                     .foregroundStyle(DS.Palette.accent)
@@ -325,19 +325,19 @@ struct WorldMapView: View {
     /// The two counts side by side, or stacked at accessibility text sizes.
     private var statsLayout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 24))
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.s))
+            : AnyLayout(HStackLayout(spacing: DS.Space.xl))
     }
 
     private var statsBar: some View {
         // Counts on top, the pin key underneath, so neither gets squeezed
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
             statsLayout {
                 statCount(visitedCityCount, of: CityLocation.City.cityCases.count, label: "cities visited")
                 statCount(visitedCampusCount, of: CityLocation.City.campusCases.count, label: "campuses visited")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 pinLegend(visited: true, label: "Visited")
                 pinLegend(visited: false, label: "Not yet")
             }
@@ -349,7 +349,7 @@ struct WorldMapView: View {
     }
 
     private func pinLegend(visited: Bool, label: LocalizedStringKey) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DS.Space.xsPlus) {
             ZStack {
                 Circle()
                     .fill(visited ? DS.Palette.accent : Color.white)

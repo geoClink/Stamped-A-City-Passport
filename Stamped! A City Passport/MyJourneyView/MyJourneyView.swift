@@ -137,7 +137,7 @@ struct MyJourneyView: View {
                     .rotationEffect(.degrees(-90))
                     .animation(reduceMotion ? nil : .spring(duration: 1.0), value: totalStamped)
 
-                VStack(spacing: 2) {
+                VStack(spacing: DS.Space.xxs) {
                     Text("\(totalStamped)")
                         .font(.system(.largeTitle, design: .rounded))
                         .fontWeight(.black)

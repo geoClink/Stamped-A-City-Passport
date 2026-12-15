@@ -23,7 +23,7 @@ extension PassportView {
                 }
                 .accessibilityHidden(true)
                 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(discoveryRank.uppercased())
                         .font(.system(.subheadline, design: .monospaced))
                         .fontWeight(.black)

@@ -55,7 +55,7 @@ struct PlaceEventsView: View {
                     .foregroundStyle(DS.Palette.accent)
                     .frame(width: iconColumnWidth)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(event.name)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)

@@ -75,7 +75,7 @@ struct OfflineSaveSection: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             Button {
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 downloader.save(city)
             } label: {
                 Label("Save for Offline", systemImage: "arrow.down.circle.fill")
@@ -118,7 +118,7 @@ struct OfflineSaveSection: View {
     private func savedContent(_ record: OfflineCityRecord) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             Label {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text("Saved for Offline")
                         .font(.subheadline.weight(.semibold))
                     Text(OfflineSaveSection.detail(for: record))

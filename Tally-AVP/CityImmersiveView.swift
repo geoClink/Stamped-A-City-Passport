@@ -313,15 +313,15 @@ struct CityImmersiveView: View {
     // MARK: - Attachment views
 
     private var controlBar: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: DS.Space.sPlus) {
             if isLoading {
-                HStack(spacing: 10) {
+                HStack(spacing: DS.Space.sPlus) {
                     ProgressView()
                     Text("Loading \(cityName)…").font(.subheadline)
                 }
             } else {
                 // Row 1: navigation
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.mPlus) {
                     Text(cityName).font(.headline)
                         // VoiceOver can't reach the 3D city, so its tap and pinch
                         // gestures are offered as actions here instead
@@ -355,7 +355,7 @@ struct CityImmersiveView: View {
                 }
 
                 // Row 2: environment
-                HStack(spacing: 14) {
+                HStack(spacing: DS.Space.mPlus) {
                     // Day / Night toggle
                     Button {
                         if dayNightLocked {
@@ -401,14 +401,14 @@ struct CityImmersiveView: View {
                 }
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
-        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 20))
+        .padding(.horizontal, DS.Space.xl)
+        .padding(.vertical, DS.Space.l)
+        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.pill))
     }
 
     private func buildingPanel(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            HStack(spacing: DS.Space.s) {
                 if visitedIDs.contains(building.id) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(DS.Palette.accent).font(.title3)
@@ -430,9 +430,9 @@ struct CityImmersiveView: View {
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? 10 : 5)
             }
         }
-        .padding(20)
+        .padding(DS.Space.gutter)
         .frame(minWidth: 300, maxWidth: 380)
-        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 18))
+        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.tile))
         .accessibilityElement(children: .combine)
     }
 }

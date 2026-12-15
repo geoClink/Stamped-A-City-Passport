@@ -123,7 +123,7 @@ struct AnywhereStopSheet: View {
     private func pickerRow(name: String, detail: String?, systemImage: String, isAdded: Bool, add: @escaping () -> Void) -> some View {
         Button {
             add()
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
         } label: {
             HStack(spacing: DS.Space.m) {
                 Image(systemName: systemImage)

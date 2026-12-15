@@ -12,22 +12,101 @@ import SwiftUI
 
 enum DS {
     /// A 4-point spacing scale. Page edges use `page`, gaps between sections `section`.
+    /// The half steps (xsPlus, sPlus, mPlus, lPlus, xlPlus) are for tight rows and
+    /// controls; prefer the whole steps for new layouts.
     enum Space {
+        /// Stacks whose children touch (dividers, timeline rails)
+        static let none: CGFloat = 0
+        /// A one-point nudge: a subtitle tucked under its title
+        static let hairline: CGFloat = 1
+        static let xxs: CGFloat = 2
+        /// Line gap inside a dense caption block
+        static let micro: CGFloat = 3
         static let xs: CGFloat = 4
+        static let xsPlus: CGFloat = 6
         static let s: CGFloat = 8
+        static let sPlus: CGFloat = 10
         static let m: CGFloat = 12
+        static let mPlus: CGFloat = 14
         static let l: CGFloat = 16
+        static let lPlus: CGFloat = 18
+        /// Wide-screen and sheet side margins
+        static let gutter: CGFloat = 20
         static let xl: CGFloat = 24
+        static let xlPlus: CGFloat = 28
         static let section: CGFloat = 32
+        /// Empty states and hero blocks: room around a big icon
+        static let hero: CGFloat = 40
+        static let xxxl: CGFloat = 48
+        /// Divider inset that lines up with text after a row's leading icon
+        static let rowIndent: CGFloat = 60
         /// Left and right edge of every screen's content
         static let page: CGFloat = 16
+
+        /// The margin iOS gives its own bars and lists on this device; `page` when it can't tell
+        @MainActor static var systemPageMargin: CGFloat {
+            #if canImport(UIKit)
+            let root = UIApplication.shared.connectedScenes
+                .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
+                .first
+            if let leading = root?.systemMinimumLayoutMargins.leading, leading > 0 { return leading }
+            #endif
+            return page
+        }
     }
 
-    /// Three corner radii: chips and small controls, cards, and large hero surfaces.
+    /// Fixed sizes that aren't spacing
+    enum Size {
+        /// Apple's smallest comfortable tap target
+        static let tapTarget: CGFloat = 44
+    }
+
+    /// Corner radii. small, card and large are the main three; the rest are for
+    /// specific controls (tags, pills, buttons).
     enum Radius {
+        /// Square corners (high contrast)
+        static let none: CGFloat = 0
+        /// Tags and tiny badges
+        static let tiny: CGFloat = 4
+        static let compact: CGFloat = 6
+        /// Inline chips and thumbnails inside a card
+        static let chip: CGFloat = 8
         static let small: CGFloat = 10
+        static let medium: CGFloat = 12
         static let card: CGFloat = 16
+        static let tile: CGFloat = 18
+        /// Capsule-like buttons
+        static let pill: CGFloat = 20
+        static let button: CGFloat = 22
         static let large: CGFloat = 24
+        /// Big rounded panels (the onboarding and celebration sheets)
+        static let xl: CGFloat = 30
+        static let xxl: CGFloat = 40
+    }
+
+    /// Point sizes for SF Symbols and big glyphs, used through `.dsSymbolFont(_:)` so they
+    /// still scale with Dynamic Type. Text uses the system text styles or `Typography`.
+    enum SymbolSize {
+        static let tiny: CGFloat = 10
+        static let small: CGFloat = 12
+        static let compact: CGFloat = 13
+        static let body: CGFloat = 14
+        static let medium: CGFloat = 18
+        static let large: CGFloat = 20
+        static let xl: CGFloat = 40
+        static let xxl: CGFloat = 52
+        static let xxlPlus: CGFloat = 54
+        static let hero: CGFloat = 60
+        static let jumbo: CGFloat = 64
+        static let display: CGFloat = 80
+        static let giant: CGFloat = 120
+    }
+
+    /// The one way to play haptics; respects the Haptics setting. `HapticManager` is the engine.
+    enum Haptics {
+        @MainActor static func play(_ style: HapticStyle) {
+            HapticManager.shared.trigger(style)
+        }
     }
 
     /// Colors with a single job each (see "Color Rules" in the style guide).
@@ -148,9 +227,10 @@ extension View {
         modifier(DSCard(padding: padding, isHighContrast: isHighContrast))
     }
 
-    /// The standard left/right page margin.
+    /// The standard left/right page margin: the same as the system's own, so page content
+    /// lines up with the back button, the gear and the search bar (20 pt on big iPhones, 16 on others)
     func dsPageMargin() -> some View {
-        padding(.horizontal, DS.Space.page)
+        padding(.horizontal, DS.Space.systemPageMargin)
     }
 
     /// A solid bar behind the status bar and the top buttons once the page scrolls under them.
@@ -313,7 +393,7 @@ struct DSPrimaryButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .padding(.vertical, DS.Space.l)
             .padding(.horizontal, DS.Space.m)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
             .foregroundStyle(isHighContrast ? Color.primary : Color.white)
             .background(
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
@@ -599,5 +679,37 @@ struct ShimmerModifier: ViewModifier {
                 guard !reduceMotion else { return }
                 withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { phase = 1.3 }
             }
+    }
+}
+
+// MARK: - Symbol font
+
+/// A system font at a `DS.SymbolSize`, scaled with Dynamic Type relative to a text style.
+/// `scales: false` keeps it fixed, for glyphs inside a fixed-size shape (a map cluster bubble).
+private struct DSSymbolFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let base: CGFloat
+    private let weight: Font.Weight
+    private let design: Font.Design
+    private let scales: Bool
+
+    init(size: CGFloat, weight: Font.Weight, design: Font.Design, relativeTo: Font.TextStyle, scales: Bool) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: relativeTo)
+        base = size
+        self.weight = weight
+        self.design = design
+        self.scales = scales
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: scales ? size : base, weight: weight, design: design))
+    }
+}
+
+extension View {
+    /// e.g. `.dsSymbolFont(DS.SymbolSize.jumbo)` for a big empty-state icon
+    func dsSymbolFont(_ size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default,
+                      relativeTo: Font.TextStyle = .body, scales: Bool = true) -> some View {
+        modifier(DSSymbolFont(size: size, weight: weight, design: design, relativeTo: relativeTo, scales: scales))
     }
 }

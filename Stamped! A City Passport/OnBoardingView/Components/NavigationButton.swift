@@ -24,7 +24,7 @@ struct NavigationButton: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
                 .padding(.vertical, DS.Space.m)
                 .foregroundStyle(isHighContrast ? Color.black : Color.white)
                 .background(

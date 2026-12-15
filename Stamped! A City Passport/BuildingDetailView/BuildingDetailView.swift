@@ -37,6 +37,8 @@ struct BuildingDetailView: View {
     
     // MARK: - State
     @State private var showingAsk = false
+    /// The story shows four lines until Read more
+    @State private var storyExpanded = false
     @State private var showingPast = false
     @State private var showCamera = false
     @State private var showingDeleteConfirmation = false
@@ -353,13 +355,13 @@ extension BuildingDetailView {
         
         // Small icon buttons floating on the photo: capped at the largest standard text size, since
         // at accessibility sizes the icons outgrew their 44 pt buttons and overlapped. Each has a label.
-        return HStack(spacing: 0) {
+        return HStack(spacing: DS.Space.none) {
             if userImage != nil {
                 Button {
                     withAnimation(reduceMotion ? nil : .spring()) {
                         isEditingPhoto.toggle()
                     }
-                    if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+                    if hapticsEnabled { DS.Haptics.play(.selection) }
                 } label: {
                     Image(systemName: isEditingPhoto ? "lock.open.fill" : "lock.fill")
                         .frame(width: 44, height: 44)
@@ -455,19 +457,21 @@ extension BuildingDetailView {
         // hotels) are built, and start their downloads, only as they scroll near. A plain
         // VStack built them all on open and started a dozen network loads at once.
         LazyVStack(alignment: .leading, spacing: DS.Space.section) {
-            // Everything you can do here sits together under the name: stamp, save, look,
-            // book a tour, get there. The reading sections follow.
+            // Name, facts and the stamp first, then the story (four lines, the rest behind
+            // Read more) so it sits on the first screen. Tours, the address and the note follow.
             VStack(alignment: .leading, spacing: DS.Space.l) {
                 titleHeader
                 factChips
                 actionButtons
+            }
+            aboutSection
+            VStack(alignment: .leading, spacing: DS.Space.l) {
                 toursButton
                 addressCard
             }
             if isVisited {
                 BuildingNoteField(buildingID: building.id, noteText: $noteText, isHighContrast: isHighContrast)
             }
-            aboutSection
             // Step-free access from OpenStreetMap; hidden when OSM doesn't say
             LandmarkAccessibilitySection(building: building, isHighContrast: isHighContrast)
             BuildingPhotoGallery(building: building, isHighContrast: isHighContrast)
@@ -570,7 +574,7 @@ extension BuildingDetailView {
     /// Transit directions in Apple Maps from wherever the user is.
     var getThereButton: some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             GetThere.open(building)
         } label: {
             Label("Get There", systemImage: "tram.fill")
@@ -579,6 +583,9 @@ extension BuildingDetailView {
         .accessibilityHint("Opens transit directions to \(building.displayName) in Apple Maps")
     }
  
+    /// Long enough that four lines would cut it (about 45 characters a line on iPhone)
+    private var storyIsLong: Bool { building.displayDescription.count > 200 }
+
     var aboutSection: some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             DSSectionHeader("building.historicalSignificance", systemImage: "book.closed", isHighContrast: isHighContrast)
@@ -604,10 +611,25 @@ extension BuildingDetailView {
             }
             .buttonStyle(DSPillButtonStyle(tint: brandColor, isHighContrast: isHighContrast))
             }
-            Text(building.displayDescription)
-                .font(.body)
-                .lineSpacing(DS.Space.xs)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
+                Text(building.displayDescription)
+                    .font(.body)
+                    .lineSpacing(DS.Space.xs)
+                    .lineLimit(storyExpanded || !storyIsLong ? nil : 4)
+                    .fixedSize(horizontal: false, vertical: true)
+                if storyIsLong {
+                    Button {
+                        withAnimation(DS.Motion.quick) { storyExpanded.toggle() }
+                    } label: {
+                        Text(storyExpanded ? "Show less" : "Read more")
+                            .frame(minHeight: DS.Size.tapTarget, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isHighContrast ? Color.primary : brandColor)
+                    .buttonStyle(.plain)
+                }
+            }
             WikiDescriptionCard(building: building, isHighContrast: isHighContrast)
         }
     }
@@ -648,7 +670,7 @@ extension BuildingDetailView {
                             }
                         }
                     }
-                    .padding(.horizontal, 2)
+                    .padding(.horizontal, DS.Space.xxs)
                 }
                 Text("Dining data from Apple Maps. Stamped is not responsible for venue quality.")
                     .font(.caption2).foregroundColor(isHighContrast ? .primary : .secondary)
@@ -696,7 +718,7 @@ extension BuildingDetailView {
             HStack(alignment: .bottom, spacing: DS.Space.xs) {
                 // Category above distance, each on its own line, so the narrow card never
                 // wraps mid-label (a joined "4 min walk · CAFÉ" broke at the dot)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(category.localizedUppercase)
                         .font(.caption2.weight(.semibold))
                     Text(distance)
@@ -713,7 +735,7 @@ extension BuildingDetailView {
         })
 
         return Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             onTap()
         } label: {
             card
@@ -732,7 +754,7 @@ extension BuildingDetailView {
                         foodSpotCard(spot: spot)
                     }
                 }
-                .padding(.horizontal, 2)
+                .padding(.horizontal, DS.Space.xxs)
             }
         }
     }
@@ -769,7 +791,7 @@ extension BuildingDetailView {
         let isSaved = progressManager.isWishlisted(building.id)
         return Button {
             withAnimation(reduceMotion ? nil : .spring()) { progressManager.toggleWishlist(building.id) }
-            if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.selection) }
         } label: {
             Label {
                 Text(isSaved ? LocalizedStringKey("Saved") : LocalizedStringKey("Want to Visit"))
@@ -816,7 +838,7 @@ extension BuildingDetailView {
                 .font(.body.weight(isHighContrast ? .bold : .regular))
                 .accessibilityHidden(true)
             
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(label)
                     .font(.caption.weight(.semibold))
                     .textCase(.uppercase)
@@ -905,7 +927,7 @@ extension BuildingDetailView {
     func handleActionTap() {
         let wasUnvisited = !isVisited
         withAnimation(reduceMotion ? nil : .spring()) { viewModel.toggleVisited(for: building) }
-        if hapticsEnabled { HapticManager.shared.trigger(isVisited ? .success : .warning) }
+        if hapticsEnabled { DS.Haptics.play(isVisited ? .success : .warning) }
         if noteText.isEmpty {
             noteText = GlobalProgressManager.shared.buildingNotes[building.id] ?? ""
         }
@@ -930,7 +952,7 @@ extension BuildingDetailView {
                 .font(.title3)
                 .foregroundStyle(isHighContrast ? Color.primary : brandColor)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(title)
                     .font(.subheadline).fontWeight(.semibold).foregroundStyle(.primary)
                 Text(subtitle)
@@ -955,7 +977,7 @@ extension BuildingDetailView {
             } else if let record = existingScanRecord {
                 // A scan exists — show View button
                 Button {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     Task {
                         localModelURL = try? await BuildingScanService.shared.localModelURL(for: record)
                         if localModelURL != nil { showingModelViewer = true }
@@ -967,7 +989,7 @@ extension BuildingDetailView {
 
                 #if os(iOS)
                 Button {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     showingScan = true
                 } label: {
                     Label("Contribute a better scan", systemImage: "camera.viewfinder")
@@ -981,7 +1003,7 @@ extension BuildingDetailView {
                 #if os(iOS)
                 // No scan yet — invite them to be first
                 Button {
-                    HapticManager.shared.trigger(.selection)
+                    DS.Haptics.play(.selection)
                     showingScan = true
                 } label: {
                     modelRow(icon: "camera.viewfinder", title: "Scan This Building", subtitle: "Be the first to add a 3D model")
@@ -995,7 +1017,7 @@ extension BuildingDetailView {
     // MARK: - Look Around button
     var lookAroundButton: some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             showingLookAround = true
         } label: {
             #if os(macOS)

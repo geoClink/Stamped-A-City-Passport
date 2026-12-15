@@ -136,7 +136,7 @@ struct CollegeListView: View {
 
     private var roadTripButton: some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             showingRoadTripPlanner = true
         } label: {
             // HStack rather than Label: inside a List row, Label can drop its icon

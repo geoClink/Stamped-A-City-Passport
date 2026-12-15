@@ -105,11 +105,11 @@ struct BridgesSheet: View {
                     Text(String(localized: "\(crossed) of \(bridges.count) bridges crossed"))
                         .font(.subheadline)
                         .foregroundStyle(isHighContrast ? .primary : .secondary)
-                    VStack(spacing: isHighContrast ? DS.Space.m : 0) {
+                    VStack(spacing: isHighContrast ? DS.Space.m : DS.Space.none) {
                         ForEach(bridges) { bridge in
                             row(bridge)
                             if !isHighContrast && bridge.id != bridges.last?.id {
-                                Divider().padding(.leading, 88)
+                                Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.xlPlus))
                                     .accessibilityHidden(true)
                             }
                         }
@@ -160,7 +160,7 @@ struct BridgesSheet: View {
             }
             Spacer(minLength: DS.Space.s)
             Button {
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 bridgeToCross = bridge
             } label: {
                 Text(isCrossed ? "Cross again" : "Cross it")

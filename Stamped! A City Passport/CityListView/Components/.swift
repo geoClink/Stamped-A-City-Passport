@@ -17,13 +17,13 @@ struct PassportFloatingButton: View {
                 Text("Passport")
                     .fontWeight(.bold)
             }
-            .padding(.vertical, 12)
-            .padding(.horizontal, 20)
+            .padding(.vertical, DS.Space.m)
+            .padding(.horizontal, DS.Space.gutter)
             .background(Color.adventureOrange)
             .foregroundColor(.white)
             .clipShape(Capsule())
             .shadow(radius: 10, y: 5)
         }
-        .padding(.bottom, 20)
+        .padding(.bottom, DS.Space.gutter)
     }
 }

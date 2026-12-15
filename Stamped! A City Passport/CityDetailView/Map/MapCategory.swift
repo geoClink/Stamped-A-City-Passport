@@ -91,7 +91,7 @@ struct MapCategoryChips: View {
 
     private var chipRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Space.s) {
                 ForEach(categories) { category in
                     let isSelected = category == selection
                     Button {
@@ -99,7 +99,7 @@ struct MapCategoryChips: View {
                     } label: {
                         Label(category.title, systemImage: category.icon)
                             .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 14)
+                            .padding(.horizontal, DS.Space.mPlus)
                             .padding(.vertical, DS.Space.s)
                             .foregroundStyle(isSelected ? Color.white : Color.primary)
                             .background {
@@ -117,11 +117,11 @@ struct MapCategoryChips: View {
                 }
             }
             .padding(.horizontal, DS.Space.m)
-            .padding(.vertical, 6)
+            .padding(.vertical, DS.Space.xsPlus)
         }
         // A soft fade at the edges says "there's more", instead of a hard cut through a chip
         .mask {
-            HStack(spacing: 0) {
+            HStack(spacing: DS.Space.none) {
                 LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 12)
                 Color.black
                 LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 12)

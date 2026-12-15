@@ -54,12 +54,12 @@ struct CityVolumeView: View {
 
             if isLoading {
                 ProgressView("Loading \(cityName)…")
-                    .padding(20)
-                    .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 12))
+                    .padding(DS.Space.gutter)
+                    .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.medium))
             } else if loadFailed {
                 Label("Couldn't open the 3D model of \(cityName).", systemImage: "exclamationmark.triangle")
-                    .padding(20)
-                    .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 12))
+                    .padding(DS.Space.gutter)
+                    .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.medium))
             }
         }
         // ── Building info card as a volume ornament ───────────────────────────
@@ -78,7 +78,7 @@ struct CityVolumeView: View {
             attachmentAnchor: .scene(.bottom),
             contentAlignment: .bottom
         ) {
-            HStack(spacing: 16) {
+            HStack(spacing: DS.Space.l) {
                 Text(cityName)
                     .font(.headline)
                     .foregroundStyle(.primary)
@@ -123,8 +123,8 @@ struct CityVolumeView: View {
                 // Invisible without a card, so keep VoiceOver from landing on it
                 .accessibilityHidden(selectedBuilding == nil)
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
+            .padding(.horizontal, DS.Space.gutter)
+            .padding(.vertical, DS.Space.m)
             .glassBackgroundEffect(in: Capsule())
         }
     }
@@ -253,8 +253,8 @@ struct CityVolumeView: View {
     // MARK: - Building card ornament
 
     private func buildingCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
+            HStack(spacing: DS.Space.s) {
                 if visitedIDs.contains(building.id) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(DS.Palette.accent)
@@ -278,7 +278,7 @@ struct CityVolumeView: View {
                     // Three lines is a preview; at the largest text sizes that's only a few words
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? 8 : 3)
                     .foregroundStyle(.secondary)
-                    .padding(.top, 2)
+                    .padding(.top, DS.Space.xxs)
             }
         }
         .accessibilityElement(children: .combine)
@@ -287,7 +287,7 @@ struct CityVolumeView: View {
 
     /// The preview plus a button to the full landmark card (the same window the map opens)
     private func buildingCardWithOpen(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: DS.Space.mPlus) {
             buildingCard(building)
             Button {
                 LandmarkSelection.shared.show(building, in: cityName)
@@ -300,9 +300,9 @@ struct CityVolumeView: View {
             .tint(DS.Palette.accent)
             .accessibilityHint("Shows the full card with photos, history and the story")
         }
-        .padding(20)
+        .padding(DS.Space.gutter)
         .frame(minWidth: 300, maxWidth: 380)
-        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: 16))
+        .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.card))
     }
 }
 

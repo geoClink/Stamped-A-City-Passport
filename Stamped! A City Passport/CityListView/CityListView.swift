@@ -118,7 +118,7 @@ struct CityListView: View {
                             }
                             .tag(result.city)
                             .simultaneousGesture(TapGesture().onEnded {
-                                HapticManager.shared.trigger(.selection)
+                                DS.Haptics.play(.selection)
                                 selectedCity = result.city
                                 requestLandmark(of: result)
                                 // iPad: the detail opens beside the list, so put the keyboard away
@@ -347,7 +347,7 @@ struct CityListView: View {
             Menu {
                 ForEach(continents, id: \.self) { continent in
                     Button {
-                        HapticManager.shared.trigger(.selection)
+                        DS.Haptics.play(.selection)
                         withAnimation(.snappy) { exploreFilter = continent.rawValue }
                     } label: {
                         if continent.rawValue == selected {
@@ -391,7 +391,7 @@ struct CityListView: View {
     /// The look shared by the Campuses chip and the continent menu
     private func chipLabel(_ title: String, systemImage: String, isSelected: Bool,
                            showsChevron: Bool = false) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DS.Space.xsPlus) {
             Image(systemName: systemImage)
                 .font(.footnote)
                 .foregroundStyle(isSelected ? AnyShapeStyle(isHighContrast ? Color(UIColor.systemBackground) : .white) : AnyShapeStyle(isHighContrast ? Color.primary : Color.adventureOrange))
@@ -408,7 +408,7 @@ struct CityListView: View {
             .frame(maxWidth: showsChevron ? .infinity : nil, alignment: .leading)
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, DS.Space.mPlus)
             .padding(.vertical, DS.Space.s)
             .foregroundStyle(isSelected ? (isHighContrast ? Color(UIColor.systemBackground) : .white) : .primary)
             .background(
@@ -427,7 +427,7 @@ struct CityListView: View {
         chipLabel(title, systemImage: systemImage, isSelected: isSelected)
             .onTapGesture {
                 guard !isSelected else { return }
-                HapticManager.shared.trigger(.selection)
+                DS.Haptics.play(.selection)
                 withAnimation(.snappy) { action() }
             }
             .accessibilityElement(children: .combine)
@@ -438,10 +438,10 @@ struct CityListView: View {
     /// First row of the Campuses filter: the schools a student is considering, and their road trip.
     private var collegeListRow: some View {
         Button {
-            HapticManager.shared.trigger(.selection)
+            DS.Haptics.play(.selection)
             showingCollegeList = true
         } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Space.m) {
                 Image(systemName: "heart.fill")
                     .foregroundColor(isHighContrast ? .primary : brandColor)
                     .accessibilityHidden(true)
@@ -459,7 +459,7 @@ struct CityListView: View {
                     .foregroundColor(.secondary)
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, 6)
+            .padding(.vertical, DS.Space.xsPlus)
         }
         .buttonStyle(.plain)
         .hoverEffect(.highlight)
@@ -473,7 +473,7 @@ struct CityListView: View {
 
     @ViewBuilder
     private func searchResultRow(_ result: MixedSearchResult) -> some View {
-        HStack(spacing: 15) {
+        HStack(spacing: DS.Space.mPlus) {
             let iconName: String = {
                 if result.subtitle.contains("Architect") { return "person.crop.circle.fill" }
                 if result.isLandmark { return "mappin.and.ellipse" }
@@ -481,7 +481,7 @@ struct CityListView: View {
             }()
             
             Image(systemName: iconName)
-                .font(.system(size: 18, weight: .semibold))
+                .dsSymbolFont(DS.SymbolSize.medium, weight: .semibold)
                 .foregroundColor(brandColor)
                 .frame(width: 32, height: 32)
                 .background(brandColor.opacity(0.1))
@@ -489,7 +489,7 @@ struct CityListView: View {
                 // The subtitle already says city, landmark or architect
                 .accessibilityHidden(true)
             
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 Text(result.title)
                     .font(.headline)
                     .fontWeight(isHighContrast ? .black : .semibold)

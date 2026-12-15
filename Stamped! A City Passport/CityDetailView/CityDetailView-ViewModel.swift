@@ -166,7 +166,7 @@ class CityDetailViewModel: ObservableObject {
     func toggleVisited(for building: Building) {
         let isMarkingAsVisited = !progressManager.visitedIDs.contains(building.id)
         progressManager.toggleVisit(for: building.id, in: city.buildings)
-        if isMarkingAsVisited { HapticManager.shared.trigger(.impact) }
+        if isMarkingAsVisited { DS.Haptics.play(.impact) }
     }
 
     func handleCompletion() {

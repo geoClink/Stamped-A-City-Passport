@@ -35,7 +35,7 @@ struct EventsSection: View {
                 .dsPageMargin()
 
             // Unified card container
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: DS.Space.none) {
                 if service.isLoading {
                     DSLoadingRow(text: "Finding events…")
                         .padding(DS.Space.l)
@@ -45,7 +45,7 @@ struct EventsSection: View {
                             .font(.title2)
                             .foregroundColor(.secondary.opacity(0.5))
                             .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DS.Space.xxs) {
                             Text("No Upcoming Events")
                                 .font(.subheadline).fontWeight(.semibold)
                             Text("Ticketmaster coverage varies by city.")
@@ -372,7 +372,7 @@ private struct EventCard: View {
             if let url = event.ticketURL {
                 Link(destination: url) { cardContent }
                     .simultaneousGesture(TapGesture().onEnded {
-                        HapticManager.shared.trigger(.selection)
+                        DS.Haptics.play(.selection)
                     })
             } else {
                 cardContent

@@ -143,7 +143,7 @@ struct AreaSearchSheet: View {
     }
 
     private func finish(with trip: Trip) {
-        HapticManager.shared.trigger(.success)
+        DS.Haptics.play(.success)
         onCreate(trip)
         dismiss()
     }

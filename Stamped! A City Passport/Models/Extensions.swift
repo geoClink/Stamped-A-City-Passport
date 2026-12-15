@@ -36,7 +36,7 @@ struct HighContrastVisitedStyle: ViewModifier {
         if isHighContrast {
             content
                 .foregroundColor(.white)
-                .padding(2)
+                .padding(DS.Space.xxs)
                 .background(Circle().fill(Color.black))
                 .overlay(Circle().stroke(Color.white, lineWidth: 2))
         } else {
@@ -53,7 +53,7 @@ struct AdaptiveContrastCard: ViewModifier {
         content
             .padding()
             .background(isHighContrast ? Color(.systemBackground) : Color.primary.opacity(0.05))
-            .cornerRadius(15)
+            .cornerRadius(DS.Radius.card)
             .overlay(
                 RoundedRectangle(cornerRadius: DS.Radius.card)
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)

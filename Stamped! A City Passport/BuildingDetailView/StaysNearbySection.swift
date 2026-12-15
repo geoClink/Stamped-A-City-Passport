@@ -60,7 +60,7 @@ struct StaysNearbySection: View {
                                 hotelCard(hotel)
                             }
                         }
-                        .padding(.horizontal, 2)
+                        .padding(.horizontal, DS.Space.xxs)
                     }
                     // Hotels around here on a second site, so people can compare
                     // Same link-card look as Tours & Tickets and OpenTable
@@ -71,7 +71,7 @@ struct StaysNearbySection: View {
                     }
                     .buttonStyle(.plain)
                     .labelStyle(DSLinkLabelStyle(isHighContrast: isHighContrast))
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DS.Space.xxs) {
                         Text(NSLocalizedString("Hotel data from Apple Maps.", comment: "Building page, Stays Near Here: data source note under the hotel cards"))
                             .font(.caption2)
                             .foregroundColor(isHighContrast ? .primary : .secondary)
@@ -97,7 +97,7 @@ struct StaysNearbySection: View {
     private func hotelCard(_ hotel: NearbyHotel) -> some View {
         let distance = NearbyDistance.text(meters: hotel.meters, useMetric: useMetric)
         return Button {
-            if hapticsEnabled { HapticManager.shared.trigger(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.selection) }
             tappedHotel = TappedApplePlace(mapItem: hotel.mapItem)
         } label: {
             VStack(alignment: .leading, spacing: DS.Space.s) {

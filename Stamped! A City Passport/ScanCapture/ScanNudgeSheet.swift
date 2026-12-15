@@ -31,7 +31,7 @@ struct ScanNudgeSheet: View {
     }
 
     private var content: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DS.Space.none) {
             // Handle
             Capsule()
                 .fill(Color.secondary.opacity(0.4))
@@ -41,7 +41,7 @@ struct ScanNudgeSheet: View {
                 .accessibilityHidden(true)
 
             Image(systemName: "camera.viewfinder")
-                .font(.system(size: 52))
+                .dsSymbolFont(DS.SymbolSize.xxl)
                 .foregroundStyle(Color.adventureOrange)
                 .padding(.bottom, DS.Space.l)
                 .accessibilityHidden(true)
@@ -55,10 +55,10 @@ struct ScanNudgeSheet: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 28)
+                .padding(.horizontal, DS.Space.xlPlus)
                 .padding(.top, DS.Space.s)
 
-            VStack(spacing: 12) {
+            VStack(spacing: DS.Space.m) {
                 Button {
                     dismiss()
                     onScanNow()
@@ -79,11 +79,11 @@ struct ScanNudgeSheet: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                        .padding(.vertical, DS.Space.mPlus)
                 }
             }
             .padding(.horizontal, DS.Space.xl)
-            .padding(.top, 28)
+            .padding(.top, DS.Space.xlPlus)
             .padding(.bottom, DS.Space.l)
         }
     }
