@@ -219,8 +219,9 @@ extension CityListView {
     }
 
     var headerSection: some View {
-        // One gap everywhere on home: between these blocks and between the list sections
-        VStack(spacing: DS.Space.m) {
+        // One gap everywhere on home (DS.Space.m): each block below brings its own top gap,
+        // so a hidden On This Day card doesn't leave a double one
+        VStack(spacing: DS.Space.none) {
             // The welcome banner stays until the first stamp of any kind, city or campus
             if CityViewModel.showsWelcomeBanner(stampCount: viewModel.stampCount) {
                 ZeroProgressHeader(isHighContrast: isHighContrast)
@@ -232,7 +233,6 @@ extension CityListView {
             }
             // My College List now leads the Campuses filter below, so it no longer has a card here
             VStack(spacing: DS.Space.none) {
-                quickActions
                 // Hidden unless today's events involve one of the app's places
                 OnThisDayCard(landmarks: Dictionary(viewModel.allCities.map { ($0.name, $0.buildings.map(\.name)) },
                                                     uniquingKeysWith: +),
@@ -240,84 +240,19 @@ extension CityListView {
                               cities: viewModel.allCities.filter { $0 != .minnesota }.map(\.name),
                               topGap: DS.Space.m,
                               onSelectCity: openCity(named:))
-                // Cross the Bridge: all the bridges with a 3D drive, and how many are done
-                BridgesCard(isHighContrast: isHighContrast, topGap: DS.Space.m) {
-                    DS.Haptics.play(.selection)
-                    showingBridges = true
-                }
-                // "Interested in entertainment?" and "Sports fans": themed sets to stamp
-                ForEach(ThemedCollection.all) { theme in
-                    ThemedCollectionCard(theme: theme, isHighContrast: isHighContrast, topGap: DS.Space.m) { set in
-                        selectedThemedSet = set
-                    }
-                }
+                // Cross the Bridge and the film and sports sets share one row that scrolls
+                // sideways: as three cards they pushed every city off the first screen
+                HomeCollectionsRow(isHighContrast: isHighContrast, topGap: DS.Space.m,
+                                   onOpenBridges: {
+                                       DS.Haptics.play(.selection)
+                                       showingBridges = true
+                                   },
+                                   onSelectSet: { set in
+                                       DS.Haptics.play(.selection)
+                                       selectedThemedSet = set
+                                   })
             }
         }
-    }
-
-    /// My Journey, Achievements, World Map and My Trips, each with its name under the icon.
-    /// (They used to be four unlabeled icons in the top bar.)
-    private var quickActions: some View {
-        // Four across, or two by two at the largest text sizes so the labels aren't cut off.
-        // A plain Grid: a lazy grid inside a List row keeps its old column widths when text size changes.
-        let tiles: [AnyView] = [
-            AnyView(quickAction("My Journey", systemImage: "chart.bar.fill") { showingMyJourney = true }),
-            AnyView(quickAction("Achievements", systemImage: "trophy.fill") { showingAchievements = true }),
-            AnyView(quickAction("World Map", systemImage: "globe") { showingWorldMap = true }),
-            AnyView(quickAction("My Trips", systemImage: "suitcase.fill", hint: "Your trips, including New Trip Anywhere") { showingMyTrips = true }),
-        ]
-        // One per row at the very largest sizes: two across still cut off "Achievements"
-        let perRow = dynamicTypeSize >= .accessibility3 ? 1 : (dynamicTypeSize.isAccessibilitySize ? 2 : 4)
-        return Grid(horizontalSpacing: DS.Space.m, verticalSpacing: DS.Space.m) {
-            ForEach(Array(stride(from: 0, to: tiles.count, by: perRow)), id: \.self) { start in
-                GridRow {
-                    ForEach(start..<min(start + perRow, tiles.count), id: \.self) { index in
-                        tiles[index]
-                    }
-                }
-            }
-        }
-    }
-
-    private func quickAction(_ title: LocalizedStringKey, systemImage: String, hint: LocalizedStringKey? = nil,
-                             action: @escaping () -> Void) -> some View {
-        // Not a Button: inside a List row, every Button in the row fires on any tap,
-        // so tapping World Map opened all four screens. A tap gesture on each tile doesn't.
-        VStack(spacing: DS.Space.xsPlus) {
-            Image(systemName: systemImage)
-                .font(.title3)
-                .foregroundStyle(brandColor)
-                .accessibilityHidden(true)
-            Text(title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-        .padding(.horizontal, DS.Space.xs)
-        .frame(maxWidth: .infinity, minHeight: 52)
-        .padding(.vertical, DS.Space.xsPlus)
-        .background(
-            RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                .fill(isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
-        )
-        .contentShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
-        // Lifts under the iPad pointer and the Mac's mouse
-        .hoverEffect(.lift)
-        .onTapGesture {
-            DS.Haptics.play(.selection)
-            action()
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { action() }
-        .accessibilityHint(hint.map { Text($0) } ?? Text(""))
-        // Four across stops fitting at the largest text sizes, so these stop growing at XXXL
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     var welcomePlaceholder: some View {
@@ -346,8 +281,26 @@ extension CityListView {
 
     // MARK: - Toolbars
     
-    /// Only Settings stays up here; the other screens are labeled tiles at the top of the list.
+    /// Settings and My Trips. My Journey, Achievements and World Map are inside My Passport.
+    @ToolbarContentBuilder
     var sidebarToolbar: some ToolbarContent {
+        AppToolbarItem(placement: .navigationBarTrailing) {
+            Button {
+                DS.Haptics.play(.selection)
+                showingMyTrips = true
+            } label: {
+                // With its name: a suitcase alone doesn't say what it opens.
+                // Not a Label: the iPhone's top bar shows only a Label's icon.
+                HStack(spacing: DS.Space.xsPlus) {
+                    Image(systemName: "suitcase.fill")
+                        .accessibilityHidden(true)
+                    Text("My Trips")
+                }
+                .font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(isHighContrast ? Color.primary : Color.adventureOrange)
+            .accessibilityHint("Your trips, including New Trip Anywhere")
+        }
         AppToolbarItem(placement: .navigationBarLeading) {
             Button {
                 DS.Haptics.play(.selection)
@@ -542,14 +495,6 @@ struct ZeroProgressHeader: View {
         isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground
     }
 
-    // Accessible secondary color: strong enough in light mode to meet contrast requirements,
-    // slightly softer in dark mode, and full primary for high-contrast accessibility setting.
-    private var accessibleSecondary: Color {
-        if isHighContrast { return .primary }
-        if colorScheme == .dark { return Color.primary.opacity(0.85) }
-        return Color.primary.opacity(0.95)
-    }
-
     /// A slim banner, not a full card: new users should see the cities and campuses
     /// right away, not a screen-sized welcome message.
     var body: some View {
@@ -557,28 +502,19 @@ struct ZeroProgressHeader: View {
             ZStack {
                 Circle()
                     .fill(accent.opacity(isHighContrast ? 0 : 0.1))
-                    .frame(width: 48, height: 48)
+                    .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                 Image(systemName: "building.columns.fill")
                     .font(.title3)
                     .foregroundColor(accent)
             }
             .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: DS.Space.micro) {
-                // Same eyebrow voice as the section headers (DSSectionHeader)
-                Text("YOUR ODYSSEY AWAITS")
-                    .font(DS.Typography.label)
-                    .tracking(1.2)
-                    .foregroundColor(accessibleSecondary)
-                // "Stamp", not "badge": achievements can already be unlocked before the first stamp
-                Text("Collect your first stamp")
-                    .font(.headline)
-                    .foregroundColor(.primary)
-                Text("Pick a city or campus below, then stamp every landmark.")
-                    .font(.footnote)
-                    .foregroundColor(accessibleSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            // One line: the cities are right below, so they say the rest.
+            // "Stamp", not "badge": achievements can already be unlocked before the first stamp
+            Text("Collect your first stamp")
+                .font(.headline)
+                .foregroundColor(.primary)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(DS.Space.mPlus)
@@ -670,9 +606,6 @@ struct ProgressHeaderView: View {
                             ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xs))
                             : AnyLayout(HStackLayout())
                         countsLayout {
-                            Text("Only: \(viewModel.totalCities - viewModel.masteredCount) more cities")
-                                .font(.caption2)
-                                .foregroundColor(.secondary)
                             // Campus stamps count in the passport too, so say so here
                             if viewModel.masteredCampusCount > 0 {
                                 Text(viewModel.masteredCampusCount == 1
@@ -689,10 +622,6 @@ struct ProgressHeaderView: View {
                                     .font(.caption2.bold())
                                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                             }
-                            Image(systemName: "flag.checkered")
-                                .font(.caption2)
-                                .foregroundColor(.secondary.opacity(0.5))
-                                .accessibilityHidden(true)
                         }
                         // Left-aligned when the counts stack at accessibility sizes
                         .frame(maxWidth: .infinity, alignment: .leading)

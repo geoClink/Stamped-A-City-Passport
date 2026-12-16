@@ -2,8 +2,8 @@
 //  ThemedCollectionCard.swift
 //  Stamped! A City Passport
 //
-//  Themed sets of landmarks on the home screen: "Interested in entertainment?"
-//  (buildings seen in films and TV) and "Sports fans" (stadiums and arenas).
+//  Themed sets of landmarks on the home screen: buildings seen in films and TV,
+//  and stadiums and arenas, in one row with Cross the Bridge.
 //  Both come from Resources/ThemedCollections.json, keyed by landmark id, so pin
 //  fixes in BuildingRegistry.json carry through without touching this file.
 //
@@ -70,76 +70,94 @@ struct ThemedLandmark: Identifiable {
     }
 }
 
-// MARK: - Home card
+// MARK: - Home row
 
-struct ThemedCollectionCard: View {
-    let theme: ThemedCollection
+/// The bridges, then the film and sports sets, as small tiles in one sideways row.
+/// Each tile is an icon, a name and a progress bar; the counts are in the sheet it opens.
+struct HomeCollectionsRow: View {
     var isHighContrast = false
-    /// Space above the card
+    /// Space above the row
     var topGap: CGFloat = 0
+    let onOpenBridges: () -> Void
     let onSelectSet: (ThemedCollection.LandmarkSet) -> Void
 
     @ObservedObject private var progress = GlobalProgressManager.shared
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private struct ThemedTile: Identifiable {
+        let landmarkSet: ThemedCollection.LandmarkSet
+        let symbol: String
+        var id: String { landmarkSet.id }
+    }
+
+    /// One set from each theme in turn (film, sport, film, sport), so both show without scrolling far
+    private static let tiles: [ThemedTile] = {
+        let themes = ThemedCollection.all
+        let longest = themes.map(\.sets.count).max() ?? 0
+        return (0..<longest).flatMap { index in
+            themes.compactMap { theme in
+                theme.sets.indices.contains(index) ? ThemedTile(landmarkSet: theme.sets[index], symbol: theme.symbol) : nil
+            }
+        }
+    }()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Space.m) {
-            DSSectionHeader(LocalizedStringKey(theme.prompt), systemImage: theme.symbol,
-                            isHighContrast: isHighContrast)
-            Text(LocalizedStringKey(theme.subtitle))
-                .font(.footnote)
-                .foregroundStyle(isHighContrast ? .primary : .secondary)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: DS.Space.m) {
-                    ForEach(theme.sets) { set in
-                        tile(for: set)
-                    }
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: DS.Space.m) {
+                bridgesTile
+                ForEach(Self.tiles) { item in
+                    setTile(item)
                 }
             }
         }
-        .dsCard(isHighContrast: isHighContrast)
         #if os(visionOS)
         .padding(.horizontal, DS.Space.m)
         #endif
         .padding(.top, topGap)
     }
 
-    private func tile(for set: ThemedCollection.LandmarkSet) -> some View {
-        let landmarks = ThemedLandmark.landmarks(in: set)
+    private var bridgesTile: some View {
+        let total = CrossableBridge.all.count
+        let crossed = CrossableBridge.all.filter { progress.hasCrossedBridge($0.id) }.count
+        return tile(title: Text("Cross the Bridge"), symbol: "car.side.fill", done: crossed, total: total,
+                    value: String(localized: "\(crossed) of \(total) bridges crossed"), action: onOpenBridges)
+    }
+
+    private func setTile(_ item: ThemedTile) -> some View {
+        let landmarks = ThemedLandmark.landmarks(in: item.landmarkSet)
         let stamped = landmarks.filter { progress.isVisited($0.id) }.count
-        let cityCount = Set(landmarks.map(\.city)).count
-        let total = max(landmarks.count, 1)
+        return tile(title: Text(verbatim: item.landmarkSet.localizedTitle), symbol: item.symbol,
+                    done: stamped, total: landmarks.count,
+                    value: String(localized: "\(stamped) of \(landmarks.count) stamped")) { onSelectSet(item.landmarkSet) }
+    }
+
+    private func tile(title: Text, symbol: String, done: Int, total: Int, value: String,
+                      action: @escaping () -> Void) -> some View {
         // A tap gesture, not a Button: every Button in a List row fires on any tap in the row
-        return VStack(alignment: .leading, spacing: DS.Space.xs) {
-            Text(verbatim: set.localizedTitle)
+        VStack(alignment: .leading, spacing: DS.Space.s) {
+            Image(systemName: symbol)
+                .font(.subheadline)
+                .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
+                // Same height for every symbol, so the names and bars line up across tiles
+                .frame(height: DS.Space.gutter)
+                .accessibilityHidden(true)
+            title
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(2, reservesSpace: true)
-            Text(landmarks.count == 1 ? String(localized: "1 landmark · 1 city")
-                 : cityCount == 1 ? String(localized: "\(landmarks.count) landmarks · 1 city")
-                 : String(localized: "\(landmarks.count) landmarks · \(cityCount) cities"))
-                .font(.caption)
-                .foregroundStyle(isHighContrast ? .primary : .secondary)
-            ProgressView(value: Double(stamped), total: Double(total))
+            ProgressView(value: Double(done), total: Double(max(total, 1)))
                 .tint(isHighContrast ? .primary : DS.Palette.accent)
-                .padding(.top, DS.Space.xs)
         }
-        .padding(DS.Space.m)
-        .frame(width: 168, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: DS.Radius.small).fill(DS.Palette.insetFill))
-        .overlay {
-            if isHighContrast {
-                RoundedRectangle(cornerRadius: DS.Radius.small).stroke(Color.primary, lineWidth: 1)
-            }
-        }
+        // Wider at accessibility sizes, so the names aren't cut off
+        .frame(width: dynamicTypeSize.isAccessibilitySize ? 240 : 124, alignment: .leading)
+        .dsCard(padding: DS.Space.m, isHighContrast: isHighContrast)
         .contentShape(Rectangle())
-        #if os(visionOS)
-        .hoverEffect()
-        #endif
-        .onTapGesture { onSelectSet(set) }
+        .hoverEffect(.lift)
+        .onTapGesture { action() }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityValue(String(localized: "\(stamped) of \(landmarks.count) stamped"))
-        .accessibilityAction { onSelectSet(set) }
+        .accessibilityValue(value)
+        .accessibilityAction { action() }
     }
 }
 

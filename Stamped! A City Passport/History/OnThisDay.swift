@@ -110,6 +110,7 @@ struct OnThisDayCard: View {
 
     @State private var events: [DayEvent] = []
     @State private var showsAll = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Group {
@@ -144,7 +145,9 @@ struct OnThisDayCard: View {
                                 .foregroundStyle(DS.Palette.accent)
                             Text(verbatim: event.text)
                                 .font(.footnote)
-                                .lineLimit(3)
+                                // Two lines until "more" is tapped, then the whole story.
+                                // Never cut at accessibility sizes, where two lines is a few words.
+                                .lineLimit(showsAll || dynamicTypeSize.isAccessibilitySize ? nil : 2)
                                 .multilineTextAlignment(.leading)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
