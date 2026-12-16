@@ -22,6 +22,14 @@ struct PassportGalleryView: View {
     @State private var selectedCity: CityLocation.City?
     @State private var selectedCountry: CityLocation.Country?
     @State private var showingShareCard = false
+    #if os(macOS)
+    @Environment(\.openWindow) private var openWindow
+    #elseif !os(visionOS)
+    @State private var showingMyJourney = false
+    @State private var showingAchievements = false
+    @State private var showingWorldMap = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     /// iPad: the Campuses entry in the sidebar is showing instead of a country
     @State private var showingCampusPage = false
     /// Filters the stamps by city or country name
@@ -30,6 +38,7 @@ struct PassportGalleryView: View {
     /// Decorative icons scale with the text around them
     @ScaledMetric(relativeTo: .largeTitle) private var trophySize: CGFloat = 70
     @ScaledMetric(relativeTo: .largeTitle) private var emptyIconSize: CGFloat = 80
+    @ScaledMetric(relativeTo: .title3) private var shortcutIconHeight: CGFloat = 24
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
     // MARK: - Platform Detection & Adaptive Colors
@@ -86,7 +95,12 @@ struct PassportGalleryView: View {
                             if isSearching {
                                 if !hasSearchResults { noResultsState }
                             } else {
-                                passportHeader
+                                VStack(spacing: DS.Space.m) {
+                                    passportHeader
+                                    #if !os(visionOS)
+                                    progressShortcuts
+                                    #endif
+                                }
                             }
                             // Campuses first: the countries below are mostly locked cities
                             campusSection(columns: stampColumns)
@@ -135,8 +149,100 @@ struct PassportGalleryView: View {
         .sheet(item: $selectedCity) { city in
             ZoomedStampView(city: city, passedHighContrast: highContrast)
         }
+        #if !os(macOS) && !os(visionOS)
+        .fullScreenCover(isPresented: $showingMyJourney) { MyJourneyView() }
+        .sheet(isPresented: $showingAchievements) {
+            AchievementsView()
+                .presentationSizing(.page)
+        }
+        // A sheet on iPhone, full screen on iPad, where a small sheet's legend covered the map
+        .sheet(isPresented: worldMapBinding(fullScreen: false)) { WorldMapView() }
+        .fullScreenCover(isPresented: worldMapBinding(fullScreen: true)) { WorldMapView() }
+        #endif
     }
 }
+
+// MARK: - My Journey, Achievements and World Map
+#if !os(visionOS)
+private extension PassportGalleryView {
+    /// Everything about how far you've got, in one place. (These were tiles on the home screen.)
+    var progressShortcuts: some View {
+        // Three across, or one per row at accessibility sizes so the names aren't cut off
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: DS.Space.m))
+            : AnyLayout(HStackLayout(spacing: DS.Space.m))
+        return layout {
+            shortcut("My Journey", systemImage: "chart.bar.fill") {
+                #if os(macOS)
+                openPanel(MacWindowID.myJourney)
+                #else
+                showingMyJourney = true
+                #endif
+            }
+            shortcut("Achievements", systemImage: "trophy.fill") {
+                #if os(macOS)
+                openPanel(MacWindowID.achievements)
+                #else
+                showingAchievements = true
+                #endif
+            }
+            shortcut("World Map", systemImage: "globe") {
+                #if os(macOS)
+                openPanel(MacWindowID.worldMap)
+                #else
+                showingWorldMap = true
+                #endif
+            }
+        }
+    }
+
+    func shortcut(_ title: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) -> some View {
+        // A tap gesture, not a Button: on iPad these share one List row, where
+        // every Button in the row fires on any tap
+        VStack(spacing: DS.Space.xsPlus) {
+            Image(systemName: systemImage)
+                .font(.title3)
+                .foregroundStyle(brandColor)
+                // Same height for every symbol, so the three cards match
+                .frame(height: shortcutIconHeight)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .dsCard(padding: DS.Space.m, isHighContrast: highContrast)
+        .contentShape(Rectangle())
+        .hoverEffect(.lift)
+        .onTapGesture {
+            DS.Haptics.play(.selection)
+            action()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { action() }
+        // Past this, "Achievements" is wider than the iPad's sidebar and gets cut off
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    #if os(macOS)
+    /// Mac: these are windows; the passport sheet closes so it doesn't sit on top of them
+    func openPanel(_ id: String) {
+        dismiss()
+        openWindow(id: id)
+    }
+    #else
+    func worldMapBinding(fullScreen: Bool) -> Binding<Bool> {
+        Binding(
+            get: { showingWorldMap && (horizontalSizeClass == .regular) == fullScreen },
+            set: { showingWorldMap = $0 }
+        )
+    }
+    #endif
+}
+#endif
 
 // MARK: - Layout
 private extension PassportGalleryView {
@@ -197,9 +303,14 @@ private extension PassportGalleryView {
             // The same progress card as on iPhone, at the top of the sidebar
             if !isSearching {
                 Section {
-                    passportHeader
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                    VStack(spacing: DS.Space.m) {
+                        passportHeader
+                        #if !os(visionOS)
+                        progressShortcuts
+                        #endif
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                 }
             }
             // Campuses first, like on iPhone, so they aren't buried below 60+ countries

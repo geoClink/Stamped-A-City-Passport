@@ -76,8 +76,10 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testAchievements() throws {
         try auditAtBothTextSizes { app in
+            // Achievements is inside My Passport
+            app.tap(app.buttons["My Passport"])
             app.tap(app.buttons["Achievements"])
-            app.waitUntilGone(app.buttons["My Passport"])
+            app.waitUntilGone(app.buttons["World Map"])
         }
     }
 
@@ -237,9 +239,9 @@ final class AccessibilityAuditTests: XCTestCase {
     /// Done and Exit in the top bars of the full-screen screens
     private static let barButtonLabels: Set<String> = ["Done", "Exit"]
 
-    /// The four tiles under the home header (`quickActions`), capped at xxxLarge text,
+    /// My Trips in home's top bar, where the system caps text size,
     /// and the floating passport button (`passportFloatingButton`), capped at AX1
-    private static let cappedHomeLabels: Set<String> = ["My Journey", "Achievements", "World Map", "My Trips", "My Passport"]
+    private static let cappedHomeLabels: Set<String> = ["My Trips", "My Passport"]
 
     /// Each piece of text noted by the default-size audit must be at least 20% taller at AX5
     private func checkTextGrew(in app: XCUIApplication) {

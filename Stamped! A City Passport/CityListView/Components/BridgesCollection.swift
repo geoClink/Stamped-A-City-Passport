@@ -2,7 +2,7 @@
 //  BridgesCollection.swift
 //  Stamped! A City Passport
 //
-//  "Cross the Bridge" on the home screen: a card that opens a list of every
+//  "Cross the Bridge" on the home screen: a tile (HomeCollectionsRow) that opens a list of every
 //  bridge with a 3D crossing (Resources/BridgeCrossings.json). "Cross it" opens
 //  that city's map and starts the drive; finished drives are ticked off here
 //  and count toward the Bridge Crosser badge. Not on Vision Pro, which has no
@@ -39,51 +39,6 @@ struct CrossableBridge: Identifiable {
     var lengthText: String {
         Measurement(value: crossing.length, unit: UnitLength.meters)
             .formatted(.measurement(width: .abbreviated, usage: .road, numberFormatStyle: .number.precision(.significantDigits(1...2))))
-    }
-}
-
-// MARK: - Home card
-
-struct BridgesCard: View {
-    var isHighContrast = false
-    /// Space above the card
-    var topGap: CGFloat = 0
-    let onOpen: () -> Void
-
-    @ObservedObject private var progress = GlobalProgressManager.shared
-
-    var body: some View {
-        let total = CrossableBridge.all.count
-        let crossed = CrossableBridge.all.filter { progress.hasCrossedBridge($0.id) }.count
-        // A tap gesture, not a Button: every Button in a List row fires on any tap in the row
-        VStack(alignment: .leading, spacing: DS.Space.m) {
-            HStack {
-                DSSectionHeader("Cross the Bridge", systemImage: "car.side.fill", isHighContrast: isHighContrast)
-                Spacer(minLength: DS.Space.s)
-                Image(systemName: "chevron.right")
-                    .font(.caption.bold())
-                    .foregroundStyle(isHighContrast ? .primary : .secondary)
-                    .accessibilityHidden(true)
-            }
-            Text("Drive across famous bridges on the 3D map, from the Golden Gate to the Mackinac Bridge.")
-                .font(.footnote)
-                .foregroundStyle(isHighContrast ? .primary : .secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: DS.Space.xs) {
-                Text(String(localized: "\(crossed) of \(total) bridges crossed"))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(isHighContrast ? .primary : .secondary)
-                ProgressView(value: Double(crossed), total: Double(max(total, 1)))
-                    .tint(isHighContrast ? .primary : DS.Palette.accent)
-            }
-        }
-        .dsCard(isHighContrast: isHighContrast)
-        .padding(.top, topGap)
-        .contentShape(Rectangle())
-        .onTapGesture { onOpen() }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { onOpen() }
     }
 }
 
