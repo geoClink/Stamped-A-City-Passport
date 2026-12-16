@@ -16,6 +16,7 @@ SLIDES = [
 def copy(lang):
     f = os.path.join(R1, 'c-stamp-poster.html' if lang == 'en' else f'c-stamp-poster-{lang}.html')
     t = open(f, encoding='utf-8').read()
+    t = t.replace('166', '174')   # city count since 2.24; the iPhone posters still say 166
     return re.findall(r'class="h[^"]*"[^>]*>(.*?)</div>\s*<div class="sub[^"]*"[^>]*>(.*?)</div>', t)
 CSS = '''*{box-sizing:border-box;margin:0;padding:0}
 html,body{width:2880px;height:calc(1800px*var(--n));background:#000}
