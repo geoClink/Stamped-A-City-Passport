@@ -166,7 +166,11 @@ class CityDetailViewModel: ObservableObject {
     func toggleVisited(for building: Building) {
         let isMarkingAsVisited = !progressManager.visitedIDs.contains(building.id)
         progressManager.toggleVisit(for: building.id, in: city.buildings)
-        if isMarkingAsVisited { DS.Haptics.play(.impact) }
+        if isMarkingAsVisited {
+            DS.Haptics.play(.impact)
+            // After the first stamp is the moment to ask about notifications and background alerts
+            ProximityManager.shared.personDidStamp()
+        }
     }
 
     func handleCompletion() {

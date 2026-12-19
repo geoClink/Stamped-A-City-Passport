@@ -6,10 +6,10 @@
 //  iOS handles this in hardware — no GPS polling, no battery drain.
 //  Sends a local notification when the user walks within 100m of a landmark.
 //
-//  Before this works you must add two keys in Xcode:
-//  Target → Info → + key:
-//    NSLocationWhenInUseUsageDescription  → "Stamped! shows nearby landmarks while you explore."
-//    NSLocationAlwaysAndWhenInUseUsageDescription → "Stamped! alerts you when you're near a landmark, even in the background."
+//  Permissions are asked in context, one at a time, each behind a short pre-prompt sheet:
+//    1. "While Using" location when a city page opens
+//    2. Notifications (quiet delivery first) and "Always" location after the first stamp
+//  Everything keeps working with "While Using" only; "Always" just lets alerts arrive in the background.
 //
 
 import CoreLocation
@@ -24,13 +24,30 @@ final class ProximityManager: NSObject, ObservableObject {
     // Non-nil when the user is standing within 100m of a landmark they haven't visited
     @Published var nearbyBuilding: Building? = nil
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
+    /// The notification setting, refreshed when a city page opens and when the app returns from Settings
+    @Published var notificationStatus: UNAuthorizationStatus = .notDetermined
+    /// The pre-prompt sheet to show, if any. Set by the manager, cleared when the person answers.
+    @Published var pendingPrompt: PermissionAsk? = nil
+
+    /// A permission the app explains before the system alert appears
+    enum PermissionAsk: String, Identifiable {
+        case location, always
+        var id: String { rawValue }
+    }
+
+    /// How long "Not now" holds off asking again
+    static let snoozeDays = 7
+    private static let alwaysAskedKey = "perm_always_asked"
+    private static func snoozeKey(_ ask: PermissionAsk) -> String { "perm_snooze_until_\(ask.rawValue)" }
+    static let bannerSnoozeKey = "perm_banner_snooze_until"
+
+    /// The last city's landmarks, so monitoring can start once "While Using" is granted
+    private var lastBuildings: [Building] = []
+    private var lastVisitedIDs: Set<String> = []
 
     private let locationManager = CLLocationManager()
     // Maps region identifier (building.id) → Building so delegate callbacks can look up the name
     private var monitoredBuildings: [String: Building] = [:]
-    // Ask at most once per launch; iOS itself never shows the same prompt twice
-    private var hasRequestedPermissions = false
-
     private override init() {
         super.init()
         locationManager.delegate = self
@@ -39,31 +56,93 @@ final class ProximityManager: NSObject, ObservableObject {
 
     // MARK: - Permissions
 
-    /// Called the first time nearby-landmark alerts start (opening a city page), not at launch,
-    /// so the location prompt shows up while the person is looking at landmarks (guideline 5.1.1).
-    /// People who already answered see nothing: iOS skips prompts that were already shown.
-    private func requestPermissionsIfNeeded() {
-        guard !hasRequestedPermissions else { return }
-        // The UI tests (StampedUITests) launch with -UITesting: a system alert would cover the screen being checked
-        guard !ProcessInfo.processInfo.arguments.contains("-UITesting") else { return }
-        hasRequestedPermissions = true
-        requestPermissions()
+    private var isUITesting: Bool { ProcessInfo.processInfo.arguments.contains("-UITesting") }
+
+    private func isSnoozed(_ key: String) -> Bool {
+        guard let until = UserDefaults.standard.object(forKey: key) as? Date else { return false }
+        return until > Date()
     }
 
-    func requestPermissions() {
-        #if !os(visionOS)
-        // Ask for "Always" so geofences fire in the background.
-        // iOS requires WhenInUse to be granted first — it will prompt in sequence.
-        locationManager.requestAlwaysAuthorization()
-        #endif
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    /// "Not now": don't ask again for a week
+    static func snooze(key: String) {
+        let until = Calendar.current.date(byAdding: .day, value: snoozeDays, to: Date()) ?? Date()
+        UserDefaults.standard.set(until, forKey: key)
     }
+
+    var isLocationDenied: Bool { authorizationStatus == .denied || authorizationStatus == .restricted }
+    var isLocationGranted: Bool { authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways }
+
+    func refreshNotificationStatus() {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let status = settings.authorizationStatus
+            Task { @MainActor in self.notificationStatus = status }
+        }
+    }
+
+    /// Opening a city page: explain "While Using" location first, never the system alert cold.
+    /// People who already answered see nothing; iOS skips prompts that were already shown.
+    private func askForLocationIfNeeded() {
+        guard !isUITesting, pendingPrompt == nil,
+              authorizationStatus == .notDetermined,
+              !isSnoozed(Self.snoozeKey(.location)) else { return }
+        pendingPrompt = .location
+    }
+
+    /// Called after the person stamps a landmark: the moment they have seen what Stamped does.
+    /// Notifications are requested provisionally (they arrive quietly, no system alert), and the
+    /// "Always" upgrade is explained first so alerts can arrive when the app is closed.
+    func personDidStamp() {
+        #if !os(visionOS)
+        guard !isUITesting else { return }
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let status = settings.authorizationStatus
+            Task { @MainActor in
+                self.notificationStatus = status
+                if status == .notDetermined {
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .provisional]) { _, _ in
+                        self.refreshNotificationStatus()
+                    }
+                }
+                if self.authorizationStatus == .authorizedWhenInUse,
+                   self.pendingPrompt == nil,
+                   !UserDefaults.standard.bool(forKey: Self.alwaysAskedKey),
+                   !self.isSnoozed(Self.snoozeKey(.always)) {
+                    self.pendingPrompt = .always
+                }
+            }
+        }
+        #endif
+    }
+
+    /// "Allow" on the pre-prompt: now the system alert appears
+    func confirm(_ ask: PermissionAsk) {
+        pendingPrompt = nil
+        #if !os(visionOS)
+        switch ask {
+        case .location:
+            locationManager.requestWhenInUseAuthorization()
+        case .always:
+            UserDefaults.standard.set(true, forKey: Self.alwaysAskedKey)
+            locationManager.requestAlwaysAuthorization()
+        }
+        #endif
+    }
+
+    /// "Not now": hold off for a week
+    func decline(_ ask: PermissionAsk) {
+        pendingPrompt = nil
+        Self.snooze(key: Self.snoozeKey(ask))
+    }
+
 
     // MARK: - Start monitoring a city's buildings
 
     func startMonitoring(buildings: [Building], visitedIDs: Set<String>, userLocation: CLLocation? = nil) {
         #if !os(visionOS)
-        requestPermissionsIfNeeded()
+        lastBuildings = buildings
+        lastVisitedIDs = visitedIDs
+        refreshNotificationStatus()
+        askForLocationIfNeeded()
 
         // Clear any previously monitored regions
         for region in locationManager.monitoredRegions {
@@ -141,7 +220,12 @@ extension ProximityManager: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
         Task { @MainActor in
+            let wasGranted = self.isLocationGranted
             self.authorizationStatus = status
+            // "While Using" just granted: start watching the city that is open
+            if !wasGranted, self.isLocationGranted, !self.lastBuildings.isEmpty {
+                self.startMonitoring(buildings: self.lastBuildings, visitedIDs: self.lastVisitedIDs)
+            }
         }
     }
 

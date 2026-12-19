@@ -1,5 +1,5 @@
 /* Permission prompts (the English text is set in the target's build settings) */
-"NSLocationWhenInUseUsageDescription" = "O Stamped! mostra marcos próximos enquanto você explora.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "O Stamped! avisa quando você está perto de um marco, mesmo em segundo plano.";
+"NSLocationWhenInUseUsageDescription" = "O Stamped! usa sua localização para mostrar lugares por perto e avisar quando você estiver perto de um que ainda não carimbou.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "O Stamped! pode avisar quando você estiver perto de um lugar sem carimbo, mesmo com o app fechado, para você não passar por ele sem saber.";
 "NSCameraUsageDescription" = "Permita o acesso à câmera para fotografar o marco que você está visitando.";
 "NSPhotoLibraryUsageDescription" = "Permita o acesso às fotos para salvar e escolher fotos de marcos para seu passaporte.";

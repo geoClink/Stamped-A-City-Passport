@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "Tout afficher (%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "%lld de plus";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "Découvrez ce qui est près de vous";
+"perm.location.message" = "Stamped! utilise votre position pour vous montrer ce qui vous entoure et vous prévenir quand vous êtes près d'un lieu que vous n'avez pas encore tamponné.";
+"perm.always.title" = "Soyez prévenu quand vous êtes tout près";
+"perm.always.message" = "Beau premier tampon ! Si vous choisissez « Toujours », Stamped! peut vous prévenir près d'un lieu non tamponné, même app fermée. Sinon, vous n'êtes alerté que lorsque l'app est ouverte.";
+"perm.allow" = "Autoriser";
+"perm.notNow" = "Pas maintenant";
+"perm.reminder" = "Vous pouvez le modifier à tout moment dans Réglages.";
+"perm.banner.location" = "La localisation est désactivée : Stamped! ne peut pas vous prévenir quand un lieu est à proximité.";
+"perm.banner.notifications" = "Les notifications sont désactivées : vous ne recevrez pas les alertes de lieux à proximité.";
+"perm.openSettings" = "Ouvrir les Réglages";
+"perm.banner.dismiss" = "Fermer";
