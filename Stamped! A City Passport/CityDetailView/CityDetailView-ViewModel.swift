@@ -168,8 +168,11 @@ class CityDetailViewModel: ObservableObject {
         progressManager.toggleVisit(for: building.id, in: city.buildings)
         if isMarkingAsVisited {
             DS.Haptics.play(.impact)
-            // After the first stamp is the moment to ask about notifications and background alerts
+            // After the first stamp is the moment to ask about notifications and background alerts.
+            // Vision Pro has no nearby-landmark alerts, so its target doesn't include ProximityManager.
+            #if !os(visionOS)
             ProximityManager.shared.personDidStamp()
+            #endif
         }
     }
 
