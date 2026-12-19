@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "모두 보기(%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "%lld개 더 보기";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "내 주변을 확인해 보세요";
+"perm.location.message" = "Stamped!는 위치를 사용해 주변 장소를 보여 주고, 아직 스탬프를 찍지 않은 장소 근처에 오면 알려 드려요.";
+"perm.always.title" = "가까이 가면 알려 드릴게요";
+"perm.always.message" = "첫 스탬프를 축하해요! \"항상\"을 선택하면 앱이 닫혀 있어도 스탬프를 찍지 않은 장소 근처에서 알려 드릴 수 있어요. 선택하지 않으면 앱이 열려 있을 때만 알림을 받아요.";
+"perm.allow" = "허용";
+"perm.notNow" = "나중에";
+"perm.reminder" = "설정에서 언제든지 바꿀 수 있어요.";
+"perm.banner.location" = "위치가 꺼져 있어 근처에 장소가 있어도 Stamped!가 알려 드릴 수 없어요.";
+"perm.banner.notifications" = "알림이 꺼져 있어 근처 장소 알림을 받을 수 없어요.";
+"perm.openSettings" = "설정 열기";
+"perm.banner.dismiss" = "닫기";

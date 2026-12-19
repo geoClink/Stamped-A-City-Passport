@@ -504,3 +504,16 @@
 "Show all (%lld)" = "Show all (%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "%lld more";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "See what's near you";
+"perm.location.message" = "Stamped! uses your location to show what's around you and to tell you when you're close to a landmark you haven't stamped yet.";
+"perm.always.title" = "Get a nudge when you're close";
+"perm.always.message" = "Nice first stamp! If you choose \"Always\", Stamped! can tell you when you're near an unstamped landmark even when the app is closed. Without it, you still get alerts while the app is open.";
+"perm.allow" = "Allow";
+"perm.notNow" = "Not now";
+"perm.reminder" = "You can change this any time in Settings.";
+"perm.banner.location" = "Location is off, so Stamped! can't tell you when a landmark is nearby.";
+"perm.banner.notifications" = "Notifications are off, so alerts about nearby landmarks won't reach you.";
+"perm.openSettings" = "Open Settings";
+"perm.banner.dismiss" = "Dismiss";

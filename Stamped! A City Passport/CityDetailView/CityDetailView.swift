@@ -35,6 +35,8 @@ struct CityDetailView: View {
     /// A landmark page opened by "Open a Landmark" or "What's Near Me"
     @State private var requestedBuilding: Building?
     @ObservedObject private var navManager = NavigationManager.shared
+    @ObservedObject private var proximity = ProximityManager.shared
+    @Environment(\.scenePhase) private var scenePhase
     /// Which part of the city page shows under the tiles; kept between cities
     @AppStorage("city_page_tab") private var selectedTab: CityPageTab = .landmarks
 
@@ -98,6 +100,8 @@ struct CityDetailView: View {
                 
                 CityActionTiles(tiles: actionTiles, isHighContrast: isHighContrast)
                     .dsPageMargin()
+
+                PermissionBanner()
                 #if !os(visionOS)
                 if viewModel.city.isCampus {
                     CampusVisitSection(campus: viewModel.city, isHighContrast: isHighContrast)
@@ -244,6 +248,13 @@ struct CityDetailView: View {
         }
         .onDisappear {
             ProximityManager.shared.stopMonitoring()
+        }
+        // Back from Settings: pick up a changed notification setting
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { ProximityManager.shared.refreshNotificationStatus() }
+        }
+        .sheet(item: $proximity.pendingPrompt) { ask in
+            PermissionPromptSheet(ask: ask)
         }
         .onReceive(viewModel.$didJustComplete) { justCompleted in
             if justCompleted {

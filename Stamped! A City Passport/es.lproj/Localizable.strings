@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "Ver todo (%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "%lld más";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "Descubre lo que tienes cerca";
+"perm.location.message" = "Stamped! usa tu ubicación para mostrarte lo que hay a tu alrededor y avisarte cuando estés cerca de un lugar que aún no has sellado.";
+"perm.always.title" = "Recibe un aviso cuando estés cerca";
+"perm.always.message" = "¡Buen primer sello! Si eliges «Siempre», Stamped! puede avisarte cuando estés cerca de un lugar sin sellar, incluso con la app cerrada. Sin ello, recibirás avisos solo con la app abierta.";
+"perm.allow" = "Permitir";
+"perm.notNow" = "Ahora no";
+"perm.reminder" = "Puedes cambiarlo en cualquier momento en Ajustes.";
+"perm.banner.location" = "La ubicación está desactivada, así que Stamped! no puede avisarte cuando haya un lugar cerca.";
+"perm.banner.notifications" = "Las notificaciones están desactivadas, así que no te llegarán los avisos de lugares cercanos.";
+"perm.openSettings" = "Abrir Ajustes";
+"perm.banner.dismiss" = "Cerrar";

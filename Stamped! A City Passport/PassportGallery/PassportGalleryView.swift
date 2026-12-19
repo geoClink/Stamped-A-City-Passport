@@ -62,6 +62,14 @@ struct PassportGalleryView: View {
                         .navigationTitle("Countries")
                         .searchable(text: $searchText, placement: .sidebar, prompt: searchPrompt)
                         .macContentButtonStyle()
+                        #if os(iOS)
+                        // Room for long words at the largest text sizes, where they broke in the middle
+                        .navigationSplitViewColumnWidth(
+                            min: 320,
+                            ideal: dynamicTypeSize.isAccessibilitySize ? 480 : 375,
+                            max: 520
+                        )
+                        #endif
                 } detail: {
                     Group {
                         if showingCampusPage {
@@ -320,7 +328,7 @@ private extension PassportGalleryView {
                         selectedCountry = nil
                         showingCampusPage = true
                     } label: {
-                        HStack {
+                        sidebarRowLayout {
                             Label {
                                 Text(NSLocalizedString("All Campuses", comment: "Passport, iPad sidebar: the row that opens every campus stamp"))
                                     .foregroundStyle(.primary)
@@ -329,9 +337,10 @@ private extension PassportGalleryView {
                                     .foregroundStyle(brandColor)
                             }
                             .font(.headline)
-                            Spacer()
+                            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                             Text("\(stampedCampuses.count)/\(allCampuses.count)")
                                 .font(DS.Typography.data)
+                                .lineLimit(1)
                                 .foregroundStyle(.secondary)
                                 // Read as "3 of 101", not "3 slash 101"
                                 .accessibilityLabel(Text("\(stampedCampuses.count) of \(allCampuses.count)"))
@@ -357,12 +366,19 @@ private extension PassportGalleryView {
         }
     }
 
+    /// Name and count side by side; the count goes under the name at accessibility text sizes
+    var sidebarRowLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.xs))
+            : AnyLayout(HStackLayout())
+    }
+
     func countryRow(_ country: CityLocation.Country) -> some View {
             NavigationLink(value: country) {
-                HStack {
+                sidebarRowLayout {
                     Text(country.passportName)
                         .font(.headline)
-                    Spacer()
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                     if isCountryComplete(country) {
                         Image(systemName: "checkmark.seal.fill")
                             .foregroundColor(masteryColor)
@@ -373,6 +389,7 @@ private extension PassportGalleryView {
                         let done = inCountry.filter { isCityCompleted($0) }.count
                         Text("\(done)/\(inCountry.count)")
                             .font(DS.Typography.data)
+                            .lineLimit(1)
                             .foregroundStyle(.secondary)
                             .accessibilityLabel(Text("\(done) of \(inCountry.count)"))
                     }
