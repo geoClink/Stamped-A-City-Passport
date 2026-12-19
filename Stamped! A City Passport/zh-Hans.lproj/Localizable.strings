@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "显示全部（%lld）";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "另外 %lld 条";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "看看你附近有什么";
+"perm.location.message" = "Stamped! 会使用你的位置来显示周围的地点,并在你靠近尚未盖章的地点时提醒你。";
+"perm.always.title" = "靠近时收到提醒";
+"perm.always.message" = "第一枚印章盖好了!如果选择“始终”,即使应用已关闭,Stamped! 也能在你靠近未盖章的地点时提醒你。不选择的话,只有在应用打开时才会收到提醒。";
+"perm.allow" = "允许";
+"perm.notNow" = "暂不";
+"perm.reminder" = "你可以随时在“设置”中更改。";
+"perm.banner.location" = "定位已关闭,所以附近有地点时 Stamped! 无法提醒你。";
+"perm.banner.notifications" = "通知已关闭,所以你收不到附近地点的提醒。";
+"perm.openSettings" = "打开“设置”";
+"perm.banner.dismiss" = "关闭";

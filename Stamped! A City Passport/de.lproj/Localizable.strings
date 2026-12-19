@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "Alle anzeigen (%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "%lld weitere";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "Entdecke, was in deiner Nähe ist";
+"perm.location.message" = "Stamped! nutzt deinen Standort, um dir Orte in der Umgebung zu zeigen und dir Bescheid zu geben, wenn du in der Nähe eines Wahrzeichens bist, das du noch nicht gestempelt hast.";
+"perm.always.title" = "Lass dich erinnern, wenn du in der Nähe bist";
+"perm.always.message" = "Schöner erster Stempel! Wenn du „Immer“ wählst, kann Stamped! dich auch bei geschlossener App benachrichtigen, wenn ein ungestempeltes Wahrzeichen in der Nähe ist. Ohne das erhältst du Hinweise nur bei geöffneter App.";
+"perm.allow" = "Erlauben";
+"perm.notNow" = "Nicht jetzt";
+"perm.reminder" = "Du kannst das jederzeit in den Einstellungen ändern.";
+"perm.banner.location" = "Der Standort ist ausgeschaltet, daher kann Stamped! dir nicht sagen, wenn ein Wahrzeichen in der Nähe ist.";
+"perm.banner.notifications" = "Mitteilungen sind ausgeschaltet, daher erreichen dich keine Hinweise zu Wahrzeichen in der Nähe.";
+"perm.openSettings" = "Einstellungen öffnen";
+"perm.banner.dismiss" = "Schließen";

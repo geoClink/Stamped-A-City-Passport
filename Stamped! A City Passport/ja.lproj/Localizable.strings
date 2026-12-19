@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "すべて表示（%lld）";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "ほか%lld件";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "近くの場所を見つけよう";
+"perm.location.message" = "Stamped!は位置情報を使って、周りの場所を表示し、まだスタンプしていない場所の近くに来たときにお知らせします。";
+"perm.always.title" = "近くに来たらお知らせ";
+"perm.always.message" = "最初のスタンプ、おめでとうございます!「常に」を選ぶと、アプリを閉じていても、未スタンプの場所の近くでお知らせできます。選ばない場合は、アプリを開いている間だけお知らせします。";
+"perm.allow" = "許可";
+"perm.notNow" = "今はしない";
+"perm.reminder" = "設定でいつでも変更できます。";
+"perm.banner.location" = "位置情報がオフのため、近くに場所があってもStamped!はお知らせできません。";
+"perm.banner.notifications" = "通知がオフのため、近くの場所のお知らせは届きません。";
+"perm.openSettings" = "設定を開く";
+"perm.banner.dismiss" = "閉じる";

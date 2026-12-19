@@ -1397,3 +1397,16 @@
 "Show all (%lld)" = "Ver tudo (%lld)";
 /* On This Day card, home: shows the other events (count) */
 "%lld more" = "Mais %lld";
+
+/* Permission pre-prompts and denied-state banner (city page) */
+"perm.location.title" = "Veja o que está perto de você";
+"perm.location.message" = "O Stamped! usa sua localização para mostrar o que há por perto e avisar quando você estiver perto de um lugar que ainda não carimbou.";
+"perm.always.title" = "Receba um aviso quando estiver perto";
+"perm.always.message" = "Ótimo primeiro carimbo! Se você escolher \"Sempre\", o Stamped! pode avisar quando você estiver perto de um lugar sem carimbo, mesmo com o app fechado. Sem isso, você só recebe avisos com o app aberto.";
+"perm.allow" = "Permitir";
+"perm.notNow" = "Agora não";
+"perm.reminder" = "Você pode mudar isso a qualquer momento em Ajustes.";
+"perm.banner.location" = "A localização está desativada, então o Stamped! não pode avisar quando um lugar estiver por perto.";
+"perm.banner.notifications" = "As notificações estão desativadas, então você não receberá avisos de lugares por perto.";
+"perm.openSettings" = "Abrir Ajustes";
+"perm.banner.dismiss" = "Fechar";

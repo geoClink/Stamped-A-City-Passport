@@ -1,5 +1,5 @@
 /* Permission prompts (the English text is set in the target's build settings) */
-"NSLocationWhenInUseUsageDescription" = "Stamped! は探索中に近くの名所を表示します。";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Stamped! はバックグラウンドでも名所の近くに来たらお知らせします。";
+"NSLocationWhenInUseUsageDescription" = "Stamped!は位置情報を使って、近くの場所を表示し、まだスタンプしていない場所の近くに来たときにお知らせします。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Stamped!は、アプリを閉じていても、まだスタンプしていない場所の近くに来たときにお知らせできます。気づかずに通り過ぎることがなくなります。";
 "NSCameraUsageDescription" = "訪れている名所を撮影するためにカメラへのアクセスを許可してください。";
 "NSPhotoLibraryUsageDescription" = "パスポート用の名所の写真を保存・選択するために写真へのアクセスを許可してください。";
