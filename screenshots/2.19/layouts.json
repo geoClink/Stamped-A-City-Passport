@@ -11,7 +11,7 @@
      {"file": "05-my-trips-nyc.png", "x": 1860, "y": 1080, "w": 920, "win": true, "z": 3}]
   ],
   "vision": [
-    [{"file": "c1-past.png", "x": 1640, "y": 490, "w": 2100, "round": 44}],
+    [{"file": "c1-past.png", "x": 1840, "y": 443, "w": 1700, "round": 44}],
     [{"file": "c2-oldmap.png", "x": 1650, "y": 330, "w": 2050, "round": 44}],
     [{"file": "c3-timewalk.png", "x": 1600, "y": 511, "w": 2200, "round": 44}],
     [{"file": "04-panorama-360.png", "x": 1640, "y": 490, "w": 2100, "round": 44}],
