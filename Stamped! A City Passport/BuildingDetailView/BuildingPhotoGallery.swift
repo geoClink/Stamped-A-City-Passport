@@ -167,7 +167,7 @@ private struct GalleryFullScreenView: View {
                 case .failure:
                     Image(systemName: "photo.slash")
                         .font(.largeTitle)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(.white.opacity(DS.Opacity.o70))
                         .accessibilityLabel(Text("Image unavailable"))
                 default:
                     ProgressView()
@@ -182,7 +182,7 @@ private struct GalleryFullScreenView: View {
             VStack(spacing: DS.Space.xs) {
                 Text(verbatim: "\(number) / \(photos.count)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(.white.opacity(DS.Opacity.o70))
                     .accessibilityHidden(true)
                 Text(photo.credit)
                     .font(.footnote)

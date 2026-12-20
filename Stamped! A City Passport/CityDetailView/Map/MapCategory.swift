@@ -82,7 +82,7 @@ struct MapCategoryChips: View {
             chipRow
                 // Keep the chosen chip fully on screen instead of cut off at the edge
                 .onChange(of: selection) { _, chip in
-                    withAnimation(.snappy) { proxy.scrollTo(chip, anchor: .center) }
+                    withAnimation(DS.Motion.systemSnappy) { proxy.scrollTo(chip, anchor: .center) }
                 }
         }
         // The chips sit on the map, so very large text would cover it; they stop growing at XXL
@@ -95,7 +95,7 @@ struct MapCategoryChips: View {
                 ForEach(categories) { category in
                     let isSelected = category == selection
                     Button {
-                        withAnimation(.snappy) { selection = category }
+                        withAnimation(DS.Motion.systemSnappy) { selection = category }
                     } label: {
                         Label(category.title, systemImage: category.icon)
                             .font(.subheadline.weight(.semibold))
@@ -109,7 +109,7 @@ struct MapCategoryChips: View {
                                     Capsule().fill(.regularMaterial)
                                 }
                             }
-                            .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
+                            .shadow(color: .black.opacity(DS.Opacity.o12), radius: 4, y: 2)
                     }
                     .buttonStyle(.plain)
                     .id(category)
@@ -122,9 +122,9 @@ struct MapCategoryChips: View {
         // A soft fade at the edges says "there's more", instead of a hard cut through a chip
         .mask {
             HStack(spacing: DS.Space.none) {
-                LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 12)
+                LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: DS.Size.s12)
                 Color.black
-                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 12)
+                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: DS.Size.s12)
             }
         }
     }

@@ -34,8 +34,8 @@ struct ScanNudgeSheet: View {
         VStack(spacing: DS.Space.none) {
             // Handle
             Capsule()
-                .fill(Color.secondary.opacity(0.4))
-                .frame(width: 36, height: 4)
+                .fill(Color.secondary.opacity(DS.Opacity.o40))
+                .frame(width: DS.Size.s36, height: DS.Size.s4)
                 .padding(.top, DS.Space.m)
                 .padding(.bottom, DS.Space.xl)
                 .accessibilityHidden(true)

@@ -84,7 +84,7 @@ private struct ProgressRing: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Color.adventureOrange.opacity(0.2), lineWidth: 8)
+                .stroke(Color.adventureOrange.opacity(DS.Opacity.o20), lineWidth: 8)
             Circle()
                 .trim(from: 0, to: fraction)
                 .stroke(Color.adventureOrange, style: StrokeStyle(lineWidth: 8, lineCap: .round))
@@ -93,7 +93,7 @@ private struct ProgressRing: View {
                 .font(.headline)
                 .monospacedDigit()
         }
-        .frame(width: 72, height: 72)
+        .frame(width: DS.Size.s72, height: DS.Size.s72)
         // The rows beside it already say the numbers
         .accessibilityHidden(true)
     }

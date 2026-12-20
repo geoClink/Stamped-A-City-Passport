@@ -109,7 +109,7 @@ struct ArchitectPageView: View {
             .dsPageMargin()
             .padding(.top, DS.Space.l)
             .padding(.bottom, DS.Space.section)
-            .frame(maxWidth: 720, alignment: .leading)
+            .frame(maxWidth: DS.Size.s720, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .background(DS.Palette.pageBackground)
@@ -174,7 +174,7 @@ struct ArchitectPageView: View {
             // Reserve space so the list doesn't jump when the bio arrives
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                 .fill(DS.Palette.cardBackground)
-                .frame(height: 90)
+                .frame(height: DS.Size.s90)
                 .shimmering()
                 .accessibilityHidden(true)
         } else if let summary {

@@ -336,7 +336,7 @@ struct CityMapView: View {
                         addToTrip = AddToTripRequest(stop: .place(placeID: place.id), name: place.name)
                     },
                     onRemove: {
-                        withAnimation { progress.removeCustomPlace(place.id) }
+                        withAnimation(DS.Motion.standard) { progress.removeCustomPlace(place.id) }
                         selectedPlace = nil
                     },
                     onClose: { selectedPlace = nil }
@@ -389,7 +389,7 @@ struct CityMapView: View {
         .safeAreaInset(edge: .top, spacing: DS.Space.none) {
             topBar
         }
-        .animation(.spring(duration: 0.35), value: selectionKey)
+        .animation(DS.Motion.Spring.d35, value: selectionKey)
         // Fetch street-level imagery for the selected landmark or place, if Apple has it
         .task(id: selectionKey) {
             lookAroundScene = nil
@@ -947,13 +947,13 @@ struct CityMapView: View {
             Image(systemName: "questionmark")
                 .font(.footnote.weight(.bold))
                 .foregroundStyle(Color.primary)
-                .frame(width: 36, height: 36)
+                .frame(width: DS.Size.s36, height: DS.Size.s36)
                 .background {
                     Circle().fill(reduceTransparency
                         ? AnyShapeStyle(Color(UIColor.secondarySystemBackground))
                         : AnyShapeStyle(.regularMaterial))
                 }
-                .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
+                .shadow(color: .black.opacity(DS.Opacity.o12), radius: 4, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Map key")
@@ -993,13 +993,13 @@ struct CityMapView: View {
     // MARK: - Actions
 
     private func stamp(_ building: Building) {
-        withAnimation(.spring()) { viewModel.toggleVisited(for: building) }
-        if hapticsEnabled { DS.Haptics.play(progress.isVisited(building.id) ? .success : .warning) }
+        withAnimation(DS.Motion.Spring.standard) { viewModel.toggleVisited(for: building) }
+        if hapticsEnabled { DS.Haptics.play(progress.isVisited(building.id) ? .done : .undo) }
     }
 
     private func toggleWishlist(_ building: Building) {
-        withAnimation(.spring()) { progress.toggleWishlist(building.id) }
-        if hapticsEnabled { DS.Haptics.play(.selection) }
+        withAnimation(DS.Motion.Spring.standard) { progress.toggleWishlist(building.id) }
+        if hapticsEnabled { DS.Haptics.play(.tap) }
     }
 
     /// Moves the card to the previous/next landmark in walking order.
@@ -1118,7 +1118,7 @@ struct CityMapView: View {
                     showDayOverview(dayNumber: currentDay, route: dayRoute)
                     try? await Task.sleep(for: .seconds(3.5))
                     if Task.isCancelled { break }
-                    withAnimation { tripTourDayBanner = nil }
+                    withAnimation(DS.Motion.standard) { tripTourDayBanner = nil }
                 }
                 tripTourStepIndex = index
                 tripTourLabel = "Day \(step.dayNumber) · Stop \(step.stopNumber) of \(step.stopsInDay)"
@@ -1148,7 +1148,7 @@ struct CityMapView: View {
         if let date = touringTrip?.date(ofDayAt: dayNumber - 1) {
             banner += " · \(date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))"
         }
-        withAnimation {
+        withAnimation(DS.Motion.standard) {
             tripTourLine = dayRoute
             tripTourDayBanner = banner
         }
@@ -1185,7 +1185,7 @@ struct CityMapView: View {
         touringTrip = nil
         tripTourLabel = nil
         tripTourStepIndex = nil
-        withAnimation {
+        withAnimation(DS.Motion.standard) {
             tripTourDayBanner = nil
             tripTourLine = []
         }
@@ -1222,7 +1222,7 @@ struct CityMapView: View {
     private func cross(_ crossing: BridgeCrossing, of building: Building) {
         stopTour()
         selectedBuilding = nil
-        withAnimation { crossingName = building.name }
+        withAnimation(DS.Motion.standard) { crossingName = building.name }
         tourTask = Task { @MainActor in
             withAnimation(cameraAnimation(duration: 2.5)) { position = .camera(crossing.overviewCamera) }
             try? await Task.sleep(for: .seconds(reduceMotion ? 1.5 : 3.5))
@@ -1249,7 +1249,7 @@ struct CityMapView: View {
             guard !Task.isCancelled else { return }
             // Made it to the far end: counts toward the Bridges list and the badge
             progress.recordBridgeCrossing(building.id, allBridgeIDs: CrossableBridge.all.map(\.id))
-            withAnimation { crossingName = nil }
+            withAnimation(DS.Motion.standard) { crossingName = nil }
             tourTask = nil
             flyTo(building, duration: 2)
         }
@@ -1381,10 +1381,10 @@ private struct PinView: View {
                     .stroke(Color.adventureOrange, lineWidth: 3)
                     .frame(width: pinSize, height: pinSize)
                     .scaleEffect(pulse ? 1.9 : 1)
-                    .opacity(pulse ? 0 : 0.9)
+                    .opacity(pulse ? 0 : DS.Opacity.o90)
                     .onAppear {
                         guard !reduceMotion else { return }
-                        withAnimation(.easeOut(duration: 1.4).repeatForever(autoreverses: false)) { pulse = true }
+                        withAnimation(DS.Motion.Loop.ripple) { pulse = true }
                     }
             }
             Circle()
@@ -1409,7 +1409,7 @@ private struct PinView: View {
             }
         }
         .scaleEffect(isSelected ? 1.3 : 1)
-        .animation(reduceMotion ? nil : .spring(duration: 0.3), value: isSelected)
+        .animation(reduceMotion ? nil : DS.Motion.Spring.d30, value: isSelected)
         // One VoiceOver element per pin (not the tick and the heart separately); the label is set where it's used
         .accessibilityElement(children: .ignore)
     }
@@ -1491,7 +1491,7 @@ private struct MapLandmarkCard: View {
             if let lookAroundScene {
                 CardLookAroundPreview(scene: lookAroundScene)
                     // Tall enough to show a tall building, not just its front door
-                    .frame(height: 160)
+                    .frame(height: DS.Size.s160)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small))
                     // A clear layer on top takes the tap, so it opens Look Around
                     // instead of being swallowed by Apple's view underneath
@@ -1529,7 +1529,7 @@ private struct MapLandmarkCard: View {
 
             HStack(spacing: DS.Space.s) {
                 Button(action: onPrevious) {
-                    Image(systemName: "chevron.left").frame(width: 28, height: 28)
+                    Image(systemName: "chevron.left").frame(width: DS.Size.s28, height: DS.Size.s28)
                 }
                 .buttonStyle(MapCardButtonStyle())
                 .accessibilityLabel("Previous landmark")
@@ -1538,7 +1538,7 @@ private struct MapLandmarkCard: View {
                     Label("View Details", systemImage: "building.columns")
                         .frame(maxWidth: .infinity)
                         // minHeight, so the label can grow with large text
-                        .frame(minHeight: 28)
+                        .frame(minHeight: DS.Size.s28)
                 }
                 .buttonStyle(MapCardButtonStyle(filled: true))
                 .accessibilityHint("Opens the full page for \(building.displayName)")
@@ -1546,7 +1546,7 @@ private struct MapLandmarkCard: View {
                 // Transit directions in Apple Maps
                 if GetThere.canRoute(to: building) {
                     Button { GetThere.open(building) } label: {
-                        Image(systemName: "tram.fill").frame(width: 28, height: 28)
+                        Image(systemName: "tram.fill").frame(width: DS.Size.s28, height: DS.Size.s28)
                     }
                     .buttonStyle(MapCardButtonStyle())
                     .accessibilityLabel("Get There")
@@ -1554,7 +1554,7 @@ private struct MapLandmarkCard: View {
                 }
 
                 Button(action: onNext) {
-                    Image(systemName: "chevron.right").frame(width: 28, height: 28)
+                    Image(systemName: "chevron.right").frame(width: DS.Size.s28, height: DS.Size.s28)
                 }
                 .buttonStyle(MapCardButtonStyle())
                 .accessibilityLabel("Next landmark")
@@ -1581,7 +1581,7 @@ private struct MapLandmarkCard: View {
         }
         .tint(.adventureOrange)
         .padding(DS.Space.l)
-        .frame(maxWidth: 520)
+        .frame(maxWidth: DS.Size.s520)
         .background {
             RoundedRectangle(cornerRadius: DS.Radius.large)
                 .fill(reduceTransparency
@@ -1606,7 +1606,7 @@ private struct QuickAction: View {
                 Image(systemName: systemImage)
                     .font(.title3)
                     // Same height for every symbol, so the tiles line up (the suitcase is taller)
-                    .frame(height: 24)
+                    .frame(height: DS.Size.s24)
                     .contentTransition(.symbolEffect(.replace))
                     // The title says it; VoiceOver shouldn't read the symbol's name too
                     .accessibilityHidden(true)
@@ -1788,7 +1788,7 @@ private struct CustomPlacePin: View {
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 3)
             .scaleEffect(isSelected ? 1.3 : 1)
-            .animation(reduceMotion ? nil : .spring(duration: 0.3), value: isSelected)
+            .animation(reduceMotion ? nil : DS.Motion.Spring.d30, value: isSelected)
     }
 }
 
@@ -1821,7 +1821,7 @@ private struct CustomPlaceCard: View {
                 Image(systemName: CustomPlace.icon(forCategory: place.category))
                     .font(.title2)
                     .foregroundStyle(.white)
-                    .frame(width: 52, height: 52)
+                    .frame(width: DS.Size.s52, height: DS.Size.s52)
                     .background(DS.Palette.wishlist, in: RoundedRectangle(cornerRadius: DS.Radius.small))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
@@ -1871,12 +1871,12 @@ private struct CustomPlaceCard: View {
                 Button(action: onAddToTrip) {
                     Label("Add to Trip", systemImage: "suitcase.rolling")
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: 28)
+                        .frame(minHeight: DS.Size.s28)
                 }
                 .buttonStyle(MapCardButtonStyle(filled: true))
 
                 Button(role: .destructive, action: onRemove) {
-                    Image(systemName: "heart.slash").frame(width: 28, height: 28)
+                    Image(systemName: "heart.slash").frame(width: DS.Size.s28, height: DS.Size.s28)
                 }
                 .buttonStyle(MapCardButtonStyle(tint: .red))
                 .accessibilityLabel("Remove from Want to Visit")
@@ -1884,7 +1884,7 @@ private struct CustomPlaceCard: View {
         }
         .tint(.adventureOrange)
         .padding(DS.Space.l)
-        .frame(maxWidth: 520)
+        .frame(maxWidth: DS.Size.s520)
         .background {
             RoundedRectangle(cornerRadius: DS.Radius.large)
                 .fill(reduceTransparency
@@ -1905,9 +1905,9 @@ private struct LegendRow: View {
     var body: some View {
         HStack(spacing: DS.Space.xsPlus) {
             if isRing {
-                Circle().stroke(color, lineWidth: 2).frame(width: 10, height: 10)
+                Circle().stroke(color, lineWidth: 2).frame(width: DS.Size.s10, height: DS.Size.s10)
             } else {
-                Circle().fill(color).frame(width: 10, height: 10)
+                Circle().fill(color).frame(width: DS.Size.s10, height: DS.Size.s10)
             }
             Text(label)
                 .font(.footnote)

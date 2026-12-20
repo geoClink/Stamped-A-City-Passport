@@ -51,9 +51,9 @@ struct QuickConverterView: View {
                 }
                 
                 Button {
-                    withAnimation(reduceMotion || systemReduceMotion ? .none : .spring(response: 0.3, dampingFraction: 0.6)) {
+                    withAnimation(reduceMotion || systemReduceMotion ? .none : DS.Motion.Spring.r30d60) {
                         viewModel.isSwapped.toggle()
-                        DS.Haptics.play(.impact)
+                        DS.Haptics.play(.toggle)
                     }
                     let from = viewModel.isSwapped ? viewModel.city.details.currencyCode : viewModel.selectedHomeCurrency
                     let to = viewModel.isSwapped ? viewModel.selectedHomeCurrency : viewModel.city.details.currencyCode
@@ -63,7 +63,7 @@ struct QuickConverterView: View {
                         .font(.title)
                         .foregroundColor(accentColor)
                         .frame(width: swapButtonSize, height: swapButtonSize)
-                        .background(Color.white.opacity(0.001))
+                        .background(Color.white.opacity(DS.Opacity.hitTarget))
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Swap conversion direction")
@@ -157,7 +157,7 @@ struct QuickConverterView: View {
         // Sits inside a card, so it takes the small radius
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                .fill(isHighContrast ? Color(UIColor.systemBackground) : accentColor.opacity(0.06))
+                .fill(isHighContrast ? Color(UIColor.systemBackground) : accentColor.opacity(DS.Opacity.o6))
         )
         .overlay(
             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)

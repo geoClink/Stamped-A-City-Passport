@@ -225,7 +225,7 @@ private extension PassportGalleryView {
         .contentShape(Rectangle())
         .hoverEffect(.lift)
         .onTapGesture {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             action()
         }
         .accessibilityElement(children: .combine)
@@ -346,7 +346,7 @@ private extension PassportGalleryView {
                                 .accessibilityLabel(Text("\(stampedCampuses.count) of \(allCampuses.count)"))
                         }
                     }
-                    .listRowBackground(showingCampusPage ? brandColor.opacity(0.1) : Color.clear)
+                    .listRowBackground(showingCampusPage ? brandColor.opacity(DS.Opacity.o10) : Color.clear)
                 } header: {
                     DSSectionHeader(title: "CAMPUSES", systemImage: "graduationcap.fill", isHighContrast: highContrast) { EmptyView() }
                 }
@@ -395,7 +395,7 @@ private extension PassportGalleryView {
                     }
                 }
             }
-            .listRowBackground(selectedCountry == country ? brandColor.opacity(0.1) : Color.clear)
+            .listRowBackground(selectedCountry == country ? brandColor.opacity(DS.Opacity.o10) : Color.clear)
     }
     
     func passportPage(for country: CityLocation.Country) -> some View {
@@ -427,7 +427,7 @@ private extension PassportGalleryView {
                 
                 Capsule()
                     .fill(brandColor)
-                    .frame(height: 4)
+                    .frame(height: DS.Size.s4)
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: DS.Space.xl)], spacing: DS.Space.xl) {
                     let countryCities = visibleCities(in: country)
@@ -436,7 +436,7 @@ private extension PassportGalleryView {
                             MiniPassportStamp(city: city, highContrast: highContrast)
                                 .contentShape(Rectangle())
                                 .onTapGesture {
-                                    if hapticsEnabled { DS.Haptics.play(.selection) }
+                                    if hapticsEnabled { DS.Haptics.play(.tap) }
                                     selectedCity = city
                                 }
                                 .accessibilityAddTraits(.isButton)
@@ -497,7 +497,7 @@ private extension PassportGalleryView {
                     Text("EXPLORATION PROGRESS")
                         .font(DS.Typography.label)
                         .tracking(1.2)
-                        .foregroundColor(highContrast ? brandColor : .white.opacity(0.8))
+                        .foregroundColor(highContrast ? brandColor : .white.opacity(DS.Opacity.o80))
                         // Two lines at the largest text sizes, where one was cut off
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
@@ -509,7 +509,7 @@ private extension PassportGalleryView {
                     if !allCampuses.isEmpty {
                         Text(String(format: NSLocalizedString("%d of %d campuses", comment: "Passport header: completed campuses, e.g. 2 of 101 campuses"), stampedCampuses.count, allCampuses.count))
                             .font(.subheadline.weight(.semibold))
-                            .foregroundColor(highContrast ? brandColor : .white.opacity(0.85))
+                            .foregroundColor(highContrast ? brandColor : .white.opacity(DS.Opacity.o85))
                             // Shrinks a little at the largest text sizes, where it was cut off
                             .minimumScaleFactor(0.7)
                     }
@@ -519,14 +519,14 @@ private extension PassportGalleryView {
                 if !dynamicTypeSize.isAccessibilitySize {
                     Image(systemName: "globe.americas.fill")
                         .font(.largeTitle)
-                        .foregroundColor(highContrast ? brandColor : .white.opacity(0.5))
+                        .foregroundColor(highContrast ? brandColor : .white.opacity(DS.Opacity.o50))
                         .accessibilityHidden(true)
                 }
             }
             
             ProgressView(value: Double(completedCount), total: Double(max(cityCount, 1)))
                 .tint(highContrast ? brandColor : .white)
-                .background(highContrast ? brandColor.opacity(0.2) : Color.black.opacity(0.1))
+                .background(highContrast ? brandColor.opacity(DS.Opacity.o20) : Color.black.opacity(DS.Opacity.o10))
                 .scaleEffect(x: 1, y: 2.5)
                 .clipShape(Capsule())
         }
@@ -571,7 +571,7 @@ private extension PassportGalleryView {
                             MiniPassportStamp(city: city, highContrast: highContrast)
                                 .contentShape(Rectangle())
                                 .onTapGesture {
-                                    if hapticsEnabled { DS.Haptics.play(.selection) }
+                                    if hapticsEnabled { DS.Haptics.play(.tap) }
                                     selectedCity = city
                                 }
                                 .accessibilityAddTraits(.isButton)
@@ -602,7 +602,7 @@ private extension PassportGalleryView {
                                 MiniPassportStamp(city: campus, highContrast: highContrast)
                                     .contentShape(Rectangle())
                                     .onTapGesture {
-                                        if hapticsEnabled { DS.Haptics.play(.selection) }
+                                        if hapticsEnabled { DS.Haptics.play(.tap) }
                                         selectedCity = campus
                                     }
                                     .accessibilityAddTraits(.isButton)
@@ -637,7 +637,7 @@ private extension PassportGalleryView {
                         MiniPassportStamp(city: campus, highContrast: highContrast)
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                if hapticsEnabled { DS.Haptics.play(.selection) }
+                                if hapticsEnabled { DS.Haptics.play(.tap) }
                                 selectedCity = campus
                             }
                             .accessibilityAddTraits(.isButton)
@@ -792,7 +792,7 @@ struct LockedStampView: View {
         .overlay(
             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                 .strokeBorder(
-                    isHighContrast ? fgColor : Color.secondary.opacity(0.6),
+                    isHighContrast ? fgColor : Color.secondary.opacity(DS.Opacity.o60),
                     style: StrokeStyle(lineWidth: isHighContrast ? 2 : 1, dash: isHighContrast ? [] : [4, 3])
                 )
         )

@@ -126,7 +126,7 @@ struct PanoramaImmersiveView: View {
             .tint(.red)
         }
         .padding(DS.Space.xl)
-        .frame(width: 440)
+        .frame(width: DS.Size.s440)
         .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.large))
     }
 }

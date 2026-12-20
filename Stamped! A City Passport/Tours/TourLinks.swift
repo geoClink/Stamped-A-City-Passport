@@ -304,7 +304,7 @@ private extension View {
             .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
             .background(
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                    .fill(tint.opacity(0.12))
+                    .fill(tint.opacity(DS.Opacity.o12))
             )
     }
 }

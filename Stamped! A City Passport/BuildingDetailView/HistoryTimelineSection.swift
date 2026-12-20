@@ -134,13 +134,13 @@ private struct TimelineRow: View {
                 Image(systemName: icon)
                     .font(.caption.bold())
                     .foregroundStyle(.white)
-                    .frame(width: 24, height: 24)
+                    .frame(width: DS.Size.s24, height: DS.Size.s24)
                     .background(isHighContrast ? Color.primary : DS.Palette.accent, in: Circle())
                 if !isLast {
                     Rectangle()
-                        .fill(Color.secondary.opacity(0.4))
-                        .frame(width: 2)
-                        .frame(minHeight: 20)
+                        .fill(Color.secondary.opacity(DS.Opacity.o40))
+                        .frame(width: DS.Size.s2)
+                        .frame(minHeight: DS.Size.s20)
                 }
             }
             .accessibilityHidden(true)

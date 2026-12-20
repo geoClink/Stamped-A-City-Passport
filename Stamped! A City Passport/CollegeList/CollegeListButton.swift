@@ -21,10 +21,10 @@ struct CollegeListButton: View {
     var body: some View {
         Button {
             // Reduce Motion: no bounce
-            withAnimation(reduceMotion ? .default : .spring(response: 0.3, dampingFraction: 0.6)) {
+            withAnimation(reduceMotion ? DS.Motion.standard : DS.Motion.Spring.r30d60) {
                 store.toggle(campus)
             }
-            DS.Haptics.play(isOnList ? .success : .selection)
+            DS.Haptics.play(isOnList ? .done : .tap)
         } label: {
             Image(systemName: isOnList ? "heart.fill" : "heart")
                 .font(.title3.weight(isHighContrast ? .bold : .semibold))

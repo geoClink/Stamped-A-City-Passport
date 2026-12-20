@@ -32,7 +32,7 @@ struct TripStopRow: View {
                 .foregroundStyle(tint)
                 .frame(width: iconSize, height: iconSize)
                 .background(
-                    tint.opacity(0.15),
+                    tint.opacity(DS.Opacity.o15),
                     in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                 )
                 .accessibilityHidden(true)

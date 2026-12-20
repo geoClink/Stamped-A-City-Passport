@@ -79,7 +79,7 @@ struct StampedCommands: Commands {
         CommandGroup(after: .sidebar) {
             #if os(macOS)
             Button(showingDetails ? "Hide City Details" : "Show City Details") {
-                withAnimation { showingDetails.toggle() }
+                withAnimation(DS.Motion.standard) { showingDetails.toggle() }
             }
             .keyboardShortcut("i", modifiers: [.command, .option])
             Divider()

@@ -157,7 +157,7 @@ struct WorldMapView: View {
                     Annotation(city.displayName, coordinate: cluster.coordinate, anchor: .bottom) {
                         CityMapPin(visited: visited, isSelected: isSelected)
                             .onTapGesture {
-                                DS.Haptics.play(.selection)
+                                DS.Haptics.play(.tap)
                                 withAnimation(DS.Motion.snappy) {
                                     selectedCity = (selectedCity == city) ? nil : city
                                 }
@@ -179,7 +179,7 @@ struct WorldMapView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { mapWidth = $0 }
         .mapStyle(.standard(elevation: .realistic))
         .onTapGesture {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            withAnimation(DS.Motion.Spring.r30d80) {
                 selectedCity = nil
             }
         }
@@ -187,10 +187,10 @@ struct WorldMapView: View {
 
     /// Tapping a bubble zooms in until its pins come apart.
     private func zoom(into cluster: MapCluster<CityLocation.City>) {
-        DS.Haptics.play(.selection)
+        DS.Haptics.play(.tap)
         let region = cluster.zoomRegion(coordinateOf: Self.coordinate(of:), minimumSpan: 0.6)
         // With Reduce Motion the map jumps straight there
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.6)) {
+        withAnimation(reduceMotion ? nil : DS.Motion.Ease.inOut60) {
             cameraPosition = .region(region)
         }
     }
@@ -207,8 +207,8 @@ struct WorldMapView: View {
             calloutHeaderLayout {
                 ZStack {
                     Circle()
-                        .fill(visited ? DS.Palette.accent.opacity(0.15) : DS.Palette.insetFill)
-                        .frame(width: 44, height: 44)
+                        .fill(visited ? DS.Palette.accent.opacity(DS.Opacity.o15) : DS.Palette.insetFill)
+                        .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                     // Empty stamp slot until visited, like the landmark rows
                     Image(systemName: visited ? "checkmark.seal.fill" : "seal")
                         .font(.title3.weight(.semibold))
@@ -252,7 +252,7 @@ struct WorldMapView: View {
             Divider().padding(.horizontal, DS.Space.l)
 
             Button {
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
                 #if os(macOS)
                 // Mac: show the city in the main window, like picking it in the sidebar,
                 // and close the map so the main window comes forward
@@ -288,7 +288,7 @@ struct WorldMapView: View {
         .padding(.bottom, DS.Space.s)
         // Tapping the map closes the card; VoiceOver's two-finger scrub does the same
         .accessibilityAction(.escape) {
-            withAnimation { selectedCity = nil }
+            withAnimation(DS.Motion.standard) { selectedCity = nil }
         }
     }
 
@@ -353,14 +353,14 @@ struct WorldMapView: View {
             ZStack {
                 Circle()
                     .fill(visited ? DS.Palette.accent : Color.white)
-                    .frame(width: 12, height: 12)
+                    .frame(width: DS.Size.s12, height: DS.Size.s12)
                     .overlay(
                         Circle().stroke(
                             visited ? Color.white : Color(UIColor.systemGray2),
                             lineWidth: visited ? 2 : 1.5
                         )
                     )
-                    .shadow(color: .black.opacity(0.2), radius: 1, x: 0, y: 1)
+                    .shadow(color: .black.opacity(DS.Opacity.o20), radius: 1, x: 0, y: 1)
             }
             Text(label)
                 .font(.caption)
@@ -382,7 +382,7 @@ private struct CityMapPin: View {
                 // Solid orange with white border — pops on any map background
                 Circle()
                     .fill(DS.Palette.accent)
-                    .frame(width: isSelected ? 20 : 14, height: isSelected ? 20 : 14)
+                    .frame(width: isSelected ? DS.Size.s20 : DS.Size.s14, height: isSelected ? DS.Size.s20 : DS.Size.s14)
                     .overlay(
                         Circle().stroke(Color.white, lineWidth: 2.5)
                     )
@@ -391,21 +391,21 @@ private struct CityMapPin: View {
                 // Hollow white with gray outline — clearly "not yet"
                 Circle()
                     .fill(Color.white)
-                    .frame(width: isSelected ? 16 : 10, height: isSelected ? 16 : 10)
+                    .frame(width: isSelected ? DS.Size.s16 : DS.Size.s10, height: isSelected ? DS.Size.s16 : DS.Size.s10)
                     .overlay(
                         Circle().stroke(Color(UIColor.systemGray2), lineWidth: 1.5)
                     )
-                    .shadow(color: .black.opacity(0.2), radius: 1, x: 0, y: 1)
+                    .shadow(color: .black.opacity(DS.Opacity.o20), radius: 1, x: 0, y: 1)
             }
 
             if isSelected {
                 Circle()
                     .stroke(visited ? DS.Palette.accent : Color(UIColor.systemGray2), lineWidth: 2)
-                    .frame(width: visited ? 30 : 24, height: visited ? 30 : 24)
-                    .opacity(0.5)
+                    .frame(width: visited ? DS.Size.s30 : DS.Size.s24, height: visited ? DS.Size.s30 : DS.Size.s24)
+                    .opacity(DS.Opacity.o50)
             }
         }
-        .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
+        .animation(reduceMotion ? nil : DS.Motion.Spring.r30d70, value: isSelected)
         // Only shapes inside, so make the pin itself the VoiceOver element (labelled where it's used)
         .accessibilityElement()
     }

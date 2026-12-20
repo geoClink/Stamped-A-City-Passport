@@ -85,7 +85,7 @@ struct BridgesSheet: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 460, minHeight: 560)
+        .frame(minWidth: DS.Size.s460, minHeight: DS.Size.s560)
         #endif
         .fullScreenCover(item: $bridgeToCross) { bridge in
             BridgeCrossingMap(bridge: bridge)
@@ -96,7 +96,7 @@ struct BridgesSheet: View {
         let isCrossed = progress.hasCrossedBridge(bridge.id)
         return HStack(spacing: DS.Space.m) {
             WikiBuildingPhoto(building: bridge.building, height: 56)
-                .frame(width: 56, height: 56)
+                .frame(width: DS.Size.s56, height: DS.Size.s56)
                 .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: DS.Space.xs) {
@@ -115,7 +115,7 @@ struct BridgesSheet: View {
             }
             Spacer(minLength: DS.Space.s)
             Button {
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
                 bridgeToCross = bridge
             } label: {
                 Text(isCrossed ? "Cross again" : "Cross it")

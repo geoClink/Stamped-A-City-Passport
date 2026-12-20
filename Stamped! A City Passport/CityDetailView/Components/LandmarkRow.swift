@@ -27,7 +27,7 @@ struct LandmarkRow: View {
             Image(systemName: isVisited ? "checkmark.seal.fill" : "seal")
                 .font(.title)
                 .foregroundColor(
-                    isHighContrast ? .primary : (isVisited ? DS.Palette.accent : Color.secondary.opacity(0.6))
+                    isHighContrast ? .primary : (isVisited ? DS.Palette.accent : Color.secondary.opacity(DS.Opacity.o60))
                 )
                 .accessibilityHidden(true)
                 .accessibilityLabel(isVisited ? "Visited, \(building.displayName)" : "Next goal: \(building.displayName)")

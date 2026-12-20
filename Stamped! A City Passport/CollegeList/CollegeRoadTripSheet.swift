@@ -99,7 +99,7 @@ struct CollegeRoadTripSheet: View {
             } else {
                 selected.insert(campus)
             }
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
         } label: {
             HStack(spacing: DS.Space.m) {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
@@ -161,7 +161,7 @@ struct CollegeRoadTripSheet: View {
 
     private func createTrip() {
         guard let trip = tripStore.collegeRoadTrip(for: chosen) else { return }
-        DS.Haptics.play(.success)
+        DS.Haptics.play(.done)
         dismiss()
         onCreate(trip)
     }

@@ -149,7 +149,7 @@ struct HomeCollectionsRow: View {
                 .tint(isHighContrast ? .primary : DS.Palette.accent)
         }
         // Wider at accessibility sizes, so the names aren't cut off
-        .frame(width: dynamicTypeSize.isAccessibilitySize ? 240 : 124, alignment: .leading)
+        .frame(width: dynamicTypeSize.isAccessibilitySize ? DS.Size.s240 : DS.Size.s124, alignment: .leading)
         .dsCard(padding: DS.Space.m, isHighContrast: isHighContrast)
         .contentShape(Rectangle())
         .hoverEffect(.lift)
@@ -216,7 +216,7 @@ struct ThemedSetSheet: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 440, minHeight: 520)
+        .frame(minWidth: DS.Size.s440, minHeight: DS.Size.s520)
         #endif
     }
 }

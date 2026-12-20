@@ -16,8 +16,8 @@ extension PassportView {
             HStack(spacing: DS.Space.m) {
                 ZStack {
                     Circle()
-                        .fill(brandColor.opacity(0.1))
-                        .frame(width: 50, height: 50)
+                        .fill(brandColor.opacity(DS.Opacity.o10))
+                        .frame(width: DS.Size.s50, height: DS.Size.s50)
                     Image(systemName: "medal.fill")
                         .foregroundColor(brandColor)
                 }
@@ -54,7 +54,7 @@ extension PassportView {
         return VStack(spacing: DS.Space.xl) {
             ZStack {
                 Circle()
-                    .stroke(brandColor.opacity(0.1), lineWidth: 12)
+                    .stroke(brandColor.opacity(DS.Opacity.o10), lineWidth: 12)
                 Circle()
                     .trim(from: 0, to: percentage)
                     .stroke(brandColor, style: StrokeStyle(lineWidth: 12, lineCap: .round))
@@ -70,7 +70,7 @@ extension PassportView {
                         .foregroundColor(.secondary)
                 }
             }
-            .frame(width: 140, height: 140)
+            .frame(width: DS.Size.s140, height: DS.Size.s140)
             // "42%, COMPLETE" as one element
             .accessibilityElement(children: .combine)
             
@@ -82,7 +82,7 @@ extension PassportView {
         .padding(DS.Space.section)
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                .fill(brandColor.opacity(0.05))
+                .fill(brandColor.opacity(DS.Opacity.o5))
         )
     }
 
@@ -116,7 +116,7 @@ extension PassportView {
                     .accessibilityLabel(L.Stamp.accessibilityLabel(city.displayName))
                 } else {
                     Image(systemName: visitedCount > 0 ? "hourglass" : "lock.fill")
-                        .foregroundColor(.secondary.opacity(0.4))
+                        .foregroundColor(.secondary.opacity(DS.Opacity.o40))
                         .accessibilityHidden(true) // the "x / y Collected" line says it
                 }
             }
@@ -126,14 +126,14 @@ extension PassportView {
                 .scaleEffect(x: 1, y: 1.5)
         }
         .passportCard(isHighContrast: isHighContrast, brandColor: brandColor)
-        .opacity(visitedCount > 0 ? 1 : 0.6) // Visual cue for unstarted cities
+        .opacity(visitedCount > 0 ? 1 : DS.Opacity.o60) // Visual cue for unstarted cities
     }
     
     var customEmptyState: some View {
         VStack(spacing: DS.Space.xl) {
             Image(systemName: "passport")
                 .font(.system(size: emptyIconSize))
-                .foregroundColor(.secondary.opacity(0.3))
+                .foregroundColor(.secondary.opacity(DS.Opacity.o30))
                 .accessibilityHidden(true)
             Text("Begin Your Journey")
                 .font(.title.bold())
@@ -178,7 +178,7 @@ struct PassportCardStyle: ViewModifier {
             .padding(DS.Space.l)
             .background(
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                    .fill(isHighContrast ? Color.primary.opacity(0.1) : DS.Palette.cardBackground)
+                    .fill(isHighContrast ? Color.primary.opacity(DS.Opacity.o10) : DS.Palette.cardBackground)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)

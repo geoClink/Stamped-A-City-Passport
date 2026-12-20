@@ -55,7 +55,7 @@ struct GlobalDiscoveryApp: App {
                         .transition(.opacity)
                 }
             }
-            .animation(.spring(response: 0.7, dampingFraction: 0.85), value: hasSeenOnboarding)
+            .animation(DS.Motion.Spring.r70d85, value: hasSeenOnboarding)
             // Finishing a city or campus is when to ask for an App Store rating
             .reviewPromptAfterCompletingCity()
             .tipPromptAfterStamps()
@@ -84,7 +84,7 @@ struct GlobalDiscoveryApp: App {
                 }
             }
             #if os(macOS)
-            .frame(minWidth: 960, minHeight: 640)
+            .frame(minWidth: DS.Size.s960, minHeight: DS.Size.s640)
             // The app's buttons draw their own circles, capsules and cards (designed for iOS);
             // without this the Mac adds its gray push-button bezel around every one of them
             .buttonStyle(.borderless)

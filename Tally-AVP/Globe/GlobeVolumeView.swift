@@ -316,7 +316,7 @@ private struct GlobeCityCard: View {
             Button("Show in Main Window", systemImage: "map", action: onShow)
         }
         .padding(DS.Space.gutter)
-        .frame(width: 320)
+        .frame(width: DS.Size.s320)
         .glassBackgroundEffect()
     }
 }

@@ -79,7 +79,7 @@ struct StudentLifeSection: View {
             }
             .contentShape(Rectangle())
             .onTapGesture {
-                withAnimation(.snappy) {
+                withAnimation(DS.Motion.systemSnappy) {
                     if isExpanded { expandedIDs.remove(spot.id) } else { expandedIDs.insert(spot.id) }
                 }
             }

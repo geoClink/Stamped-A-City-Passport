@@ -43,7 +43,7 @@ struct EventsSection: View {
                     HStack(spacing: DS.Space.m) {
                         Image(systemName: "ticket.fill")
                             .font(.title2)
-                            .foregroundColor(.secondary.opacity(0.5))
+                            .foregroundColor(.secondary.opacity(DS.Opacity.o50))
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: DS.Space.xxs) {
                             Text("No Upcoming Events")
@@ -272,7 +272,7 @@ private struct EventRow: View {
         HStack(alignment: .top, spacing: DS.Space.m) {
             ZStack {
                 RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                    .fill(accentColor.opacity(0.15))
+                    .fill(accentColor.opacity(DS.Opacity.o15))
                     .frame(width: badgeSize, height: badgeSize)
                 Image(systemName: event.category.icon)
                     .font(.subheadline.weight(.medium))
@@ -344,10 +344,10 @@ private struct FilterChip: View {
             .foregroundColor(isSelected ? (color == .primary ? Color(UIColor.systemBackground) : .white) : color)
             .padding(.horizontal, DS.Space.m)
             .padding(.vertical, DS.Space.s)
-            .background(Capsule().fill(isSelected ? color : color.opacity(0.12)))
+            .background(Capsule().fill(isSelected ? color : color.opacity(DS.Opacity.o12)))
         }
         .buttonStyle(.plain)
-        .animation(.easeInOut(duration: 0.15), value: isSelected)
+        .animation(DS.Motion.Ease.inOut15, value: isSelected)
         // The label is the chip's own text; the .isSelected trait already says "Selected"
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
@@ -372,7 +372,7 @@ private struct EventCard: View {
             if let url = event.ticketURL {
                 Link(destination: url) { cardContent }
                     .simultaneousGesture(TapGesture().onEnded {
-                        DS.Haptics.play(.selection)
+                        DS.Haptics.play(.tap)
                     })
             } else {
                 cardContent
@@ -389,7 +389,7 @@ private struct EventCard: View {
             HStack(alignment: .top) {
                 ZStack {
                     RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                        .fill(accentColor.opacity(0.15))
+                        .fill(accentColor.opacity(DS.Opacity.o15))
                         .frame(width: badgeSize, height: badgeSize)
                     Image(systemName: event.category.icon)
                         .font(.subheadline.weight(.medium))
@@ -405,7 +405,7 @@ private struct EventCard: View {
                         .lineLimit(1)
                         .padding(.horizontal, DS.Space.s)
                         .padding(.vertical, DS.Space.xs)
-                        .background(Capsule().fill(accentColor.opacity(0.12)))
+                        .background(Capsule().fill(accentColor.opacity(DS.Opacity.o12)))
                 }
             }
 

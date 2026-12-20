@@ -68,7 +68,7 @@ extension TripStore {
             }
             addedAny = true
         }
-        if addedAny { DS.Haptics.play(.success) }
+        if addedAny { DS.Haptics.play(.done) }
         return addedAny
     }
 }

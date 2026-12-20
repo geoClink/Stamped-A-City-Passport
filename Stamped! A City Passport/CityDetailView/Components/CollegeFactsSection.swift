@@ -150,9 +150,9 @@ struct CollegeFactsSection: View {
                     GeometryReader { proxy in
                         Capsule()
                             .fill(accent)
-                            .frame(width: proxy.size.width * program.share / max(programs[0].share, 0.01))
+                            .frame(width: proxy.size.width * program.share / max(programs[0].share, DS.Size.s0_01))
                     }
-                    .frame(height: 4)
+                    .frame(height: DS.Size.s4)
                     .accessibilityHidden(true)
                 }
                 .accessibilityElement(children: .combine)

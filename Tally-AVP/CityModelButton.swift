@@ -47,7 +47,7 @@ struct CityModelButton: View {
         case .downloading(let fraction):
             HStack(spacing: DS.Space.m) {
                 ProgressView(value: fraction)
-                    .frame(width: 120)
+                    .frame(width: DS.Size.s120)
                     .accessibilityLabel(Text("Downloading \(cityName) in 3D…"))
                 Button("Cancel") {
                     models.cancelDownload(cityName)

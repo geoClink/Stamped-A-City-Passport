@@ -58,7 +58,7 @@ extension CityDetailView {
                 Image(systemName: icon)
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                     .font(.subheadline)
-                    .frame(width: 20)
+                    .frame(width: DS.Size.s20)
                 
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(title)
@@ -96,7 +96,7 @@ private extension CityDetailView {
                 soundManager.speakGreeting(cleanGreeting, for: viewModel.city.country)
             }
             
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
         }) {
             HStack(spacing: DS.Space.s) {
                 Image(systemName: soundManager.isSpeaking ? "speaker.wave.3.circle.fill" : "speaker.wave.2.circle.fill")
@@ -111,10 +111,10 @@ private extension CityDetailView {
     
     var currencySwapButton: some View {
         Button(action: {
-            withAnimation(.spring()) {
+            withAnimation(DS.Motion.Spring.standard) {
                 viewModel.isSwapped.toggle()
             }
-            DS.Haptics.play(.impact)
+            DS.Haptics.play(.toggle)
         }) {
             Label(viewModel.isSwapped ? "Local → Home" : "Home → Local", systemImage: "arrow.left.arrow.right.circle")
                 .font(.caption.bold())
@@ -159,7 +159,7 @@ private extension CityDetailView {
                     Text(viewModel.convertAmount(viewModel.userBaseAmount))
                         .font(.title3.bold())
                         .foregroundColor(isHighContrast ? .primary : .adventureOrange)
-                        .frame(height: 44)
+                        .frame(height: DS.Size.tapTarget)
                         .frame(maxWidth: .infinity, alignment: .trailing)
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
@@ -167,7 +167,7 @@ private extension CityDetailView {
             }
         }
         .padding(DS.Space.m)
-        .background(isHighContrast ? Color.clear : Color.adventureOrange.opacity(0.05))
+        .background(isHighContrast ? Color.clear : Color.adventureOrange.opacity(DS.Opacity.o5))
         .overlay(isHighContrast ? RoundedRectangle(cornerRadius: DS.Radius.small).stroke(Color.primary, lineWidth: 2) : nil)
         .cornerRadius(DS.Radius.medium)
     }
@@ -184,7 +184,7 @@ struct BounceEffectModifier: ViewModifier {
         } else {
             content
                 .scaleEffect(shouldBounce ? 1.2 : 1.0)
-                .animation(shouldBounce ? .easeInOut(duration: 0.5).repeatForever(autoreverses: true) : .default, value: shouldBounce)
+                .animation(shouldBounce ? DS.Motion.Loop.bounce : DS.Motion.standard, value: shouldBounce)
         }
     }
 }
@@ -197,8 +197,8 @@ struct PulseEffectModifier: ViewModifier {
             content.symbolEffect(.pulse, options: .repeating, value: isActive)
         } else {
             content
-                .opacity(isActive ? 0.5 : 1.0)
-                .animation(isActive ? .easeInOut(duration: 1.0).repeatForever(autoreverses: true) : .default, value: isActive)
+                .opacity(isActive ? DS.Opacity.o50 : 1.0)
+                .animation(isActive ? DS.Motion.Loop.pulse : DS.Motion.standard, value: isActive)
         }
     }
 }

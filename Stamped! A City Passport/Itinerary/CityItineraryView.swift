@@ -329,13 +329,13 @@ struct BasicDaySection: View {
         VStack(alignment: .leading, spacing: DS.Space.none) {
             Button {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
             } label: {
                 HStack(spacing: DS.Space.mPlus) {
                     ZStack {
                         Circle()
-                            .fill(isExpanded ? brandColor : brandColor.opacity(0.3))
-                            .frame(width: 40, height: 40)
+                            .fill(isExpanded ? brandColor : brandColor.opacity(DS.Opacity.o30))
+                            .frame(width: DS.Size.s40, height: DS.Size.s40)
                         Text("\(dayIndex + 1)")
                             .font(.headline).fontWeight(.bold).foregroundColor(.white)
                     }
@@ -425,7 +425,7 @@ struct InfoPill: View {
             Text(text).font(.caption2.weight(.medium)).foregroundColor(.secondary)
         }
         .padding(.horizontal, DS.Space.s).padding(.vertical, DS.Space.xs)
-        .background(brandColor.opacity(0.08)).cornerRadius(DS.Radius.chip)
+        .background(brandColor.opacity(DS.Opacity.o8)).cornerRadius(DS.Radius.chip)
     }
 }
 
@@ -482,7 +482,7 @@ struct BasicStopRow: View {
                         .font(.caption2).foregroundColor(.secondary)
                         .lineLimit(1).fixedSize()
                 }
-                .frame(minWidth: 60, alignment: .leading)
+                .frame(minWidth: DS.Size.s60, alignment: .leading)
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Arrive \(arrivalTime), stay \(stop.visitDurationMins) minutes"))
@@ -490,7 +490,7 @@ struct BasicStopRow: View {
 
                 ZStack {
                     RoundedRectangle(cornerRadius: DS.Radius.chip)
-                        .fill(brandColor.opacity(0.1)).frame(width: 32, height: 32)
+                        .fill(brandColor.opacity(DS.Opacity.o10)).frame(width: DS.Size.s32, height: DS.Size.s32)
                     Image(systemName: buildingTypeIcon)
                         .dsSymbolFont(DS.SymbolSize.compact, weight: .semibold).foregroundColor(brandColor)
                 }
@@ -507,7 +507,7 @@ struct BasicStopRow: View {
                     }
                     Text(shortDescription).font(.caption).foregroundColor(.secondary)
                     if let style = building.displayStyle {
-                        Text(style).font(.caption2).foregroundColor(.secondary.opacity(0.7)).italic()
+                        Text(style).font(.caption2).foregroundColor(.secondary.opacity(DS.Opacity.o70)).italic()
                     }
                     if stop.travelMinsFromPrev > 0 {
                         Label(
@@ -528,7 +528,7 @@ struct BasicStopRow: View {
                     Link(destination: url) {
                         Image(systemName: "arrow.triangle.turn.up.right.circle.fill")
                             .font(.system(size: directionsIconSize))
-                            .foregroundColor(brandColor.opacity(0.7))
+                            .foregroundColor(brandColor.opacity(DS.Opacity.o70))
                     }
                     .padding(.top, DS.Space.xxs)
                     .accessibilityLabel(Text("Walking directions to \(building.displayName)"))
@@ -588,8 +588,8 @@ struct TimelineBar: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(Color.secondary.opacity(0.15))
-                        .frame(height: 4)
+                        .fill(Color.secondary.opacity(DS.Opacity.o15))
+                        .frame(height: DS.Size.s4)
                         .frame(maxWidth: .infinity)
 
                     ForEach(Array(sorted.enumerated()), id: \.element.id) { idx, building in
@@ -597,28 +597,28 @@ struct TimelineBar: View {
                         let isSelected = idx == selectedIndex
 
                         Button {
-                            DS.Haptics.play(.selection)
-                            withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
+                            DS.Haptics.play(.tap)
+                            withAnimation(DS.Motion.Spring.r25d70) {
                                 selectedIndex = idx
                             }
                         } label: {
                             Circle()
-                                .fill(isSelected ? brandColor : brandColor.opacity(0.55))
-                                .frame(width: isSelected ? 12 : 8, height: isSelected ? 12 : 8)
+                                .fill(isSelected ? brandColor : brandColor.opacity(DS.Opacity.o55))
+                                .frame(width: isSelected ? DS.Size.s12 : DS.Size.s8, height: isSelected ? DS.Size.s12 : DS.Size.s8)
                                 // Expand the tap area to 28pt so clustered dots are still hittable
                                 .contentShape(Rectangle().size(CGSize(width: 28, height: 28))
                                     .offset(x: -10, y: -10))
                         }
                         .buttonStyle(.plain)
                         .offset(x: x - (isSelected ? 6 : 4), y: isSelected ? -4 : -2)
-                        .animation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.7), value: isSelected)
+                        .animation(reduceMotion ? nil : DS.Motion.Spring.r25d70, value: isSelected)
                         .accessibilityLabel("\(String(building.yearBuilt)), \(building.displayName)")
                         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                     }
                 }
-                .frame(height: 4).padding(.top, DS.Space.xsPlus)
+                .frame(height: DS.Size.s4).padding(.top, DS.Space.xsPlus)
             }
-            .frame(height: 16)
+            .frame(height: DS.Size.s16)
 
             HStack {
                 Text(String(yearRange.min)).font(.system(size: labelSize)).foregroundColor(.secondary)
@@ -633,16 +633,16 @@ struct TimelineBar: View {
                 HStack(spacing: DS.Space.s) {
                     // Prev
                     Button {
-                        DS.Haptics.play(.selection)
-                        withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
+                        DS.Haptics.play(.tap)
+                        withAnimation(DS.Motion.Spring.r25d80) {
                             selectedIndex = max(0, selectedIndex - 1)
                         }
                     } label: {
                         Image(systemName: "chevron.left")
                             .font(.caption.weight(.semibold))
-                            .foregroundColor(selectedIndex == 0 ? .secondary.opacity(0.4) : brandColor)
-                            .frame(width: 28, height: 28)
-                            .background(Circle().fill(Color.primary.opacity(0.06)))
+                            .foregroundColor(selectedIndex == 0 ? .secondary.opacity(DS.Opacity.o40) : brandColor)
+                            .frame(width: DS.Size.s28, height: DS.Size.s28)
+                            .background(Circle().fill(Color.primary.opacity(DS.Opacity.o6)))
                     }
                     .buttonStyle(.plain)
                     .disabled(selectedIndex == 0)
@@ -650,7 +650,7 @@ struct TimelineBar: View {
 
                     // Building info
                     HStack(spacing: DS.Space.xsPlus) {
-                        Circle().fill(brandColor).frame(width: 6, height: 6)
+                        Circle().fill(brandColor).frame(width: DS.Size.s6, height: DS.Size.s6)
                         Text("\(String(building.yearBuilt)) · \(building.displayName)")
                             .font(.caption2).fontWeight(.semibold)
                             .foregroundColor(.primary)
@@ -663,20 +663,20 @@ struct TimelineBar: View {
                     .accessibilityElement(children: .combine)
                     .padding(.horizontal, DS.Space.sPlus)
                     .padding(.vertical, DS.Space.xsPlus)
-                    .background(RoundedRectangle(cornerRadius: DS.Radius.chip).fill(brandColor.opacity(0.1)))
+                    .background(RoundedRectangle(cornerRadius: DS.Radius.chip).fill(brandColor.opacity(DS.Opacity.o10)))
 
                     // Next
                     Button {
-                        DS.Haptics.play(.selection)
-                        withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
+                        DS.Haptics.play(.tap)
+                        withAnimation(DS.Motion.Spring.r25d80) {
                             selectedIndex = min(sorted.count - 1, selectedIndex + 1)
                         }
                     } label: {
                         Image(systemName: "chevron.right")
                             .font(.caption.weight(.semibold))
-                            .foregroundColor(selectedIndex == sorted.count - 1 ? .secondary.opacity(0.4) : brandColor)
-                            .frame(width: 28, height: 28)
-                            .background(Circle().fill(Color.primary.opacity(0.06)))
+                            .foregroundColor(selectedIndex == sorted.count - 1 ? .secondary.opacity(DS.Opacity.o40) : brandColor)
+                            .frame(width: DS.Size.s28, height: DS.Size.s28)
+                            .background(Circle().fill(Color.primary.opacity(DS.Opacity.o6)))
                     }
                     .buttonStyle(.plain)
                     .disabled(selectedIndex == sorted.count - 1)
@@ -819,13 +819,13 @@ struct ItineraryDaySection: View {
         VStack(alignment: .leading, spacing: DS.Space.none) {
             Button {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
             } label: {
                 HStack(spacing: DS.Space.mPlus) {
                     ZStack {
                         Circle()
-                            .fill(isExpanded ? brandColor : brandColor.opacity(0.3))
-                            .frame(width: 36, height: 36)
+                            .fill(isExpanded ? brandColor : brandColor.opacity(DS.Opacity.o30))
+                            .frame(width: DS.Size.s36, height: DS.Size.s36)
                         Text("\(dayIndex + 1)")
                             .font(.subheadline).fontWeight(.bold).foregroundColor(.white)
                     }
@@ -856,14 +856,14 @@ struct ItineraryDaySection: View {
             if isExpanded {
                 if let narrative = narrativeService.dayNarratives[dayIndex + 1] {
                     Text(narrative)
-                        .font(.subheadline).foregroundColor(.primary.opacity(0.85))
+                        .font(.subheadline).foregroundColor(.primary.opacity(DS.Opacity.o85))
                         .padding(DS.Space.mPlus).frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(UIColor.tertiarySystemBackground)).cornerRadius(DS.Radius.medium)
                         .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                         .transition(rowTransition)
                 } else if narrativeService.isGenerating {
                     RoundedRectangle(cornerRadius: DS.Radius.small)
-                        .fill(Color(UIColor.tertiarySystemBackground)).frame(height: 60)
+                        .fill(Color(UIColor.tertiarySystemBackground)).frame(height: DS.Size.s60)
                         .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
                         .shimmering().transition(.opacity)
                 }
@@ -942,7 +942,7 @@ struct ItineraryStopRow: View {
                         .font(.caption2).foregroundColor(.secondary)
                         .lineLimit(1).fixedSize()
                 }
-                .frame(minWidth: 60, alignment: .leading)
+                .frame(minWidth: DS.Size.s60, alignment: .leading)
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Arrive \(arrivalTime), stay \(stop.visitDurationMins) minutes"))
@@ -954,7 +954,7 @@ struct ItineraryStopRow: View {
                         Text(desc).font(.caption).foregroundColor(.secondary)
                     } else if isGenerating {
                         RoundedRectangle(cornerRadius: DS.Radius.compact)
-                            .fill(Color.secondary.opacity(0.1)).frame(height: 12).frame(maxWidth: 200).shimmering()
+                            .fill(Color.secondary.opacity(DS.Opacity.o10)).frame(height: DS.Size.s12).frame(maxWidth: DS.Size.s200).shimmering()
                     }
                     if stop.travelMinsFromPrev > 0 {
                         Label(
@@ -975,7 +975,7 @@ struct ItineraryStopRow: View {
                     Link(destination: url) {
                         Image(systemName: "arrow.triangle.turn.up.right.circle.fill")
                             .font(.system(size: directionsIconSize))
-                            .foregroundColor(brandColor.opacity(0.7))
+                            .foregroundColor(brandColor.opacity(DS.Opacity.o70))
                     }
                     .padding(.top, DS.Space.xxs)
                     .accessibilityLabel(Text("Walking directions to \(building.displayName)"))

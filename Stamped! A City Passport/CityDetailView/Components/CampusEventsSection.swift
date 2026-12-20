@@ -44,7 +44,7 @@ struct CampusEventsSection: View {
                             HStack(alignment: .top, spacing: DS.Space.m) {
                                 ForEach(service.events) { event in
                                     CampusEventCard(event: event, brandColor: brandColor, isHighContrast: isHighContrast) {
-                                        DS.Haptics.play(.selection)
+                                        DS.Haptics.play(.tap)
                                         browserLink = BrowserLink(url: event.url)
                                     }
                                 }
@@ -90,7 +90,7 @@ private struct CampusEventCard: View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
             ZStack {
                 RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                    .fill(brandColor.opacity(0.15))
+                    .fill(brandColor.opacity(DS.Opacity.o15))
                     .frame(width: badgeSize, height: badgeSize)
                 Image(systemName: "calendar")
                     .font(.subheadline.weight(.medium))

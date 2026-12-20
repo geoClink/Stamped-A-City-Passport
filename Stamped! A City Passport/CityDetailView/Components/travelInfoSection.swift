@@ -25,7 +25,7 @@ struct TravelInfoSection: View {
         // In dark mode the default secondaryLabel can be too low-contrast against some backgrounds.
         // Use a slightly stronger primary-based color to ensure readability while keeping subtlety.
         if colorScheme == .dark {
-            return Color.primary.opacity(0.85)
+            return Color.primary.opacity(DS.Opacity.o85)
         }
         // In light mode use pure black to guarantee >= 4.5:1 contrast against white backgrounds.
         return Color.black
@@ -148,7 +148,7 @@ struct TravelInfoSection: View {
             }
         }
         // A minimum rather than a fixed height, so large text grows the tile instead of clipping
-        .frame(maxWidth: .infinity, minHeight: tileMinHeight - 2 * DS.Space.l, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: tileMinHeight - DS.Size.s2 * DS.Space.l, alignment: .topLeading)
         .dsCard(isHighContrast: isHighContrast)
     }
 
@@ -167,11 +167,11 @@ struct TravelInfoSection: View {
             }
             .padding(DS.Space.m)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous).fill(accentColor.opacity(0.1)))
+            .background(RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous).fill(accentColor.opacity(DS.Opacity.o10)))
             .padding(.bottom, DS.Space.m)
         } label: {
             HStack(spacing: DS.Space.l) {
-                Image(systemName: icon).font(.title3.bold()).foregroundColor(accentColor).frame(width: 24)
+                Image(systemName: icon).font(.title3.bold()).foregroundColor(accentColor).frame(width: DS.Size.s24)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(title).font(.caption.bold()).foregroundColor(descriptiveText)
@@ -202,7 +202,7 @@ struct TravelInfoSection: View {
 
     private var customDivider: some View {
         Divider()
-            .background(isHighContrast ? Color.primary : Color.gray.opacity(0.4))
+            .background(isHighContrast ? Color.primary : Color.gray.opacity(DS.Opacity.o40))
             .padding(.leading, dividerInset)
     }
 

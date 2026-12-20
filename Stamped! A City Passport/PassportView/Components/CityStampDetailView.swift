@@ -47,7 +47,7 @@ struct CityStampDetailView: View {
                             .font(.system(.body, design: .serif))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.secondary)
-                            .frame(maxWidth: 400)
+                            .frame(maxWidth: DS.Size.s400)
                             .padding(.top, DS.Space.l)
                     }
                 }
@@ -69,7 +69,7 @@ struct CityStampDetailView: View {
                                 .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
                                 .background(
                                     RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
-                                        .fill(DS.Palette.accent.opacity(0.12))
+                                        .fill(DS.Palette.accent.opacity(DS.Opacity.o12))
                                 )
                         }
                         .buttonStyle(.plain)
@@ -83,7 +83,7 @@ struct CityStampDetailView: View {
                     Text("VERIFIED ON \(date.uppercased())")
                         .font(.system(.caption2, design: .monospaced).weight(.bold))
                         .tracking(3)
-                        .foregroundColor(.secondary.opacity(0.6))
+                        .foregroundColor(.secondary.opacity(DS.Opacity.o60))
                 }
                 
                 Spacer()
@@ -97,7 +97,7 @@ struct CityStampDetailView: View {
                 stampScale = 1.0
                 stampOpacity = 1.0
             } else {
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.7, blendDuration: 0)) {
+                withAnimation(DS.Motion.Spring.r60d70) {
                     stampScale = 1.0
                     stampOpacity = 1.0
                 }
@@ -109,7 +109,7 @@ struct CityStampDetailView: View {
         VStack(spacing: DS.Space.section) {
             ForEach(0..<10) { _ in
                 Divider()
-                    .overlay(Color.secondary.opacity(0.1))
+                    .overlay(Color.secondary.opacity(DS.Opacity.o10))
                     .dsPageMargin()
             }
         }

@@ -45,7 +45,7 @@ struct MacCityWorkspace: View {
         .toolbar {
             AppToolbarItem(placement: .primaryAction) {
                 Button {
-                    withAnimation { showingDetails.toggle() }
+                    withAnimation(DS.Motion.standard) { showingDetails.toggle() }
                 } label: {
                     Label("City Details", systemImage: "sidebar.trailing")
                 }
@@ -90,35 +90,35 @@ struct MacPanelWindows: Scene {
     var body: some Scene {
         Window("World Map", id: MacWindowID.worldMap) {
             WorldMapView()
-                .frame(minWidth: 720, minHeight: 500)
+                .frame(minWidth: DS.Size.s720, minHeight: DS.Size.s500)
                 .macPanelWindow(navManager)
         }
         .defaultSize(width: 1280, height: 820)
 
         Window("My Journey", id: MacWindowID.myJourney) {
             MyJourneyView()
-                .frame(minWidth: 640, minHeight: 500)
+                .frame(minWidth: DS.Size.s640, minHeight: DS.Size.s500)
                 .macPanelWindow(navManager)
         }
         .defaultSize(width: 860, height: 820)
 
         Window("Achievements", id: MacWindowID.achievements) {
             AchievementsView()
-                .frame(minWidth: 520, minHeight: 500)
+                .frame(minWidth: DS.Size.s520, minHeight: DS.Size.s500)
                 .macPanelWindow(navManager)
         }
         .defaultSize(width: 1000, height: 820)
 
         Window("My College List", id: MacWindowID.collegeList) {
             CollegeListWindowContent()
-                .frame(minWidth: 460, minHeight: 420)
+                .frame(minWidth: DS.Size.s460, minHeight: DS.Size.s420)
                 .macPanelWindow(navManager)
         }
         .defaultSize(width: 640, height: 720)
 
         WindowGroup("My Trips", id: MacWindowID.myTrips, for: MyTripsWindowValue.self) { value in
             MyTripsView(initialTripID: value.wrappedValue?.tripID)
-                .frame(minWidth: 820, minHeight: 560)
+                .frame(minWidth: DS.Size.s820, minHeight: DS.Size.s560)
                 .macPanelWindow(navManager)
         }
         .defaultSize(width: 1180, height: 800)
@@ -126,7 +126,7 @@ struct MacPanelWindows: Scene {
         WindowGroup("Plan a Trip", id: MacWindowID.tripPlanner, for: TripPlannerWindowValue.self) { value in
             if let request = value.wrappedValue {
                 TripPlannerWindowContent(request: request)
-                    .frame(minWidth: 820, minHeight: 560)
+                    .frame(minWidth: DS.Size.s820, minHeight: DS.Size.s560)
                     .macPanelWindow(navManager)
             }
         }
@@ -136,7 +136,7 @@ struct MacPanelWindows: Scene {
             if let city = value.wrappedValue {
                 QuizView(buildings: city.buildings, cityName: city.name)
                     // The side-by-side layout needs this much room, or the answer buttons collapse
-                    .frame(minWidth: 960, minHeight: 680)
+                    .frame(minWidth: DS.Size.s960, minHeight: DS.Size.s680)
                     .macPanelWindow(navManager)
             }
         }

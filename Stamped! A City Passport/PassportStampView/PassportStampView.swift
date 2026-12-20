@@ -41,14 +41,14 @@ struct PassportStampView: View {
             cityInfoSection
             
             Divider()
-                .background(stampColor.opacity(isHighContrast ? 1.0 : 0.3))
+                .background(stampColor.opacity(isHighContrast ? 1.0 : DS.Opacity.o30))
                 .padding(.horizontal, DS.Space.l)
             
             funFactSection
         }
         .padding(DS.Space.xl)
-        .frame(maxWidth: 350)
-        .frame(minHeight: 250)
+        .frame(maxWidth: DS.Size.s350)
+        .frame(minHeight: DS.Size.s250)
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                 .strokeBorder(stampColor, style: StrokeStyle(lineWidth: isHighContrast ? 3 : 2, dash: [6]))
@@ -62,7 +62,7 @@ struct PassportStampView: View {
         .scaleEffect(animatesIn ? internalScale : 1)
         .opacity(animatesIn ? internalOpacity : 1)
         // Kept on purpose: the stamp is a sheet of paper lifted off the page, not an ordinary card
-        .shadow(color: .black.opacity(isHighContrast ? 0 : 0.1), radius: 10, x: 0, y: 5)
+        .shadow(color: .black.opacity(isHighContrast ? 0 : DS.Opacity.o10), radius: 10, x: 0, y: 5)
         .accessibilityElement(children: .combine)
         // The translated stamp.accessibility keys; the English sentences had no translations
         .accessibilityLabel(L.Stamp.accessibilityLabel(cityName))

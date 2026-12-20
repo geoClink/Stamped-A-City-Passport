@@ -123,7 +123,7 @@ private extension QuizView {
             .onChange(of: viewModel.selectedOption) { _, selected in
                 guard selected != nil else { return }
                 DispatchQueue.main.async {
-                    withAnimation(reduceMotion ? nil : .easeInOut) {
+                    withAnimation(reduceMotion ? nil : DS.Motion.ease) {
                         scroller.scrollTo(ScrollTarget.next, anchor: .bottom)
                     }
                 }
@@ -159,10 +159,10 @@ private extension QuizView {
                 voiceControlSection(useSideBySide: true)
             }
             .padding(DS.Space.hero)
-            .frame(width: 450)
+            .frame(width: DS.Size.s450)
             
             ZStack {
-                Color.primary.opacity(isHighContrast ? 0 : 0.03)
+                Color.primary.opacity(isHighContrast ? 0 : DS.Opacity.o3)
                     .ignoresSafeArea()
                 
                 interactionArea(useSideBySide: true, isPortrait: false)
@@ -269,7 +269,7 @@ private extension QuizView {
     var buttonsContent: some View {
         ForEach(viewModel.options, id: \.self) { option in
             Button {
-                withAnimation(reduceMotion ? nil : .spring(response: 0.3)) {
+                withAnimation(reduceMotion ? nil : DS.Motion.Spring.r30) {
                     viewModel.processAnswer(option, reduceMotion: reduceMotion)
                 }
             } label: {
@@ -290,7 +290,7 @@ private extension QuizView {
                 .padding(.vertical, DS.Space.lPlus)
                 .frame(maxWidth: .infinity)
                 // Fixed height normally; grows with the text at accessibility sizes
-                .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : (hasRoomForWideLayout ? 80 : 70))
+                .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : (hasRoomForWideLayout ? DS.Size.s80 : DS.Size.s70))
                 .background(
                     RoundedRectangle(cornerRadius: DS.Radius.card)
                         .fill(buttonBackgroundColor(for: option))
@@ -298,7 +298,7 @@ private extension QuizView {
                 .foregroundColor(buttonForegroundColor(for: option))
                 .overlay(
                     RoundedRectangle(cornerRadius: DS.Radius.card)
-                        .stroke(isHighContrast ? Color.primary : Color.primary.opacity(0.1), lineWidth: 1)
+                        .stroke(isHighContrast ? Color.primary : Color.primary.opacity(DS.Opacity.o10), lineWidth: 1)
                 )
             }
             .disabled(viewModel.selectedOption != nil || viewModel.showingStreakCelebration)
@@ -339,7 +339,7 @@ private extension QuizView {
             if option == viewModel.getCorrectAnswer() { return .green }
             if selected == option { return .red }
             
-            return isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground.opacity(0.5)
+            return isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground.opacity(DS.Opacity.o50)
         }
         
         return isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground
@@ -363,8 +363,8 @@ private extension QuizView {
                     Spacer()
                     Circle()
                         .fill(Color.green)
-                        .frame(width: 8, height: 8)
-                        .opacity(viewModel.selectedOption == nil ? 1.0 : 0.3)
+                        .frame(width: DS.Size.s8, height: DS.Size.s8)
+                        .opacity(viewModel.selectedOption == nil ? 1.0 : DS.Opacity.o30)
                         .accessibilityHidden(true) // decorative status light
                 }
                 
@@ -373,7 +373,7 @@ private extension QuizView {
                     .foregroundColor(viewModel.currentQuestionType == .name ? .secondary : .primary)
                     .italic(viewModel.currentQuestionType == .name)
                 
-                Divider().background(brandColor.opacity(0.3))
+                Divider().background(brandColor.opacity(DS.Opacity.o30))
 
                 if viewModel.isPhotoQuestion {
                     // The photo replaces the data rows; no caption, and VoiceOver
@@ -417,8 +417,8 @@ private extension QuizView {
         HStack(spacing: DS.Space.m) {
             Image(systemName: icon)
                 .font(.footnote)
-                .frame(width: 24, height: 24)
-                .background(brandColor.opacity(0.15))
+                .frame(width: DS.Size.s24, height: DS.Size.s24)
+                .background(brandColor.opacity(DS.Opacity.o15))
                 .foregroundColor(brandColor)
                 .clipShape(Circle())
                 .accessibilityHidden(true)
@@ -427,7 +427,7 @@ private extension QuizView {
                 Text(label).font(.system(size: tagLabelSize, weight: .black)).foregroundColor(.secondary)
                 Text(hide ? "CLASSIFIED" : value)
                     .font(.system(hasRoomForWideLayout ? .headline : .subheadline, design: .rounded).bold())
-                    .foregroundColor(hide ? brandColor.opacity(0.6) : .primary)
+                    .foregroundColor(hide ? brandColor.opacity(DS.Opacity.o60) : .primary)
             }
         }
         // "STYLE, Art Deco" as one element
@@ -449,7 +449,7 @@ private extension QuizView {
                                 StarShape()
                                     .stroke(earned ? Color.clear : Color(UIColor.systemGray4), lineWidth: 2)
                             )
-                            .frame(width: 44, height: 44)
+                            .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                     }
                 }
                 // Three shapes VoiceOver can't describe; say the count instead
@@ -498,7 +498,7 @@ private extension QuizView {
                 Button { dismiss() } label: {
                     Text("RETURN TO CITY")
                         .font(.headline)
-                        .frame(maxWidth: 300)
+                        .frame(maxWidth: DS.Size.s300)
                         .padding(.vertical, DS.Space.gutter)
                         .background(brandColor)
                         .foregroundColor(.white)
@@ -533,7 +533,7 @@ private extension QuizView {
                 Label(viewModel.isLastQuestion ? "See Results" : "Next Question",
                       systemImage: viewModel.isLastQuestion ? "flag.checkered" : "arrow.right")
                     .font(.headline)
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: DS.Size.s300)
                     .padding(.vertical, DS.Space.l)
                     .background(brandColor)
                     .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : .white)
@@ -556,7 +556,7 @@ private extension QuizView {
                     missRow(miss)
                 }
             }
-            .frame(maxWidth: 600)
+            .frame(maxWidth: DS.Size.s600)
         }
     }
 
@@ -565,7 +565,7 @@ private extension QuizView {
             Image(systemName: missIcon(for: miss))
                 .font(.system(size: missIconSize))
                 .frame(width: missIconSize * 1.75, height: missIconSize * 1.75)
-                .background(brandColor.opacity(0.15))
+                .background(brandColor.opacity(DS.Opacity.o15))
                 .foregroundColor(brandColor)
                 .clipShape(Circle())
                 .accessibilityHidden(true)
@@ -605,18 +605,18 @@ private extension QuizView {
 
     var hintSection: some View {
         VStack(spacing: DS.Space.l) {
-            Button(action: { withAnimation(reduceMotion ? nil : .default) { viewModel.showHint.toggle() } }) {
+            Button(action: { withAnimation(reduceMotion ? nil : DS.Motion.standard) { viewModel.showHint.toggle() } }) {
                 Label(viewModel.showHint ? "Conceal Hint" : "Request Hint", systemImage: "lightbulb.fill")
                     .font(.caption.bold())
                     .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.sPlus)
-                    .background(Capsule().stroke(viewModel.showHint ? brandColor : Color.secondary.opacity(0.3)))
+                    .background(Capsule().stroke(viewModel.showHint ? brandColor : Color.secondary.opacity(DS.Opacity.o30)))
             }
             .foregroundColor(viewModel.showHint ? brandColor : .secondary)
             
             if viewModel.showHint {
                 Text(viewModel.getHintText())
                     .padding()
-                    .background(RoundedRectangle(cornerRadius: DS.Radius.small).fill(brandColor.opacity(0.15)))
+                    .background(RoundedRectangle(cornerRadius: DS.Radius.small).fill(brandColor.opacity(DS.Opacity.o15)))
                     .padding(.horizontal, DS.Space.gutter)
             }
         }
@@ -638,7 +638,7 @@ private extension QuizView {
                 }
                 .padding()
                 .frame(maxWidth: .infinity)
-                .background(viewModel.isListening ? Color.red.opacity(0.1) : Color.clear)
+                .background(viewModel.isListening ? Color.red.opacity(DS.Opacity.o10) : Color.clear)
                 .foregroundColor(viewModel.isListening ? .red : brandColor)
                 .overlay(
                     RoundedRectangle(cornerRadius: DS.Radius.small)
@@ -659,7 +659,7 @@ private extension QuizView {
     
     var streakCelebrationOverlay: some View {
         ZStack {
-            Color.black.opacity(0.92).ignoresSafeArea()
+            Color.black.opacity(DS.Opacity.o92).ignoresSafeArea()
             VStack(spacing: DS.Space.xlPlus) {
                 Image(systemName: "flame.fill").dsSymbolFont(DS.SymbolSize.giant)
                     .foregroundStyle(LinearGradient(colors: [.orange, .red], startPoint: .top, endPoint: .bottom))
@@ -670,7 +670,7 @@ private extension QuizView {
         }
         .onAppear {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                withAnimation { viewModel.showingStreakCelebration = false }
+                withAnimation(DS.Motion.standard) { viewModel.showingStreakCelebration = false }
             }
         }
     }

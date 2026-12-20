@@ -143,7 +143,7 @@ struct VisionArchitectPage: View {
                             // The app's one missing/loading-photo look
                             DSPlaceholder(systemImage: "person.fill", cornerRadius: DS.Radius.card)
                         }
-                        .frame(width: 110, height: 138)
+                        .frame(width: DS.Size.s110, height: DS.Size.s138)
                         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card))
                         .accessibilityLabel(Text("Photo of \(architect.displayName)"))
                     }
@@ -189,7 +189,7 @@ struct VisionArchitectPage: View {
                     } icon: {
                         // The landmark's Wikipedia photo, with the stamp on its corner once visited
                         WikiBuildingPhoto(building: landmark.building, height: 72)
-                            .frame(width: 96)
+                            .frame(width: DS.Size.s96)
                             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.medium))
                             .overlay(alignment: .topTrailing) {
                                 if isVisited {

@@ -74,7 +74,7 @@ struct WikiBuildingPhoto: View {
             Image(systemName: "building.columns")
                 // Small thumbnails (like the Chronology strip) get a smaller icon and no caption
                 .font(.system(size: min(fallbackIconSize, height * 0.4), weight: .semibold))
-                .foregroundStyle(DS.Palette.accent.opacity(0.8))
+                .foregroundStyle(DS.Palette.accent.opacity(DS.Opacity.o80))
             if height >= 100 {
                 Text("No photo available")
                     .font(.caption)
@@ -83,7 +83,7 @@ struct WikiBuildingPhoto: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: height)
-        .background(DS.Palette.accent.opacity(0.12))
+        .background(DS.Palette.accent.opacity(DS.Opacity.o12))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityLabelText == nil ? String(localized: "No photo available for \(building.displayName)") : String(localized: "No photo available"))
         .onAppear { onUnavailable?() }
@@ -114,7 +114,7 @@ struct WikiDescriptionCard: View {
                 // Reserve space so the layout doesn't shift when content loads
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                     .fill(DS.Palette.cardBackground)
-                    .frame(height: 90)
+                    .frame(height: DS.Size.s90)
                     .shimmering()
             } else if let text = extract {
                 VStack(alignment: .leading, spacing: DS.Space.s) {

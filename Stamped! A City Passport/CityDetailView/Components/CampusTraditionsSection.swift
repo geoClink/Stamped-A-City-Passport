@@ -35,14 +35,14 @@ struct CampusTraditionsSection: View {
                 // A ring in the school's color fills up as traditions are checked off
                 HStack(spacing: DS.Space.s) {
                     ZStack {
-                        Circle().stroke(accent.opacity(0.2), lineWidth: 3)
+                        Circle().stroke(accent.opacity(DS.Opacity.o20), lineWidth: 3)
                         Circle()
                             .trim(from: 0, to: traditions.isEmpty ? 0 : CGFloat(doneCount) / CGFloat(traditions.count))
                             .stroke(accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                            .animation(reduceMotion ? nil : .spring(), value: doneCount)
+                            .animation(reduceMotion ? nil : DS.Motion.Spring.standard, value: doneCount)
                     }
-                    .frame(width: 18, height: 18)
+                    .frame(width: DS.Size.s18, height: DS.Size.s18)
                     Text("\(doneCount)/\(traditions.count)")
                         .font(DS.Typography.data)
                         .foregroundColor(accent)
@@ -57,7 +57,7 @@ struct CampusTraditionsSection: View {
                     .font(.caption.bold())
                     .padding(.horizontal, DS.Space.m)
                     .padding(.vertical, DS.Space.xs)
-                    .background(accent.opacity(isHighContrast ? 0 : 0.15))
+                    .background(accent.opacity(isHighContrast ? 0 : DS.Opacity.o15))
                     .foregroundColor(accent)
                     .clipShape(Capsule())
                     .overlay(Capsule().stroke(isHighContrast ? Color.primary : .clear, lineWidth: 1))
@@ -101,8 +101,8 @@ struct CampusTraditionsSection: View {
         let isExpanded = expandedIDs.contains(tradition.id)
         return HStack(alignment: .top, spacing: DS.Space.m) {
             Button {
-                withAnimation(reduceMotion ? nil : .spring()) { progressManager.toggleTradition(tradition.id) }
-                DS.Haptics.play(isDone ? .selection : .success)
+                withAnimation(reduceMotion ? nil : DS.Motion.Spring.standard) { progressManager.toggleTradition(tradition.id) }
+                DS.Haptics.play(isDone ? .tap : .done)
             } label: {
                 Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
@@ -130,7 +130,7 @@ struct CampusTraditionsSection: View {
             }
             .contentShape(Rectangle())
             .onTapGesture {
-                withAnimation(.snappy) {
+                withAnimation(DS.Motion.systemSnappy) {
                     if isExpanded { expandedIDs.remove(tradition.id) } else { expandedIDs.insert(tradition.id) }
                 }
             }

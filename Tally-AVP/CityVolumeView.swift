@@ -91,7 +91,7 @@ struct CityVolumeView: View {
                     .accessibilityAction(named: "Zoom In") { zoom(by: 1.25) }
                     .accessibilityAction(named: "Zoom Out") { zoom(by: 0.8) }
 
-                Divider().frame(height: 20)
+                Divider().frame(height: DS.Size.s20)
 
                 Button {
                     guard !isOpeningSpace else { return }
@@ -301,7 +301,7 @@ struct CityVolumeView: View {
             .accessibilityHint("Shows the full card with photos, history and the story")
         }
         .padding(DS.Space.gutter)
-        .frame(minWidth: 300, maxWidth: 380)
+        .frame(minWidth: DS.Size.s300, maxWidth: DS.Size.s380)
         .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.card))
     }
 }

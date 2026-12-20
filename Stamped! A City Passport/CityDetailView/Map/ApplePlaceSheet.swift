@@ -145,12 +145,12 @@ struct ApplePlaceSheet: View {
     /// Saves the place (it then gets a pink pin), or removes it if it's already saved.
     private func toggleSaved() {
         if let savedPlace {
-            withAnimation { progress.removeCustomPlace(savedPlace.id) }
-            if hapticsEnabled { DS.Haptics.play(.selection) }
+            withAnimation(DS.Motion.standard) { progress.removeCustomPlace(savedPlace.id) }
+            if hapticsEnabled { DS.Haptics.play(.tap) }
             return
         }
         save()
-        if hapticsEnabled { DS.Haptics.play(.success) }
+        if hapticsEnabled { DS.Haptics.play(.done) }
     }
 
     /// Adds this place to Want to Visit and returns the saved copy.
@@ -168,7 +168,7 @@ struct ApplePlaceSheet: View {
             phoneNumber: mapItem.phoneNumber,
             category: mapItem.pointOfInterestCategory?.rawValue
         )
-        withAnimation { progress.addCustomPlace(place) }
+        withAnimation(DS.Motion.standard) { progress.addCustomPlace(place) }
         // addCustomPlace skips a place already saved under any city, so hand back
         // whichever copy is really stored; a trip stop must point at a real id
         return progress.customPlaces.first { $0.isSamePlace(name: place.name, latitude: place.latitude, longitude: place.longitude) } ?? place

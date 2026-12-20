@@ -50,7 +50,7 @@ struct CityActionTiles: View {
 
     private func button(for tile: CityActionTile, wide: Bool) -> some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             tile.action()
         } label: {
             Group {
@@ -72,7 +72,7 @@ struct CityActionTiles: View {
                         detail(tile)
                     }
                     .padding(DS.Space.m)
-                    .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: DS.Size.s112, alignment: .leading)
                 }
             }
             .background(isHighContrast ? Color(UIColor.systemBackground) : DS.Palette.cardBackground)

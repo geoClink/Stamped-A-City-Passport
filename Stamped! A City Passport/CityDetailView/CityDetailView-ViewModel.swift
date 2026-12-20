@@ -167,7 +167,7 @@ class CityDetailViewModel: ObservableObject {
         let isMarkingAsVisited = !progressManager.visitedIDs.contains(building.id)
         progressManager.toggleVisit(for: building.id, in: city.buildings)
         if isMarkingAsVisited {
-            DS.Haptics.play(.impact)
+            DS.Haptics.play(.toggle)
             // After the first stamp is the moment to ask about notifications and background alerts.
             // Vision Pro has no nearby-landmark alerts, so its target doesn't include ProximityManager.
             #if !os(visionOS)

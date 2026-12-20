@@ -54,8 +54,8 @@ extension View {
             self.symbolEffect(.pulse, isActive: isActive)
         } else {
             // Fallback for older iOS versions: simple opacity pulse
-            self.opacity(isActive ? 0.8 : 1.0)
-                .animation(isActive ? .easeInOut(duration: 1).repeatForever() : .default, value: isActive)
+            self.opacity(isActive ? DS.Opacity.o80 : 1.0)
+                .animation(isActive ? DS.Motion.Loop.pulse : DS.Motion.standard, value: isActive)
         }
     }
     

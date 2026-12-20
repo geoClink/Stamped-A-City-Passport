@@ -167,7 +167,7 @@ struct GameDaySection: View {
 
         if let url = game.ticketURL {
             Link(destination: url) { row }
-                .simultaneousGesture(TapGesture().onEnded { DS.Haptics.play(.selection) })
+                .simultaneousGesture(TapGesture().onEnded { DS.Haptics.play(.tap) })
                 .accessibilityElement(children: .combine)
                 .accessibilityHint("Opens \(game.sellerName) to buy tickets")
         } else {

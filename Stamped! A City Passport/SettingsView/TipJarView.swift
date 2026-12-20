@@ -30,7 +30,7 @@ struct TipJarView: View {
                     .multilineTextAlignment(.center)
             }
             .padding(DS.Space.xl)
-            .frame(maxWidth: 520)
+            .frame(maxWidth: DS.Size.s520)
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Support Stamped!")
@@ -199,7 +199,7 @@ private struct StatusCard: View {
             Spacer(minLength: 0)
         }
         .padding()
-        .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+        .background(.tint.opacity(DS.Opacity.o12), in: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

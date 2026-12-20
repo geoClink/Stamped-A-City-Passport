@@ -30,7 +30,7 @@ struct SkipButton: View {
                 }
                 .buttonStyle(.plain)
                 .font(.body.weight(isHighContrast ? .bold : .regular))
-                .foregroundStyle(isHighContrast ? Color.white : Color.white.opacity(0.75))
+                .foregroundStyle(isHighContrast ? Color.white : Color.white.opacity(DS.Opacity.o75))
                 .accessibilityLabel(L.Onboarding.skipAccessibilityLabel)
                 .accessibilityHint(L.Onboarding.skipAccessibilityHint)
             }

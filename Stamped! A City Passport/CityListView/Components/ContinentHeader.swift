@@ -18,7 +18,7 @@ struct ContinentHeader: View {
                 .font(.title3)
                 .foregroundStyle(style)
                 .rotationEffect(.degrees(isExpanded ? 360 : 0))
-                .animation(.interpolatingSpring(stiffness: 100, damping: 10), value: isExpanded)
+                .animation(DS.Motion.Spring.stiff100, value: isExpanded)
                 .accessibilityHidden(true) // The text says it all
             
             Text(continent.localizedName.localizedUppercase)
@@ -52,7 +52,7 @@ struct CampusSectionHeader: View {
                 .font(.title3)
                 .foregroundStyle(isHighContrast ? AnyShapeStyle(Color.primary) : AnyShapeStyle(LinearGradient.sectionIcon))
                 .rotationEffect(.degrees(isExpanded ? 360 : 0))
-                .animation(.interpolatingSpring(stiffness: 100, damping: 10), value: isExpanded)
+                .animation(DS.Motion.Spring.stiff100, value: isExpanded)
                 .accessibilityHidden(true)
 
             Text("CAMPUS ARCHITECTURE")
