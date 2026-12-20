@@ -297,7 +297,7 @@ extension BuildingDetailView {
             photoControls
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .padding(DS.Space.m)
-                .shadow(color: .black.opacity(isHighContrast ? 0 : 0.2), radius: 10, x: 0, y: 5)
+                .shadow(color: .black.opacity(isHighContrast ? 0 : DS.Opacity.o20), radius: 10, x: 0, y: 5)
         }
     }
  
@@ -346,7 +346,7 @@ extension BuildingDetailView {
                 .foregroundColor(isHighContrast ? .primary : .secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(isHighContrast ? Color.clear : brandColor.opacity(0.12))
+        .background(isHighContrast ? Color.clear : brandColor.opacity(DS.Opacity.o12))
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
     }
  
@@ -358,17 +358,17 @@ extension BuildingDetailView {
         return HStack(spacing: DS.Space.none) {
             if userImage != nil {
                 Button {
-                    withAnimation(reduceMotion ? nil : .spring()) {
+                    withAnimation(reduceMotion ? nil : DS.Motion.Spring.standard) {
                         isEditingPhoto.toggle()
                     }
-                    if hapticsEnabled { DS.Haptics.play(.selection) }
+                    if hapticsEnabled { DS.Haptics.play(.tap) }
                 } label: {
                     Image(systemName: isEditingPhoto ? "lock.open.fill" : "lock.fill")
-                        .frame(width: 44, height: 44)
+                        .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                         .foregroundColor(isEditingPhoto ? brandColor : .primary)
                 }
                 .accessibilityLabel(isEditingPhoto ? Text("Lock photo") : Text("Unlock photo for editing"))
-                Divider().frame(height: 20)
+                Divider().frame(height: DS.Size.s20)
             }
 
             PhotosPicker(selection: Binding(get: { nil }, set: { newItem in
@@ -383,44 +383,44 @@ extension BuildingDetailView {
                     }
                 }
             }), matching: .images) {
-                Image(systemName: "photo.fill").frame(width: 44, height: 44)
+                Image(systemName: "photo.fill").frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
             }
             .accessibilityLabel("Choose photo from library")
 
-            Divider().frame(height: 20)
+            Divider().frame(height: DS.Size.s20)
 
             #if os(iOS)
             Button { showCamera = true } label: {
-                Image(systemName: "camera.fill").frame(width: 44, height: 44)
+                Image(systemName: "camera.fill").frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
             }
             .accessibilityLabel("Take photo with camera")
             #elseif os(macOS)
             Button { showCamera = true } label: {
-                Image(systemName: "folder.fill").frame(width: 44, height: 44)
+                Image(systemName: "folder.fill").frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
             }
             .accessibilityLabel("Choose image file")
             #endif
 
             if isEditingPhoto {
                 if photoScale != 1.0 || photoOffset != .zero {
-                    Divider().frame(height: 20)
+                    Divider().frame(height: DS.Size.s20)
                     Button {
-                        withAnimation(reduceMotion ? nil : .spring()) {
+                        withAnimation(reduceMotion ? nil : DS.Motion.Spring.standard) {
                             resetManipulation()
                         }
                     } label: {
                         Image(systemName: "arrow.uturn.backward.circle.fill")
-                            .frame(width: 44, height: 44)
+                            .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                             .foregroundColor(brandColor)
                     }
                     .accessibilityLabel("Reset photo position")
                 }
 
                 if userImage != nil {
-                    Divider().frame(height: 20)
+                    Divider().frame(height: DS.Size.s20)
                     Button { showingDeleteConfirmation = true } label: {
                         Image(systemName: "trash.fill")
-                            .frame(width: 44, height: 44)
+                            .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                             .foregroundColor(.red)
                     }
                     .accessibilityLabel("Delete photo")
@@ -574,7 +574,7 @@ extension BuildingDetailView {
     /// Transit directions in Apple Maps from wherever the user is.
     var getThereButton: some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             GetThere.open(building)
         } label: {
             Label("Get There", systemImage: "tram.fill")
@@ -685,7 +685,7 @@ extension BuildingDetailView {
     private var flavorIcon: some View {
         ZStack {
             Circle()
-                .fill(isHighContrast ? Color.primary.opacity(0.1) : brandColor.opacity(0.15))
+                .fill(isHighContrast ? Color.primary.opacity(DS.Opacity.o10) : brandColor.opacity(DS.Opacity.o15))
                 .frame(width: flavorIconSize, height: flavorIconSize)
             Image(systemName: "fork.knife")
                 .font(.subheadline.bold())
@@ -735,7 +735,7 @@ extension BuildingDetailView {
         })
 
         return Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             onTap()
         } label: {
             card
@@ -790,8 +790,8 @@ extension BuildingDetailView {
     var wishlistButton: some View {
         let isSaved = progressManager.isWishlisted(building.id)
         return Button {
-            withAnimation(reduceMotion ? nil : .spring()) { progressManager.toggleWishlist(building.id) }
-            if hapticsEnabled { DS.Haptics.play(.selection) }
+            withAnimation(reduceMotion ? nil : DS.Motion.Spring.standard) { progressManager.toggleWishlist(building.id) }
+            if hapticsEnabled { DS.Haptics.play(.tap) }
         } label: {
             Label {
                 Text(isSaved ? LocalizedStringKey("Saved") : LocalizedStringKey("Want to Visit"))
@@ -806,7 +806,7 @@ extension BuildingDetailView {
 
     /// The page's one primary action: filled orange until stamped, then a green "Visited" state.
     var bottomActionButton: some View {
-        let fill: Color = isVisited ? Color.green.opacity(0.15) : brandColor
+        let fill: Color = isVisited ? Color.green.opacity(DS.Opacity.o15) : brandColor
         let textColor: Color = isVisited ? .green : .white
         
         return Button(action: handleActionTap) {
@@ -926,8 +926,8 @@ extension BuildingDetailView {
     
     func handleActionTap() {
         let wasUnvisited = !isVisited
-        withAnimation(reduceMotion ? nil : .spring()) { viewModel.toggleVisited(for: building) }
-        if hapticsEnabled { DS.Haptics.play(isVisited ? .success : .warning) }
+        withAnimation(reduceMotion ? nil : DS.Motion.Spring.standard) { viewModel.toggleVisited(for: building) }
+        if hapticsEnabled { DS.Haptics.play(isVisited ? .done : .undo) }
         if noteText.isEmpty {
             noteText = GlobalProgressManager.shared.buildingNotes[building.id] ?? ""
         }
@@ -977,7 +977,7 @@ extension BuildingDetailView {
             } else if let record = existingScanRecord {
                 // A scan exists — show View button
                 Button {
-                    DS.Haptics.play(.selection)
+                    DS.Haptics.play(.tap)
                     Task {
                         localModelURL = try? await BuildingScanService.shared.localModelURL(for: record)
                         if localModelURL != nil { showingModelViewer = true }
@@ -989,7 +989,7 @@ extension BuildingDetailView {
 
                 #if os(iOS)
                 Button {
-                    DS.Haptics.play(.selection)
+                    DS.Haptics.play(.tap)
                     showingScan = true
                 } label: {
                     Label("Contribute a better scan", systemImage: "camera.viewfinder")
@@ -1003,7 +1003,7 @@ extension BuildingDetailView {
                 #if os(iOS)
                 // No scan yet — invite them to be first
                 Button {
-                    DS.Haptics.play(.selection)
+                    DS.Haptics.play(.tap)
                     showingScan = true
                 } label: {
                     modelRow(icon: "camera.viewfinder", title: "Scan This Building", subtitle: "Be the first to add a 3D model")
@@ -1017,7 +1017,7 @@ extension BuildingDetailView {
     // MARK: - Look Around button
     var lookAroundButton: some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             showingLookAround = true
         } label: {
             #if os(macOS)
@@ -1130,7 +1130,7 @@ private struct BuildingNoteField: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                         .stroke(isFocused ? (isHighContrast ? Color.primary : DS.Palette.accent)
-                                          : Color.primary.opacity(isHighContrast ? 1 : 0.15),
+                                          : Color.primary.opacity(isHighContrast ? 1 : DS.Opacity.o15),
                                 lineWidth: isHighContrast ? 2 : 1)
                 )
                 .onChange(of: isFocused) { _, focused in

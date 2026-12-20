@@ -59,6 +59,79 @@ enum DS {
     enum Size {
         /// Apple's smallest comfortable tap target
         static let tapTarget: CGFloat = 44
+        /// Fixed frame sizes in points (s28 = 28 pt; s0_01 = 0.01 pt). One per value for now, the same numbers
+        /// the screens used before; merging them into a shorter scale is a later, visible change.
+        static let s0_01: CGFloat = 0.01
+        static let s1: CGFloat = 1
+        static let s2: CGFloat = 2
+        static let s4: CGFloat = 4
+        static let s6: CGFloat = 6
+        static let s8: CGFloat = 8
+        static let s10: CGFloat = 10
+        static let s12: CGFloat = 12
+        static let s14: CGFloat = 14
+        static let s16: CGFloat = 16
+        static let s18: CGFloat = 18
+        static let s20: CGFloat = 20
+        static let s24: CGFloat = 24
+        static let s26: CGFloat = 26
+        static let s28: CGFloat = 28
+        static let s30: CGFloat = 30
+        static let s32: CGFloat = 32
+        static let s34: CGFloat = 34
+        static let s36: CGFloat = 36
+        static let s40: CGFloat = 40
+        static let s48: CGFloat = 48
+        static let s50: CGFloat = 50
+        static let s52: CGFloat = 52
+        static let s56: CGFloat = 56
+        static let s60: CGFloat = 60
+        static let s70: CGFloat = 70
+        static let s72: CGFloat = 72
+        static let s80: CGFloat = 80
+        static let s90: CGFloat = 90
+        static let s96: CGFloat = 96
+        static let s110: CGFloat = 110
+        static let s112: CGFloat = 112
+        static let s120: CGFloat = 120
+        static let s124: CGFloat = 124
+        static let s138: CGFloat = 138
+        static let s140: CGFloat = 140
+        static let s160: CGFloat = 160
+        static let s180: CGFloat = 180
+        static let s200: CGFloat = 200
+        static let s220: CGFloat = 220
+        static let s240: CGFloat = 240
+        static let s250: CGFloat = 250
+        static let s300: CGFloat = 300
+        static let s320: CGFloat = 320
+        static let s340: CGFloat = 340
+        static let s350: CGFloat = 350
+        static let s380: CGFloat = 380
+        static let s400: CGFloat = 400
+        static let s420: CGFloat = 420
+        static let s440: CGFloat = 440
+        static let s450: CGFloat = 450
+        static let s460: CGFloat = 460
+        static let s480: CGFloat = 480
+        static let s500: CGFloat = 500
+        static let s520: CGFloat = 520
+        static let s560: CGFloat = 560
+        static let s600: CGFloat = 600
+        static let s620: CGFloat = 620
+        static let s640: CGFloat = 640
+        static let s660: CGFloat = 660
+        static let s680: CGFloat = 680
+        static let s700: CGFloat = 700
+        static let s720: CGFloat = 720
+        static let s760: CGFloat = 760
+        static let s800: CGFloat = 800
+        static let s820: CGFloat = 820
+        static let s850: CGFloat = 850
+        static let s860: CGFloat = 860
+        static let s900: CGFloat = 900
+        static let s960: CGFloat = 960
+        static let s1280: CGFloat = 1280
     }
 
     /// Corner radii. small, card and large are the main three; the rest are for
@@ -104,8 +177,8 @@ enum DS {
 
     /// The one way to play haptics; respects the Haptics setting. `HapticManager` is the engine.
     enum Haptics {
-        @MainActor static func play(_ style: HapticStyle) {
-            HapticManager.shared.trigger(style)
+        @MainActor static func play(_ moment: HapticMoment) {
+            HapticManager.shared.trigger(moment)
         }
     }
 
@@ -122,13 +195,13 @@ enum DS {
         #if os(visionOS)
         /// On visionOS cards sit on window glass: a light lift reads as a platter, where the
         /// grouped gray drew opaque dark boxes
-        static let cardBackground = Color.white.opacity(0.08)
+        static let cardBackground = Color.white.opacity(DS.Opacity.o8)
         #else
         static let cardBackground = Color(UIColor.secondarySystemGroupedBackground)
         #endif
         static let pageBackground = Color(UIColor.systemGroupedBackground)
         /// Boxes inside a card (a timeline tile, a stat cell): a faint tint, never a second card color
-        static let insetFill = Color.primary.opacity(0.05)
+        static let insetFill = Color.primary.opacity(DS.Opacity.o5)
     }
 
     /// Five text roles beyond the system styles. Screens use these instead of picking sizes.
@@ -159,9 +232,9 @@ enum DS {
 
         var color: Color {
             switch self {
-            case .pin: .black.opacity(0.3)
-            case .floating: .black.opacity(0.15)
-            case .lifted: .black.opacity(0.2)
+            case .pin: .black.opacity(DS.Opacity.o30)
+            case .floating: .black.opacity(DS.Opacity.o15)
+            case .lifted: .black.opacity(DS.Opacity.o20)
             }
         }
         var radius: CGFloat {
@@ -190,6 +263,93 @@ enum DS {
         static let quick = Animation.easeInOut(duration: 0.2)
         /// Content fading in once it has loaded
         static let fadeIn = Animation.easeIn(duration: 0.2)
+        /// SwiftUI's default curve: what a bare `withAnimation { }` plays
+        static let standard = Animation.default
+        /// Plain ease in and out at the system length
+        static let ease = Animation.easeInOut
+        /// SwiftUI's built-in snappy spring (quicker and firmer than `snappy` above)
+        static let systemSnappy = Animation.snappy
+
+        /// Springs, named by response and damping (r30d70 = response 0.3 s, damping 0.7) or by length.
+        /// Several are near twins; merging them is a later, visible change.
+        enum Spring {
+            /// SwiftUI's default spring, `.spring()`
+            static let standard = Animation.spring()
+            static let d30 = Animation.spring(duration: 0.3)
+            static let d35 = Animation.spring(duration: 0.35)
+            static let d100 = Animation.spring(duration: 1.0)
+            static let r25d70 = Animation.spring(response: 0.25, dampingFraction: 0.7)
+            static let r25d80 = Animation.spring(response: 0.25, dampingFraction: 0.8)
+            /// Response 0.3 with the default damping
+            static let r30 = Animation.spring(response: 0.3)
+            static let r30d60 = Animation.spring(response: 0.3, dampingFraction: 0.6)
+            static let r30d70 = Animation.spring(response: 0.3, dampingFraction: 0.7)
+            static let r30d80 = Animation.spring(response: 0.3, dampingFraction: 0.8)
+            static let r40d60 = Animation.spring(response: 0.4, dampingFraction: 0.6)
+            static let r40d80 = Animation.spring(response: 0.4, dampingFraction: 0.8)
+            static let r50d80 = Animation.spring(response: 0.5, dampingFraction: 0.8)
+            static let r60d70 = Animation.spring(response: 0.6, dampingFraction: 0.7)
+            static let r70d85 = Animation.spring(response: 0.7, dampingFraction: 0.85)
+            /// Bouncy springs set by stiffness and damping (continent headers, the stamp landing)
+            static let stiff100 = Animation.interpolatingSpring(stiffness: 100, damping: 10)
+            static let stiff120 = Animation.interpolatingSpring(stiffness: 120, damping: 10)
+        }
+
+        /// Eased curves by length in hundredths of a second (out25 = ease out over 0.25 s)
+        enum Ease {
+            static let in30 = Animation.easeIn(duration: 0.3)
+            static let out15 = Animation.easeOut(duration: 0.15)
+            static let out25 = Animation.easeOut(duration: 0.25)
+            static let out40 = Animation.easeOut(duration: 0.4)
+            static let inOut15 = Animation.easeInOut(duration: 0.15)
+            static let inOut60 = Animation.easeInOut(duration: 0.6)
+            static let inOut80 = Animation.easeInOut(duration: 0.8)
+            static let inOut150 = Animation.easeInOut(duration: 1.5)
+            /// Slow cross-fades between historic photos
+            static let inOut200 = Animation.easeInOut(duration: 2)
+        }
+
+        /// Animations that repeat until the view goes away
+        enum Loop {
+            /// A quick back-and-forth bounce
+            static let bounce = Animation.easeInOut(duration: 0.5).repeatForever(autoreverses: true)
+            /// A one-second glow in and out
+            static let pulse = Animation.easeInOut(duration: 1).repeatForever(autoreverses: true)
+            /// A ring spreading out from a map pin, again and again
+            static let ripple = Animation.easeOut(duration: 1.4).repeatForever(autoreverses: false)
+        }
+    }
+
+    /// See-through levels, by percent (o15 = 15% opaque): tints, washes, dimmed text and pressed states.
+    /// Fully shown (1) and hidden (0) stay plain numbers.
+    enum Opacity {
+        /// Almost invisible but still takes taps
+        static let hitTarget: Double = 0.001
+        static let o3: Double = 0.03
+        static let o5: Double = 0.05
+        static let o6: Double = 0.06
+        static let o7: Double = 0.07
+        static let o8: Double = 0.08
+        static let o10: Double = 0.1
+        static let o12: Double = 0.12
+        static let o15: Double = 0.15
+        static let o18: Double = 0.18
+        static let o20: Double = 0.2
+        static let o25: Double = 0.25
+        static let o30: Double = 0.3
+        static let o40: Double = 0.4
+        static let o45: Double = 0.45
+        static let o50: Double = 0.5
+        static let o55: Double = 0.55
+        static let o60: Double = 0.6
+        static let o70: Double = 0.7
+        static let o75: Double = 0.75
+        static let o80: Double = 0.8
+        static let o85: Double = 0.85
+        static let o88: Double = 0.88
+        static let o90: Double = 0.9
+        static let o92: Double = 0.92
+        static let o95: Double = 0.95
     }
 }
 
@@ -374,7 +534,7 @@ struct DSChip: View {
         .padding(.horizontal, DS.Space.m)
         .padding(.vertical, 6)
         .foregroundStyle(tint)
-        .background(Capsule().fill(tint.opacity(0.12)))
+        .background(Capsule().fill(tint.opacity(DS.Opacity.o12)))
     }
 }
 
@@ -403,7 +563,7 @@ struct DSPrimaryButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
             )
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .opacity(configuration.isPressed ? DS.Opacity.o80 : 1)
     }
 }
 
@@ -415,7 +575,7 @@ struct DSCardPressStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .opacity(configuration.isPressed ? DS.Opacity.o80 : 1)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
@@ -442,7 +602,7 @@ struct DSActionTileStyle: ButtonStyle {
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
             )
             .contentShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .opacity(configuration.isPressed ? DS.Opacity.o70 : 1)
     }
 }
 
@@ -476,10 +636,10 @@ struct DSPillButtonStyle: ButtonStyle {
             .padding(.horizontal, DS.Space.m)
             .padding(.vertical, DS.Space.s)
             .frame(minHeight: 36)
-            .background(Capsule().fill(isHighContrast ? Color.clear : tint.opacity(0.12)))
+            .background(Capsule().fill(isHighContrast ? Color.clear : tint.opacity(DS.Opacity.o12)))
             .overlay(Capsule().stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2))
             .contentShape(Capsule())
-            .opacity(configuration.isPressed ? 0.7 : 1)
+            .opacity(configuration.isPressed ? DS.Opacity.o70 : 1)
     }
 }
 
@@ -582,11 +742,11 @@ struct DSPlaceholder: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .fill(isHighContrast ? Color.primary.opacity(0.08) : DS.Palette.accent.opacity(0.12))
+            .fill(isHighContrast ? Color.primary.opacity(DS.Opacity.o8) : DS.Palette.accent.opacity(DS.Opacity.o12))
             .overlay {
                 Image(systemName: systemImage)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent.opacity(0.8))
+                    .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent.opacity(DS.Opacity.o80))
             }
             .accessibilityHidden(true)
     }
@@ -668,7 +828,7 @@ struct ShimmerModifier: ViewModifier {
             // The @ViewBuilder closure only accepts Views, which settles it.
             .overlay {
                 LinearGradient(
-                    gradient: Gradient(colors: [.clear, .white.opacity(0.4), .clear]),
+                    gradient: Gradient(colors: [.clear, .white.opacity(DS.Opacity.o40), .clear]),
                     startPoint: .init(x: phase - 0.3, y: 0),
                     endPoint: .init(x: phase, y: 0)
                 )

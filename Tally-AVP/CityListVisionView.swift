@@ -114,12 +114,12 @@ struct CityListVisionView: View {
                     }
             }
             .tint(DS.Palette.accent)
-            .frame(minWidth: 560, minHeight: 640)
+            .frame(minWidth: DS.Size.s560, minHeight: DS.Size.s640)
         }
         .sheet(isPresented: $showingPassport) {
             // No .tint here: on visionOS it fills the glass toolbar buttons orange, hiding their orange icons
             PassportGalleryView(cities: CityLocation.City.allCases)
-                .frame(minWidth: 760, minHeight: 820)
+                .frame(minWidth: DS.Size.s760, minHeight: DS.Size.s820)
         }
         .sheet(isPresented: $showingCollegeList) {
             CollegeListView(onOpenCampus: { campus in
@@ -127,11 +127,11 @@ struct CityListVisionView: View {
                 searchText = ""
                 selectedCity = campus.name
             })
-            .frame(minWidth: 700, minHeight: 760)
+            .frame(minWidth: DS.Size.s700, minHeight: DS.Size.s760)
         }
         .sheet(isPresented: $showingAchievements) {
             AchievementsView()
-                .frame(minWidth: 760, minHeight: 820)
+                .frame(minWidth: DS.Size.s760, minHeight: DS.Size.s820)
         }
         .onAppear {
             if selectedCity == nil { selectedCity = store.cityNames.contains("New York") ? "New York" : store.cityNames.first }

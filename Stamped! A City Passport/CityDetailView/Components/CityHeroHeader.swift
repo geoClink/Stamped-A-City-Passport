@@ -75,12 +75,12 @@ struct CityHeroHeader: View {
             if let local, local.contains("。") {
                 // Chinese and Japanese end sentences with "。": keep the first two
                 let blurb = local.components(separatedBy: "。").filter { !$0.isEmpty }.prefix(2).joined(separator: "。") + "。"
-                withAnimation(.easeIn(duration: 0.3)) { cityBlurb = blurb }
+                withAnimation(DS.Motion.Ease.in30) { cityBlurb = blurb }
             } else if let extract = local ?? summary.extract, !extract.isEmpty {
                 // Keep only the first two sentences for a tight blurb
                 let sentences = extract.components(separatedBy: ". ")
                 let blurb = sentences.prefix(2).joined(separator: ". ")
-                withAnimation(.easeIn(duration: 0.3)) {
+                withAnimation(DS.Motion.Ease.in30) {
                     cityBlurb = blurb.hasSuffix(".") ? blurb : blurb + "."
                 }
             }
@@ -111,14 +111,14 @@ struct CityHeroHeader: View {
                 .clipped()
                 .accessibilityHidden(true)
 
-            LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
+            LinearGradient(colors: [.clear, .black.opacity(DS.Opacity.o75)], startPoint: .center, endPoint: .bottom)
 
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(city.details.nickname)
                     .font(.footnote.weight(.bold))
                     .tracking(1.5)
                     .textCase(.uppercase)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(DS.Opacity.o85))
                     // A second line at the largest text sizes: on one line it was still cut off
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
@@ -200,7 +200,7 @@ struct CityHeroHeader: View {
 
     private var progressRing: some View {
         ZStack {
-            Circle().stroke(accent.opacity(0.18), lineWidth: 5)
+            Circle().stroke(accent.opacity(DS.Opacity.o18), lineWidth: 5)
             Circle()
                 .trim(from: 0, to: progress)
                 .stroke(accent, style: StrokeStyle(lineWidth: 5, lineCap: .round))

@@ -15,7 +15,7 @@ extension View {
         if #available(iOS 17.0, *), !reduceMotion {
             self.contentTransition(.symbolEffect(.replace))
         } else {
-            self.animation(reduceMotion ? nil : .easeInOut, value: active)
+            self.animation(reduceMotion ? nil : DS.Motion.ease, value: active)
         }
     }
     
@@ -52,7 +52,7 @@ struct AdaptiveContrastCard: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding()
-            .background(isHighContrast ? Color(.systemBackground) : Color.primary.opacity(0.05))
+            .background(isHighContrast ? Color(.systemBackground) : Color.primary.opacity(DS.Opacity.o5))
             .cornerRadius(DS.Radius.card)
             .overlay(
                 RoundedRectangle(cornerRadius: DS.Radius.card)

@@ -111,7 +111,7 @@ struct AskBuildingView: View {
             }
         }
         #if !os(iOS)
-        .frame(minWidth: 560, minHeight: 520)
+        .frame(minWidth: DS.Size.s560, minHeight: DS.Size.s520)
         #endif
         .task(id: building.id) { await startSession() }
         .onDisappear { speaker.stopSpeaking(at: .immediate) }

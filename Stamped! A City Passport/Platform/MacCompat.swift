@@ -153,14 +153,14 @@ private struct MacHoverEffect: ViewModifier {
             .overlay {
                 if isHovering && effect == .highlight {
                     RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                        .fill(Color.primary.opacity(0.06))
+                        .fill(Color.primary.opacity(DS.Opacity.o6))
                         .allowsHitTesting(false)
                 }
             }
             // With Reduce Motion on, a lift brightens instead of growing
             .scaleEffect(isHovering && effect != .highlight && !reduceMotion ? 1.03 : 1)
             .brightness(isHovering && effect != .highlight && reduceMotion ? 0.04 : 0)
-            .animation(.easeOut(duration: 0.15), value: isHovering)
+            .animation(DS.Motion.Ease.out15, value: isHovering)
             .onHover { isHovering = $0 }
     }
 }
@@ -200,7 +200,7 @@ extension View {
     ) -> some View {
         sheet(isPresented: isPresented, onDismiss: onDismiss) {
             content()
-                .frame(minWidth: 720, minHeight: 600)
+                .frame(minWidth: DS.Size.s720, minHeight: DS.Size.s600)
                 .presentationSizing(.fitted)   // size the sheet to the content, not the Mac's default sheet size
         }
     }
@@ -212,7 +212,7 @@ extension View {
     ) -> some View {
         sheet(item: item, onDismiss: onDismiss) { item in
             content(item)
-                .frame(minWidth: 720, minHeight: 600)
+                .frame(minWidth: DS.Size.s720, minHeight: DS.Size.s600)
                 .presentationSizing(.fitted)
         }
     }

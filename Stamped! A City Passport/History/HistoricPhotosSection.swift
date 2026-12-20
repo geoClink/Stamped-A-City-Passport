@@ -164,11 +164,11 @@ struct HistoricImageViewer: View {
                         case .failure:
                             Label("Image unavailable", systemImage: "photo")
                                 .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity, minHeight: 200)
+                                .frame(maxWidth: .infinity, minHeight: DS.Size.s200)
                         default:
                             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                                 .fill(DS.Palette.cardBackground)
-                                .frame(height: 320)
+                                .frame(height: DS.Size.s320)
                                 .shimmering()
                         }
                     }
@@ -207,7 +207,7 @@ struct HistoricImageViewer: View {
         .inAppBrowser(item: $browserLink)
         #if os(macOS)
         // A Mac sheet takes its content's size; give the picture room
-        .frame(minWidth: 560, idealWidth: 720, minHeight: 600)
+        .frame(minWidth: DS.Size.s560, idealWidth: DS.Size.s720, minHeight: DS.Size.s600)
         #endif
     }
 }

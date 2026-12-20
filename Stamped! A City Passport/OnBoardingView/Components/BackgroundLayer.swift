@@ -23,14 +23,14 @@ public struct BackgroundLayer: View {
                 Color.black
             } else {
                 LinearGradient(
-                    gradient: Gradient(colors: [Color("adventureOrange").opacity(0.6), .black]),
+                    gradient: Gradient(colors: [Color("adventureOrange").opacity(DS.Opacity.o60), .black]),
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
             }
         }
         .ignoresSafeArea()
-        .animation(shouldReduceMotion ? .none : .easeInOut(duration: 0.8), value: viewModel.currentPage)
+        .animation(shouldReduceMotion ? .none : DS.Motion.Ease.inOut80, value: viewModel.currentPage)
     }
 }
 

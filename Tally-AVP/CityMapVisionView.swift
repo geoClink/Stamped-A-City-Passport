@@ -223,7 +223,7 @@ struct CityMapVisionView: View {
                     }
                 }
                 .tint(DS.Palette.accent)
-                .frame(minWidth: 640, minHeight: 720)
+                .frame(minWidth: DS.Size.s640, minHeight: DS.Size.s720)
             }
         }
         .sheet(isPresented: $showingWishlist) {
@@ -312,7 +312,7 @@ struct CityMapVisionView: View {
                     Image(systemName: CustomPlace.icon(forCategory: place.category))
                         .dsSymbolFont(DS.SymbolSize.body, weight: .bold)
                         .foregroundStyle(.white)
-                        .frame(width: 34, height: 34)
+                        .frame(width: DS.Size.s34, height: DS.Size.s34)
                         .background(DS.Palette.wishlist, in: Circle())
                         .shadow(radius: 4)
                         .onTapGesture { flyTo(place.coordinate) }
@@ -350,7 +350,7 @@ struct CityMapVisionView: View {
         if showsOldMap {
             oldMapCameraRequest = .init(camera: camera, animated: !reduceMotion)
         } else {
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 1.5)) {
+            withAnimation(reduceMotion ? nil : DS.Motion.Ease.inOut150) {
                 position = .camera(camera)
             }
         }
@@ -502,7 +502,7 @@ private struct LandmarkPin: View {
         ZStack {
             Circle()
                 .fill(isVisited ? DS.Palette.accent : Color.gray)
-                .frame(width: isSelected ? 44 : 34, height: isSelected ? 44 : 34)
+                .frame(width: isSelected ? DS.Size.tapTarget : DS.Size.s34, height: isSelected ? DS.Size.tapTarget : DS.Size.s34)
                 .shadow(radius: 4)
             Image(systemName: isVisited ? "checkmark" : "building.columns")
                 .dsSymbolFont(isSelected ? DS.SymbolSize.medium : DS.SymbolSize.body, weight: .bold)
@@ -601,7 +601,7 @@ struct LandmarkCard: View {
             // Only shown where Apple has driven its cameras.
             if lookAroundScene != nil {
                 LookAroundPreview(initialScene: lookAroundScene)
-                    .frame(height: 200)
+                    .frame(height: DS.Size.s200)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card))
                     .accessibilityLabel(Text("Look Around"))
             }
@@ -846,6 +846,6 @@ private struct WantToVisitList: View {
                 }
             }
         }
-        .frame(minWidth: 520, minHeight: 500)
+        .frame(minWidth: DS.Size.s520, minHeight: DS.Size.s500)
     }
 }

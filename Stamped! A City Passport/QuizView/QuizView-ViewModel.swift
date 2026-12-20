@@ -215,13 +215,13 @@ class QuizViewModel: ObservableObject {
             if currentStreak > bestStreak { bestStreak = currentStreak }
             if score == 10 { hasPerfectScore = true }
 
-            DS.Haptics.play(.success)
+            DS.Haptics.play(.done)
             playSound(named: 1057)
 
             if currentStreak == 5 || currentStreak == 10 {
                 streakMilestone = currentStreak
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    withAnimation(reduceMotion ? .none : .spring()) {
+                    withAnimation(reduceMotion ? .none : DS.Motion.Spring.standard) {
                         self.showingStreakCelebration = true
                     }
                 }
@@ -236,7 +236,7 @@ class QuizViewModel: ObservableObject {
             DS.Haptics.play(.error)
 
             if !reduceMotion {
-                withAnimation(.default) { shakeTrigger += 1 }
+                withAnimation(DS.Motion.standard) { shakeTrigger += 1 }
             }
         }
         // The best score only counts finished quizzes: saving it after every correct answer
@@ -250,7 +250,7 @@ class QuizViewModel: ObservableObject {
 
     /// Moves on from an answered question (to the results after the last one).
     func nextQuestion(reduceMotion: Bool) {
-        withAnimation(reduceMotion ? .none : .easeInOut) {
+        withAnimation(reduceMotion ? .none : DS.Motion.ease) {
             selectedOption = nil
             generateQuestion()
         }

@@ -41,7 +41,7 @@ struct VisionQuizView: View {
                 }
             }
         }
-        .frame(minWidth: 700, minHeight: 600)
+        .frame(minWidth: DS.Size.s700, minHeight: DS.Size.s600)
     }
 
     // MARK: - Question
@@ -89,13 +89,13 @@ struct VisionQuizView: View {
                         // Short pause so the green/red colours can be seen, then move on
                         Task {
                             try? await Task.sleep(for: .seconds(1.2))
-                            withAnimation { quiz.nextQuestion() }
+                            withAnimation(DS.Motion.standard) { quiz.nextQuestion() }
                         }
                     } label: {
                         Text(option)
                             .font(.title3.weight(.semibold))
                             .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity, minHeight: 70)
+                            .frame(maxWidth: .infinity, minHeight: DS.Size.s70)
                     }
                     .tint(tint(for: option))
                     .disabled(quiz.selected != nil)

@@ -31,7 +31,7 @@ struct ScanBuildingView: View {
                 case .unsupported:   unsupportedView
                 }
             }
-            .animation(.easeInOut, value: vm.phase == .intro)
+            .animation(DS.Motion.ease, value: vm.phase == .intro)
             .navigationTitle("Scan \(building.displayName)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -95,7 +95,7 @@ struct ScanBuildingView: View {
                     Label("Select Photos", systemImage: "photo.stack.fill")
                         .font(.headline.bold())
                         .foregroundStyle(.white)
-                        .frame(maxWidth: 300)
+                        .frame(maxWidth: DS.Size.s300)
                         .padding(.vertical, DS.Space.l)
                         .background(Color.adventureOrange)
                         .clipShape(Capsule())
@@ -114,7 +114,7 @@ struct ScanBuildingView: View {
             Image(systemName: icon)
                 .font(.body)
                 .foregroundStyle(Color.adventureOrange)
-                .frame(width: 26)
+                .frame(width: DS.Size.s26)
                 .accessibilityHidden(true)
             Text(text)
                 .font(.subheadline)
@@ -149,7 +149,7 @@ struct ScanBuildingView: View {
                 Button("Build 3D Model") { vm.buildModel() }
                     .font(.headline.bold())
                     .foregroundStyle(.white)
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: DS.Size.s300)
                     .padding(.vertical, DS.Space.l)
                     .background(Color.adventureOrange)
                     .clipShape(Capsule())
@@ -246,7 +246,7 @@ struct ScanBuildingView: View {
             Button("Done") { dismiss() }
                 .font(.headline.bold())
                 .foregroundStyle(.white)
-                .frame(maxWidth: 300)
+                .frame(maxWidth: DS.Size.s300)
                 .padding(.vertical, DS.Space.l)
                 .background(Color.adventureOrange)
                 .clipShape(Capsule())
@@ -280,7 +280,7 @@ struct ScanBuildingView: View {
             Button("Close") { dismiss() }
                 .font(.headline.bold())
                 .foregroundStyle(.white)
-                .frame(maxWidth: 300)
+                .frame(maxWidth: DS.Size.s300)
                 .padding(.vertical, DS.Space.l)
                 .background(Color.adventureOrange)
                 .clipShape(Capsule())
@@ -314,7 +314,7 @@ struct ScanBuildingView: View {
                 Button("Try Again") { vm.phase = .intro }
                     .font(.headline.bold())
                     .foregroundStyle(.white)
-                    .frame(maxWidth: 300)
+                    .frame(maxWidth: DS.Size.s300)
                     .padding(.vertical, DS.Space.l)
                     .background(Color.adventureOrange)
                     .clipShape(Capsule())

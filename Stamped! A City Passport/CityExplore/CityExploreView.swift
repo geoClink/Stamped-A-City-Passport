@@ -99,7 +99,7 @@ struct CityExploreView: View {
             header
                 .frame(maxHeight: .infinity, alignment: .top)
         }
-        .animation(.spring(duration: 0.3), value: vm.selectedBuilding?.id)
+        .animation(DS.Motion.Spring.d30, value: vm.selectedBuilding?.id)
         .onChange(of: isRaining) { _, value in CityAudioManager.shared.setRaining(value) }
         .sheet(isPresented: $showingCredits) { SoundCreditsView() }
         .fullScreenCover(isPresented: $showingLookAround) {
@@ -174,7 +174,7 @@ struct CityExploreView: View {
                     Text("AR").tag(CityExploreMode.ar)
                 }
                 .pickerStyle(.segmented)
-                .frame(width: 180)
+                .frame(width: DS.Size.s180)
 
                 // Weather toggle
                 Button {
@@ -195,14 +195,14 @@ struct CityExploreView: View {
                 } label: {
                     Image(systemName: "info.circle")
                         .font(.title3)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(.white.opacity(DS.Opacity.o70))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Sound Credits")
             }
             .padding(.bottom, DS.Space.m)
         }
-        .background(.ultraThinMaterial.opacity(0.85))
+        .background(.ultraThinMaterial.opacity(DS.Opacity.o85))
     }
 
     // MARK: - Building card
@@ -226,7 +226,7 @@ struct CityExploreView: View {
                             .compactMap { $0 }
                             .joined(separator: " · "))
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(.white.opacity(DS.Opacity.o70))
                     if vm.loadedScans.contains(building.id) {
                         Label("User Scan", systemImage: "camera.viewfinder")
                             .font(.caption2.bold())
@@ -237,7 +237,7 @@ struct CityExploreView: View {
                 Spacer()
                 Button { vm.selectedBuilding = nil } label: {
                     Image(systemName: "xmark")
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(DS.Opacity.o60))
                         .padding(DS.Space.xs)
                 }
                 .accessibilityLabel("Close")
@@ -574,7 +574,7 @@ struct CityARView: View {
                 statusBadge.padding(.bottom, DS.Space.xxxl).transition(.opacity)
             }
         }
-        .animation(.easeOut(duration: 0.4), value: vm.cityLoaded)
+        .animation(DS.Motion.Ease.out40, value: vm.cityLoaded)
         .task { await vm.loadLandmarkScans() }
     }
 

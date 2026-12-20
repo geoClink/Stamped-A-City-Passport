@@ -330,7 +330,7 @@ struct CityImmersiveView: View {
                         .accessibilityAction(named: "Zoom In") { zoom(by: 1.25) }
                         .accessibilityAction(named: "Zoom Out") { zoom(by: 0.8) }
 
-                    Divider().frame(height: 20)
+                    Divider().frame(height: DS.Size.s20)
 
                     Button { toggleStreetMode() } label: {
                         // Typed as LocalizedStringKey so both titles get translated
@@ -431,7 +431,7 @@ struct CityImmersiveView: View {
             }
         }
         .padding(DS.Space.gutter)
-        .frame(minWidth: 300, maxWidth: 380)
+        .frame(minWidth: DS.Size.s300, maxWidth: DS.Size.s380)
         .glassBackgroundEffect(in: RoundedRectangle(cornerRadius: DS.Radius.tile))
         .accessibilityElement(children: .combine)
     }

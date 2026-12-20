@@ -92,7 +92,7 @@ struct PlaceThumbnail: View {
         switch result {
         case .image(let image):
             cache.store(image, for: cacheKey, size: size, scale: displayScale)
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) {
+            withAnimation(reduceMotion ? nil : DS.Motion.Ease.out25) {
                 snapshot = image
             }
         case .noImagery:
@@ -149,7 +149,7 @@ enum PlaceThumbnailKind: Equatable {
     }
 
     func background(isHighContrast: Bool) -> Color {
-        isHighContrast ? Color.primary.opacity(0.1) : color.opacity(0.15)
+        isHighContrast ? Color.primary.opacity(DS.Opacity.o10) : color.opacity(DS.Opacity.o15)
     }
 }
 

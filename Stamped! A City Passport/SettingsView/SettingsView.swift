@@ -116,7 +116,7 @@ private extension SettingsView {
         .macToolbarButtonStyle()
         #if os(macOS)
         // Settings opens as a sheet; the shared 720 x 600 sheet size left the detail too narrow
-        .frame(minWidth: 860, idealWidth: 900, minHeight: 620, idealHeight: 660)
+        .frame(minWidth: DS.Size.s860, idealWidth: DS.Size.s900, minHeight: DS.Size.s620, idealHeight: DS.Size.s660)
         #endif
         // Tinting the whole split view (not just one section) makes the
         // selected sidebar row brand orange instead of system blue
@@ -207,8 +207,8 @@ private extension SettingsView {
 
                     ZStack(alignment: moveRight ? .trailing : .leading) {
                         Capsule()
-                            .fill(viewModel.highContrast ? Color.primary.opacity(0.15) : Color.primary.opacity(0.05))
-                            .frame(height: 36)
+                            .fill(viewModel.highContrast ? Color.primary.opacity(DS.Opacity.o15) : Color.primary.opacity(DS.Opacity.o5))
+                            .frame(height: DS.Size.s36)
                             .overlay(Capsule().stroke(viewModel.highContrast ? Color.primary : Color.clear, lineWidth: 2))
 
                         Image(systemName: "airplane")
@@ -225,7 +225,7 @@ private extension SettingsView {
                     : AnyLayout(HStackLayout(spacing: DS.Space.m))
                 buttonLayout {
                     Button(L.Settings.testMotion) {
-                        withAnimation(viewModel.reduceMotion || systemReduceMotion ? .none : .spring(response: 0.4, dampingFraction: 0.6)) {
+                        withAnimation(viewModel.reduceMotion || systemReduceMotion ? .none : DS.Motion.Spring.r40d60) {
                             moveRight.toggle()
                         }
                     }
@@ -498,7 +498,7 @@ struct PreviewButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .padding(.vertical, DS.Space.m)
             .padding(.horizontal, DS.Space.s)
-            .background(isHighContrast ? (isDark ? Color.white : Color.black) : color.opacity(0.12))
+            .background(isHighContrast ? (isDark ? Color.white : Color.black) : color.opacity(DS.Opacity.o12))
             .foregroundColor(isHighContrast ? (isDark ? Color.black : Color.white) : color)
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
             .overlay(

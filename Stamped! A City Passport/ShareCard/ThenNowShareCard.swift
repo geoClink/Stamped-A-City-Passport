@@ -80,7 +80,7 @@ struct ThenNowShareSheet: View {
                             .scaledToFit()
                             .frame(maxWidth: ThenNowCard.cardWidth)
                             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
-                            .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+                            .shadow(color: .black.opacity(DS.Opacity.o15), radius: 8, y: 4)
                             .accessibilityLabel(Text("Then and now picture of \(building.displayName)"))
                         ShareLink(item: image, message: Text(shareMessage),
                                   preview: SharePreview(building.displayName, image: image)) {
@@ -96,10 +96,10 @@ struct ThenNowShareSheet: View {
                     } else if failed {
                         Label("Image unavailable", systemImage: "photo")
                             .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, minHeight: 200)
+                            .frame(maxWidth: .infinity, minHeight: DS.Size.s200)
                     } else {
                         ProgressView()
-                            .frame(maxWidth: .infinity, minHeight: 300)
+                            .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
                     }
                 }
                 .padding(DS.Space.page)
@@ -121,7 +121,7 @@ struct ThenNowShareSheet: View {
             if shared { GlobalProgressManager.shared.noteHappyMoment(.sharedThenNow) }
         }
         #if os(macOS)
-        .frame(minWidth: 460, idealWidth: 480, minHeight: 640)
+        .frame(minWidth: DS.Size.s460, idealWidth: DS.Size.s480, minHeight: DS.Size.s640)
         #endif
     }
 
@@ -280,7 +280,7 @@ struct ThenNowCard: View {
                     .minimumScaleFactor(0.7)
                 Text(verbatim: yearsLine)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(.black.opacity(0.6))
+                    .foregroundStyle(.black.opacity(DS.Opacity.o60))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -342,7 +342,7 @@ struct ThenNowCard: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, DS.Space.xsPlus)
                     .padding(.vertical, DS.Space.micro)
-                    .background(.black.opacity(0.6), in: Capsule())
+                    .background(.black.opacity(DS.Opacity.o60), in: Capsule())
                     .padding(DS.Space.xsPlus)
             }
     }
@@ -350,7 +350,7 @@ struct ThenNowCard: View {
     private func creditLine(_ label: String, _ credit: String) -> some View {
         Text(verbatim: "\(label): \(credit)")
             .font(.system(size: 8))
-            .foregroundStyle(.black.opacity(0.55))
+            .foregroundStyle(.black.opacity(DS.Opacity.o55))
             .lineLimit(2)
             .fixedSize(horizontal: false, vertical: true)
     }

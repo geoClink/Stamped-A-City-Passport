@@ -61,10 +61,10 @@ struct LandmarkSection: View {
                             // unambiguous — the system no longer waits for a long-press threshold.
                             .contextMenu {
                                 Button {
-                                    withAnimation(.spring()) {
+                                    withAnimation(DS.Motion.Spring.standard) {
                                         viewModel.toggleVisited(for: building)
                                     }
-                                    DS.Haptics.play(.success)
+                                    DS.Haptics.play(.done)
                                 } label: {
                                     Label(
                                         isVisited ? "Remove Stamp" : "Mark as Visited",
@@ -72,8 +72,8 @@ struct LandmarkSection: View {
                                     )
                                 }
                                 Button {
-                                    withAnimation(.spring()) { progressManager.toggleWishlist(building.id) }
-                                    DS.Haptics.play(.selection)
+                                    withAnimation(DS.Motion.Spring.standard) { progressManager.toggleWishlist(building.id) }
+                                    DS.Haptics.play(.tap)
                                 } label: {
                                     let isSaved = progressManager.isWishlisted(building.id)
                                     Label(isSaved ? "Remove from Want to Visit" : "Want to Visit",
@@ -84,7 +84,7 @@ struct LandmarkSection: View {
                                     if let url = URL(string: "maps://?ll=\(lat),\(lon)&q=\(encoded)") {
                                         Button {
                                             UIApplication.shared.open(url)
-                                            DS.Haptics.play(.selection)
+                                            DS.Haptics.play(.tap)
                                         } label: {
                                             Label("Open in Maps", systemImage: "map")
                                         }
@@ -92,7 +92,7 @@ struct LandmarkSection: View {
                                 }
                             } preview: {
                                 WikiBuildingPhoto(building: building, height: 220)
-                                    .frame(width: 300)
+                                    .frame(width: DS.Size.s300)
                                     .clipped()
                             }
                         }
@@ -174,7 +174,7 @@ struct LandmarkSection: View {
                 Button { browserLink = BrowserLink(url: website) } label: { Label("Website", systemImage: "safari") }
             }
             Button(role: .destructive) {
-                withAnimation { progressManager.removeCustomPlace(place.id) }
+                withAnimation(DS.Motion.standard) { progressManager.removeCustomPlace(place.id) }
             } label: {
                 Label("Remove from Want to Visit", systemImage: "heart.slash")
             }

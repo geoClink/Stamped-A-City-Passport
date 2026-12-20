@@ -88,7 +88,7 @@ private struct VenueRow: View {
 
     var body: some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             onTap()
         } label: {
             rowContent

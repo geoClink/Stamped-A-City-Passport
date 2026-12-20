@@ -136,7 +136,7 @@ struct CollegeListView: View {
 
     private var roadTripButton: some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             showingRoadTripPlanner = true
         } label: {
             // HStack rather than Label: inside a List row, Label can drop its icon
@@ -248,7 +248,7 @@ private struct CollegeListRow: View {
                 if !buildings.isEmpty {
                     ProgressView(value: Double(stamped), total: Double(buildings.count))
                         .tint(isHighContrast ? Color.primary : DS.Palette.accent)
-                        .frame(maxWidth: 80)
+                        .frame(maxWidth: DS.Size.s80)
                         .accessibilityHidden(true)
                 }
             }

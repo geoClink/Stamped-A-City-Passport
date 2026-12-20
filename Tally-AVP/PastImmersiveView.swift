@@ -86,14 +86,14 @@ struct PastImmersiveView: View {
                 // A new photo every 8 seconds
                 .task(id: photoIndex) {
                     try? await Task.sleep(for: .seconds(8))
-                    withAnimation(.easeInOut(duration: 2)) { photoIndex += 1 }
+                    withAnimation(DS.Motion.Ease.inOut200) { photoIndex += 1 }
                 }
             case .nothing:
                 Text("No old film or photos of this landmark yet.")
                     .font(.title)
             }
         }
-        .frame(width: 1280, height: 760)
+        .frame(width: DS.Size.s1280, height: DS.Size.s760)
         .background(.black)
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large))
     }
@@ -130,7 +130,7 @@ struct PastImmersiveView: View {
             }
         }
         .padding(DS.Space.xl)
-        .frame(maxWidth: 520)
+        .frame(maxWidth: DS.Size.s520)
         .glassBackgroundEffect()
     }
 

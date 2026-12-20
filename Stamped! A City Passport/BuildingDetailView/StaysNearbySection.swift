@@ -98,7 +98,7 @@ struct StaysNearbySection: View {
     private func hotelCard(_ hotel: NearbyHotel) -> some View {
         let distance = NearbyDistance.text(meters: hotel.meters, useMetric: useMetric)
         return Button {
-            if hapticsEnabled { DS.Haptics.play(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.tap) }
             tappedHotel = TappedApplePlace(mapItem: hotel.mapItem)
         } label: {
             VStack(alignment: .leading, spacing: DS.Space.s) {

@@ -47,14 +47,14 @@ struct ShareCardBrandBar: View {
                         .foregroundStyle(.white)
                     Text("A CITY PASSPORT")
                         .font(.system(size: 7, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.75))
+                        .foregroundStyle(.white.opacity(DS.Opacity.o75))
                         .tracking(2)
                 }
             }
             Spacer()
             Text(Date().formatted(.dateTime.month(.abbreviated).year()))
                 .font(.system(size: 9, weight: .medium))
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(DS.Opacity.o70))
         }
         .padding(.horizontal, DS.Space.xl)
         .padding(.top, DS.Space.xl)
@@ -68,11 +68,11 @@ struct ShareCardFooter: View {
         HStack {
             Image(systemName: "checkmark.seal.fill")
                 .font(.caption2)
-                .foregroundStyle(DS.Palette.accent.opacity(0.4))
+                .foregroundStyle(DS.Palette.accent.opacity(DS.Opacity.o40))
             // Not a web address: stamped-app.com belongs to someone else
             Text("ON THE APP STORE")
                 .font(.system(size: 8, weight: .medium))
-                .foregroundStyle(DS.Palette.accent.opacity(0.4))
+                .foregroundStyle(DS.Palette.accent.opacity(DS.Opacity.o40))
                 .tracking(1)
         }
         .padding(.horizontal, DS.Space.l)

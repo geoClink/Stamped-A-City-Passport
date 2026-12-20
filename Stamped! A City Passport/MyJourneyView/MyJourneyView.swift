@@ -97,7 +97,7 @@ struct MyJourneyView: View {
                 #else
                 // iPad: keep the cards to a readable width, centered, instead of
                 // stretching edge to edge. An iPhone is narrower, so nothing changes there.
-                .frame(maxWidth: 800)
+                .frame(maxWidth: DS.Size.s800)
                 .frame(maxWidth: .infinity)
                 #endif
             }
@@ -127,7 +127,7 @@ struct MyJourneyView: View {
         return VStack(spacing: DS.Space.l) {
             ZStack {
                 Circle()
-                    .stroke(isHighContrast ? Color.primary.opacity(0.25) : DS.Palette.accent.opacity(0.15), lineWidth: 16)
+                    .stroke(isHighContrast ? Color.primary.opacity(DS.Opacity.o25) : DS.Palette.accent.opacity(DS.Opacity.o15), lineWidth: 16)
                     .frame(width: ring, height: ring)
 
                 Circle()
@@ -135,7 +135,7 @@ struct MyJourneyView: View {
                     .stroke(isHighContrast ? Color.primary : DS.Palette.accent, style: StrokeStyle(lineWidth: 16, lineCap: .round))
                     .frame(width: ring, height: ring)
                     .rotationEffect(.degrees(-90))
-                    .animation(reduceMotion ? nil : .spring(duration: 1.0), value: totalStamped)
+                    .animation(reduceMotion ? nil : DS.Motion.Spring.d100, value: totalStamped)
 
                 VStack(spacing: DS.Space.xxs) {
                     Text("\(totalStamped)")
@@ -242,7 +242,7 @@ struct MyJourneyView: View {
             layout {
                 ZStack {
                     Circle()
-                        .fill(isHighContrast ? Color.clear : DS.Palette.accent.opacity(0.12))
+                        .fill(isHighContrast ? Color.clear : DS.Palette.accent.opacity(DS.Opacity.o12))
                         .frame(width: architectIconSize, height: architectIconSize)
                     Image(systemName: "pencil.and.ruler.fill")
                         .font(.title2.weight(.semibold))

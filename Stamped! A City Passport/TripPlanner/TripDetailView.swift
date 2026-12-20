@@ -132,7 +132,7 @@ struct TripDetailView: View {
             Section {
                 Button {
                     store.addDay(to: trip.id)
-                    DS.Haptics.play(.selection)
+                    DS.Haptics.play(.tap)
                 } label: {
                     Label("Add Day", systemImage: "calendar.badge.plus")
                 }
@@ -187,7 +187,7 @@ struct TripDetailView: View {
             ForEach(Array(trip.days.enumerated()), id: \.element.id) { index, otherDay in
                 if otherDay.id != moving.fromDayID {
                     Button("Day \(index + 1)") {
-                        withAnimation {
+                        withAnimation(DS.Motion.standard) {
                             store.moveStop(moving.stopID, toDay: otherDay.id, in: trip.id)
                         }
                     }
@@ -217,7 +217,7 @@ struct TripDetailView: View {
         return Section {
             TripRouteMap(stops: stops, cityCenter: mapCenter(for: trip))
                 // A taller map on iPad, where there's room for it
-                .frame(height: sizeClass == .regular ? 340 : 220)
+                .frame(height: sizeClass == .regular ? DS.Size.s340 : DS.Size.s220)
                 .listRowInsets(EdgeInsets())
 
             if trip.days.count > 1 {
@@ -445,7 +445,7 @@ struct TripDetailView: View {
             } isTargeted: { isOver in
                 dropTargetDayID = isOver ? day.id : nil
             }
-            .listRowBackground(dropTargetDayID == day.id ? DS.Palette.accent.opacity(0.15) : nil)
+            .listRowBackground(dropTargetDayID == day.id ? DS.Palette.accent.opacity(DS.Opacity.o15) : nil)
 
             roadTripHotelsButton(dayAt: index, in: trip)
         } header: {
@@ -458,13 +458,13 @@ struct TripDetailView: View {
                 canRemove: trip.days.count > 1,
                 onOptimize: {
                     let order = ResolvedTripStop.optimizedStopIDs(stops)
-                    withAnimation {
+                    withAnimation(DS.Motion.standard) {
                         store.reorderStops(order, inDay: day.id, in: trip.id)
                     }
-                    DS.Haptics.play(.success)
+                    DS.Haptics.play(.done)
                 },
                 onRemove: {
-                    withAnimation {
+                    withAnimation(DS.Motion.standard) {
                         store.removeDay(day.id, from: trip.id)
                     }
                 }

@@ -124,7 +124,7 @@ extension CityListView {
         VStack(spacing: DS.Space.gutter) {
             Image(systemName: "mappin.slash.circle.fill")
                 .dsSymbolFont(DS.SymbolSize.xl)
-                .accessibleSecondary(isHighContrast: isHighContrast).opacity(0.6)
+                .accessibleSecondary(isHighContrast: isHighContrast).opacity(DS.Opacity.o60)
                 .accessibilityHidden(true)
             Text("No Results")
                 .font(.headline)
@@ -142,7 +142,7 @@ extension CityListView {
         let isExpanded = Binding {
             expandedCountries[country, default: false]
         } set: { newValue in
-            if newValue { DS.Haptics.play(.selection) }
+            if newValue { DS.Haptics.play(.tap) }
             expandedCountries[country] = newValue
         }
         return citySection(
@@ -158,7 +158,7 @@ extension CityListView {
         let isExpanded = Binding {
             expandedCampusGroups[group.id, default: false]
         } set: { newValue in
-            if newValue { DS.Haptics.play(.selection) }
+            if newValue { DS.Haptics.play(.tap) }
             expandedCampusGroups[group.id] = newValue
         }
         let isMastered = viewModel.isCampusGroupMastered(group)
@@ -211,7 +211,7 @@ extension CityListView {
                         isHighContrast: isHighContrast)
         }
         .onTapGesture {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             selectedCity = city
         }
         // A tap gesture, not a Button, so VoiceOver needs telling that the row opens something
@@ -227,7 +227,7 @@ extension CityListView {
                 ZeroProgressHeader(isHighContrast: isHighContrast)
             } else {
                 ProgressHeaderView(viewModel: viewModel, isHighContrast: isHighContrast) {
-                    DS.Haptics.play(.selection)
+                    DS.Haptics.play(.tap)
                     showingPassport = true
                 }
             }
@@ -244,11 +244,11 @@ extension CityListView {
                 // sideways: as three cards they pushed every city off the first screen
                 HomeCollectionsRow(isHighContrast: isHighContrast, topGap: DS.Space.m,
                                    onOpenBridges: {
-                                       DS.Haptics.play(.selection)
+                                       DS.Haptics.play(.tap)
                                        showingBridges = true
                                    },
                                    onSelectSet: { set in
-                                       DS.Haptics.play(.selection)
+                                       DS.Haptics.play(.tap)
                                        selectedThemedSet = set
                                    })
             }
@@ -259,11 +259,11 @@ extension CityListView {
         VStack(spacing: DS.Space.xl) {
             ZStack {
                 Circle()
-                    .fill(isHighContrast ? .secondary : Color.adventureOrange.opacity(0.1))
-                    .frame(width: 120, height: 120)
+                    .fill(isHighContrast ? .secondary : Color.adventureOrange.opacity(DS.Opacity.o10))
+                    .frame(width: DS.Size.s120, height: DS.Size.s120)
                 Image(systemName: "map.fill")
                     .dsSymbolFont(DS.SymbolSize.hero)
-                    .foregroundColor(isHighContrast ? .primary : Color.adventureOrange.opacity(0.8))
+                    .foregroundColor(isHighContrast ? .primary : Color.adventureOrange.opacity(DS.Opacity.o80))
             }
             .accessibilityHidden(true)
             
@@ -286,7 +286,7 @@ extension CityListView {
     var sidebarToolbar: some ToolbarContent {
         AppToolbarItem(placement: .navigationBarTrailing) {
             Button {
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
                 showingMyTrips = true
             } label: {
                 // With its name: a suitcase alone doesn't say what it opens.
@@ -303,7 +303,7 @@ extension CityListView {
         }
         AppToolbarItem(placement: .navigationBarLeading) {
             Button {
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
                 showingSettings = true
             } label: {
                 Label("Settings", systemImage: "gearshape.fill")
@@ -330,8 +330,8 @@ extension CityListView {
         AppToolbarItem(placement: .navigationBarLeading) {
             if hasRoomForWideLayout && columnVisibility == .detailOnly {
                 Button {
-                    DS.Haptics.play(.selection)
-                    withAnimation(.spring()) { columnVisibility = .all }
+                    DS.Haptics.play(.tap)
+                    withAnimation(DS.Motion.Spring.standard) { columnVisibility = .all }
                 } label: {
                     Label("Show Sidebar", systemImage: "sidebar.left")
                 }
@@ -346,7 +346,7 @@ extension CityListView {
 
     var passportFloatingButton: some View {
         Button(action: {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             showingPassport = true
         }) {
             HStack(spacing: DS.Space.m) {
@@ -356,7 +356,7 @@ extension CityListView {
                 Text("\(passportStampCount)")
                     .font(.caption2.bold())
                     .padding(DS.Space.xsPlus)
-                    .background(isHighContrast ? Color(UIColor.systemBackground) : .white.opacity(0.2))
+                    .background(isHighContrast ? Color(UIColor.systemBackground) : .white.opacity(DS.Opacity.o20))
                     .foregroundColor(isHighContrast ? .primary : .white)
                     .clipShape(Circle())
                     // Read as the button's value instead of a bare number
@@ -398,8 +398,8 @@ extension CityListView {
     }
     
     private func collapseAll() {
-        DS.Haptics.play(.impact)
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+        DS.Haptics.play(.toggle)
+        withAnimation(DS.Motion.Spring.r40d80) {
             for key in expandedContinents.keys { expandedContinents[key] = false }
             for key in expandedCountries.keys { expandedCountries[key] = false }
             for key in expandedCampusGroups.keys { expandedCampusGroups[key] = false }
@@ -461,12 +461,12 @@ struct CountryHeaderLabel: View {
                     .font(.caption2.weight(.black))
                     .padding(.horizontal, DS.Space.s)
                     .padding(.vertical, DS.Space.xs)
-                    .background(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.15))
+                    .background(isHighContrast ? Color.primary : Color.adventureOrange.opacity(DS.Opacity.o15))
                     .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : Color.adventureOrange)
                     .cornerRadius(DS.Radius.tiny)
                     .overlay(
                         RoundedRectangle(cornerRadius: DS.Radius.tiny)
-                            .stroke(isHighContrast ? .clear : Color.adventureOrange.opacity(0.3), lineWidth: 1)
+                            .stroke(isHighContrast ? .clear : Color.adventureOrange.opacity(DS.Opacity.o30), lineWidth: 1)
                     )
             }
         }
@@ -480,9 +480,9 @@ struct CountryHeaderLabel: View {
         // Mastered countries use primary color
         if isMastered { return .primary }
         // In dark mode, system .secondary may be low contrast; use a stronger primary-based color
-        if colorScheme == .dark { return Color.primary.opacity(0.88) }
+        if colorScheme == .dark { return Color.primary.opacity(DS.Opacity.o88) }
         // Light mode: use nearly full primary to ensure >=4.5:1 contrast against white backgrounds
-        return Color.primary.opacity(0.95)
+        return Color.primary.opacity(DS.Opacity.o95)
     }
 }
 
@@ -501,7 +501,7 @@ struct ZeroProgressHeader: View {
         HStack(spacing: DS.Space.mPlus) {
             ZStack {
                 Circle()
-                    .fill(accent.opacity(isHighContrast ? 0 : 0.1))
+                    .fill(accent.opacity(isHighContrast ? 0 : DS.Opacity.o10))
                     .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
                 Image(systemName: "building.columns.fill")
                     .font(.title3)
@@ -524,7 +524,7 @@ struct ZeroProgressHeader: View {
         .overlay(
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                 .strokeBorder(
-                    accent.opacity(isHighContrast ? 1 : 0.4),
+                    accent.opacity(isHighContrast ? 1 : DS.Opacity.o40),
                     style: StrokeStyle(lineWidth: 1.5, dash: [6, 5])
                 )
         )
@@ -583,7 +583,7 @@ struct ProgressHeaderView: View {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule()
-                                .fill(Color.secondary.opacity(0.15))
+                                .fill(Color.secondary.opacity(DS.Opacity.o15))
                             
                             Capsule()
                                 .fill(
@@ -594,10 +594,10 @@ struct ProgressHeaderView: View {
                                     )
                                 )
                                 .frame(width: geo.size.width * CGFloat(progressRatio))
-                                .shadow(color: (isHighContrast ? Color.clear : Color.adventureOrange.opacity(0.4)), radius: 6, x: 0, y: 0)
+                                .shadow(color: (isHighContrast ? Color.clear : Color.adventureOrange.opacity(DS.Opacity.o40)), radius: 6, x: 0, y: 0)
                         }
                     }
-                    .frame(height: 12)
+                    .frame(height: DS.Size.s12)
                     .accessibilityHidden(true) // The text above already says the progress
                     
                     if progressPercentage < 100 {
@@ -655,12 +655,12 @@ struct CityRow: View {
         layout {
             ZStack {
                 Circle()
-                    .fill(isCompleted ? Color.adventureOrange.opacity(0.2) : Color.gray.opacity(0.1))
+                    .fill(isCompleted ? Color.adventureOrange.opacity(DS.Opacity.o20) : Color.gray.opacity(DS.Opacity.o10))
                 
                 Text(city.details.airportCode)
                     .font(.system(.caption, design: .monospaced))
                     .fontWeight(.bold)
-                    .foregroundColor(isCompleted ? (isHighContrast ? .primary : Color.adventureOrange) : (isHighContrast ? .primary : (colorScheme == .dark ? Color.primary.opacity(0.85) : Color.primary.opacity(0.95))))
+                    .foregroundColor(isCompleted ? (isHighContrast ? .primary : Color.adventureOrange) : (isHighContrast ? .primary : (colorScheme == .dark ? Color.primary.opacity(DS.Opacity.o85) : Color.primary.opacity(DS.Opacity.o95))))
                     .padding(DS.Space.s)
             }
             .frame(minWidth: stampSize, minHeight: stampSize)
@@ -725,7 +725,7 @@ struct PassportHintOverlayView: View {
                 .overlay(modalStroke)
                 .padding(isHighContrast ? DS.Space.none : DS.Space.gutter)
                 .frame(maxWidth: modalWidth)
-                .frame(maxHeight: isVertical ? .infinity : 850)
+                .frame(maxHeight: isVertical ? .infinity : DS.Size.s850)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -806,7 +806,7 @@ struct PassportHintOverlayView: View {
             .padding(.top, DS.Space.s)
         }
         .padding(isWide ? (DS.Space.hero + DS.Space.xs) : DS.Space.xlPlus)
-        .frame(width: isWide ? 400 : 300)
+        .frame(width: isWide ? DS.Size.s400 : DS.Size.s300)
         .background(stampBackground)
         .rotationEffect(.degrees(isHighContrast ? 0 : -2.5))
         // The sample stamp reads as one item, not five
@@ -816,7 +816,7 @@ struct PassportHintOverlayView: View {
     private var stampBackground: some View {
         ZStack {
             RoundedRectangle(cornerRadius: DS.Radius.large).fill(Color(UIColor.systemBackground))
-            RoundedRectangle(cornerRadius: DS.Radius.large).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.2), lineWidth: 1)
+            RoundedRectangle(cornerRadius: DS.Radius.large).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange.opacity(DS.Opacity.o20), lineWidth: 1)
             RoundedRectangle(cornerRadius: DS.Radius.button).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange, style: StrokeStyle(lineWidth: isHighContrast ? 4 : 3, dash: isHighContrast ? [] : [8, 4])).padding(DS.Space.xsPlus)
         }
     }
@@ -848,7 +848,7 @@ struct PassportHintOverlayView: View {
                 .padding(.horizontal, horizontalClass == .regular ? DS.Space.rowIndent : DS.Space.xl)
                 .padding(.vertical, DS.Space.xl)
         }
-        .background(Color(UIColor.systemBackground).shadow(color: .black.opacity(0.08), radius: 10, y: -5))
+        .background(Color(UIColor.systemBackground).shadow(color: .black.opacity(DS.Opacity.o8), radius: 10, y: -5))
     }
 
     private var internalDate: String {
@@ -860,7 +860,7 @@ struct PassportHintOverlayView: View {
     private func milestoneRow(icon: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: DS.Space.gutter) {
             ZStack {
-                Circle().fill(isHighContrast ? Color.primary : Color.adventureOrange.opacity(0.1)).frame(width: 48, height: 48)
+                Circle().fill(isHighContrast ? Color.primary : Color.adventureOrange.opacity(DS.Opacity.o10)).frame(width: DS.Size.s48, height: DS.Size.s48)
                 Image(systemName: icon).dsSymbolFont(DS.SymbolSize.large, weight: .bold)
                     .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : Color.adventureOrange)
             }
@@ -877,7 +877,7 @@ struct PassportHintOverlayView: View {
     private var backgroundDimmer: some View {
         Group {
             if isHighContrast { Color.black }
-            else { Color.black.opacity(0.45).background(.ultraThinMaterial) }
+            else { Color.black.opacity(DS.Opacity.o45).background(.ultraThinMaterial) }
         }
         .ignoresSafeArea()
         .onTapGesture { dismissHint() }
@@ -889,7 +889,7 @@ struct PassportHintOverlayView: View {
     }
 
     private func dismissHint() {
-        DS.Haptics.play(.heavy)
+        DS.Haptics.play(.dismiss)
         withAnimation(DS.Motion.gentle) {
             hasSeenHint = true
             // Do not auto-select San Francisco on first-run. Instead, leave the detail pane showing the
@@ -907,8 +907,8 @@ private struct AccessibleSecondary: ViewModifier {
     func body(content: Content) -> some View {
         let c: Color
         if isHighContrast { c = .primary }
-        else if colorScheme == .dark { c = Color.primary.opacity(0.85) }
-        else { c = Color.primary.opacity(0.95) }
+        else if colorScheme == .dark { c = Color.primary.opacity(DS.Opacity.o85) }
+        else { c = Color.primary.opacity(DS.Opacity.o95) }
         return content.foregroundColor(c)
     }
 }

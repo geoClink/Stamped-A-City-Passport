@@ -127,7 +127,7 @@ struct TripRouteMap: View {
     private func zoom(into cluster: MapCluster<NumberedStop>) {
         let camera = cluster.zoomCamera(coordinateOf: \.coordinate, minimumDistance: 300, pitch: 0)
         // Reduce Motion: jump straight there instead of flying the camera
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.8)) {
+        withAnimation(reduceMotion ? nil : DS.Motion.Ease.inOut80) {
             position = .camera(camera)
         }
     }

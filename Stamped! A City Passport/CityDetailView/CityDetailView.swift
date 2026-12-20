@@ -127,7 +127,7 @@ struct CityDetailView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .dsPageMargin()
-                .onChange(of: selectedTab) { _, _ in DS.Haptics.play(.selection) }
+                .onChange(of: selectedTab) { _, _ in DS.Haptics.play(.tap) }
 
                 switch selectedTab {
                 case .landmarks:
@@ -195,7 +195,7 @@ struct CityDetailView: View {
             }
             .padding(.top, DS.Space.s)
             .padding(.bottom, DS.Space.section)
-            .frame(maxWidth: 800)
+            .frame(maxWidth: DS.Size.s800)
             .frame(maxWidth: .infinity)
         }
         // Solid bar under the clock and top buttons once the page scrolls under them
@@ -259,7 +259,7 @@ struct CityDetailView: View {
         .onReceive(viewModel.$didJustComplete) { justCompleted in
             if justCompleted {
                 // One-shot presentation for the celebration overlay
-                DS.Haptics.play(.success)
+                DS.Haptics.play(.done)
                 SoundManager.shared.playStampSound()
                 showingCelebration = true
                 // Reset the flag so it can fire again for future completions

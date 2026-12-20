@@ -97,14 +97,14 @@ struct AchievementsView: View {
                 ZStack(alignment: .leading) {
                     Capsule()
                         .fill(Color(UIColor.tertiarySystemFill))
-                        .frame(height: 8)
+                        .frame(height: DS.Size.s8)
                     Capsule()
                         .fill(isHighContrast ? Color.primary : DS.Palette.accent)
-                        .frame(width: geo.size.width * CGFloat(earnedCount) / CGFloat(Achievement.allAchievements.count), height: 8)
+                        .frame(width: geo.size.width * CGFloat(earnedCount) / CGFloat(Achievement.allAchievements.count), height: DS.Size.s8)
                         .animation(reduceMotion ? nil : DS.Motion.gentle, value: earnedCount)
                 }
             }
-            .frame(height: 8)
+            .frame(height: DS.Size.s8)
         }
         .dsCard(isHighContrast: isHighContrast)
         // One element: "Achievements, 3 of 30" instead of "3", "/ 30" and the bar
@@ -129,7 +129,7 @@ struct AchievementsView: View {
                 ForEach(Achievement.Category.allCases) { category in
                     let isSelected = selectedCategory == category
                     Button {
-                        withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7)) {
+                        withAnimation(reduceMotion ? nil : DS.Motion.Spring.r30d70) {
                             selectedCategory = category
                         }
                     } label: {
@@ -199,7 +199,7 @@ private struct AchievementCard: View {
             HStack {
                 ZStack {
                     Circle()
-                        .fill(earned && !isHighContrast ? achievement.color.opacity(0.15) : Color(UIColor.tertiarySystemFill))
+                        .fill(earned && !isHighContrast ? achievement.color.opacity(DS.Opacity.o15) : Color(UIColor.tertiarySystemFill))
                         .frame(width: badgeSize, height: badgeSize)
                     Image(systemName: earned ? achievement.icon : "lock.fill")
                         .font(.title3.weight(.semibold))
@@ -251,7 +251,7 @@ private struct AchievementCard: View {
         .frame(maxHeight: .infinity, alignment: .top)
         .dsCard(padding: DS.Space.m, isHighContrast: isHighContrast)
         // Dimming would undo high contrast, so locked cards only fade in standard mode
-        .opacity(earned || isHighContrast ? 1.0 : 0.85)  // quiet, but the goal text stays readable
+        .opacity(earned || isHighContrast ? 1.0 : DS.Opacity.o85)  // quiet, but the goal text stays readable
         .accessibilityElement(children: .combine)
         .accessibilityValue(earned ? Text("Earned")
                             : progress.map { Text("Locked, \($0.done) of \($0.total)") } ?? Text("Locked"))

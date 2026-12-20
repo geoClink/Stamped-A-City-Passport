@@ -118,7 +118,7 @@ struct CityListView: View {
                             }
                             .tag(result.city)
                             .simultaneousGesture(TapGesture().onEnded {
-                                DS.Haptics.play(.selection)
+                                DS.Haptics.play(.tap)
                                 selectedCity = result.city
                                 requestLandmark(of: result)
                                 // iPad: the detail opens beside the list, so put the keyboard away
@@ -347,8 +347,8 @@ struct CityListView: View {
             Menu {
                 ForEach(continents, id: \.self) { continent in
                     Button {
-                        DS.Haptics.play(.selection)
-                        withAnimation(.snappy) { exploreFilter = continent.rawValue }
+                        DS.Haptics.play(.tap)
+                        withAnimation(DS.Motion.systemSnappy) { exploreFilter = continent.rawValue }
                     } label: {
                         if continent.rawValue == selected {
                             Label(continent.localizedName, systemImage: "checkmark")
@@ -427,8 +427,8 @@ struct CityListView: View {
         chipLabel(title, systemImage: systemImage, isSelected: isSelected)
             .onTapGesture {
                 guard !isSelected else { return }
-                DS.Haptics.play(.selection)
-                withAnimation(.snappy) { action() }
+                DS.Haptics.play(.tap)
+                withAnimation(DS.Motion.systemSnappy) { action() }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
@@ -438,7 +438,7 @@ struct CityListView: View {
     /// First row of the Campuses filter: the schools a student is considering, and their road trip.
     private var collegeListRow: some View {
         Button {
-            DS.Haptics.play(.selection)
+            DS.Haptics.play(.tap)
             showingCollegeList = true
         } label: {
             HStack(spacing: DS.Space.m) {
@@ -483,8 +483,8 @@ struct CityListView: View {
             Image(systemName: iconName)
                 .dsSymbolFont(DS.SymbolSize.medium, weight: .semibold)
                 .foregroundColor(brandColor)
-                .frame(width: 32, height: 32)
-                .background(brandColor.opacity(0.1))
+                .frame(width: DS.Size.s32, height: DS.Size.s32)
+                .background(brandColor.opacity(DS.Opacity.o10))
                 .clipShape(Circle())
                 // The subtitle already says city, landmark or architect
                 .accessibilityHidden(true)

@@ -36,7 +36,7 @@ struct OnboardingStep: View {
             if manualReduceMotion || systemReduceMotion {
                 isAnimating = true
             } else {
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.1)) {
+                withAnimation(DS.Motion.Spring.r60d70.delay(0.1)) {
                     isAnimating = true
                 }
             }
@@ -63,7 +63,7 @@ struct OnboardingStep: View {
                 Text(LocalizedStringKey(data.description))
                     .multilineTextAlignment(.center)
                     .font(.body)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundColor(.white.opacity(DS.Opacity.o90))
             }
         }
         .frame(maxWidth: .infinity)

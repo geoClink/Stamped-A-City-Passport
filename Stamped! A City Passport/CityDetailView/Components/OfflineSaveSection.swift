@@ -75,7 +75,7 @@ struct OfflineSaveSection: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             Button {
-                DS.Haptics.play(.selection)
+                DS.Haptics.play(.tap)
                 downloader.save(city)
             } label: {
                 Label("Save for Offline", systemImage: "arrow.down.circle.fill")

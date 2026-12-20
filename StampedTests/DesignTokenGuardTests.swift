@@ -3,7 +3,7 @@
 //  StampedTests
 //
 //  Keeps hard-coded design values out of the app: padding, stack spacing, corner radii,
-//  symbol font sizes, raw colors and raw UIKit haptics must come from `DS` (Models/Design.swift).
+//  symbol font sizes, frame sizes, raw colors, opacities, animation curves and raw UIKit haptics must come from `DS` (Models/Design.swift).
 //  Reads the Swift sources of the app and Vision Pro folders and fails on a raw number or color,
 //  naming the file and line. The allowlist below is short and says why each entry is there.
 //  The PassportWidget extension isn't scanned: it doesn't compile Design.swift.
@@ -15,7 +15,7 @@ import XCTest
 final class DesignTokenGuardTests: XCTestCase {
 
     private enum Rule: String, CaseIterable {
-        case padding, spacing, radius, font, color, haptic
+        case padding, spacing, radius, font, color, haptic, opacity, motion, frame
     }
 
     /// Path fragment → the rules it may break, and why.
@@ -23,23 +23,34 @@ final class DesignTokenGuardTests: XCTestCase {
         ("Models/Design.swift", Set(Rule.allCases), "the design system itself defines the values"),
         ("Managers/HapticManager.swift", [.haptic], "the haptics engine behind DS.Haptics"),
         ("ShareCard/", [.font], "share cards render to a fixed-size image, so their text must not scale"),
-        ("History/HistoricMap.swift", [.color], "the drawn old-map palette (paper, water, ink) is artwork"),
+        ("History/HistoricMap.swift", [.color, .opacity, .frame], "the drawn old-map palette (paper, water, ink) is artwork"),
         ("CityExplore/CityExploreView.swift", [.color], "3D scene lighting and sky colors, not UI"),
         ("Models/CampusExtras.swift", [.color], "school colors come from data"),
         ("Tally-AVP/PastImmersiveView.swift", [.color], "RealityKit material color in the immersive space"),
     ]
 
+    /// Line fragment → the rule it may break, and why.
+    private let lineAllowlist: [(fragment: String, rule: Rule, reason: String)] = [
+        (".easeInOut(duration: duration)", .motion, "map camera flights: the length comes from the distance flown"),
+        (".linear(duration: step)", .motion, "map camera flights: the length comes from the distance flown"),
+    ]
+
     private static let number = #"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])"#
+    /// Opacity: only see-through levels count; 0 and 1 (hidden, shown) stay plain numbers.
+    private static let fraction = #"(?<![\w.])0?\.\d*[1-9]\d*(?![\w.])"#
 
     private let patterns: [Rule: NSRegularExpression] = {
         func re(_ s: String) -> NSRegularExpression { try! NSRegularExpression(pattern: s) }
         return [
             .padding: re(#"\.padding\(([^()]*)\)"#),
+            .opacity: re(#"\.opacity\(([^()]*)\)"#),
+            .frame: re(#"\.frame\(([^()]*(?:\([^()]*\)[^()]*)*)\)"#),
             .spacing: re(#"\bspacing:\s*([^,){]+)"#),
             .radius: re(#"(?:cornerRadius:\s*([^,)]+)|\.cornerRadius\(([^()]*)\))"#),
             .font: re(#"\.font\(\.system\(size:\s*\d"#),
             .color: re(#"\b(?:UI|CG)?Color\((?:red|white):"#),
             .haptic: re(#"UI(?:Impact|Notification|Selection)FeedbackGenerator"#),
+            .motion: re(#"withAnimation\s*\{|(?<!timingFunction: )(?<![\w.])\.(?:spring|easeIn|easeOut|easeInOut|linear|snappy|bouncy|smooth|interpolatingSpring|interactiveSpring)\b"#),
         ]
     }()
 
@@ -47,6 +58,7 @@ final class DesignTokenGuardTests: XCTestCase {
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let folders = ["Stamped! A City Passport", "Tally-AVP"].map { repo.appendingPathComponent($0) }
         let numberRE = try NSRegularExpression(pattern: Self.number)
+        let fractionRE = try NSRegularExpression(pattern: Self.fraction)
         var problems: [String] = []
         var scanned = 0
 
@@ -71,22 +83,25 @@ final class DesignTokenGuardTests: XCTestCase {
                     let trimmed = line.trimmingCharacters(in: .whitespaces)
                     if trimmed.hasPrefix("//") { continue }
                     let range = NSRange(line.startIndex..., in: line)
-                    for (rule, re) in patterns where !allowed.contains(rule) {
+                    for (rule, re) in patterns where !allowed.contains(rule)
+                        && !lineAllowlist.contains(where: { $0.rule == rule && line.contains($0.fragment) }) {
                         for match in re.matches(in: line, range: range) {
-                            if [.font, .color, .haptic].contains(rule) {
+                            if [.font, .color, .haptic, .motion].contains(rule) {
                                 problems.append("\(path):\(index + 1) \(rule.rawValue): \(trimmed)")
                                 continue
                             }
-                            // padding / spacing / radius: a bare number in the arguments, unless it
+                            // padding / spacing / radius / opacity / frame: a bare number in the arguments, unless it
                             // multiplies or divides a token (DS.Space.section * 1.5)
                             for group in 1..<match.numberOfRanges {
                                 guard let r = Range(match.range(at: group), in: line) else { continue }
                                 let args = String(line[r])
                                 let nsArgs = NSRange(args.startIndex..., in: args)
-                                for n in numberRE.matches(in: args, range: nsArgs) {
+                                for n in (rule == .opacity ? fractionRE : numberRE).matches(in: args, range: nsArgs) {
                                     let before = args[..<Range(n.range, in: args)!.lowerBound]
                                         .trimmingCharacters(in: .whitespaces)
                                     if before.hasSuffix("*") || before.hasSuffix("/") { continue }
+                                    // A zero frame (collapsed, hidden) is logic, not a size
+                                    if rule == .frame, let r = Range(n.range, in: args), Double(args[r]) == 0 { continue }
                                     problems.append("\(path):\(index + 1) \(rule.rawValue): \(trimmed)")
                                 }
                             }
@@ -104,6 +119,6 @@ final class DesignTokenGuardTests: XCTestCase {
     /// DS.Haptics.play hands off to HapticManager; it once called itself and crashed on the first tap
     @MainActor
     func testHapticsPlayReturns() {
-        DS.Haptics.play(.selection)
+        DS.Haptics.play(.tap)
     }
 }

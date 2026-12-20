@@ -13,7 +13,7 @@ extension PassportStampView {
         Image(systemName: "checkmark.seal.fill")
             .font(.system(size: iconSize))
             .foregroundColor(stampColor)
-            .shadow(color: isHighContrast ? .clear : stampColor.opacity(0.3), radius: 5)
+            .shadow(color: isHighContrast ? .clear : stampColor.opacity(DS.Opacity.o30), radius: 5)
             .accessibilityHidden(true)
     }
     
@@ -63,7 +63,7 @@ extension PassportStampView {
             internalScale = 1.0
         } else {
             internalScale = 1.5
-            withAnimation(.interpolatingSpring(stiffness: 120, damping: 10)) {
+            withAnimation(DS.Motion.Spring.stiff120) {
                 internalScale = 1.0
                 internalOpacity = 1.0
             }
@@ -106,7 +106,7 @@ struct StampCelebrationView: View {
                         Text(cityName.uppercased())
                             .font(.system(.subheadline, design: .monospaced))
                             .tracking(4)
-                            .foregroundColor(isHighContrast ? .white : .white.opacity(0.8))
+                            .foregroundColor(isHighContrast ? .white : .white.opacity(DS.Opacity.o80))
                             .lineLimit(2)
                             .minimumScaleFactor(0.7)
                     }
@@ -130,8 +130,8 @@ struct StampCelebrationView: View {
                         if let city = CityLocation.City(rawValue: cityName), !city.isCampus {
                             ToursButton(landmark: "", place: city.hotelSearchName)
                                 .font(.subheadline)
-                                .tint(isHighContrast ? .white : .white.opacity(0.8))
-                                .foregroundStyle(isHighContrast ? .white : .white.opacity(0.8))
+                                .tint(isHighContrast ? .white : .white.opacity(DS.Opacity.o80))
+                                .foregroundStyle(isHighContrast ? .white : .white.opacity(DS.Opacity.o80))
                                 .environment(\.colorScheme, .dark)
                                 .padding(.horizontal, DS.Space.section)
                                 .transition(.opacity)
@@ -155,7 +155,7 @@ extension StampCelebrationView {
             if isHighContrast {
                 Color.black
             } else {
-                Color.black.opacity(0.85)
+                Color.black.opacity(DS.Opacity.o85)
                     .background(.ultraThinMaterial)
             }
         }
@@ -164,7 +164,7 @@ extension StampCelebrationView {
     
     var actionButton: some View {
         Button(action: {
-            if hapticsEnabled { DS.Haptics.play(.selection) }
+            if hapticsEnabled { DS.Haptics.play(.tap) }
             dismiss()
         }) {
             Text("Add to Passport")
@@ -183,7 +183,7 @@ extension StampCelebrationView {
     
     func triggerCelebrationEffects() {
         if hapticsEnabled {
-            DS.Haptics.play(.success)
+            DS.Haptics.play(.done)
         }
 
         if soundEnabled {

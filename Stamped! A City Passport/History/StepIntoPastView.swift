@@ -52,7 +52,7 @@ struct StepIntoPastView: View {
         .background(Color.black.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         #if os(macOS)
-        .frame(minWidth: 640, minHeight: 520)
+        .frame(minWidth: DS.Size.s640, minHeight: DS.Size.s520)
         #endif
         .task(id: building.id) { await load() }
         .onDisappear {
@@ -79,7 +79,7 @@ struct StepIntoPastView: View {
             // A new photo every 8 seconds
             .task(id: photoIndex) {
                 try? await Task.sleep(for: .seconds(8))
-                withAnimation(.easeInOut(duration: 2)) { photoIndex += 1 }
+                withAnimation(DS.Motion.Ease.inOut200) { photoIndex += 1 }
             }
         case .nothing:
             Text("No old film or photos of this landmark yet.")

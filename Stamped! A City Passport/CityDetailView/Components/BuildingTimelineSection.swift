@@ -45,8 +45,8 @@ struct BuildingTimelineSection: View {
 
                             if !isLast {
                                 Rectangle()
-                                    .fill(isHighContrast ? Color.primary.opacity(0.4) : Color.secondary.opacity(0.25))
-                                    .frame(width: 20, height: 1)
+                                    .fill(isHighContrast ? Color.primary.opacity(DS.Opacity.o40) : Color.secondary.opacity(DS.Opacity.o25))
+                                    .frame(width: DS.Size.s20, height: DS.Size.s1)
                                     // Line up the connector with the dot under the photo and year
                                     .padding(.top, photoHeight + (DS.Space.hero + DS.Space.xsPlus))
                             }
@@ -89,12 +89,12 @@ private struct TimelineCell: View {
                 .foregroundColor(isVisited ? accent : .secondary)
 
             Circle()
-                .fill(isVisited ? accent : Color.secondary.opacity(0.3))
-                .frame(width: 10, height: 10)
+                .fill(isVisited ? accent : Color.secondary.opacity(DS.Opacity.o30))
+                .frame(width: DS.Size.s10, height: DS.Size.s10)
                 .overlay(
                     Circle().stroke(isVisited ? accent : Color.clear, lineWidth: 1.5)
                         .scaleEffect(1.8)
-                        .opacity(0.3)
+                        .opacity(DS.Opacity.o30)
                 )
 
             Text(building.displayName)
@@ -112,12 +112,12 @@ private struct TimelineCell: View {
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
                 .fill(isVisited
-                    ? (isHighContrast ? Color.primary.opacity(0.08) : DS.Palette.accent.opacity(0.07))
+                    ? (isHighContrast ? Color.primary.opacity(DS.Opacity.o8) : DS.Palette.accent.opacity(DS.Opacity.o7))
                     : DS.Palette.insetFill)
         )
         .overlay(
             RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                .stroke(isVisited ? accent.opacity(0.3) : Color.clear, lineWidth: 1)
+                .stroke(isVisited ? accent.opacity(DS.Opacity.o30) : Color.clear, lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
         // Two whole phrases, so "stamped" and "not yet visited" get translated too

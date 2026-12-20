@@ -55,7 +55,7 @@ struct PassportShareCardView: View {
         )
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.large, style: .continuous))
         // Kept on purpose: the preview reads as a printed card you're about to hand over
-        .shadow(color: .black.opacity(0.3), radius: 20, x: 0, y: 8)
+        .shadow(color: .black.opacity(DS.Opacity.o30), radius: 20, x: 0, y: 8)
         .padding(.horizontal, DS.Space.xl)
         // One element for VoiceOver: the card's tiny printed labels read as a summary
         .accessibilityElement(children: .ignore)
@@ -161,7 +161,7 @@ struct PassportCard: View {
 
                 Text("STAMPS COLLECTED")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(DS.Opacity.o85))
                     .tracking(3)
             }
             .frame(maxWidth: .infinity)
@@ -171,8 +171,8 @@ struct PassportCard: View {
             HStack(spacing: DS.Space.none) {
                 statBlock(value: cityCount, label: "CITIES")
                 Rectangle()
-                    .fill(.white.opacity(0.3))
-                    .frame(width: 1, height: 28)
+                    .fill(.white.opacity(DS.Opacity.o30))
+                    .frame(width: DS.Size.s1, height: DS.Size.s28)
                 statBlock(value: countryCount, label: "COUNTRIES")
             }
             .padding(.bottom, DS.Space.xl)
@@ -187,7 +187,7 @@ struct PassportCard: View {
                 .foregroundStyle(.white)
             Text(label)
                 .font(.system(size: 8, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.75))
+                .foregroundStyle(.white.opacity(DS.Opacity.o75))
                 .tracking(2)
         }
         .frame(maxWidth: .infinity)
@@ -215,16 +215,16 @@ struct PassportCard: View {
                             .foregroundStyle(Self.orange)
                             .padding(.horizontal, DS.Space.s)
                             .padding(.vertical, DS.Space.xs)
-                            .background(Self.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
+                            .background(Self.orange.opacity(DS.Opacity.o10), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
                             .lineLimit(1)
                     }
                     if extraCount > 0 {
                         Text("+\(extraCount) more")
                             .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(Self.orange.opacity(0.6))
+                            .foregroundStyle(Self.orange.opacity(DS.Opacity.o60))
                             .padding(.horizontal, DS.Space.s)
                             .padding(.vertical, DS.Space.xs)
-                            .background(Self.orange.opacity(0.05), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
+                            .background(Self.orange.opacity(DS.Opacity.o5), in: RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous))
                     }
                 }
                 .padding(.horizontal, DS.Space.l)

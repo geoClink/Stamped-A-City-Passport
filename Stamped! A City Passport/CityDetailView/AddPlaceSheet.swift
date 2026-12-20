@@ -73,7 +73,7 @@ struct AddPlaceSheet: View {
                 Image(systemName: icon(for: item))
                     .font(.title3)
                     .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
+                    .frame(width: DS.Size.s36, height: DS.Size.s36)
                     .background(DS.Palette.wishlist, in: Circle())
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(name).font(.headline).foregroundStyle(.primary)
@@ -122,8 +122,8 @@ struct AddPlaceSheet: View {
             phoneNumber: item.phoneNumber,
             category: item.pointOfInterestCategory?.rawValue
         )
-        withAnimation { progress.addCustomPlace(place) }
-        if hapticsEnabled { DS.Haptics.play(.success) }
+        withAnimation(DS.Motion.standard) { progress.addCustomPlace(place) }
+        if hapticsEnabled { DS.Haptics.play(.done) }
     }
 
     // MARK: - Helpers

@@ -195,6 +195,13 @@ Motion should feel springy, celebratory, and tactile, but not noisy.
 | `.gentle` | Larger moves, a sheet's content, a celebration settling | spring, response 0.6, damping 0.8 |
 | `.quick` | Expanding text, small state changes | ease in-out, 0.2 s |
 | `.fadeIn` | Content fading in once loaded | ease in, 0.2 s |
+| `.standard` / `.ease` / `.systemSnappy` | What a bare `withAnimation { }`, `.easeInOut` and SwiftUI's `.snappy` play | system |
+| `.Spring.*` | Other springs, by response and damping (`r30d70`) or length (`d30`); `.Spring.standard` is `.spring()` | spring |
+| `.Ease.*` | Eased curves by length in hundredths (`out25` = ease out 0.25 s) | ease |
+| `.Loop.bounce/pulse/ripple` | Repeating hints, glows and map-pin ripples | repeat forever |
+
+- No raw curves: never `.spring(...)`, `.easeOut(duration:)` or a bare `withAnimation { }`. Only the map camera flights, whose length comes from the distance, stay raw.
+- See-through levels use `DS.Opacity.oN` (N percent, `o15` = 0.15); 0 and 1 stay plain numbers.
 
 - Use spring animations for expansion, reveal, and button response.
 - Use scale plus opacity for reward moments such as stamp unlocks and quiz completion.
@@ -204,6 +211,7 @@ Motion should feel springy, celebratory, and tactile, but not noisy.
 
 ### Haptics and Sound
 - Haptics should reinforce selection, success, and milestone moments.
+- Play them by moment, never by strength: `DS.Haptics.play(.tap / .toggle / .dismiss / .done / .undo / .error)`. The strengths live only in `HapticManager`.
 - Sound should be rare and ceremonial, especially for stamp completion.
 - Never require sound for understanding state changes.
 

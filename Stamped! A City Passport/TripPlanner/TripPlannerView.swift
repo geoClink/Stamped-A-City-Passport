@@ -175,7 +175,7 @@ struct TripPlannerView: View {
 
     private func createTrip() {
         let trip = store.createTrip(name: newTripName, cityName: city.name)
-        DS.Haptics.play(.success)
+        DS.Haptics.play(.done)
         selectedTripID = trip.id
     }
 
@@ -227,7 +227,7 @@ struct TripSummaryRow: View {
                 .frame(width: iconSize, height: iconSize)
                 .background(
                     RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
-                        .fill(isHighContrast ? Color.clear : iconColor.opacity(0.15))
+                        .fill(isHighContrast ? Color.clear : iconColor.opacity(DS.Opacity.o15))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: DS.Radius.small, style: .continuous)
