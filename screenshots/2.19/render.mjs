@@ -31,7 +31,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 const shrunk = [];
 for (const locale of locales) {
-  for (const kind of ['mac', 'vision']) {
+  for (const kind of (process.env.KINDS || 'mac,vision').split(',')) {
     const [W, H] = SIZE[kind];
     await page.setViewportSize({ width: W, height: H });
     const folder = join(HERE, kind, locale);

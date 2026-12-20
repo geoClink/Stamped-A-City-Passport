@@ -54,3 +54,7 @@ Stamped! A City Passport/Resources/Secrets.plist
 # Keep them outside the project, for example in ~/Documents/Stamped-private-drafts.
 docs/reuther-library/*.md
 docs/archive-outreach/*-drafts.md
+
+# Copies of what the App Store shows now; rebuilt by ~/squishy-build/store_live.py
+store-screenshots/live/**/*.png
+store-screenshots/live/**/*.jpg
