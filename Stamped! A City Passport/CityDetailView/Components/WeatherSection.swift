@@ -23,7 +23,7 @@ struct WeatherSection: View {
             // One card that holds current conditions + forecast strip (or the loading/failed state)
             VStack(alignment: .leading, spacing: DS.Space.none) {
                 if weather.isLoading {
-                    DSLoadingRow(text: "Fetching weather…")
+                    DSLoadingRow(text: "Fetching weather…", layout: .text(3))
                         .padding(DS.Space.l)
                 } else if weather.showsSetupError {
                     // Debug builds only — a missing WeatherKit capability is the usual cause

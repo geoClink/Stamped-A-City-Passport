@@ -104,8 +104,8 @@ struct TipJarView: View {
     private var tipSection: some View {
         switch store.loadState {
         case .loading:
-            ProgressView("Loading tips…")
-                .padding()
+            DSLoadingRow(text: "Loading tips…", layout: .rows(3))
+                .padding(DS.Space.l)
         case .unavailable:
             VStack(spacing: DS.Space.m) {
                 Text("Tips aren't available right now")

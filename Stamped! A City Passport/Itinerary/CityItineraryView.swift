@@ -213,14 +213,10 @@ struct ItineraryLoadingView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.none) {
-            VStack(spacing: DS.Space.l) {
-                ProgressView().scaleEffect(0.9)
-                Text("Planning your itinerary...")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, DS.Space.hero)
+            // The day's stops as skeleton rows, in the card they'll fill
+            DSLoadingRow(text: "Planning your itinerary...", layout: .rows(4))
+                .padding(.horizontal, DS.Space.l)
+                .padding(.vertical, DS.Space.s)
             .background(DS.Palette.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
             .dsPageMargin()
@@ -713,7 +709,7 @@ struct LiveMealsRow: View {
 
     var body: some View {
         if isLoading && dayMeals == nil {
-            DSLoadingRow(text: "Finding nearby restaurants...")
+            DSLoadingRow(text: "Finding nearby restaurants...", layout: .rows(3))
                 .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
         } else if let meals = dayMeals {
             // Meals sit in their own inset box, so they read apart from the day's stops

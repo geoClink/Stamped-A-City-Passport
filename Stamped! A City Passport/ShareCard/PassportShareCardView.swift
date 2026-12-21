@@ -95,9 +95,10 @@ struct PassportShareCardView: View {
                     .padding(.horizontal, DS.Space.xl)
             }
         } else {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, DS.Space.section)
+            // The card's picture is still rendering: a skeleton where it will sit
+            DSSkeletonBlock()
+                .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
+                .padding(.horizontal, DS.Space.xl)
         }
     }
 

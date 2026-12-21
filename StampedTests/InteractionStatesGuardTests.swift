@@ -77,6 +77,34 @@ final class InteractionStatesGuardTests: XCTestCase {
         "CityDetailView/Components/travelInfoSection.swift": (1, "tapping outside the converter closes the keyboard"),
     ]
 
+    /// File → how many plain spinners it may keep, and why. Content that loads shows a skeleton
+    /// (`DSLoadingRow(layout:)`, `DSSkeletonBlock`) shaped like the real layout instead.
+    private let allowedSpinners: [String: (count: Int, reason: String)] = [
+        "Models/Design.swift": (1, "dsLoading: the spinner for a short action on a button"),
+        "ScanCapture/ScanBuildingView.swift": (1, "uploading a scan: an action with its own status text"),
+        "CityExplore/CityExploreView.swift": (1, "status pill over the 3D scene while it loads"),
+        "Itinerary/CityItineraryView.swift": (1, "small Apple Intelligence badge while the stops are already shown"),
+    ]
+
+    func testLoadingContentUsesSkeletons() throws {
+        let app = repo.appendingPathComponent("Stamped! A City Passport")
+        _ = try source("Stamped! A City Passport/Models/Design.swift")
+        guard let files = FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil) else { return }
+        var problems: [String] = []
+        for case let url as URL in files where url.pathExtension == "swift" {
+            let path = url.path.replacingOccurrences(of: app.path + "/", with: "")
+            let text = try String(contentsOf: url, encoding: .utf8)
+            let count = text.components(separatedBy: "\n")
+                .filter { !$0.trimmingCharacters(in: .whitespaces).hasPrefix("//") && $0.contains("ProgressView()") }
+                .count
+            let allowed = allowedSpinners[path]?.count ?? 0
+            if count > allowed {
+                problems.append("\(path): \(count) spinners (allowed \(allowed)); use a DS skeleton for loading content")
+            }
+        }
+        XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
+    }
+
     func testTappableViewsAreButtons() throws {
         let app = repo.appendingPathComponent("Stamped! A City Passport")
         _ = try source("Stamped! A City Passport/Models/Design.swift")

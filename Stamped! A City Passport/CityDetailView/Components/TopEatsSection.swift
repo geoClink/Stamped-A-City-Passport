@@ -21,7 +21,7 @@ struct TopEatsSection: View {
 
             VStack(spacing: DS.Space.none) {
                 if service.isLoading {
-                    DSLoadingRow(text: "Finding nearby spots…")
+                    DSLoadingRow(text: "Finding nearby spots…", layout: .rows(3))
                         .padding(DS.Space.l)
                 } else if service.venues.isEmpty {
                     Group {

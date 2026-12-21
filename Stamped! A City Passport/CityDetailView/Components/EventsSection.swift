@@ -37,7 +37,7 @@ struct EventsSection: View {
             // Unified card container
             VStack(alignment: .leading, spacing: DS.Space.none) {
                 if service.isLoading {
-                    DSLoadingRow(text: "Finding events…")
+                    DSLoadingRow(text: "Finding events…", layout: .rows(3))
                         .padding(DS.Space.l)
                 } else if service.events.isEmpty {
                     HStack(spacing: DS.Space.m) {
@@ -221,13 +221,8 @@ struct AllEventsView: View {
 
             // Reaching the bottom asks both sellers for their next page
             if service.canLoadMore {
-                HStack(spacing: DS.Space.s) {
-                    ProgressView()
-                    Text("Loading more events…")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                .frame(maxWidth: .infinity)
+                // A skeleton row where the next events will appear
+                DSLoadingRow(text: "Loading more events…", layout: .rows(1))
                 .listRowBackground(Color.clear)
                 .task(id: service.loadedEvents.count) { await service.loadMore() }
             }

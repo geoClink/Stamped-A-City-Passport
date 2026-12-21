@@ -67,7 +67,9 @@ struct AskBuildingView: View {
                                 }
                             }
                             if isThinking {
-                                ProgressView().padding(.vertical, DS.Space.xs)
+                                // The answer's lines, as a skeleton, while it's written
+                                DSLoadingRow(text: "Thinking…", layout: .text(3))
+                                    .padding(.vertical, DS.Space.xs)
                             }
                             // Only the basic, robotic voice is installed: say where to get a better one
                             if !answers.isEmpty && !voiceTipDismissed && Locale.current.language.languageCode?.identifier == "en"

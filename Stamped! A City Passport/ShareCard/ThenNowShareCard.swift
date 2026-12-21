@@ -99,7 +99,7 @@ struct ThenNowShareSheet: View {
                             // Same height as the loading spinner, so the sheet doesn't jump when it fails
                             .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
                     } else {
-                        ProgressView()
+                        DSSkeletonBlock()
                             .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
                     }
                 }
