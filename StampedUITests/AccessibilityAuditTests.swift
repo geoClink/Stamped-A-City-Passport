@@ -47,6 +47,10 @@ final class AccessibilityAuditTests: XCTestCase {
     func testCityList() throws {
         try auditAtBothTextSizes { app in
             app.wait(for: app.buttons["My Passport"])
+            // Back to the resting position: once in a while home opens scrolled a little, and the
+            // audit then flags the top card's text half under the see-through search bar
+            // ("Potentially inaccessible text"), though VoiceOver still reads the card in full
+            app.collectionViews.firstMatch.swipeDown()
         }
     }
 
