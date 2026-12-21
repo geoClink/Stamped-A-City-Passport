@@ -168,6 +168,7 @@
 				Managers/HistoryTimelineService.swift,
 				Managers/ICloudListMerge.swift,
 				Managers/LibraryOfCongressService.swift,
+				Managers/NetworkStatus.swift,
 				Managers/OffMainThread.swift,
 				Managers/OfflineStore.swift,
 				Managers/TipJarStore.swift,
