@@ -280,7 +280,7 @@ private extension QuizView {
                         .multilineTextAlignment(.leading)
                         // At accessibility sizes the answer wraps instead of being cut off
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
-                        .minimumScaleFactor(0.85)
+                        .dsTextFit(lines: nil, scale: 0.85)
                     
                     Spacer()
                     
@@ -461,8 +461,7 @@ private extension QuizView {
                     Text("\(viewModel.score)/\(viewModel.maxQuestions)")
                         .font(.system(size: resultScoreSize, weight: .black, design: .rounded))
                         .foregroundColor(brandColor)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
+                        .dsTextFit(lines: 1, scale: 0.5)
                         // "7 of 10", not "7 slash 10"
                         .accessibilityLabel(Text("\(viewModel.score) of \(viewModel.maxQuestions)"))
                         .accessibilityAddTraits(.isHeader)
@@ -473,7 +472,7 @@ private extension QuizView {
 
                 // Personal best badge or stats
                 if viewModel.brokeHighScore {
-                    Label("New Personal Best!", systemImage: "trophy.fill")
+                    Label("New personal best", systemImage: "trophy.fill")
                         .font(.headline.bold())
                         .foregroundColor(.white)
                         .padding(.horizontal, DS.Space.gutter)

@@ -522,8 +522,7 @@ struct DSSectionHeader<Trailing: View>: View {
             Text(title)
                 .tracking(1.2)
                 .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
         }
     }
 }
@@ -575,8 +574,7 @@ struct DSPrimaryButtonStyle: ButtonStyle {
         configuration.label
             .dsLoading(isLoading, tint: isHighContrast ? .primary : .white)
             .font(.headline)
-            .lineLimit(2)
-            .minimumScaleFactor(0.8)
+            .dsTextFit(lines: 2, scale: 0.8)
             .multilineTextAlignment(.center)
             .padding(.vertical, DS.Space.l)
             .padding(.horizontal, DS.Space.m)
@@ -648,8 +646,7 @@ private struct DSTileLabelStyle: LabelStyle {
             configuration.title
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
                 .multilineTextAlignment(.center)
         }
     }
@@ -907,7 +904,7 @@ struct DSSkeletonText: View {
             ForEach(0..<max(lines, 1), id: \.self) { index in
                 Text(verbatim: index == lines - 1 ? "A shorter last line" : "A full line of placeholder body text here")
                     .font(font)
-                    .lineLimit(1)
+                    .dsTextFit()
             }
         }
         .redacted(reason: .placeholder)
@@ -1155,5 +1152,77 @@ struct DSEmptyState: View {
         .padding(.vertical, DS.Space.hero)
         .padding(.horizontal, DS.Space.xl)
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Large text: wrap, never shrink (2026-12-21)
+
+/// At standard text sizes a label may keep to `lines` and shrink a little to fit, as designed.
+/// At accessibility sizes (AX1–AX5) it wraps onto as many lines as it needs and never shrinks,
+/// so large text stays large and nothing is cut off.
+struct DSTextFit: ViewModifier {
+    let lines: Int?
+    let scale: CGFloat
+    @Environment(\.dynamicTypeSize) private var size
+
+    func body(content: Content) -> some View {
+        if size.isAccessibilitySize {
+            content
+                .lineLimit(nil)
+                .minimumScaleFactor(1)
+                .fixedSize(horizontal: false, vertical: true)
+        } else {
+            content
+                .lineLimit(lines)
+                .minimumScaleFactor(scale)
+        }
+    }
+}
+
+extension View {
+    /// Use instead of `.lineLimit(n)` / `.minimumScaleFactor(x)` on interface text
+    func dsTextFit(lines: Int? = 1, scale: CGFloat = 1) -> some View {
+        modifier(DSTextFit(lines: lines, scale: scale))
+    }
+}
+
+// MARK: - Load errors (2026-12-21)
+
+/// What a section or sheet shows when its content didn't load: what failed, why (offline or the
+/// service didn't answer) and a Try again button. Never a blank space or "nothing found".
+struct DSLoadError: View {
+    let title: LocalizedStringKey
+    var retry: (() -> Void)?
+    @ObservedObject private var network = NetworkStatus.shared
+
+    init(_ title: LocalizedStringKey, retry: (() -> Void)? = nil) {
+        self.title = title
+        self.retry = retry
+    }
+
+    var body: some View {
+        VStack(spacing: DS.Space.s) {
+            Image(systemName: network.isOnline ? "exclamationmark.triangle" : "wifi.slash")
+                .font(.title2)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text(network.isOnline ? "loadError.server" : "loadError.offline")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if let retry {
+                Button("loadError.retry", action: retry)
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: DS.Size.tapTarget)
+                    .accessibilityIdentifier("LoadErrorRetry")
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(DS.Space.l)
+        .accessibilityElement(children: .contain)
     }
 }

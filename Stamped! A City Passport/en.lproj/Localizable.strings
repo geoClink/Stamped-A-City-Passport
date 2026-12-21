@@ -8,7 +8,7 @@
 "onboarding.step2.title" = "Track Your Progress";
 "onboarding.step2.description" = "Build your travel profile by documenting every landmark you visit.";
 "onboarding.step3.title" = "Claim Your Reward";
-"onboarding.step3.description" = "Unlock exclusive digital stamps for your personal Passport.";
+"onboarding.step3.description" = "Collect a digital stamp for each landmark you visit.";
 "onboarding.step4.title" = "Prove Your Mastery";
 "onboarding.step4.description" = "Become an architectural expert by completing city-specific challenges.";
 "onboarding.step5.title" = "Curate with Intelligence";
@@ -75,7 +75,7 @@
 "quiz.mastered" = "City Mastered";
 "quiz.subtitle.start" = "Test your knowledge.";
 "quiz.subtitle.improve" = "Can you get 10/10?";
-"quiz.subtitle.mastered" = "Perfect score! You're an expert.";
+"quiz.subtitle.mastered" = "Perfect score. You know these landmarks well.";
 "quiz.accessibility.label" = "%@. %@. High score %d out of 10.";
 "quiz.accessibility.hint" = "Double tap to start the quiz.";
 
@@ -151,9 +151,9 @@
 "stamp.accessibility.value" = "Completed on %@. Did you know? %@";
 
 // MARK: - Stamp Celebration
-"celebration.cityExplored" = "City Explored!";
+"celebration.cityExplored" = "City Explored";
 "celebration.addToPassport" = "Add to Passport";
-"celebration.accessibility" = "Congratulations! You've explored %@.";
+"celebration.accessibility" = "You've explored %@.";
 
 // MARK: - Passport View
 "passportView.officialStatus" = "Official Traveler Status";
@@ -165,7 +165,7 @@
 "passportView.verifiedOn" = "VERIFIED ON %@";
 "passportView.shareAchievement" = "Share Achievement";
 "passportView.dismiss" = "Dismiss";
-"passportView.shareText" = "I just unlocked the %@ Architecture Stamp! 🏛️";
+"passportView.shareText" = "I collected the %@ architecture stamp 🏛️";
 "passportView.masterOf" = "Master of %@ Architecture";
 
 // MARK: - Itinerary
@@ -253,7 +253,7 @@
 "settings.reset.finalAlert.title" = "Final Warning";
 "settings.reset.finalAlert.message" = "This action cannot be undone.";
 "settings.reset.finalAlert.confirm" = "Delete Everything";
-"settings.reset.finalAlert.cancel" = "Wait, Stop!";
+"settings.reset.finalAlert.cancel" = "Keep my stamps";
 
 // MARK: - Quiz
 "quiz.navigation.title" = "%@ Expert";
@@ -276,7 +276,7 @@
 "quiz.voicePrompt" = "Speak the name of the building style or architect...";
 "quiz.streakRow" = "%d IN A ROW";
 "quiz.floors" = "%d floors";
-"quiz.correct" = "Correct!";
+"quiz.correct" = "Correct";
 "quiz.incorrect" = "Incorrect. The answer was %@.";
 
 // MARK: - Question Prompts
@@ -338,7 +338,7 @@
 /* Tip jar (Support Stamped!) */
 "Support Stamped!" = "Support Stamped!";
 "Tips help keep new cities coming" = "Tips help keep new cities coming";
-"Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks.";
+"Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks.";
 "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free." = "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free.";
 "Small Tip" = "Small Tip";
 "Medium Tip" = "Medium Tip";
@@ -347,7 +347,7 @@
 "Tips aren't available right now" = "Tips aren't available right now";
 "Please check your connection and try again later." = "Please check your connection and try again later.";
 "Try Again" = "Try Again";
-"Thank you!" = "Thank you!";
+"Thank you" = "Thank you";
 "Your tip means a lot. It helps bring the next city to Stamped!" = "Your tip means a lot. It helps bring the next city to Stamped!";
 "Waiting for approval" = "Waiting for approval";
 "Your tip will go through once a family organizer approves it." = "Your tip will go through once a family organizer approves it.";
@@ -509,7 +509,7 @@
 "perm.location.title" = "See what's near you";
 "perm.location.message" = "Stamped! uses your location to show what's around you and to tell you when you're close to a landmark you haven't stamped yet.";
 "perm.always.title" = "Get a nudge when you're close";
-"perm.always.message" = "Nice first stamp! If you choose \"Always\", Stamped! can tell you when you're near an unstamped landmark even when the app is closed. Without it, you still get alerts while the app is open.";
+"perm.always.message" = "Nice first stamp. If you choose \"Always\", Stamped! can tell you when you're near an unstamped landmark even when the app is closed. Without it, you still get alerts while the app is open.";
 "perm.allow" = "Allow";
 "perm.notNow" = "Not now";
 "perm.reminder" = "You can change this any time in Settings.";
@@ -517,3 +517,11 @@
 "perm.banner.notifications" = "Notifications are off, so alerts about nearby landmarks won't reach you.";
 "perm.openSettings" = "Open Settings";
 "perm.banner.dismiss" = "Dismiss";
+"notification.nearby.title" = "Landmark nearby";
+"notification.nearby.body" = "You're within 100 m of %@. Tap to stamp it in your passport.";
+"loadError.offline" = "You're offline. Connect to the internet and try again.";
+"loadError.server" = "The service didn't answer. Try again in a moment.";
+"loadError.retry" = "Try again";
+"loadError.events" = "Couldn't load events";
+"loadError.weather" = "Couldn't load the weather";
+"loadError.search" = "Couldn't search places";

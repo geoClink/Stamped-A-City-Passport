@@ -8,7 +8,7 @@
 "onboarding.step2.title" = "進捗状況を追跡する";
 "onboarding.step2.description" = "訪れたすべてのランドマークを記録して、旅行のプロフィールを作成します。";
 "onboarding.step3.title" = "報酬を受け取りましょう";
-"onboarding.step3.description" = "個人のパスポート用の限定デジタル スタンプをアンロックしましょう。";
+"onboarding.step3.description" = "訪れたランドマークごとにデジタルスタンプを集めましょう。";
 "onboarding.step4.title" = "あなたの熟練度を証明してください";
 "onboarding.step4.description" = "都市固有の課題を完了して建築の専門家になりましょう。";
 "onboarding.step5.title" = "インテリジェンスを活用してキュレートする";
@@ -75,7 +75,7 @@
 "quiz.mastered" = "シティマスタード";
 "quiz.subtitle.start" = "知識をテストしてください。";
 "quiz.subtitle.improve" = "10/10を獲得できますか？";
-"quiz.subtitle.mastered" = "満点！あなたは専門家です。";
+"quiz.subtitle.mastered" = "満点。あなたは専門家です。";
 "quiz.accessibility.label" = "%@。 %@。高スコアは 10 点中 %d です。";
 "quiz.accessibility.hint" = "ダブルタップしてクイズを開始します。";
 
@@ -151,9 +151,9 @@
 "stamp.accessibility.value" = "%@ に完了しました。知っていましたか？ %@";
 
 // MARK: - Stamp Celebration
-"celebration.cityExplored" = "街を探検しました！";
+"celebration.cityExplored" = "街を探検しました";
 "celebration.addToPassport" = "パスポートに追加";
-"celebration.accessibility" = "おめでとう！ %@ を探索しました。";
+"celebration.accessibility" = "%@ を探索しました。";
 
 // MARK: - Passport View
 "passportView.officialStatus" = "公式旅行者ステータス";
@@ -165,7 +165,7 @@
 "passportView.verifiedOn" = "%@ で確認済み";
 "passportView.shareAchievement" = "実績を共有する";
 "passportView.dismiss" = "却下する";
-"passportView.shareText" = "%@ 建築スタンプのロックを解除しました! 🏛️";
+"passportView.shareText" = "%@ 建築スタンプのロックを解除しました。🏛️";
 "passportView.masterOf" = "%@ アーキテクチャのマスター";
 
 // MARK: - Itinerary
@@ -253,14 +253,14 @@
 "settings.reset.finalAlert.title" = "最終警告";
 "settings.reset.finalAlert.message" = "この操作は元に戻すことができません。";
 "settings.reset.finalAlert.confirm" = "すべて削除";
-"settings.reset.finalAlert.cancel" = "待って、やめて！";
+"settings.reset.finalAlert.cancel" = "スタンプを残す";
 
 // MARK: - Quiz
 "quiz.navigation.title" = "%@ 専門家";
 "quiz.exit" = "終了";
 "quiz.fieldInquiry" = "現地調査";
 "quiz.fieldData" = "フィールドデータ";
-"quiz.log" = "ログ %d OF %d";
+"quiz.log" = "ログ %d / %d";
 "quiz.score" = "スコア: %d";
 "quiz.identificationRequired" = "身分証明書が必要です";
 "quiz.label.style" = "スタイル";
@@ -276,7 +276,7 @@
 "quiz.voicePrompt" = "建築様式または建築家の名前を話してください...";
 "quiz.streakRow" = "%d 個が連続しています";
 "quiz.floors" = "%d 階";
-"quiz.correct" = "正しい！";
+"quiz.correct" = "正しい";
 "quiz.incorrect" = "正しくない。答えは %@ でした。";
 
 // MARK: - Question Prompts
@@ -453,8 +453,8 @@
 "+ 1 campus" = "+ 1 キャンパス";
 "Optimize route" = "ルートを最適化";
 "Reorders this day's stops so each one is the closest to the last" = "各立ち寄り先が直前の場所に最も近くなるよう並べ替えます";
-"Campus Explored!" = "キャンパス制覇！";
-"City Explored!" = "都市制覇！";
+"Campus explored" = "キャンパス制覇";
+"City explored" = "都市制覇";
 "Save the schools you're considering, then plan a road trip to visit them." = "気になる大学を保存して、巡る旅を計画しましょう。";
 "+%d more" = "ほか%d校";
 
@@ -815,7 +815,7 @@
 /* City stamp share picture; %1$d is landmarks visited, %2$d is landmarks in the city */
 
 /* Text sent with a shared city stamp picture; %1$@ is the city, %2$@ is the App Store link */
-"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "Stamped!で%1$@のスタンプを獲得しました！🏛️ アプリはこちら：%2$@";
+"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "Stamped!で%1$@のスタンプを獲得しました。🏛️ アプリはこちら：%2$@";
 
 /* Audio story: tip when only the basic voice is installed */
 "Got it" = "了解";
@@ -824,7 +824,7 @@
 /* Tip jar (Support Stamped!) */
 "Support Stamped!" = "Stamped!を応援";
 "Tips help keep new cities coming" = "チップが新しい都市の追加を支えます";
-"Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "こんにちは、George です！Stamped! は個人開発者の私がひとりで作っています。アプリは無料で、チップは新しい都市やランドマークを追加し続ける力になります。";
+"Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "こんにちは、George です。Stamped! は個人開発者の私がひとりで作っています。アプリは無料で、チップは新しい都市やランドマークを追加し続ける力になります。";
 "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free." = "チップは感謝の気持ちです。何もロック解除されず、アプリのすべての機能は引き続き無料です。";
 "Small Tip" = "小さなチップ";
 "Medium Tip" = "中くらいのチップ";
@@ -833,7 +833,7 @@
 "Tips aren't available right now" = "現在チップはご利用いただけません";
 "Please check your connection and try again later." = "接続を確認して、しばらくしてからもう一度お試しください。";
 "Try Again" = "もう一度試す";
-"Thank you!" = "ありがとうございます！";
+"Thank you" = "ありがとうございます";
 "Your tip means a lot. It helps bring the next city to Stamped!" = "チップをありがとうございます。次の都市を Stamped! に追加する力になります。";
 "Waiting for approval" = "承認待ち";
 "Your tip will go through once a family organizer approves it." = "ファミリーの管理者が承認すると、チップが送信されます。";
@@ -997,7 +997,7 @@
 "Finding nearby spots…" = "近くのスポットを検索中…";
 "Get Tickets" = "チケットを入手";
 "Give your %@ trip a name." = "%@の旅行に名前を付けてください。";
-"Global Master Achieved!" = "世界制覇を達成！";
+"Global Master achieved" = "世界制覇を達成";
 "HOW TO GET A GOOD SCAN" = "きれいにスキャンするコツ";
 "Help Build %@ in 3D" = "%@の3D化に協力";
 "Home (%@)" = "自国（%@）";
@@ -1005,7 +1005,7 @@
 "Home currency: %@" = "自国通貨：%@";
 "Home → Local" = "自国 → 現地";
 "JOURNEY LOG" = "旅の記録";
-"Keep Practicing!" = "練習を続けよう！";
+"Keep practicing" = "練習を続けよう";
 "Keep the app open — this may take several minutes." = "アプリを開いたままにしてください。数分かかる場合があります。";
 "LISTENING..." = "聞き取り中...";
 "LOG %lld OF %lld" = "記録 %lld / %lld";
@@ -1027,7 +1027,7 @@
 "Move %@ to…" = "%@の移動先…";
 "My Note" = "マイメモ";
 "My Stamped! Passport" = "私のStamped!パスポート";
-"New Personal Best!" = "自己ベスト更新！";
+"New personal best" = "自己ベスト更新";
 "New Trip Anywhere" = "どこでも新しい旅行";
 "Next building" = "次の建物";
 "Next goal: %@" = "次の目標：%@";
@@ -1055,8 +1055,8 @@
 "Opens the building" = "建物を開きます";
 "Opens the full page for %@" = "%@のページを開きます";
 "Opens tickets" = "チケットを開きます";
-"Outstanding!" = "すばらしい！";
-"Perfect Score!" = "満点！";
+"Outstanding" = "すばらしい";
+"Perfect score" = "満点";
 "Pick a trip or create a new one." = "旅行を選ぶか、新しく作成してください。";
 "Pick a trip or plan a new one anywhere." = "旅行を選ぶか、どこでも新しい旅行を計画しましょう。";
 "Places a 3D city model in your space" = "3Dの都市モデルを周囲の空間に配置します";
@@ -1097,7 +1097,7 @@
 "Saved in %@" = "%@で保存した場所";
 "Scan %@" = "%@をスキャン";
 "Scan This Building" = "この建物をスキャン";
-"Scan Uploaded!" = "スキャンをアップロードしました！";
+"Scan uploaded" = "スキャンをアップロードしました";
 "Search %@" = "%@を検索";
 "Search Apple Maps for a restaurant, shop or anything else to visit" = "Appleマップでレストランやショップなど、訪れたい場所を検索します";
 "Search for a city or region. Your stops will be places from Apple Maps." = "都市または地域を検索してください。立ち寄り先はAppleマップの場所になります。";
@@ -1130,7 +1130,7 @@
 "Tour This Trip in 3D" = "この旅行を3Dで巡る";
 "Trip Not Found" = "旅行が見つかりません";
 "Trip name" = "旅行の名前";
-"Try Again!" = "もう一度挑戦！";
+"Try again" = "もう一度挑戦";
 "Try searching for a different country or city." = "別の国や都市で検索してみてください。";
 "Try to select at least 20 for best results." = "最良の結果を得るには、20枚以上選択してください。";
 "Uploading to Stamped…" = "Stampedにアップロード中…";
@@ -1144,7 +1144,7 @@
 "Walk the Street" = "通りを歩く";
 "Weather Unavailable" = "天気を利用できません";
 "WeatherKit Not Authorized" = "WeatherKitが許可されていません";
-"Well Done!" = "よくできました！";
+"Well done" = "よくできました";
 "YEAR" = "年";
 "Yes, Reset" = "リセットする";
 "Your model will be available to all users once uploaded." = "アップロードが完了すると、モデルはすべてのユーザーが利用できるようになります。";
@@ -1402,7 +1402,7 @@
 "perm.location.title" = "近くの場所を見つけよう";
 "perm.location.message" = "Stamped!は位置情報を使って、周りの場所を表示し、まだスタンプしていない場所の近くに来たときにお知らせします。";
 "perm.always.title" = "近くに来たらお知らせ";
-"perm.always.message" = "最初のスタンプ、おめでとうございます!「常に」を選ぶと、アプリを閉じていても、未スタンプの場所の近くでお知らせできます。選ばない場合は、アプリを開いている間だけお知らせします。";
+"perm.always.message" = "最初のスタンプ、おめでとうございます。「常に」を選ぶと、アプリを閉じていても、未スタンプの場所の近くでお知らせできます。選ばない場合は、アプリを開いている間だけお知らせします。";
 "perm.allow" = "許可";
 "perm.notNow" = "今はしない";
 "perm.reminder" = "設定でいつでも変更できます。";
@@ -1424,3 +1424,11 @@
 "Stop %lld" = "ストップ %lld";
 "Searching…" = "検索中…";
 "Thinking…" = "考え中…";
+"notification.nearby.title" = "近くにランドマークがあります";
+"notification.nearby.body" = "%@ まで100 m以内です。タップしてパスポートにスタンプを押しましょう。";
+"loadError.offline" = "オフラインです。インターネットに接続してもう一度お試しください。";
+"loadError.server" = "サービスから応答がありませんでした。しばらくしてからもう一度お試しください。";
+"loadError.retry" = "再試行";
+"loadError.events" = "イベントを読み込めませんでした";
+"loadError.weather" = "天気を読み込めませんでした";
+"loadError.search" = "場所を検索できませんでした";

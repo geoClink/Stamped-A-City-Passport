@@ -8,7 +8,7 @@
 "onboarding.step2.title" = "진행 상황을 추적하세요";
 "onboarding.step2.description" = "방문하는 모든 랜드마크를 기록하여 여행 프로필을 구축하세요.";
 "onboarding.step3.title" = "보상을 받으세요";
-"onboarding.step3.description" = "개인 여권용 독점 디지털 스탬프를 잠금 해제하세요.";
+"onboarding.step3.description" = "방문한 랜드마크마다 디지털 스탬프를 모으세요.";
 "onboarding.step4.title" = "당신의 숙달을 증명";
 "onboarding.step4.description" = "도시별 과제를 완료하여 건축 전문가가 되어보세요.";
 "onboarding.step5.title" = "지능적인 큐레이트";
@@ -75,7 +75,7 @@
 "quiz.mastered" = "시티 마스터드";
 "quiz.subtitle.start" = "당신의 지식을 테스트해보세요.";
 "quiz.subtitle.improve" = "10/10을 얻을 수 있나요?";
-"quiz.subtitle.mastered" = "만점! 당신은 전문가입니다.";
+"quiz.subtitle.mastered" = "만점. 당신은 전문가입니다.";
 "quiz.accessibility.label" = "%@. %@. 높은 점수는 10점 만점에 %d점입니다.";
 "quiz.accessibility.hint" = "퀴즈를 시작하려면 두 번 탭하세요.";
 
@@ -151,9 +151,9 @@
 "stamp.accessibility.value" = "%@에 완료되었습니다. 알고 계셨나요? %@";
 
 // MARK: - Stamp Celebration
-"celebration.cityExplored" = "도시를 탐험했습니다!";
+"celebration.cityExplored" = "도시를 탐험했습니다";
 "celebration.addToPassport" = "여권에 추가";
-"celebration.accessibility" = "축하해요! %@을(를) 탐색했습니다.";
+"celebration.accessibility" = "%@을(를) 탐색했습니다.";
 
 // MARK: - Passport View
 "passportView.officialStatus" = "공식 여행자 현황";
@@ -165,7 +165,7 @@
 "passportView.verifiedOn" = "%@에서 확인됨";
 "passportView.shareAchievement" = "성과 공유";
 "passportView.dismiss" = "해고하다";
-"passportView.shareText" = "방금 %@ 아키텍처 스탬프를 잠금 해제했습니다! 🏛️";
+"passportView.shareText" = "방금 %@ 아키텍처 스탬프를 잠금 해제했습니다. 🏛️";
 "passportView.masterOf" = "%@ 건축 석사";
 
 // MARK: - Itinerary
@@ -253,7 +253,7 @@
 "settings.reset.finalAlert.title" = "최종 경고";
 "settings.reset.finalAlert.message" = "이 작업은 취소할 수 없습니다.";
 "settings.reset.finalAlert.confirm" = "모두 삭제";
-"settings.reset.finalAlert.cancel" = "잠깐, 그만둬!";
+"settings.reset.finalAlert.cancel" = "스탬프 유지";
 
 // MARK: - Quiz
 "quiz.navigation.title" = "%@ 전문가";
@@ -276,7 +276,7 @@
 "quiz.voicePrompt" = "건물 스타일이나 건축가의 이름을 말하세요...";
 "quiz.streakRow" = "연속으로 %d개";
 "quiz.floors" = "%d층";
-"quiz.correct" = "옳은!";
+"quiz.correct" = "옳은";
 "quiz.incorrect" = "잘못된. 대답은 %@이었습니다.";
 
 // MARK: - Question Prompts
@@ -453,8 +453,8 @@
 "+ 1 campus" = "+ 캠퍼스 1곳";
 "Optimize route" = "경로 최적화";
 "Reorders this day's stops so each one is the closest to the last" = "각 정류지가 이전 정류지와 가장 가깝도록 순서를 바꿉니다";
-"Campus Explored!" = "캠퍼스 탐험 완료!";
-"City Explored!" = "도시 탐험 완료!";
+"Campus explored" = "캠퍼스 탐험 완료";
+"City explored" = "도시 탐험 완료";
 "Save the schools you're considering, then plan a road trip to visit them." = "관심 있는 대학을 저장하고, 방문할 여행을 계획하세요.";
 "+%d more" = "외 %d곳";
 
@@ -815,7 +815,7 @@
 /* City stamp share picture; %1$d is landmarks visited, %2$d is landmarks in the city */
 
 /* Text sent with a shared city stamp picture; %1$@ is the city, %2$@ is the App Store link */
-"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "Stamped!에서 %1$@ 스탬프를 획득했어요! 🏛️ 앱 받기: %2$@";
+"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "Stamped!에서 %1$@ 스탬프를 획득했어요. 🏛️ 앱 받기: %2$@";
 
 /* Audio story: tip when only the basic voice is installed */
 "Got it" = "확인";
@@ -824,7 +824,7 @@
 /* Tip jar (Support Stamped!) */
 "Support Stamped!" = "Stamped! 후원하기";
 "Tips help keep new cities coming" = "팁은 새로운 도시 추가에 힘이 됩니다";
-"Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "안녕하세요, George입니다! Stamped!는 인디 개발자인 제가 혼자 만들고 있어요. 앱은 무료이며, 팁은 새로운 도시와 랜드마크를 계속 추가하는 데 도움이 됩니다.";
+"Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "안녕하세요, George입니다. Stamped!는 인디 개발자인 제가 혼자 만들고 있어요. 앱은 무료이며, 팁은 새로운 도시와 랜드마크를 계속 추가하는 데 도움이 됩니다.";
 "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free." = "팁은 감사의 표시일 뿐이에요. 잠금 해제되는 기능은 없으며, 앱의 모든 기능은 계속 무료입니다.";
 "Small Tip" = "작은 팁";
 "Medium Tip" = "중간 팁";
@@ -833,7 +833,7 @@
 "Tips aren't available right now" = "지금은 팁을 이용할 수 없습니다";
 "Please check your connection and try again later." = "연결 상태를 확인한 후 나중에 다시 시도해 주세요.";
 "Try Again" = "다시 시도";
-"Thank you!" = "감사합니다!";
+"Thank you" = "감사합니다";
 "Your tip means a lot. It helps bring the next city to Stamped!" = "보내주신 팁은 큰 힘이 됩니다. 다음 도시를 Stamped!에 추가하는 데 쓰일 거예요.";
 "Waiting for approval" = "승인 대기 중";
 "Your tip will go through once a family organizer approves it." = "가족 관리자가 승인하면 팁이 결제됩니다.";
@@ -997,7 +997,7 @@
 "Finding nearby spots…" = "주변 장소를 찾는 중…";
 "Get Tickets" = "티켓 구매";
 "Give your %@ trip a name." = "%@ 여행의 이름을 지어 주세요.";
-"Global Master Achieved!" = "글로벌 마스터 달성!";
+"Global Master achieved" = "글로벌 마스터 달성";
 "HOW TO GET A GOOD SCAN" = "스캔을 잘하는 방법";
 "Help Build %@ in 3D" = "%@ 3D 제작에 참여하기";
 "Home (%@)" = "기본 통화(%@)";
@@ -1005,7 +1005,7 @@
 "Home currency: %@" = "기본 통화: %@";
 "Home → Local" = "기본 → 현지";
 "JOURNEY LOG" = "여행 기록";
-"Keep Practicing!" = "계속 연습하세요!";
+"Keep practicing" = "계속 연습하세요";
 "Keep the app open — this may take several minutes." = "앱을 열어 두세요. 몇 분 정도 걸릴 수 있습니다.";
 "LISTENING..." = "듣는 중...";
 "LOG %lld OF %lld" = "기록 %lld/%lld";
@@ -1027,7 +1027,7 @@
 "Move %@ to…" = "%@ 이동 위치…";
 "My Note" = "나의 메모";
 "My Stamped! Passport" = "나의 Stamped! 여권";
-"New Personal Best!" = "개인 최고 기록 경신!";
+"New personal best" = "개인 최고 기록 경신";
 "New Trip Anywhere" = "어디든 새 여행";
 "Next building" = "다음 건물";
 "Next goal: %@" = "다음 목표: %@";
@@ -1055,8 +1055,8 @@
 "Opens the building" = "건물을 엽니다";
 "Opens the full page for %@" = "%@의 전체 페이지를 엽니다";
 "Opens tickets" = "티켓을 엽니다";
-"Outstanding!" = "훌륭해요!";
-"Perfect Score!" = "만점!";
+"Outstanding" = "훌륭해요";
+"Perfect score" = "만점";
 "Pick a trip or create a new one." = "여행을 고르거나 새 여행을 만드세요.";
 "Pick a trip or plan a new one anywhere." = "여행을 고르거나 어디든 새 여행을 계획하세요.";
 "Places a 3D city model in your space" = "내 공간에 3D 도시 모델을 배치합니다";
@@ -1097,7 +1097,7 @@
 "Saved in %@" = "%@에 저장한 장소";
 "Scan %@" = "%@ 스캔";
 "Scan This Building" = "이 건물 스캔하기";
-"Scan Uploaded!" = "스캔 업로드 완료!";
+"Scan uploaded" = "스캔 업로드 완료";
 "Search %@" = "%@ 검색";
 "Search Apple Maps for a restaurant, shop or anything else to visit" = "Apple 지도에서 레스토랑, 상점 등 방문할 곳을 검색합니다";
 "Search for a city or region. Your stops will be places from Apple Maps." = "도시나 지역을 검색하세요. 정류지는 Apple 지도의 장소로 구성됩니다.";
@@ -1130,7 +1130,7 @@
 "Tour This Trip in 3D" = "이 여행을 3D로 둘러보기";
 "Trip Not Found" = "여행을 찾을 수 없음";
 "Trip name" = "여행 이름";
-"Try Again!" = "다시 도전하세요!";
+"Try again" = "다시 도전하세요";
 "Try searching for a different country or city." = "다른 국가나 도시를 검색해 보세요.";
 "Try to select at least 20 for best results." = "최상의 결과를 위해 20장 이상 선택하세요.";
 "Uploading to Stamped…" = "Stamped에 업로드하는 중…";
@@ -1144,7 +1144,7 @@
 "Walk the Street" = "거리 걷기";
 "Weather Unavailable" = "날씨를 사용할 수 없음";
 "WeatherKit Not Authorized" = "WeatherKit 권한 없음";
-"Well Done!" = "잘했어요!";
+"Well done" = "잘했어요";
 "YEAR" = "연도";
 "Yes, Reset" = "예, 재설정";
 "Your model will be available to all users once uploaded." = "업로드가 완료되면 모든 사용자가 모델을 이용할 수 있습니다.";
@@ -1402,7 +1402,7 @@
 "perm.location.title" = "내 주변을 확인해 보세요";
 "perm.location.message" = "Stamped!는 위치를 사용해 주변 장소를 보여 주고, 아직 스탬프를 찍지 않은 장소 근처에 오면 알려 드려요.";
 "perm.always.title" = "가까이 가면 알려 드릴게요";
-"perm.always.message" = "첫 스탬프를 축하해요! \"항상\"을 선택하면 앱이 닫혀 있어도 스탬프를 찍지 않은 장소 근처에서 알려 드릴 수 있어요. 선택하지 않으면 앱이 열려 있을 때만 알림을 받아요.";
+"perm.always.message" = "첫 스탬프를 축하해요. \"항상\"을 선택하면 앱이 닫혀 있어도 스탬프를 찍지 않은 장소 근처에서 알려 드릴 수 있어요. 선택하지 않으면 앱이 열려 있을 때만 알림을 받아요.";
 "perm.allow" = "허용";
 "perm.notNow" = "나중에";
 "perm.reminder" = "설정에서 언제든지 바꿀 수 있어요.";
@@ -1424,3 +1424,11 @@
 "Stop %lld" = "정류지 %lld";
 "Searching…" = "검색 중…";
 "Thinking…" = "생각 중…";
+"notification.nearby.title" = "근처 랜드마크";
+"notification.nearby.body" = "%@까지 100m 이내입니다. 탭하여 여권에 스탬프를 찍으세요.";
+"loadError.offline" = "오프라인 상태입니다. 인터넷에 연결한 후 다시 시도하세요.";
+"loadError.server" = "서비스가 응답하지 않았습니다. 잠시 후 다시 시도하세요.";
+"loadError.retry" = "다시 시도";
+"loadError.events" = "이벤트를 불러올 수 없습니다";
+"loadError.weather" = "날씨를 불러올 수 없습니다";
+"loadError.search" = "장소를 검색할 수 없습니다";

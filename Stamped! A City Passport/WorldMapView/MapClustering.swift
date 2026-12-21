@@ -204,7 +204,7 @@ struct MapClusterBubble: View {
             .dsSymbolFont(DS.SymbolSize.small, weight: .bold, design: .rounded, scales: false)
             .monospacedDigit()
             .foregroundStyle(foreground)
-            .lineLimit(1)
+            .dsTextFit()
             // A circle for a number; a longer title stretches it into a capsule
             .padding(.horizontal, title == nil ? DS.Space.none : DS.Space.s)
             .frame(minWidth: diameter, minHeight: diameter, maxHeight: diameter)

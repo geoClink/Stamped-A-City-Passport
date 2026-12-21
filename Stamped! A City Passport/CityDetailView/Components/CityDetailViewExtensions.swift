@@ -64,7 +64,7 @@ extension CityDetailView {
                     Text(title)
                         .font(.subheadline)
                         .foregroundColor(isHighContrast ? .primary : .secondary)
-                        .lineLimit(1)
+                        .dsTextFit()
                 }
                 
                 Spacer(minLength: 8)
@@ -132,8 +132,7 @@ private extension CityDetailView {
                     Text(viewModel.isSwapped ? "Local (\(viewModel.city.details.currencyCode))" : "Home (\(viewModel.selectedHomeCurrency))")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .dsTextFit(lines: 1, scale: 0.8)
                     
                     TextField("1.00", text: $viewModel.userBaseAmount)
                         .keyboardType(.decimalPad)
@@ -153,16 +152,14 @@ private extension CityDetailView {
                     Text(viewModel.isSwapped ? "Home (\(viewModel.selectedHomeCurrency))" : "Local (\(viewModel.city.details.currencyCode))")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .dsTextFit(lines: 1, scale: 0.8)
                     
                     Text(viewModel.convertAmount(viewModel.userBaseAmount))
                         .font(.title3.bold())
                         .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                         .frame(height: DS.Size.tapTarget)
                         .frame(maxWidth: .infinity, alignment: .trailing)
-                        .minimumScaleFactor(0.7)
-                        .lineLimit(1)
+                        .dsTextFit(lines: 1, scale: 0.7)
                 }
             }
         }
@@ -177,14 +174,17 @@ private extension CityDetailView {
 // MARK: - VERSION COMPATIBILITY MODIFIERS
 struct BounceEffectModifier: ViewModifier {
     let shouldBounce: Bool
-    
+    /// Reduce Motion: the speaker icon stays still (the pulse modifiers only fade, so they stay)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var bounces: Bool { shouldBounce && !reduceMotion }
+
     func body(content: Content) -> some View {
         if #available(iOS 17.0, *) {
-            content.symbolEffect(.bounce, options: .repeating, value: shouldBounce)
+            content.symbolEffect(.bounce, options: .repeating, value: bounces)
         } else {
             content
-                .scaleEffect(shouldBounce ? 1.2 : 1.0)
-                .animation(shouldBounce ? DS.Motion.Loop.bounce : DS.Motion.standard, value: shouldBounce)
+                .scaleEffect(bounces ? 1.2 : 1.0)
+                .animation(bounces ? DS.Motion.Loop.bounce : DS.Motion.standard, value: bounces)
         }
     }
 }

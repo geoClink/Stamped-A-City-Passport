@@ -105,7 +105,7 @@ private struct VenueRow: View {
                 Text("\(rank)")
                     .font(.caption.bold())
                     .foregroundColor(rank == 1 ? (isHighContrast ? Color(UIColor.systemBackground) : .white) : .secondary)
-                    .minimumScaleFactor(0.7)
+                    .dsTextFit(lines: nil, scale: 0.7)
             }
 
             VStack(alignment: .leading, spacing: DS.Space.xs) {

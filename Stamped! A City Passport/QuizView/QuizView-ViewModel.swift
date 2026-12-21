@@ -318,10 +318,10 @@ class QuizViewModel: ObservableObject {
 
     var resultMessage: String {
         switch starCount {
-        case 3: return score == 10 ? String(localized: "Perfect Score!") : String(localized: "Outstanding!")
-        case 2: return String(localized: "Well Done!")
-        case 1: return String(localized: "Keep Practicing!")
-        default: return String(localized: "Try Again!")
+        case 3: return score == 10 ? String(localized: "Perfect score") : String(localized: "Outstanding")
+        case 2: return String(localized: "Well done")
+        case 1: return String(localized: "Keep practicing")
+        default: return String(localized: "Try again")
         }
     }
 

@@ -101,8 +101,7 @@ struct TravelInfoSection: View {
                     Text(value)
                         .font(.title2.bold())
                         .foregroundColor(primaryText)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.8)
+                        .dsTextFit(lines: 2, scale: 0.8)
                 }
                 Spacer()
                 Image(systemName: icon)
@@ -137,7 +136,7 @@ struct TravelInfoSection: View {
                 .font(.footnote)
                 .lineSpacing(4)
                 .foregroundColor(descriptiveText)
-                .minimumScaleFactor(0.9)
+                .dsTextFit(lines: nil, scale: 0.9)
                 .lineLimit(nil)
             
             Spacer(minLength: DS.Space.l)

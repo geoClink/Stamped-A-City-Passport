@@ -64,7 +64,7 @@ struct PlaceEventsView: View {
                             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .dsTextFit()
                 }
                 Spacer(minLength: DS.Space.xs)
                 if event.ticketURL != nil {

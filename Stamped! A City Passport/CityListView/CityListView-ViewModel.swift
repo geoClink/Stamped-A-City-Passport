@@ -558,8 +558,7 @@ struct ProgressHeaderView: View {
                             .font(DS.Typography.label)
                             .tracking(1.2)
                             .foregroundColor(isHighContrast ? .primary : Color.adventureOrange)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
+                            .dsTextFit(lines: 2, scale: 0.7)
                         
                         Text("\(viewModel.masteredCount) of \(viewModel.totalCities) Cities Mastered")
                             .font(.system(.title3, design: .rounded))
@@ -623,7 +622,7 @@ struct ProgressHeaderView: View {
                         // Left-aligned when the counts stack at accessibility sizes
                         .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                        Label("Global Master Achieved!", systemImage: "checkmark.seal.fill")
+                        Label("Global Master achieved", systemImage: "checkmark.seal.fill")
                             .font(.caption2.bold())
                             .foregroundStyle(.green)
                     }

@@ -221,8 +221,7 @@ private extension PassportGalleryView {
             Text(title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .dsTextFit(lines: 1, scale: 0.7)
         }
         .frame(maxWidth: .infinity)
         .dsCard(padding: DS.Space.m, isHighContrast: highContrast)
@@ -339,7 +338,7 @@ private extension PassportGalleryView {
                             if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                             Text("\(stampedCampuses.count)/\(allCampuses.count)")
                                 .font(DS.Typography.data)
-                                .lineLimit(1)
+                                .dsTextFit()
                                 .foregroundStyle(.secondary)
                                 // Read as "3 of 101", not "3 slash 101"
                                 .accessibilityLabel(Text("\(stampedCampuses.count) of \(allCampuses.count)"))
@@ -388,7 +387,7 @@ private extension PassportGalleryView {
                         let done = inCountry.filter { isCityCompleted($0) }.count
                         Text("\(done)/\(inCountry.count)")
                             .font(DS.Typography.data)
-                            .lineLimit(1)
+                            .dsTextFit()
                             .foregroundStyle(.secondary)
                             .accessibilityLabel(Text("\(done) of \(inCountry.count)"))
                     }
@@ -411,8 +410,7 @@ private extension PassportGalleryView {
                         Text(country.passportName.localizedUppercase)
                             .font(.system(.largeTitle, design: .serif).weight(.black))
                             .foregroundColor(brandColor)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.6)
+                            .dsTextFit(lines: 2, scale: 0.6)
                             .accessibilityAddTraits(.isHeader)
                     }
                     Spacer(minLength: DS.Space.l)
@@ -506,19 +504,18 @@ private extension PassportGalleryView {
                         .tracking(1.2)
                         .foregroundColor(highContrast ? brandColor : .white.opacity(DS.Opacity.o80))
                         // Two lines at the largest text sizes, where one was cut off
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.7)
+                        .dsTextFit(lines: 2, scale: 0.7)
                     
                     Text(String(format: NSLocalizedString("%d Cities Stamped", comment: "Passport header: completed cities"), completedCount))
                         .font(.title2.bold())
                         .foregroundColor(highContrast ? brandColor : .white)
-                        .minimumScaleFactor(0.7)
+                        .dsTextFit(lines: nil, scale: 0.7)
                     if !allCampuses.isEmpty {
                         Text(String(format: NSLocalizedString("%d of %d campuses", comment: "Passport header: completed campuses, e.g. 2 of 101 campuses"), stampedCampuses.count, allCampuses.count))
                             .font(.subheadline.weight(.semibold))
                             .foregroundColor(highContrast ? brandColor : .white.opacity(DS.Opacity.o85))
                             // Shrinks a little at the largest text sizes, where it was cut off
-                            .minimumScaleFactor(0.7)
+                            .dsTextFit(lines: nil, scale: 0.7)
                     }
                 }
                 Spacer(minLength: DS.Space.s)
@@ -742,8 +739,7 @@ struct MiniPassportStamp: View {
                 .font(.system(.caption, design: .serif).weight(.bold))
                 .multilineTextAlignment(.center)
                 .foregroundColor(textColor)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
+                .dsTextFit(lines: 2, scale: 0.6)
         }
         .frame(maxWidth: .infinity)
         .padding(DS.Space.l)
@@ -783,8 +779,7 @@ struct LockedStampView: View {
             Text(cityName.uppercased())
                 .font(.system(.caption, design: .serif).weight(.semibold))
                 .foregroundColor(fgColor)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
+                .dsTextFit(lines: 2, scale: 0.6)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

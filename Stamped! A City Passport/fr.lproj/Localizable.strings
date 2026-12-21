@@ -8,7 +8,7 @@
 "onboarding.step2.title" = "Suivez vos progrès";
 "onboarding.step2.description" = "Créez votre profil de voyage en documentant chaque point d'intérêt que vous visitez.";
 "onboarding.step3.title" = "Réclamez votre récompense";
-"onboarding.step3.description" = "Débloquez des tampons numériques exclusifs pour votre passeport personnel.";
+"onboarding.step3.description" = "Obtenez un tampon numérique pour chaque monument visité.";
 "onboarding.step4.title" = "Prouvez votre maîtrise";
 "onboarding.step4.description" = "Devenez un expert en architecture en relevant des défis spécifiques à la ville.";
 "onboarding.step5.title" = "Organiser avec intelligence";
@@ -75,7 +75,7 @@
 "quiz.mastered" = "Ville maîtrisée";
 "quiz.subtitle.start" = "Testez vos connaissances.";
 "quiz.subtitle.improve" = "Pouvez-vous obtenir 10/10 ?";
-"quiz.subtitle.mastered" = "Note parfaite ! Vous êtes un expert.";
+"quiz.subtitle.mastered" = "Note parfaite. Vous êtes un expert.";
 "quiz.accessibility.label" = "%@. %@. Note élevée %d sur 10.";
 "quiz.accessibility.hint" = "Appuyez deux fois pour démarrer le quiz.";
 
@@ -151,9 +151,9 @@
 "stamp.accessibility.value" = "Terminé le %@. Saviez-vous? %@";
 
 // MARK: - Stamp Celebration
-"celebration.cityExplored" = "Ville explorée !";
+"celebration.cityExplored" = "Ville explorée";
 "celebration.addToPassport" = "Add to Passport";
-"celebration.accessibility" = "Congratulations! You've explored %@.";
+"celebration.accessibility" = "Vous avez exploré %@.";
 
 // MARK: - Passport View
 "passportView.officialStatus" = "Official Traveler Status";
@@ -165,7 +165,7 @@
 "passportView.verifiedOn" = "VÉRIFIÉ LE %@";
 "passportView.shareAchievement" = "Share Achievement";
 "passportView.dismiss" = "Dismiss";
-"passportView.shareText" = "I just unlocked the %@ Architecture Stamp! 🏛️";
+"passportView.shareText" = "I just unlocked the %@ Architecture Stamp. 🏛️";
 "passportView.masterOf" = "Master of %@ Architecture";
 
 // MARK: - Itinerary
@@ -253,14 +253,14 @@
 "settings.reset.finalAlert.title" = "Dernier avertissement";
 "settings.reset.finalAlert.message" = "Cette action ne peut pas être annulée.";
 "settings.reset.finalAlert.confirm" = "Supprimer tout";
-"settings.reset.finalAlert.cancel" = "Attends, arrête !";
+"settings.reset.finalAlert.cancel" = "Garder mes tampons";
 
 // MARK: - Quiz
 "quiz.navigation.title" = "%@ Expert";
 "quiz.exit" = "Quitter";
 "quiz.fieldInquiry" = "FIELD INQUIRY";
 "quiz.fieldData" = "FIELD DATA";
-"quiz.log" = "LOG %d OF %d";
+"quiz.log" = "JOURNAL %d SUR %d";
 "quiz.score" = "SCORE: %d";
 "quiz.identificationRequired" = "IDENTIFICATION REQUIRED";
 "quiz.label.style" = "STYLE";
@@ -276,7 +276,7 @@
 "quiz.voicePrompt" = "Dites le nom du style de bâtiment ou de l'architecte...";
 "quiz.streakRow" = "%d DE SUITE";
 "quiz.floors" = "%d étages";
-"quiz.correct" = "Correct!";
+"quiz.correct" = "Correct";
 "quiz.incorrect" = "Incorrect. La réponse était %@.";
 
 // MARK: - Question Prompts
@@ -453,8 +453,8 @@
 "+ 1 campus" = "+ 1 campus";
 "Optimize route" = "Optimiser l'itinéraire";
 "Reorders this day's stops so each one is the closest to the last" = "Réordonne les étapes du jour pour que chacune soit la plus proche de la précédente";
-"Campus Explored!" = "Campus exploré !";
-"City Explored!" = "Ville explorée !";
+"Campus explored" = "Campus exploré";
+"City explored" = "Ville explorée";
 "Save the schools you're considering, then plan a road trip to visit them." = "Enregistrez les universités qui vous intéressent, puis planifiez un road trip pour les visiter.";
 "+%d more" = "+%d autres";
 
@@ -824,7 +824,7 @@
 /* Tip jar (Support Stamped!) */
 "Support Stamped!" = "Soutenir Stamped!";
 "Tips help keep new cities coming" = "Les pourboires font venir de nouvelles villes";
-"Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "Bonjour, je suis George ! Je crée Stamped! seul, en tant que développeur indépendant. L’app est gratuite, et les pourboires m’aident à ajouter de nouvelles villes et de nouveaux monuments.";
+"Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "Bonjour, je suis George. Je crée Stamped! seul, en tant que développeur indépendant. L’app est gratuite, et les pourboires m’aident à ajouter de nouvelles villes et de nouveaux monuments.";
 "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free." = "Les pourboires sont un simple merci. Ils ne débloquent rien, et toute l’app reste gratuite.";
 "Small Tip" = "Petit pourboire";
 "Medium Tip" = "Pourboire moyen";
@@ -833,7 +833,7 @@
 "Tips aren't available right now" = "Les pourboires ne sont pas disponibles pour le moment";
 "Please check your connection and try again later." = "Vérifiez votre connexion et réessayez plus tard.";
 "Try Again" = "Réessayer";
-"Thank you!" = "Merci !";
+"Thank you" = "Merci";
 "Your tip means a lot. It helps bring the next city to Stamped!" = "Votre pourboire compte beaucoup. Il aide à ajouter la prochaine ville à Stamped!";
 "Waiting for approval" = "En attente d’approbation";
 "Your tip will go through once a family organizer approves it." = "Votre pourboire sera effectué dès qu’un organisateur familial l’aura approuvé.";
@@ -997,7 +997,7 @@
 "Finding nearby spots…" = "Recherche d’adresses à proximité…";
 "Get Tickets" = "Obtenir des billets";
 "Give your %@ trip a name." = "Donnez un nom à votre voyage à %@.";
-"Global Master Achieved!" = "Maîtrise mondiale atteinte !";
+"Global Master achieved" = "Maîtrise mondiale atteinte";
 "HOW TO GET A GOOD SCAN" = "COMMENT RÉUSSIR UN BON SCAN";
 "Help Build %@ in 3D" = "Aidez à créer %@ en 3D";
 "Home (%@)" = "Domicile (%@)";
@@ -1005,7 +1005,7 @@
 "Home currency: %@" = "Devise de référence : %@";
 "Home → Local" = "Domicile → Local";
 "JOURNEY LOG" = "JOURNAL DE VOYAGE";
-"Keep Practicing!" = "Continuez à vous entraîner !";
+"Keep practicing" = "Continuez à vous entraîner.";
 "Keep the app open — this may take several minutes." = "Laissez l’app ouverte — cela peut prendre plusieurs minutes.";
 "LISTENING..." = "ÉCOUTE...";
 "LOG %lld OF %lld" = "FICHE %lld SUR %lld";
@@ -1027,7 +1027,7 @@
 "Move %@ to…" = "Déplacer %@ vers…";
 "My Note" = "Ma note";
 "My Stamped! Passport" = "Mon passeport Stamped!";
-"New Personal Best!" = "Nouveau record personnel !";
+"New personal best" = "Nouveau record personnel";
 "New Trip Anywhere" = "Nouveau voyage n’importe où";
 "Next building" = "Bâtiment suivant";
 "Next goal: %@" = "Prochain objectif : %@";
@@ -1055,8 +1055,8 @@
 "Opens the building" = "Ouvre le bâtiment";
 "Opens the full page for %@" = "Ouvre la page complète de %@";
 "Opens tickets" = "Ouvre les billets";
-"Outstanding!" = "Remarquable !";
-"Perfect Score!" = "Score parfait !";
+"Outstanding" = "Remarquable";
+"Perfect score" = "Score parfait";
 "Pick a trip or create a new one." = "Choisissez un voyage ou créez-en un nouveau.";
 "Pick a trip or plan a new one anywhere." = "Choisissez un voyage ou planifiez-en un nouveau, n’importe où.";
 "Places a 3D city model in your space" = "Place une maquette 3D de la ville dans votre espace";
@@ -1097,7 +1097,7 @@
 "Saved in %@" = "Lieux enregistrés : %@";
 "Scan %@" = "Scanner %@";
 "Scan This Building" = "Scanner ce bâtiment";
-"Scan Uploaded!" = "Scan envoyé !";
+"Scan uploaded" = "Scan envoyé";
 "Search %@" = "Rechercher : %@";
 "Search Apple Maps for a restaurant, shop or anything else to visit" = "Recherchez dans Plans un restaurant, une boutique ou tout autre lieu à visiter";
 "Search for a city or region. Your stops will be places from Apple Maps." = "Recherchez une ville ou une région. Vos étapes seront des lieux issus de Plans.";
@@ -1130,7 +1130,7 @@
 "Tour This Trip in 3D" = "Visiter ce voyage en 3D";
 "Trip Not Found" = "Voyage introuvable";
 "Trip name" = "Nom du voyage";
-"Try Again!" = "Réessayez !";
+"Try again" = "Réessayez";
 "Try searching for a different country or city." = "Essayez de rechercher un autre pays ou une autre ville.";
 "Try to select at least 20 for best results." = "Essayez d’en sélectionner au moins 20 pour de meilleurs résultats.";
 "Uploading to Stamped…" = "Envoi vers Stamped…";
@@ -1144,7 +1144,7 @@
 "Walk the Street" = "Parcourir la rue";
 "Weather Unavailable" = "Météo indisponible";
 "WeatherKit Not Authorized" = "WeatherKit non autorisé";
-"Well Done!" = "Bien joué !";
+"Well done" = "Bien joué";
 "YEAR" = "ANNÉE";
 "Yes, Reset" = "Oui, réinitialiser";
 "Your model will be available to all users once uploaded." = "Votre modèle sera disponible pour tous les utilisateurs une fois envoyé.";
@@ -1402,7 +1402,7 @@
 "perm.location.title" = "Découvrez ce qui est près de vous";
 "perm.location.message" = "Stamped! utilise votre position pour vous montrer ce qui vous entoure et vous prévenir quand vous êtes près d'un lieu que vous n'avez pas encore tamponné.";
 "perm.always.title" = "Soyez prévenu quand vous êtes tout près";
-"perm.always.message" = "Beau premier tampon ! Si vous choisissez « Toujours », Stamped! peut vous prévenir près d'un lieu non tamponné, même app fermée. Sinon, vous n'êtes alerté que lorsque l'app est ouverte.";
+"perm.always.message" = "Beau premier tampon. Si vous choisissez « Toujours », Stamped! peut vous prévenir près d'un lieu non tamponné, même app fermée. Sinon, vous n'êtes alerté que lorsque l'app est ouverte.";
 "perm.allow" = "Autoriser";
 "perm.notNow" = "Pas maintenant";
 "perm.reminder" = "Vous pouvez le modifier à tout moment dans Réglages.";
@@ -1424,3 +1424,11 @@
 "Stop %lld" = "Étape %lld";
 "Searching…" = "Recherche…";
 "Thinking…" = "Réflexion…";
+"notification.nearby.title" = "Monument à proximité";
+"notification.nearby.body" = "Vous êtes à moins de 100 m de %@. Touchez pour le tamponner dans votre passeport.";
+"loadError.offline" = "Vous êtes hors ligne. Connectez-vous à Internet et réessayez.";
+"loadError.server" = "Le service n'a pas répondu. Réessayez dans un instant.";
+"loadError.retry" = "Réessayer";
+"loadError.events" = "Impossible de charger les événements";
+"loadError.weather" = "Impossible de charger la météo";
+"loadError.search" = "Impossible de rechercher des lieux";

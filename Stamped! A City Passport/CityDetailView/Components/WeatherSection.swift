@@ -10,6 +10,8 @@ import WeatherKit
 
 struct WeatherSection: View {
     @ObservedObject var weather: WeatherManager
+    /// Loads the weather again
+    var onRetry: (() -> Void)? = nil
     let isHighContrast: Bool
     var brandColor: Color { isHighContrast ? .primary : Color.adventureOrange }
 
@@ -34,12 +36,7 @@ struct WeatherSection: View {
                     )
                     .padding(DS.Space.l)
                 } else if weather.failed || weather.temperature.isEmpty {
-                    ContentUnavailableView(
-                        "Weather Unavailable",
-                        systemImage: "exclamationmark.triangle.fill",
-                        description: Text("Could not load weather for this city.")
-                    )
-                    .padding(DS.Space.l)
+                    DSLoadError("loadError.weather", retry: onRetry)
                 } else {
                     // Current conditions row
                     HStack(spacing: DS.Space.m) {
@@ -149,7 +146,7 @@ private struct ForecastDayCell: View {
         VStack(spacing: DS.Space.xs) {
             Text(dayLabel)
                 .font(.caption2).fontWeight(.medium).foregroundColor(.secondary)
-                .lineLimit(1).minimumScaleFactor(0.8)
+                .dsTextFit().dsTextFit(lines: nil, scale: 0.8)
             Image(systemName: day.symbolName)
                 .font(.system(size: forecastIconSize))
                 .weatherSymbolStyle(day.symbolName)

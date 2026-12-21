@@ -407,7 +407,7 @@ struct CityListView: View {
         }
             .frame(maxWidth: showsChevron ? .infinity : nil, alignment: .leading)
             .font(.subheadline.weight(.semibold))
-            .lineLimit(1)
+            .dsTextFit()
             .padding(.horizontal, DS.Space.l)
             .padding(.vertical, DS.Space.s)
             .foregroundStyle(isSelected ? (isHighContrast ? Color(UIColor.systemBackground) : .white) : .primary)

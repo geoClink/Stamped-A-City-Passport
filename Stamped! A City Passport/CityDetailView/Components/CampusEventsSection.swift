@@ -124,7 +124,7 @@ private struct CampusEventCard: View {
                     Label(event.venue, systemImage: "mappin")
                         .font(.caption2)
                         .foregroundColor(.secondary)
-                        .lineLimit(1)
+                        .dsTextFit()
                 }
             }
 

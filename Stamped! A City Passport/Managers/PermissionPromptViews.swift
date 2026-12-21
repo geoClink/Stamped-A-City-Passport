@@ -80,6 +80,15 @@ struct PermissionBanner: View {
         return nil
     }
 
+    /// The app's own page in Settings (iPhone, iPad, Vision Pro); Privacy & Security on Mac
+    static var settingsURL: URL? {
+        #if os(macOS)
+        return URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")
+        #else
+        return URL(string: UIApplication.openSettingsURLString)
+        #endif
+    }
+
     var body: some View {
         if let missing, snoozedUntil < Date().timeIntervalSince1970 {
             HStack(alignment: .top, spacing: DS.Space.m) {
@@ -91,7 +100,7 @@ struct PermissionBanner: View {
                         .font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                     Button("perm.openSettings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        if let url = Self.settingsURL { openURL(url) }
                     }
                     .font(.subheadline.weight(.semibold))
                 }

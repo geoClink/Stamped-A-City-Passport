@@ -102,8 +102,7 @@ private struct TimelineCell: View {
                 .fontWeight(isVisited ? .semibold : .regular)
                 .foregroundColor(isVisited ? .primary : .secondary)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
+                .dsTextFit(lines: 2, scale: 0.85)
                 .frame(width: cellWidth - DS.Space.m)
         }
         .frame(width: cellWidth)

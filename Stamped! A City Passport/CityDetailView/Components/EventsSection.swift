@@ -7,6 +7,9 @@ import SwiftUI
 
 struct EventsSection: View {
     @ObservedObject var service: TicketmasterService
+    @ObservedObject private var network = NetworkStatus.shared
+    /// Loads the events again (offline or failed load)
+    var onRetry: (() -> Void)? = nil
     let isHighContrast: Bool
     var brandColor: Color { isHighContrast ? .primary : Color.adventureOrange }
 
@@ -39,6 +42,8 @@ struct EventsSection: View {
                 if service.isLoading {
                     DSLoadingRow(text: "Finding events…", layout: .rows(3))
                         .padding(DS.Space.l)
+                } else if service.events.isEmpty && !network.isOnline {
+                    DSLoadError("loadError.events", retry: onRetry)
                 } else if service.events.isEmpty {
                     HStack(spacing: DS.Space.m) {
                         Image(systemName: "ticket.fill")
@@ -333,7 +338,7 @@ private struct FilterChip: View {
                     Image(systemName: icon).font(.caption.weight(.medium))
                         .accessibilityHidden(true)
                 }
-                Text(label).font(.caption.bold()).lineLimit(1)
+                Text(label).font(.caption.bold()).dsTextFit()
             }
             // In high contrast the fill is .primary, so the label flips to the background color
             .foregroundColor(isSelected ? (color == .primary ? Color(UIColor.systemBackground) : .white) : color)
@@ -397,7 +402,7 @@ private struct EventCard: View {
                     Text(price)
                         .font(.caption.bold())
                         .foregroundColor(accentColor)
-                        .lineLimit(1)
+                        .dsTextFit()
                         .padding(.horizontal, DS.Space.s)
                         .padding(.vertical, DS.Space.xs)
                         .background(Capsule().fill(accentColor.opacity(DS.Opacity.o12)))
@@ -426,7 +431,7 @@ private struct EventCard: View {
                     Label(event.venueName, systemImage: "mappin")
                         .font(.caption2)
                         .foregroundColor(.secondary)
-                        .lineLimit(1)
+                        .dsTextFit()
                 }
             }
 

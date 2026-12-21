@@ -164,7 +164,7 @@ struct StopNumberBadge: View {
         Text("\(number)")
             .font(.caption.weight(.bold))
             .monospacedDigit()
-            .minimumScaleFactor(0.7)
+            .dsTextFit(lines: nil, scale: 0.7)
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             // Pink like saved places' pins on the city map
