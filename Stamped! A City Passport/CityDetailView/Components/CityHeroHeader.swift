@@ -120,13 +120,11 @@ struct CityHeroHeader: View {
                     .textCase(.uppercase)
                     .foregroundStyle(.white.opacity(DS.Opacity.o85))
                     // A second line at the largest text sizes: on one line it was still cut off
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
+                    .dsTextFit(lines: 2, scale: 0.7)
                 Text(city.displayName)
                     .font(.system(.largeTitle, design: .serif).bold())
                     .foregroundStyle(.white)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.7)
+                    .dsTextFit(lines: 3, scale: 0.7)
                     .accessibilityAddTraits(.isHeader)
             }
             .padding(DS.Space.l)
@@ -211,7 +209,7 @@ struct CityHeroHeader: View {
                 .rotationEffect(.degrees(-90))
             Text("\(Int(progress * 100))%")
                 .font(.caption2.monospacedDigit().bold())
-                .minimumScaleFactor(0.6)
+                .dsTextFit(lines: nil, scale: 0.6)
         }
         .frame(width: ringSize, height: ringSize)
     }

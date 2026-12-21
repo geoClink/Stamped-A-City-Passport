@@ -85,8 +85,7 @@ struct AchievementsView: View {
                     achievementsLabel
                 }
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .dsTextFit(lines: 1, scale: 0.7)
 
             // Moves under the count at accessibility sizes so the row doesn't clip
             if dynamicTypeSize.isAccessibilitySize {
@@ -118,8 +117,7 @@ struct AchievementsView: View {
         Text("achievements")
             .font(.subheadline)
             .foregroundStyle(isHighContrast ? .primary : .secondary)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .dsTextFit(lines: 1, scale: 0.8)
     }
 
     // MARK: - Category Picker
@@ -140,7 +138,7 @@ struct AchievementsView: View {
                                 .accessibilityHidden(true)
                             Text(category.localizedName)
                                 .font(.subheadline.weight(.medium))
-                                .lineLimit(1)
+                                .dsTextFit()
                         }
                         .padding(.horizontal, DS.Space.m)
                         .padding(.vertical, DS.Space.s)
@@ -219,8 +217,7 @@ private struct AchievementCard: View {
             Text(achievement.localizedTitle)
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(earned || isHighContrast ? .primary : .secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
 
             Text(achievement.localizedDescription)
                 .font(.caption)
@@ -245,8 +242,7 @@ private struct AchievementCard: View {
             Text(achievement.category.localizedName.localizedUppercase)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(isHighContrast ? Color.primary : (earned ? achievement.color : Color(UIColor.tertiaryLabel)))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 1, scale: 0.8)
         }
         // Fill the row's height: cards side by side stay the same size
         .frame(maxHeight: .infinity, alignment: .top)

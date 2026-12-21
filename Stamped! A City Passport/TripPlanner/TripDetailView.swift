@@ -261,8 +261,7 @@ struct TripDetailView: View {
                 Image(systemName: "play.fill")
                     .accessibilityHidden(true)
                 title
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                    .dsTextFit(lines: 2, scale: 0.8)
             }
             .font(.headline)
             .frame(maxWidth: .infinity)
@@ -549,8 +548,7 @@ private struct TripDayHeader: View {
                 Button(action: onOptimize) {
                     Label("Optimize route", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
                         .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .dsTextFit(lines: 1, scale: 0.8)
                 }
                 // Secondary action: bordered, next to the filled Tour button above
                 .buttonStyle(.bordered)

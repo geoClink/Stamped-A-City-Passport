@@ -215,40 +215,52 @@ extension CityListView {
         .accessibilityAddTraits(.isButton)
     }
 
+    /// The top of home: one clear first action. Returning: continue in the last city.
+    /// New: pick a first city from the list right below. (2026-12-21: home was too busy;
+    /// progress, On This Day and the collections moved to `discoverSection` under the cities.)
     var headerSection: some View {
-        // One gap everywhere on home (DS.Space.m): each block below brings its own top gap,
-        // so a hidden On This Day card doesn't leave a double one
-        VStack(spacing: DS.Space.none) {
-            // The welcome banner stays until the first stamp of any kind, city or campus
-            if CityViewModel.showsWelcomeBanner(stampCount: viewModel.stampCount) {
-                ZeroProgressHeader(isHighContrast: isHighContrast)
-            } else {
+        HomeEntryCard(lastCity: lastCity, isHighContrast: isHighContrast) { city in
+            DS.Haptics.play(.tap)
+            openCity(named: city.name)
+        }
+    }
+
+    /// The city opened last, if it still exists
+    var lastCity: CityLocation.City? {
+        lastCityName.isEmpty ? nil : viewModel.allCities.first { $0.name == lastCityName }
+    }
+
+    /// Under the city list: progress (once there are stamps), On This Day and the collections
+    var discoverSection: some View {
+        VStack(alignment: .leading, spacing: DS.Space.none) {
+            Text("home.discover")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, DS.Space.l)
+            if !CityViewModel.showsWelcomeBanner(stampCount: viewModel.stampCount) {
                 ProgressHeaderView(viewModel: viewModel, isHighContrast: isHighContrast) {
                     DS.Haptics.play(.tap)
                     showingPassport = true
                 }
+                .padding(.top, DS.Space.m)
             }
-            // My College List now leads the Campuses filter below, so it no longer has a card here
-            VStack(spacing: DS.Space.none) {
-                // Hidden unless today's events involve one of the app's places
-                OnThisDayCard(landmarks: Dictionary(viewModel.allCities.map { ($0.name, $0.buildings.map(\.name)) },
-                                                    uniquingKeysWith: +),
-                              // Stamped's "Minnesota" is Minneapolis; the feed's article is the whole state
-                              cities: viewModel.allCities.filter { $0 != .minnesota }.map(\.name),
-                              topGap: DS.Space.m,
-                              onSelectCity: openCity(named:))
-                // Cross the Bridge and the film and sports sets share one row that scrolls
-                // sideways: as three cards they pushed every city off the first screen
-                HomeCollectionsRow(isHighContrast: isHighContrast, topGap: DS.Space.m,
-                                   onOpenBridges: {
-                                       DS.Haptics.play(.tap)
-                                       showingBridges = true
-                                   },
-                                   onSelectSet: { set in
-                                       DS.Haptics.play(.tap)
-                                       selectedThemedSet = set
-                                   })
-            }
+            // Hidden unless today's events involve one of the app's places
+            OnThisDayCard(landmarks: Dictionary(viewModel.allCities.map { ($0.name, $0.buildings.map(\.name)) },
+                                                uniquingKeysWith: +),
+                          // Stamped's "Minnesota" is Minneapolis; the feed's article is the whole state
+                          cities: viewModel.allCities.filter { $0 != .minnesota }.map(\.name),
+                          topGap: DS.Space.m,
+                          onSelectCity: openCity(named:))
+            // Cross the Bridge and the film and sports sets share one row that scrolls sideways
+            HomeCollectionsRow(isHighContrast: isHighContrast, topGap: DS.Space.m,
+                               onOpenBridges: {
+                                   DS.Haptics.play(.tap)
+                                   showingBridges = true
+                               },
+                               onSelectSet: { set in
+                                   DS.Haptics.play(.tap)
+                                   selectedThemedSet = set
+                               })
         }
     }
 
@@ -483,6 +495,52 @@ struct CountryHeaderLabel: View {
     }
 }
 
+/// Home's one first action (2026-12-21). Returning visitors get "Continue in <city>" with their
+/// progress there; new visitors get a short "pick your first city" line pointing at the list below.
+struct HomeEntryCard: View {
+    let lastCity: CityLocation.City?
+    let isHighContrast: Bool
+    let onOpen: (CityLocation.City) -> Void
+    @ObservedObject private var progress = GlobalProgressManager.shared
+
+    private var accent: Color { isHighContrast ? .primary : Color.adventureOrange }
+
+    var body: some View {
+        if let city = lastCity {
+            let stamped = city.buildings.filter { progress.visitedIDs.contains($0.id) }.count
+            Button { onOpen(city) } label: {
+                HStack(spacing: DS.Space.l) {
+                    Image(systemName: "arrow.forward.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(accent)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: DS.Space.xxs) {
+                        Text("home.continue \(city.displayName)")
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                        Text("home.continue.progress \(stamped) \(city.buildings.count)")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .dsCard(isHighContrast: isHighContrast)
+            }
+            .buttonStyle(DSCardPressStyle())
+            .accessibilityIdentifier("HomeContinue")
+        } else {
+            ZeroProgressHeader(isHighContrast: isHighContrast)
+        }
+    }
+}
+
 struct ZeroProgressHeader: View {
     let isHighContrast: Bool
     @Environment(\.colorScheme) private var colorScheme
@@ -508,10 +566,15 @@ struct ZeroProgressHeader: View {
 
             // One line: the cities are right below, so they say the rest.
             // "Stamp", not "badge": achievements can already be unlocked before the first stamp
-            Text("Collect your first stamp")
-                .font(.headline)
-                .foregroundColor(.primary)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
+                Text("home.pickFirst.title")
+                    .font(.headline)
+                    .foregroundColor(.primary)
+                Text("home.pickFirst.message")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(DS.Space.l)
@@ -558,8 +621,7 @@ struct ProgressHeaderView: View {
                             .font(DS.Typography.label)
                             .tracking(1.2)
                             .foregroundColor(isHighContrast ? .primary : Color.adventureOrange)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
+                            .dsTextFit(lines: 2, scale: 0.7)
                         
                         Text("\(viewModel.masteredCount) of \(viewModel.totalCities) Cities Mastered")
                             .font(.system(.title3, design: .rounded))
@@ -623,7 +685,7 @@ struct ProgressHeaderView: View {
                         // Left-aligned when the counts stack at accessibility sizes
                         .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                        Label("Global Master Achieved!", systemImage: "checkmark.seal.fill")
+                        Label("Global Master achieved", systemImage: "checkmark.seal.fill")
                             .font(.caption2.bold())
                             .foregroundStyle(.green)
                     }

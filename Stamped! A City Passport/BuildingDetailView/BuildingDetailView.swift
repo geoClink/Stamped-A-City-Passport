@@ -725,8 +725,7 @@ extension BuildingDetailView {
                         .font(.caption2)
                 }
                 .foregroundColor(isHighContrast ? .primary : .secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 1, scale: 0.8)
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.caption2)
@@ -812,8 +811,7 @@ extension BuildingDetailView {
         return Button(action: handleActionTap) {
             Label(isVisited ? L.Building.visited : L.Building.markVisited, systemImage: isVisited ? "checkmark.seal.fill" : "checkmark.seal")
                 .font(.headline)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
                 .padding(.vertical, DS.Space.l)
                 .padding(.horizontal, DS.Space.m)
                 .frame(maxWidth: .infinity)

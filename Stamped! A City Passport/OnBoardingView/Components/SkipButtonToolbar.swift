@@ -21,8 +21,7 @@ struct SkipButton: View {
                     viewModel.skip()
                 } label: {
                     Text(L.Onboarding.skip)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .dsTextFit(lines: 1, scale: 0.8)
                         // A full 44pt target, not just the glyphs
                         .frame(minWidth: DS.Size.tapTarget, minHeight: DS.Size.tapTarget)
                         .padding(.horizontal, DS.Space.s)

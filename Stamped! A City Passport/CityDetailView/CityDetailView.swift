@@ -165,7 +165,9 @@ struct CityDetailView: View {
                     // Events — hidden when there are none
                     let events = TicketmasterService.shared
                     if events.isLoading || !events.events.isEmpty {
-                        EventsSection(service: events, isHighContrast: isHighContrast)
+                        EventsSection(service: events, onRetry: {
+                            Task { await TicketmasterService.shared.fetchEvents(cityName: viewModel.city.name, buildings: viewModel.city.buildings) }
+                        }, isHighContrast: isHighContrast)
                     }
 
                     // The school's own calendar, or a city's library, museum or city hall calendar
@@ -183,7 +185,9 @@ struct CityDetailView: View {
                     // Weather — hidden when failed/empty so we don't advertise broken state
                     let weather = WeatherManager.shared
                     if weather.isLoading || !weather.temperature.isEmpty || weather.showsSetupError {
-                        WeatherSection(weather: weather, isHighContrast: isHighContrast)
+                        WeatherSection(weather: weather, onRetry: {
+                            Task { await WeatherManager.shared.fetchWeather(cityName: viewModel.city.name, buildings: viewModel.city.buildings) }
+                        }, isHighContrast: isHighContrast)
                     }
 
                     // Top Eats — hidden when failed so we don't show "Couldn't load"

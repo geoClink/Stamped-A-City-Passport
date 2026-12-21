@@ -85,8 +85,7 @@ struct QuickConverterView: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("Converted amount")
                         .accessibilityValue(viewModel.convertAmount(userAmount))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .dsTextFit(lines: 1, scale: 0.6)
                         .allowsTightening(true)
                         .layoutPriority(1)
                 }
@@ -118,8 +117,7 @@ struct QuickConverterView: View {
                     .font(.caption2)
                     .italic()
                     .foregroundStyle(isHighContrast ? .primary : .secondary)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
+                    .dsTextFit(lines: 2, scale: 0.7)
 
                 Spacer()
 
@@ -147,8 +145,7 @@ struct QuickConverterView: View {
             Text(NSLocalizedString("rates.disclaimer", comment: "Short disclaimer about currency accuracy"))
                 .font(.caption2)
                 .foregroundStyle(isHighContrast ? .primary : .secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
+                .dsTextFit(lines: 2, scale: 0.7)
         }
         .padding(DS.Space.m)
         // Sits inside a card, so it takes the small radius

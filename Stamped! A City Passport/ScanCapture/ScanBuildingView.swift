@@ -233,7 +233,7 @@ struct ScanBuildingView: View {
                 .accessibilityHidden(true)
 
             VStack(spacing: DS.Space.s) {
-                Text("Scan Uploaded!")
+                Text("Scan uploaded")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 Text("\(building.displayName) is now available in 3D for every Stamped user.")

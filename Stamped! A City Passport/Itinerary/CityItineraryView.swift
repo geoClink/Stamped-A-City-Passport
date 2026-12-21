@@ -485,10 +485,10 @@ struct BasicStopRow: View {
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(arrivalTime)
                         .font(.caption).fontWeight(.bold).foregroundColor(brandColor)
-                        .lineLimit(1).fixedSize()
+                        .dsTextFit().fixedSize()
                     Text("\(stop.visitDurationMins)m")
                         .font(.caption2).foregroundColor(.secondary)
-                        .lineLimit(1).fixedSize()
+                        .dsTextFit().fixedSize()
                 }
                 .frame(minWidth: DS.Size.s60, alignment: .leading)
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
@@ -945,10 +945,10 @@ struct ItineraryStopRow: View {
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(arrivalTime)
                         .font(.caption).fontWeight(.semibold).foregroundColor(brandColor)
-                        .lineLimit(1).fixedSize()
+                        .dsTextFit().fixedSize()
                     Text("\(stop.visitDurationMins)m")
                         .font(.caption2).foregroundColor(.secondary)
-                        .lineLimit(1).fixedSize()
+                        .dsTextFit().fixedSize()
                 }
                 .frame(minWidth: DS.Size.s60, alignment: .leading)
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)

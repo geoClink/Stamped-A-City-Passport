@@ -23,16 +23,14 @@ extension PassportStampView {
                 .font(.caption2.weight(.black))
                 .tracking(2)
                 .foregroundColor(stampColor)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .dsTextFit(lines: 1, scale: 0.7)
             
             // Shrinks rather than breaking a long name mid-word
             Text(cityName.uppercased())
                 .font(.system(.title2, design: .serif))
                 .bold()
                 .multilineTextAlignment(.center)
-                .lineLimit(3)
-                .minimumScaleFactor(0.6)
+                .dsTextFit(lines: 3, scale: 0.6)
             
             if !dateCompleted.isEmpty {
                 Text("COMPLETED: \(dateCompleted)")
@@ -97,7 +95,7 @@ struct StampCelebrationView: View {
                 VStack(spacing: DS.Space.section) {
                     VStack(spacing: DS.Space.s) {
                         // Campuses get their own wording
-                        Text(CityLocation.City(rawValue: cityName)?.isCampus == true ? "Campus Explored!" : "City Explored!")
+                        Text(CityLocation.City(rawValue: cityName)?.isCampus == true ? "Campus explored" : "City explored")
                             .font(.system(.largeTitle, design: .serif))
                             .bold()
                             .foregroundColor(.white)
@@ -107,8 +105,7 @@ struct StampCelebrationView: View {
                             .font(.system(.subheadline, design: .monospaced))
                             .tracking(4)
                             .foregroundColor(isHighContrast ? .white : .white.opacity(DS.Opacity.o80))
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
+                            .dsTextFit(lines: 2, scale: 0.7)
                     }
                     .padding(.top, DS.Space.section * 2)
                     .multilineTextAlignment(.center)

@@ -120,7 +120,7 @@ struct BridgesSheet: View {
             } label: {
                 Text(isCrossed ? "Cross again" : "Cross it")
                     .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
+                    .dsTextFit()
             }
             .buttonStyle(.borderedProminent)
             .tint(isHighContrast ? .primary : DS.Palette.accent)

@@ -144,8 +144,7 @@ struct CollegeListView: View {
                 Image(systemName: "car.fill")
                     .accessibilityHidden(true)
                 Text(NSLocalizedString("Plan a College Road Trip", comment: "College list: button that makes one trip visiting the saved schools"))
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                    .dsTextFit(lines: 2, scale: 0.8)
             }
             .font(.headline)
             .fontWeight(isHighContrast ? .black : .semibold)

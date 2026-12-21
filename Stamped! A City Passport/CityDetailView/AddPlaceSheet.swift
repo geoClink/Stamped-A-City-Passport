@@ -18,6 +18,10 @@ struct AddPlaceSheet: View {
     @ObservedObject private var progress = GlobalProgressManager.shared
     @AppStorage("haptics_enabled") private var hapticsEnabled = true
 
+    @State private var attempt = 0
+
+    @ObservedObject private var network = NetworkStatus.shared
+
     @State private var query = ""
     @State private var results: [MKMapItem] = []
     @State private var isSearching = false
@@ -36,6 +40,8 @@ struct AddPlaceSheet: View {
                     )
                 } else if isSearching && results.isEmpty {
                     DSLoadingRow(text: "Searching…", layout: .rows(5))
+                } else if results.isEmpty && !network.isOnline {
+                    DSLoadError("loadError.search", retry: { attempt += 1 })
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: query)
                 }
@@ -51,7 +57,7 @@ struct AddPlaceSheet: View {
             }
             // Re-runs whenever the text changes; the short sleep waits for the
             // user to pause typing so we don't search on every keystroke.
-            .task(id: query) {
+            .task(id: "\(query)#\(attempt)") {
                 try? await Task.sleep(for: .milliseconds(350))
                 guard !Task.isCancelled else { return }
                 await search()

@@ -108,7 +108,7 @@ struct ApplePlaceSheet: View {
         } label: {
             Label("Add to Trip", systemImage: "suitcase.rolling")
                 .font(.headline)
-                .lineLimit(1)
+                .dsTextFit()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, DS.Space.s)
         }
@@ -123,7 +123,7 @@ struct ApplePlaceSheet: View {
             Label(isSaved ? "Saved" : "Want to Visit",
                   systemImage: isSaved ? "heart.fill" : "heart")
                 .font(.headline)
-                .lineLimit(1)
+                .dsTextFit()
                 .contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, DS.Space.s)

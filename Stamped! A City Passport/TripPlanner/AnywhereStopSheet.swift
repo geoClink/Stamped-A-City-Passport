@@ -23,6 +23,8 @@ struct AnywhereStopSheet: View {
     @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 28
 
     @AppStorage("high_contrast_mode") private var isHighContrast = false
+    @State private var attempt = 0
+    @ObservedObject private var network = NetworkStatus.shared
     @State private var query = ""
     @State private var results: [MKMapItem] = []
     @State private var isSearching = false
@@ -97,6 +99,8 @@ struct AnywhereStopSheet: View {
                     )
                 } else if isSearching && results.isEmpty && savedHere.isEmpty {
                     DSLoadingRow(text: "Searching…", layout: .rows(5))
+                } else if results.isEmpty && !network.isOnline {
+                    DSLoadError("loadError.search", retry: { attempt += 1 })
                 }
             }
             .searchable(text: $query, placement: .alwaysVisible,
@@ -109,7 +113,7 @@ struct AnywhereStopSheet: View {
                         .closesWithCommandW()
                 }
             }
-            .task(id: query) {
+            .task(id: "\(query)#\(attempt)") {
                 try? await Task.sleep(for: .milliseconds(350))
                 guard !Task.isCancelled else { return }
                 await search()

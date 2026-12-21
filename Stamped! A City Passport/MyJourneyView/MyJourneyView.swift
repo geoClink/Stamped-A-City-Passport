@@ -140,8 +140,7 @@ struct MyJourneyView: View {
                         .font(.caption)
                         .foregroundColor(isHighContrast ? .primary : .secondary)
                 }
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .dsTextFit(lines: 1, scale: 0.5)
                 .padding(.horizontal, DS.Space.l + DS.Space.s)
                 .frame(width: ring)
             }
@@ -210,13 +209,11 @@ struct MyJourneyView: View {
             Text(value)
                 .font(.system(.title, design: .rounded))
                 .fontWeight(.black)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .dsTextFit(lines: 1, scale: 0.6)
             Text(label)
                 .font(.caption)
                 .foregroundColor(isHighContrast ? .primary : .secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
         }
         .dsCard(isHighContrast: isHighContrast)
         .accessibilityElement(children: .combine)

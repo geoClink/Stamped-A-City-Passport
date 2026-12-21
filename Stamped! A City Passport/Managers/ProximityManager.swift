@@ -70,7 +70,22 @@ final class ProximityManager: NSObject, ObservableObject {
     }
 
     var isLocationDenied: Bool { authorizationStatus == .denied || authorizationStatus == .restricted }
-    var isLocationGranted: Bool { authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways }
+    var isLocationGranted: Bool {
+        #if os(macOS)
+        return authorizationStatus == .authorizedAlways || authorizationStatus == .authorized
+        #else
+        return authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways
+        #endif
+    }
+
+    /// While-using only: the moment to offer "Always" (never on Mac, which has no While Using)
+    private var isWhenInUseOnly: Bool {
+        #if os(macOS)
+        return false
+        #else
+        return authorizationStatus == .authorizedWhenInUse
+        #endif
+    }
 
     func refreshNotificationStatus() {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
@@ -103,7 +118,7 @@ final class ProximityManager: NSObject, ObservableObject {
                         self.refreshNotificationStatus()
                     }
                 }
-                if self.authorizationStatus == .authorizedWhenInUse,
+                if self.isWhenInUseOnly,
                    self.pendingPrompt == nil,
                    !UserDefaults.standard.bool(forKey: Self.alwaysAskedKey),
                    !self.isSnoozed(Self.snoozeKey(.always)) {
@@ -200,8 +215,8 @@ final class ProximityManager: NSObject, ObservableObject {
 
     private func sendNearbyNotification(for building: Building) {
         let content = UNMutableNotificationContent()
-        content.title = "You're nearby!"
-        content.body = "You're within 100m of \(building.displayName). Tap to check it off your passport."
+        content.title = String(localized: "notification.nearby.title")
+        content.body = String(format: String(localized: "notification.nearby.body"), building.displayName)
         content.sound = .default
 
         let request = UNNotificationRequest(

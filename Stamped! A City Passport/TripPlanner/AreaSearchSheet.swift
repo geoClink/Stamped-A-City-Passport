@@ -17,6 +17,10 @@ struct AreaSearchSheet: View {
     @ObservedObject private var store = TripStore.shared
     @Environment(\.dismiss) private var dismiss
 
+    @State private var attempt = 0
+
+    @ObservedObject private var network = NetworkStatus.shared
+
     @State private var query = ""
     @State private var results: [MKMapItem] = []
     @State private var isSearching = false
@@ -69,6 +73,8 @@ struct AreaSearchSheet: View {
                     )
                 } else if isSearching && results.isEmpty {
                     DSLoadingRow(text: "Searching…", layout: .rows(5))
+                } else if results.isEmpty && !network.isOnline {
+                    DSLoadError("loadError.search", retry: { attempt += 1 })
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: query)
                 }
@@ -83,7 +89,7 @@ struct AreaSearchSheet: View {
                 }
             }
             // Same debounce as AddPlaceSheet: wait for a pause in typing before searching
-            .task(id: query) {
+            .task(id: "\(query)#\(attempt)") {
                 try? await Task.sleep(for: .milliseconds(350))
                 guard !Task.isCancelled else { return }
                 await search()

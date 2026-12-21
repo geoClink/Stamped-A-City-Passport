@@ -75,7 +75,7 @@ struct HistoricPhotosSection: View {
                             Text(verbatim: image.credit)
                                 .font(.caption2)
                                 .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
-                                .lineLimit(1)
+                                .dsTextFit()
                                 .truncationMode(.tail)
                                 .frame(width: thumbnailHeight * 1.3, alignment: .leading)
                         }

@@ -50,7 +50,7 @@ struct TipJarView: View {
     private func announcement(for state: TipJarStore.PurchaseState) -> String? {
         switch state {
         case .thanks:
-            return String(localized: "Thank you!") + " " + String(localized: "Your tip means a lot. It helps bring the next city to Stamped!")
+            return String(localized: "Thank you") + " " + String(localized: "Your tip means a lot. It helps bring the next city to Stamped!")
         case .pending:
             return String(localized: "Waiting for approval") + " " + String(localized: "Your tip will go through once a family organizer approves it.")
         case .cancelled:
@@ -70,7 +70,7 @@ struct TipJarView: View {
                 .font(.system(size: heartSize))
                 .foregroundStyle(.tint)
                 .accessibilityHidden(true)
-            Text("Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks.")
+            Text("Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks.")
                 .multilineTextAlignment(.center)
             Text("Tips are just a thank-you. They don't unlock anything, and everything in the app stays free.")
                 .font(.subheadline)
@@ -84,7 +84,7 @@ struct TipJarView: View {
     private var statusMessage: some View {
         switch store.purchaseState {
         case .thanks:
-            StatusCard(icon: "heart.fill", title: "Thank you!",
+            StatusCard(icon: "heart.fill", title: "Thank you",
                        message: "Your tip means a lot. It helps bring the next city to Stamped!")
         case .pending:
             StatusCard(icon: "hourglass", title: "Waiting for approval",

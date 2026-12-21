@@ -8,7 +8,7 @@
 "onboarding.step2.title" = "追踪您的进度";
 "onboarding.step2.description" = "通过记录您访问的每个地标来建立您的旅行档案。";
 "onboarding.step3.title" = "领取奖励";
-"onboarding.step3.description" = "为您的个人护照解锁专属数字印章。";
+"onboarding.step3.description" = "每参观一处地标，就收集一枚数字印章。";
 "onboarding.step4.title" = "证明你的精通";
 "onboarding.step4.description" = "通过完成城市特定的挑战成为建筑专家。";
 "onboarding.step5.title" = "智慧策展";
@@ -75,7 +75,7 @@
 "quiz.mastered" = "城市掌握";
 "quiz.subtitle.start" = "测试你的知识。";
 "quiz.subtitle.improve" = "你能得到10/10吗？";
-"quiz.subtitle.mastered" = "满分！你是专家。";
+"quiz.subtitle.mastered" = "满分。你是专家。";
 "quiz.accessibility.label" = "%@。 %@。高分 %d（满分 10 分）。";
 "quiz.accessibility.hint" = "双击即可开始测验。";
 
@@ -151,9 +151,9 @@
 "stamp.accessibility.value" = "于 %@ 完成。你可知道？ %@";
 
 // MARK: - Stamp Celebration
-"celebration.cityExplored" = "城市探索！";
+"celebration.cityExplored" = "城市探索";
 "celebration.addToPassport" = "添加到护照";
-"celebration.accessibility" = "恭喜！您已经探索过%@。";
+"celebration.accessibility" = "你已探索%@。";
 
 // MARK: - Passport View
 "passportView.officialStatus" = "官方旅行者身份";
@@ -165,7 +165,7 @@
 "passportView.verifiedOn" = "已验证于%@";
 "passportView.shareAchievement" = "分享成果";
 "passportView.dismiss" = "解雇";
-"passportView.shareText" = "我刚刚解锁了%@ 建筑图章！ 🏛️";
+"passportView.shareText" = "我刚刚解锁了%@ 建筑图章。🏛️";
 "passportView.masterOf" = "%@ 建筑学硕士";
 
 // MARK: - Itinerary
@@ -253,14 +253,14 @@
 "settings.reset.finalAlert.title" = "最后警告";
 "settings.reset.finalAlert.message" = "此操作无法撤消。";
 "settings.reset.finalAlert.confirm" = "删除所有内容";
-"settings.reset.finalAlert.cancel" = "等等，停下来！";
+"settings.reset.finalAlert.cancel" = "保留我的印章";
 
 // MARK: - Quiz
 "quiz.navigation.title" = "%@ 专家";
 "quiz.exit" = "退出";
 "quiz.fieldInquiry" = "实地询问";
 "quiz.fieldData" = "现场数据";
-"quiz.log" = "%d 的日志";
+"quiz.log" = "日志 %d / %d";
 "quiz.score" = "得分：%d";
 "quiz.identificationRequired" = "需要身份证明";
 "quiz.label.style" = "风格";
@@ -276,7 +276,7 @@
 "quiz.voicePrompt" = "说出建筑风格或建筑师的名字......";
 "quiz.streakRow" = "连续%d";
 "quiz.floors" = "%d 层楼";
-"quiz.correct" = "正确的！";
+"quiz.correct" = "正确的";
 "quiz.incorrect" = "不正确。答案是%@。";
 
 // MARK: - Question Prompts
@@ -453,8 +453,8 @@
 "+ 1 campus" = "+ 1 个校园";
 "Optimize route" = "优化路线";
 "Reorders this day's stops so each one is the closest to the last" = "重新排列当天的站点，使每一站都离上一站最近";
-"Campus Explored!" = "校园探索完成！";
-"City Explored!" = "城市探索完成！";
+"Campus explored" = "校园探索完成";
+"City explored" = "城市探索完成";
 "Save the schools you're considering, then plan a road trip to visit them." = "收藏你感兴趣的大学，然后规划一次参观之旅。";
 "+%d more" = "另外 %d 所";
 
@@ -815,7 +815,7 @@
 /* City stamp share picture; %1$d is landmarks visited, %2$d is landmarks in the city */
 
 /* Text sent with a shared city stamp picture; %1$@ is the city, %2$@ is the App Store link */
-"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "我刚在 Stamped! 解锁了%1$@图章！🏛️ 下载 App：%2$@";
+"I just unlocked the %1$@ stamp on Stamped! 🏛️ Get the app: %2$@" = "我刚在 Stamped! 解锁了%1$@图章。🏛️ 下载 App：%2$@";
 
 /* Audio story: tip when only the basic voice is installed */
 "Got it" = "知道了";
@@ -824,7 +824,7 @@
 /* Tip jar (Support Stamped!) */
 "Support Stamped!" = "支持 Stamped!";
 "Tips help keep new cities coming" = "打赏助力更多新城市上线";
-"Hi, I'm George! I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "你好，我是 George！Stamped! 由我这位独立开发者一人打造。App 免费使用，你的打赏能帮助我继续添加新的城市和地标。";
+"Hi, I'm George. I make Stamped! on my own as an indie developer. The app is free, and tips help me keep adding new cities and landmarks." = "你好，我是 George。Stamped! 由我这位独立开发者一人打造。App 免费使用，你的打赏能帮助我继续添加新的城市和地标。";
 "Tips are just a thank-you. They don't unlock anything, and everything in the app stays free." = "打赏只是一份心意，不会解锁任何内容，App 中的所有功能都将保持免费。";
 "Small Tip" = "小额打赏";
 "Medium Tip" = "中额打赏";
@@ -833,7 +833,7 @@
 "Tips aren't available right now" = "目前无法打赏";
 "Please check your connection and try again later." = "请检查网络连接，稍后再试。";
 "Try Again" = "重试";
-"Thank you!" = "谢谢你！";
+"Thank you" = "谢谢你";
 "Your tip means a lot. It helps bring the next city to Stamped!" = "你的打赏对我意义重大，它将帮助下一座城市加入 Stamped!。";
 "Waiting for approval" = "等待批准";
 "Your tip will go through once a family organizer approves it." = "家庭组织者批准后，你的打赏就会完成。";
@@ -997,7 +997,7 @@
 "Finding nearby spots…" = "正在查找附近的地点…";
 "Get Tickets" = "购票";
 "Give your %@ trip a name." = "为你的%@行程取个名字。";
-"Global Master Achieved!" = "已成为环球大师！";
+"Global Master achieved" = "已成为环球大师";
 "HOW TO GET A GOOD SCAN" = "如何获得良好的扫描";
 "Help Build %@ in 3D" = "帮助构建%@的 3D 模型";
 "Home (%@)" = "本国（%@）";
@@ -1005,7 +1005,7 @@
 "Home currency: %@" = "本国货币：%@";
 "Home → Local" = "本国 → 当地";
 "JOURNEY LOG" = "旅程日志";
-"Keep Practicing!" = "继续练习！";
+"Keep practicing" = "继续练习";
 "Keep the app open — this may take several minutes." = "请保持 App 打开——这可能需要几分钟。";
 "LISTENING..." = "正在聆听...";
 "LOG %lld OF %lld" = "第 %lld 题，共 %lld 题";
@@ -1027,7 +1027,7 @@
 "Move %@ to…" = "将%@移到…";
 "My Note" = "我的笔记";
 "My Stamped! Passport" = "我的 Stamped! 护照";
-"New Personal Best!" = "个人新纪录！";
+"New personal best" = "个人新纪录";
 "New Trip Anywhere" = "新建任意地点行程";
 "Next building" = "下一座建筑";
 "Next goal: %@" = "下一个目标：%@";
@@ -1055,8 +1055,8 @@
 "Opens the building" = "打开这座建筑";
 "Opens the full page for %@" = "打开%@的完整页面";
 "Opens tickets" = "打开购票页面";
-"Outstanding!" = "太出色了！";
-"Perfect Score!" = "满分！";
+"Outstanding" = "太出色了";
+"Perfect score" = "满分";
 "Pick a trip or create a new one." = "选择一个行程或新建一个。";
 "Pick a trip or plan a new one anywhere." = "选择一个行程，或在任意地点规划新行程。";
 "Places a 3D city model in your space" = "在你的空间中放置 3D 城市模型";
@@ -1097,7 +1097,7 @@
 "Saved in %@" = "已保存在%@的地点";
 "Scan %@" = "扫描%@";
 "Scan This Building" = "扫描这座建筑";
-"Scan Uploaded!" = "扫描已上传！";
+"Scan uploaded" = "扫描已上传";
 "Search %@" = "搜索%@";
 "Search Apple Maps for a restaurant, shop or anything else to visit" = "在 Apple 地图中搜索餐厅、商店或其他想去的地方";
 "Search for a city or region. Your stops will be places from Apple Maps." = "搜索城市或地区。你的站点将是 Apple 地图中的地点。";
@@ -1130,7 +1130,7 @@
 "Tour This Trip in 3D" = "以 3D 游览此行程";
 "Trip Not Found" = "未找到行程";
 "Trip name" = "行程名称";
-"Try Again!" = "再试一次！";
+"Try again" = "再试一次";
 "Try searching for a different country or city." = "试试搜索其他国家或城市。";
 "Try to select at least 20 for best results." = "为获得最佳效果，请尽量选择至少 20 张。";
 "Uploading to Stamped…" = "正在上传到 Stamped…";
@@ -1144,7 +1144,7 @@
 "Walk the Street" = "漫步街头";
 "Weather Unavailable" = "天气不可用";
 "WeatherKit Not Authorized" = "WeatherKit 未获授权";
-"Well Done!" = "做得好！";
+"Well done" = "做得好";
 "YEAR" = "年份";
 "Yes, Reset" = "是，重置";
 "Your model will be available to all users once uploaded." = "上传后，所有用户都能使用你的模型。";
@@ -1402,7 +1402,7 @@
 "perm.location.title" = "看看你附近有什么";
 "perm.location.message" = "Stamped! 会使用你的位置来显示周围的地点,并在你靠近尚未盖章的地点时提醒你。";
 "perm.always.title" = "靠近时收到提醒";
-"perm.always.message" = "第一枚印章盖好了!如果选择“始终”,即使应用已关闭,Stamped! 也能在你靠近未盖章的地点时提醒你。不选择的话,只有在应用打开时才会收到提醒。";
+"perm.always.message" = "第一枚印章盖好了。如果选择“始终”,即使应用已关闭,Stamped! 也能在你靠近未盖章的地点时提醒你。不选择的话,只有在应用打开时才会收到提醒。";
 "perm.allow" = "允许";
 "perm.notNow" = "暂不";
 "perm.reminder" = "你可以随时在“设置”中更改。";
@@ -1424,3 +1424,16 @@
 "Stop %lld" = "第 %lld 站";
 "Searching…" = "正在搜索…";
 "Thinking…" = "正在思考…";
+"notification.nearby.title" = "附近有地标";
+"notification.nearby.body" = "你距离%@不到100米。轻点即可在护照中盖章。";
+"loadError.offline" = "你已离线。请连接互联网后重试。";
+"loadError.server" = "服务没有响应。请稍后重试。";
+"loadError.retry" = "重试";
+"loadError.events" = "无法加载活动";
+"loadError.weather" = "无法加载天气";
+"loadError.search" = "无法搜索地点";
+"home.discover" = "发现";
+"home.continue %@" = "继续探索%@";
+"home.continue.progress %lld %lld" = "已盖章 %lld / %lld 处地标";
+"home.pickFirst.title" = "选择你的第一座城市";
+"home.pickFirst.message" = "从下方选择一座，或搜索城市、地标或建筑师。";

@@ -231,7 +231,7 @@ struct CityMapView: View {
             if let crossingName {
                 HStack(spacing: DS.Space.s) {
                     Image(systemName: "car.side.fill").accessibilityHidden(true)
-                    Text("Crossing \(crossingName)").font(.subheadline.weight(.semibold)).lineLimit(1)
+                    Text("Crossing \(crossingName)").font(.subheadline.weight(.semibold)).dsTextFit()
                     Button("Stop") { stopTour() }
                         .font(.subheadline.weight(.bold))
                 }
@@ -1462,7 +1462,7 @@ private struct MapLandmarkCard: View {
                         .font(.headline)
                         // Long names need more lines with very large text
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
-                        .minimumScaleFactor(0.85)
+                        .dsTextFit(lines: nil, scale: 0.85)
                     Text([building.displayStyle, building.hasKnownYear ? "Built \(String(building.yearBuilt))" : nil]
                             .compactMap { $0 }
                             .joined(separator: " · "))
@@ -1615,7 +1615,7 @@ private struct QuickAction: View {
                     // The icon carries the orange; the label stays readable on the card surface
                     .foregroundStyle(isOn ? Color.white : Color.primary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
-                    .minimumScaleFactor(0.8)
+                    .dsTextFit(lines: nil, scale: 0.8)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, DS.Space.s)

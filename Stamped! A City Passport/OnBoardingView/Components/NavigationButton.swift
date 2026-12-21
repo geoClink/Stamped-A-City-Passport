@@ -21,8 +21,7 @@ struct NavigationButton: View {
         } label: {
             Text(viewModel.isLastPage ? L.Onboarding.getStarted : L.Onboarding.next)
                 .font(.headline.weight(isHighContrast ? .black : .bold))
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .dsTextFit(lines: 2, scale: 0.8)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: DS.Size.tapTarget)
                 .padding(.vertical, DS.Space.m)
