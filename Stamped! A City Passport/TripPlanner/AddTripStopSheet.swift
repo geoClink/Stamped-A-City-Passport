@@ -69,12 +69,24 @@ struct AddTripStopSheet: View {
                     }
                 }
 
-                Section {
-                    ForEach(allLandmarks) { building in
-                        landmarkRow(building)
+                if allLandmarks.isEmpty && savedPlaces.isEmpty && wishlistLandmarks.isEmpty {
+                    DSEmptyState(
+                        title: Text("No Results"),
+                        message: Text("No landmark or saved place here matches that name."),
+                        systemImage: "magnifyingglass",
+                        actionTitle: Text("Clear Search"),
+                        action: { searchText = "" },
+                        isHighContrast: isHighContrast
+                    )
+                    .listRowBackground(Color.clear)
+                } else {
+                    Section {
+                        ForEach(allLandmarks) { building in
+                            landmarkRow(building)
+                        }
+                    } header: {
+                        DSSectionHeader("All Landmarks", systemImage: "building.columns", isHighContrast: isHighContrast)
                     }
-                } header: {
-                    DSSectionHeader("All Landmarks", systemImage: "building.columns", isHighContrast: isHighContrast)
                 }
             }
             .searchable(text: $searchText, prompt: "Search \(city.displayName)")

@@ -59,9 +59,9 @@ struct AskBuildingView: View {
                     )
                 } else {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: DS.Space.mPlus) {
+                        VStack(alignment: .leading, spacing: DS.Space.l) {
                             ForEach(answers.indices, id: \.self) { index in
-                                VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+                                VStack(alignment: .leading, spacing: DS.Space.s) {
                                     Text(answers[index].question).font(.headline)
                                     Text(answers[index].answer).font(.body)
                                 }

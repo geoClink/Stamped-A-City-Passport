@@ -147,14 +147,12 @@ struct TipJarView: View {
                 Text(tipName(for: product))
                     .fontWeight(.semibold)
                 if !dynamicTypeSize.isAccessibilitySize { Spacer() }
-                if isBuyingThis {
-                    ProgressView()
-                } else {
-                    // Localized price from the App Store (never hard-coded)
-                    Text(product.displayPrice)
-                        .fontWeight(.bold)
-                        .monospacedDigit()
-                }
+                // Localized price from the App Store (never hard-coded). While buying, a spinner
+                // takes its place at the same size, so the button doesn't change width.
+                Text(product.displayPrice)
+                    .fontWeight(.bold)
+                    .monospacedDigit()
+                    .dsLoading(isBuyingThis)
             }
             .padding(.vertical, DS.Space.s)
             .frame(maxWidth: .infinity, alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .center)

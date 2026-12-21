@@ -77,14 +77,11 @@ struct StudentLifeSection: View {
                     .lineLimit(isExpanded ? nil : 2)
                     .fixedSize(horizontal: false, vertical: isExpanded)
             }
-            .contentShape(Rectangle())
-            .onTapGesture {
+            .dsButton(cornerRadius: DS.Radius.none) {
                 withAnimation(DS.Motion.systemSnappy) {
                     if isExpanded { expandedIDs.remove(spot.id) } else { expandedIDs.insert(spot.id) }
                 }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
             .accessibilityHint(isExpanded ? "" : NSLocalizedString("Double tap to read more.", comment: "Campus tradition row: VoiceOver hint to expand the description"))
 
             Spacer(minLength: 0)

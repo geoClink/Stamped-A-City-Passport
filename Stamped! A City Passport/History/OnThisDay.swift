@@ -131,10 +131,8 @@ struct OnThisDayCard: View {
                                 .foregroundStyle(DS.Palette.accent)
                                 // 44 pt to tap, without making the header row taller
                                 .frame(minHeight: DS.Size.tapTarget)
-                                .contentShape(Rectangle())
+                                .dsButton(cornerRadius: DS.Radius.none) { withAnimation(DS.Motion.quick) { showsAll.toggle() } }
                                 .padding(.vertical, -DS.Space.m)
-                                .onTapGesture { withAnimation(DS.Motion.quick) { showsAll.toggle() } }
-                                .accessibilityAddTraits(.isButton)
                         }
                     }
                     ForEach(showsAll ? events : Array(events.prefix(1))) { event in
@@ -151,14 +149,7 @@ struct OnThisDayCard: View {
                                 .multilineTextAlignment(.leading)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                        #if os(visionOS)
-                        .hoverEffect()
-                        #endif
-                        .onTapGesture { onSelectCity(event.cityName) }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityAction { onSelectCity(event.cityName) }
+                        .dsButton(cornerRadius: DS.Radius.none) { onSelectCity(event.cityName) }
                         .accessibilityHint(Text("Opens \(event.cityName)"))
                     }
                     Text("From Wikipedia (CC BY-SA)")

@@ -99,7 +99,7 @@ struct MapCategoryChips: View {
                     } label: {
                         Label(category.title, systemImage: category.icon)
                             .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, DS.Space.mPlus)
+                            .padding(.horizontal, DS.Space.l)
                             .padding(.vertical, DS.Space.s)
                             .foregroundStyle(isSelected ? Color.white : Color.primary)
                             .background {
@@ -117,7 +117,7 @@ struct MapCategoryChips: View {
                 }
             }
             .padding(.horizontal, DS.Space.m)
-            .padding(.vertical, DS.Space.xsPlus)
+            .padding(.vertical, DS.Space.s)
         }
         // A soft fade at the edges says "there's more", instead of a hard cut through a chip
         .mask {

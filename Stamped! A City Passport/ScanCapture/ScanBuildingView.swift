@@ -56,7 +56,7 @@ struct ScanBuildingView: View {
                     .foregroundStyle(Color.adventureOrange)
                     .accessibilityHidden(true)
 
-                VStack(spacing: DS.Space.sPlus) {
+                VStack(spacing: DS.Space.m) {
                     Text("Create a 3D Model")
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
@@ -68,7 +68,7 @@ struct ScanBuildingView: View {
                 }
 
                 // Tips card
-                VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+                VStack(alignment: .leading, spacing: DS.Space.s) {
                     Text("HOW TO GET A GOOD SCAN")
                         // A text style, so it grows with Dynamic Type
                         .font(.caption2.weight(.black))
@@ -183,7 +183,7 @@ struct ScanBuildingView: View {
                 .scaleEffect(x: 1, y: 2)
                 .padding(.horizontal, DS.Space.xxxl)
 
-            VStack(spacing: DS.Space.xsPlus) {
+            VStack(spacing: DS.Space.s) {
                 Text("Building 3D Model")
                     .font(.title3.bold())
                     .accessibilityAddTraits(.isHeader)

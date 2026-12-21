@@ -115,7 +115,7 @@ struct CityDetailView: View {
                         funFact: viewModel.city.details.funFact,
                         isHighContrast: isHighContrast
                     )
-                    .padding(.horizontal)
+                    .dsPageMargin()
                     .transition(reduceMotion || systemReduceMotion ? .opacity : .asymmetric(insertion: .scale.combined(with: .opacity), removal: .opacity))
                 }
                 
@@ -195,8 +195,7 @@ struct CityDetailView: View {
             }
             .padding(.top, DS.Space.s)
             .padding(.bottom, DS.Space.section)
-            .frame(maxWidth: DS.Size.s800)
-            .frame(maxWidth: .infinity)
+            .dsContentWidth()
         }
         // Solid bar under the clock and top buttons once the page scrolls under them
         .dsSolidTopScrollEdge()

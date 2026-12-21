@@ -120,21 +120,16 @@ extension CityListView {
         return formatter.string(from: Date()).uppercased()
     }
     
+    /// What, why, and one way out: clear the search and see every city again
     var emptySearchContent: some View {
-        VStack(spacing: DS.Space.gutter) {
-            Image(systemName: "mappin.slash.circle.fill")
-                .dsSymbolFont(DS.SymbolSize.xl)
-                .accessibleSecondary(isHighContrast: isHighContrast).opacity(DS.Opacity.o60)
-                .accessibilityHidden(true)
-            Text("No Results")
-                .font(.headline)
-            Text("Try a city, landmark, architect or state.")
-                .font(.subheadline)
-                .accessibleSecondary(isHighContrast: isHighContrast)
-                 .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, DS.Space.hero)
+        DSEmptyState(
+            title: Text("No Results"),
+            message: Text("Try a city, landmark, architect or state."),
+            systemImage: "mappin.slash.circle.fill",
+            actionTitle: Text("Clear Search"),
+            action: { searchText = "" },
+            isHighContrast: isHighContrast
+        )
         .listRowBackground(Color.clear)
     }
     
@@ -214,7 +209,9 @@ extension CityListView {
             DS.Haptics.play(.tap)
             selectedCity = city
         }
-        // A tap gesture, not a Button, so VoiceOver needs telling that the row opens something
+        // A tap gesture, not a Button, so VoiceOver needs telling that the row opens something.
+        // (Stays a gesture: a Button around the hidden NavigationLink could push the city twice;
+        // the List's own selection gives the row its keyboard focus and highlight.)
         .accessibilityAddTraits(.isButton)
     }
 
@@ -291,7 +288,7 @@ extension CityListView {
             } label: {
                 // With its name: a suitcase alone doesn't say what it opens.
                 // Not a Label: the iPhone's top bar shows only a Label's icon.
-                HStack(spacing: DS.Space.xsPlus) {
+                HStack(spacing: DS.Space.s) {
                     Image(systemName: "suitcase.fill")
                         .accessibilityHidden(true)
                     Text("My Trips")
@@ -355,14 +352,14 @@ extension CityListView {
                 Text("My Passport").fontWeight(.bold)
                 Text("\(passportStampCount)")
                     .font(.caption2.bold())
-                    .padding(DS.Space.xsPlus)
+                    .padding(DS.Space.s)
                     .background(isHighContrast ? Color(UIColor.systemBackground) : .white.opacity(DS.Opacity.o20))
                     .foregroundColor(isHighContrast ? .primary : .white)
                     .clipShape(Circle())
                     // Read as the button's value instead of a bare number
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, hasRoomForWideLayout ? DS.Space.lPlus : DS.Space.mPlus)
+            .padding(.vertical, hasRoomForWideLayout ? DS.Space.l : DS.Space.l)
             .padding(.horizontal, hasRoomForWideLayout ? DS.Space.section : DS.Space.xl)
             .background(isHighContrast ? Color.primary : Color.adventureOrange)
             .foregroundColor(isHighContrast ? Color(UIColor.systemBackground) : .white)
@@ -433,7 +430,7 @@ struct CountryHeaderLabel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             if isMastered {
                 Text(congratsMessage)
                     // A text style, so it grows with Dynamic Type (was a fixed 10 pt)
@@ -470,7 +467,7 @@ struct CountryHeaderLabel: View {
                     )
             }
         }
-        .padding(.vertical, DS.Space.sPlus)
+        .padding(.vertical, DS.Space.m)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     
@@ -498,7 +495,7 @@ struct ZeroProgressHeader: View {
     /// A slim banner, not a full card: new users should see the cities and campuses
     /// right away, not a screen-sized welcome message.
     var body: some View {
-        HStack(spacing: DS.Space.mPlus) {
+        HStack(spacing: DS.Space.l) {
             ZStack {
                 Circle()
                     .fill(accent.opacity(isHighContrast ? 0 : DS.Opacity.o10))
@@ -517,7 +514,7 @@ struct ZeroProgressHeader: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(DS.Space.mPlus)
+        .padding(DS.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(cardBG)
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
@@ -579,7 +576,7 @@ struct ProgressHeaderView: View {
                         .foregroundColor(.secondary)
                 }
                 
-                VStack(spacing: DS.Space.sPlus) {
+                VStack(spacing: DS.Space.m) {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule()
@@ -793,7 +790,7 @@ struct PassportHintOverlayView: View {
                     .foregroundColor(isHighContrast ? .primary : .secondary)
             }
 
-            VStack(spacing: DS.Space.xsPlus) {
+            VStack(spacing: DS.Space.s) {
                 Text("DID YOU KNOW?")
                     .font(.system(isWide ? .caption : .caption2, weight: .heavy))
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
@@ -817,7 +814,7 @@ struct PassportHintOverlayView: View {
         ZStack {
             RoundedRectangle(cornerRadius: DS.Radius.large).fill(Color(UIColor.systemBackground))
             RoundedRectangle(cornerRadius: DS.Radius.large).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange.opacity(DS.Opacity.o20), lineWidth: 1)
-            RoundedRectangle(cornerRadius: DS.Radius.button).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange, style: StrokeStyle(lineWidth: isHighContrast ? 4 : 3, dash: isHighContrast ? [] : [8, 4])).padding(DS.Space.xsPlus)
+            RoundedRectangle(cornerRadius: DS.Radius.button).strokeBorder(isHighContrast ? Color.primary : Color.adventureOrange, style: StrokeStyle(lineWidth: isHighContrast ? 4 : 3, dash: isHighContrast ? [] : [8, 4])).padding(DS.Space.s)
         }
     }
 

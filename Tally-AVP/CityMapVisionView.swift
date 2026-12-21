@@ -88,8 +88,8 @@ struct CityMapVisionView: View {
             if let citySound {
                 Text("Sound: \(citySound.name) by \(citySound.author), CC0, Freesound")
                     .font(.caption2)
-                    .padding(.horizontal, DS.Space.mPlus)
-                    .padding(.vertical, DS.Space.xsPlus)
+                    .padding(.horizontal, DS.Space.l)
+                    .padding(.vertical, DS.Space.s)
                     .background(.thinMaterial, in: Capsule())
                     .padding(.bottom, DS.Space.m)
             }

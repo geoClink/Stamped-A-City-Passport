@@ -249,7 +249,7 @@ extension BuildingDetailView {
     
     private var brandColor: Color { DS.Palette.accent }
     /// Keeps the iPad portrait column at a readable line length
-    private var readableWidth: CGFloat { 720 }
+    private var readableWidth: CGFloat { DS.Size.readingMax }
     
     // MARK: - Hero Header
     func heroHeader(height: CGFloat) -> some View {

@@ -157,7 +157,11 @@ struct CityHeroHeader: View {
             // The credit opens the photo's source page
             Link(destination: old.link) {
                 Text(verbatim: old.credit).font(.caption2)
+                    // A 44 pt tap area around the small credit line, without moving the layout
+                    .padding(.vertical, DS.Space.m)
+                    .contentShape(Rectangle())
             }
+            .padding(.vertical, -DS.Space.m)
             .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
         }
     }

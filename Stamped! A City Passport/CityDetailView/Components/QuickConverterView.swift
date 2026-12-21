@@ -127,16 +127,13 @@ struct QuickConverterView: View {
                 Button {
                     Task { await viewModel.refreshRates() }
                 } label: {
-                    if viewModel.isFetchingRates {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle())
-                            .scaleEffect(0.8)
-                    } else {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.footnote.weight(.semibold))
-                    }
+                    // The spinner sits where the icon was, at its size, so the row doesn't move
+                    Image(systemName: "arrow.clockwise")
+                        .font(.footnote.weight(.semibold))
+                        .dsLoading(viewModel.isFetchingRates)
                 }
                 .buttonStyle(PlainButtonStyle())
+                .disabled(viewModel.isFetchingRates)
                 .padding(.leading, DS.Space.s)
                 .accessibilityLabel(NSLocalizedString("refresh.rates.accessibility", comment: "Accessibility label for refresh rates button"))
                 .accessibilityHint(NSLocalizedString("refresh.rates.hint", comment: "Accessibility hint for refresh rates button"))

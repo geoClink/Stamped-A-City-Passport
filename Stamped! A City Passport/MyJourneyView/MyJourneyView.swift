@@ -92,14 +92,8 @@ struct MyJourneyView: View {
                 .dsPageMargin()
                 .padding(.top, DS.Space.l)
                 .padding(.bottom, DS.Space.section)
-                #if os(macOS)
-                .macReadableWidth(860)
-                #else
-                // iPad: keep the cards to a readable width, centered, instead of
-                // stretching edge to edge. An iPhone is narrower, so nothing changes there.
-                .frame(maxWidth: DS.Size.s800)
-                .frame(maxWidth: .infinity)
-                #endif
+                // iPad, Mac and Vision Pro: cards at the app's content width, centered. An iPhone is narrower, so nothing changes there.
+                .dsContentWidth()
             }
             .background(DS.Palette.pageBackground)
             .navigationTitle("My Journey")

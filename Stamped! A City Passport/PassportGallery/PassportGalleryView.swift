@@ -108,6 +108,9 @@ struct PassportGalleryView: View {
                                     #if !os(visionOS)
                                     progressShortcuts
                                     #endif
+                                    if completedCount == 0 && stampedCampuses.isEmpty {
+                                        noStampsYetState
+                                    }
                                 }
                             }
                             // Campuses first: the countries below are mostly locked cities
@@ -123,6 +126,7 @@ struct PassportGalleryView: View {
                         }
                         .dsPageMargin()
                         .padding(.vertical, DS.Space.l)
+                        .dsContentWidth()
                     }
                     #if os(macOS)
                     .searchable(text: $searchText, prompt: searchPrompt)
@@ -207,7 +211,7 @@ private extension PassportGalleryView {
     func shortcut(_ title: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) -> some View {
         // A tap gesture, not a Button: on iPad these share one List row, where
         // every Button in the row fires on any tap
-        VStack(spacing: DS.Space.xsPlus) {
+        VStack(spacing: DS.Space.s) {
             Image(systemName: systemImage)
                 .font(.title3)
                 .foregroundStyle(brandColor)
@@ -222,15 +226,10 @@ private extension PassportGalleryView {
         }
         .frame(maxWidth: .infinity)
         .dsCard(padding: DS.Space.m, isHighContrast: highContrast)
-        .contentShape(Rectangle())
-        .hoverEffect(.lift)
-        .onTapGesture {
+        .dsButton {
             DS.Haptics.play(.tap)
             action()
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { action() }
         // Past this, "Achievements" is wider than the iPad's sidebar and gets cut off
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
@@ -434,12 +433,10 @@ private extension PassportGalleryView {
                     ForEach(countryCities) { city in
                         if isCityCompleted(city) {
                             MiniPassportStamp(city: city, highContrast: highContrast)
-                                .contentShape(Rectangle())
-                                .onTapGesture {
+                                .dsButton {
                                     if hapticsEnabled { DS.Haptics.play(.tap) }
                                     selectedCity = city
                                 }
-                                .accessibilityAddTraits(.isButton)
                         } else {
                             LockedStampView(cityName: city.name, isHighContrast: highContrast)
                         }
@@ -460,17 +457,27 @@ private extension PassportGalleryView {
     
     /// Shown when the search matches no city, country or campus
     var noResultsState: some View {
-        VStack(spacing: DS.Space.m) {
-            Image(systemName: "magnifyingglass")
-                .font(.largeTitle)
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            Text(String(format: NSLocalizedString("No stamps match \u{201C}%@\u{201D}", comment: "Passport search: nothing matches, e.g. No stamps match “Paris”"), searchQuery))
-                .font(.headline)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, DS.Space.section)
+        DSEmptyState(
+            title: Text(String(format: NSLocalizedString("No stamps match \u{201C}%@\u{201D}", comment: "Passport search: nothing matches, e.g. No stamps match “Paris”"), searchQuery)),
+            message: Text("Search by city, country or campus name."),
+            systemImage: "magnifyingglass",
+            actionTitle: Text("Clear Search"),
+            action: { searchText = "" },
+            isHighContrast: highContrast
+        )
+    }
+
+    /// A brand-new passport: say what fills it and send the traveller to the cities
+    var noStampsYetState: some View {
+        DSEmptyState(
+            title: Text("No stamps yet"),
+            message: Text("Mark every landmark in a city as visited and its stamp lands here."),
+            systemImage: "seal",
+            actionTitle: Text("Find a City"),
+            action: { dismiss() },
+            isHighContrast: highContrast
+        )
+        .dsCard(padding: DS.Space.none, isHighContrast: highContrast)
     }
 
     var emptyBookState: some View {
@@ -569,12 +576,10 @@ private extension PassportGalleryView {
                     ForEach(countryCities) { city in
                         if isCityCompleted(city) {
                             MiniPassportStamp(city: city, highContrast: highContrast)
-                                .contentShape(Rectangle())
-                                .onTapGesture {
+                                .dsButton {
                                     if hapticsEnabled { DS.Haptics.play(.tap) }
                                     selectedCity = city
                                 }
-                                .accessibilityAddTraits(.isButton)
                         } else {
                             LockedStampView(cityName: city.name, isHighContrast: highContrast)
                         }
@@ -600,12 +605,10 @@ private extension PassportGalleryView {
                         ForEach(campusesToShow) { campus in
                             if isCityCompleted(campus) {
                                 MiniPassportStamp(city: campus, highContrast: highContrast)
-                                    .contentShape(Rectangle())
-                                    .onTapGesture {
+                                    .dsButton {
                                         if hapticsEnabled { DS.Haptics.play(.tap) }
                                         selectedCity = campus
                                     }
-                                    .accessibilityAddTraits(.isButton)
                             } else {
                                 LockedStampView(cityName: campus.name, isHighContrast: highContrast)
                             }
@@ -635,12 +638,10 @@ private extension PassportGalleryView {
                 LazyVGrid(columns: columns, spacing: DS.Space.m) {
                     ForEach(stampedCampuses) { campus in
                         MiniPassportStamp(city: campus, highContrast: highContrast)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
+                            .dsButton {
                                 if hapticsEnabled { DS.Haptics.play(.tap) }
                                 selectedCity = campus
                             }
-                            .accessibilityAddTraits(.isButton)
                     }
                 }
             }

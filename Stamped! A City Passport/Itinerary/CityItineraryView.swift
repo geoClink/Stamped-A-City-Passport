@@ -30,6 +30,18 @@ struct CityItineraryView: View {
                         service.clearCache(for: city.rawValue)
                         service.generateItinerary(for: city.rawValue, days: dayCount)
                     }
+                case .loaded where service.itinerary.isEmpty:
+                    DSEmptyState(
+                        title: Text("No walk planned yet"),
+                        message: Text("There weren't enough mapped landmarks to build a route for these days."),
+                        systemImage: "map",
+                        actionTitle: Text("Try Again"),
+                        action: {
+                            service.clearCache(for: city.rawValue)
+                            service.generateItinerary(for: city.rawValue, days: dayCount)
+                        },
+                        isHighContrast: isHighContrast
+                    )
                 case .loaded:
                     if #available(iOS 26.0, *) {
                         CityItineraryIntelligenceView(city: city, service: service, brandColor: brandColor)
@@ -331,7 +343,7 @@ struct BasicDaySection: View {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
                 DS.Haptics.play(.tap)
             } label: {
-                HStack(spacing: DS.Space.mPlus) {
+                HStack(spacing: DS.Space.l) {
                     ZStack {
                         Circle()
                             .fill(isExpanded ? brandColor : brandColor.opacity(DS.Opacity.o30))
@@ -341,10 +353,10 @@ struct BasicDaySection: View {
                     }
                     // "Day 1" right beside it already says the number
                     .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: DS.Space.micro) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
                         Text("Day \(dayIndex + 1)")
                             .font(.headline).fontWeight(.bold).foregroundColor(.primary)
-                        HStack(spacing: DS.Space.xsPlus) {
+                        HStack(spacing: DS.Space.s) {
                             Text("\(stops.count) stops").font(.caption).foregroundColor(.secondary)
                             Text("·").font(.caption).foregroundColor(.secondary).accessibilityHidden(true)
                             Text("\(totalDayMins / 60)h \(totalDayMins % 60)m").font(.caption).foregroundColor(.secondary)
@@ -362,7 +374,7 @@ struct BasicDaySection: View {
                         .animation(reduceMotion ? nil : DS.Motion.snappy, value: isExpanded)
                         .accessibilityHidden(true)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.mPlus)
+                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.l)
             }
             .buttonStyle(.plain)
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
@@ -374,7 +386,7 @@ struct BasicDaySection: View {
                     }
                     InfoPill(icon: "clock.fill", text: "Starts 9:00 AM", brandColor: brandColor)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
+                .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                 .transition(rowTransition)
 
                 TimelineBar(stops: stops, service: service, brandColor: brandColor)
@@ -471,7 +483,7 @@ struct BasicStopRow: View {
 
     var body: some View {
         VStack(spacing: DS.Space.none) {
-            HStack(alignment: .top, spacing: DS.Space.mPlus) {
+            HStack(alignment: .top, spacing: DS.Space.l) {
                 // Time column: fixedSize keeps "10:15 AM" on one line, and the
                 // min width lines the rows up while still growing with Dynamic Type
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
@@ -486,7 +498,7 @@ struct BasicStopRow: View {
                 // "Arrive 10:15 AM, stay 45 minutes" rather than "45 m" (read as metres)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Arrive \(arrivalTime), stay \(stop.visitDurationMins) minutes"))
-                .padding(.top, DS.Space.micro)
+                .padding(.top, DS.Space.xs)
 
                 ZStack {
                     RoundedRectangle(cornerRadius: DS.Radius.chip)
@@ -498,7 +510,7 @@ struct BasicStopRow: View {
                 .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
-                    HStack(spacing: DS.Space.xsPlus) {
+                    HStack(spacing: DS.Space.s) {
                         Text(building.displayName).font(.subheadline).fontWeight(.semibold).foregroundColor(.primary)
                         if isLunchStop {
                             Image(systemName: "fork.knife").font(.caption2).foregroundColor(brandColor)
@@ -579,7 +591,7 @@ struct TimelineBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             Text("TIMELINE")
                 .font(DS.Typography.label).foregroundColor(.secondary).tracking(1.2)
                 .accessibilityAddTraits(.isHeader)
@@ -616,7 +628,7 @@ struct TimelineBar: View {
                         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                     }
                 }
-                .frame(height: DS.Size.s4).padding(.top, DS.Space.xsPlus)
+                .frame(height: DS.Size.s4).padding(.top, DS.Space.s)
             }
             .frame(height: DS.Size.s16)
 
@@ -649,7 +661,7 @@ struct TimelineBar: View {
                     .accessibilityLabel("Previous building")
 
                     // Building info
-                    HStack(spacing: DS.Space.xsPlus) {
+                    HStack(spacing: DS.Space.s) {
                         Circle().fill(brandColor).frame(width: DS.Size.s6, height: DS.Size.s6)
                         Text("\(String(building.yearBuilt)) · \(building.displayName)")
                             .font(.caption2).fontWeight(.semibold)
@@ -661,8 +673,8 @@ struct TimelineBar: View {
                             .font(.caption2).foregroundColor(.secondary)
                     }
                     .accessibilityElement(children: .combine)
-                    .padding(.horizontal, DS.Space.sPlus)
-                    .padding(.vertical, DS.Space.xsPlus)
+                    .padding(.horizontal, DS.Space.m)
+                    .padding(.vertical, DS.Space.s)
                     .background(RoundedRectangle(cornerRadius: DS.Radius.chip).fill(brandColor.opacity(DS.Opacity.o10)))
 
                     // Next
@@ -821,7 +833,7 @@ struct ItineraryDaySection: View {
                 withAnimation(DS.Motion.snappy) { isExpanded.toggle() }
                 DS.Haptics.play(.tap)
             } label: {
-                HStack(spacing: DS.Space.mPlus) {
+                HStack(spacing: DS.Space.l) {
                     ZStack {
                         Circle()
                             .fill(isExpanded ? brandColor : brandColor.opacity(DS.Opacity.o30))
@@ -834,7 +846,7 @@ struct ItineraryDaySection: View {
                     VStack(alignment: .leading, spacing: DS.Space.xxs) {
                         Text("Day \(dayIndex + 1)")
                             .font(.headline).fontWeight(.bold).foregroundColor(.primary)
-                        HStack(spacing: DS.Space.xsPlus) {
+                        HStack(spacing: DS.Space.s) {
                             Text("\(stops.count) stops").font(.caption).foregroundColor(.secondary)
                             Text("·").font(.caption).foregroundColor(.secondary).accessibilityHidden(true)
                             Text("\(totalDayMins / 60)h \(totalDayMins % 60)m").font(.caption).foregroundColor(.secondary)
@@ -848,7 +860,7 @@ struct ItineraryDaySection: View {
                         .animation(reduceMotion ? nil : DS.Motion.snappy, value: isExpanded)
                         .accessibilityHidden(true)
                 }
-                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.mPlus)
+                .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.l)
             }
             .buttonStyle(.plain)
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
@@ -857,14 +869,14 @@ struct ItineraryDaySection: View {
                 if let narrative = narrativeService.dayNarratives[dayIndex + 1] {
                     Text(narrative)
                         .font(.subheadline).foregroundColor(.primary.opacity(DS.Opacity.o85))
-                        .padding(DS.Space.mPlus).frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(DS.Space.l).frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(UIColor.tertiarySystemBackground)).cornerRadius(DS.Radius.medium)
-                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
+                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                         .transition(rowTransition)
                 } else if narrativeService.isGenerating {
                     RoundedRectangle(cornerRadius: DS.Radius.small)
                         .fill(Color(UIColor.tertiarySystemBackground)).frame(height: DS.Size.s60)
-                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
+                        .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                         .shimmering().transition(.opacity)
                 }
 
@@ -874,7 +886,7 @@ struct ItineraryDaySection: View {
                             .accessibilityHidden(true)
                         Text(spotlight).font(.caption).foregroundColor(.secondary)
                     }
-                    .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.sPlus)
+                    .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                     .transition(rowTransition)
                 }
 
@@ -882,7 +894,7 @@ struct ItineraryDaySection: View {
                     .padding(.horizontal, DS.Space.l).padding(.bottom, DS.Space.m)
                     .transition(rowTransition)
 
-                Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.xsPlus))
+                Divider().padding(.leading, (DS.Space.rowIndent + DS.Space.s))
 
                 ForEach(stops, id: \.id) { stop in
                     if let building = service.building(for: stop) {
@@ -931,7 +943,7 @@ struct ItineraryStopRow: View {
 
     var body: some View {
         VStack(spacing: DS.Space.none) {
-            HStack(alignment: .top, spacing: DS.Space.mPlus) {
+            HStack(alignment: .top, spacing: DS.Space.l) {
                 // Time column: fixedSize keeps "10:15 AM" on one line, and the
                 // min width lines the rows up while still growing with Dynamic Type
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {

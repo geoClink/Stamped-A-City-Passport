@@ -152,7 +152,7 @@ struct PassportCard: View {
             ShareCardBrandBar()
 
             // Big stamp count
-            VStack(spacing: DS.Space.xsPlus) {
+            VStack(spacing: DS.Space.s) {
                 Text("\(stampCount)")
                     .font(.system(size: 88, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
@@ -206,8 +206,8 @@ struct PassportCard: View {
                     .padding(.horizontal, DS.Space.l)
 
                 LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 74, maximum: 120), spacing: DS.Space.xsPlus)],
-                    spacing: DS.Space.xsPlus
+                    columns: [GridItem(.adaptive(minimum: 74, maximum: 120), spacing: DS.Space.s)],
+                    spacing: DS.Space.s
                 ) {
                     ForEach(displayCities) { city in
                         Text(city.displayName)

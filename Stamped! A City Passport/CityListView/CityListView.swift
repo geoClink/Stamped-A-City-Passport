@@ -391,7 +391,7 @@ struct CityListView: View {
     /// The look shared by the Campuses chip and the continent menu
     private func chipLabel(_ title: String, systemImage: String, isSelected: Bool,
                            showsChevron: Bool = false) -> some View {
-        HStack(spacing: DS.Space.xsPlus) {
+        HStack(spacing: DS.Space.s) {
             Image(systemName: systemImage)
                 .font(.footnote)
                 .foregroundStyle(isSelected ? AnyShapeStyle(isHighContrast ? Color(UIColor.systemBackground) : .white) : AnyShapeStyle(isHighContrast ? Color.primary : Color.adventureOrange))
@@ -408,7 +408,7 @@ struct CityListView: View {
             .frame(maxWidth: showsChevron ? .infinity : nil, alignment: .leading)
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
-            .padding(.horizontal, DS.Space.mPlus)
+            .padding(.horizontal, DS.Space.l)
             .padding(.vertical, DS.Space.s)
             .foregroundStyle(isSelected ? (isHighContrast ? Color(UIColor.systemBackground) : .white) : .primary)
             .background(
@@ -423,16 +423,16 @@ struct CityListView: View {
 
     private func filterChip(_ title: String, systemImage: String, isSelected: Bool,
                             action: @escaping () -> Void) -> some View {
-        // A tap gesture, not a Button: every Button in a List row fires on any tap in the row
-        chipLabel(title, systemImage: systemImage, isSelected: isSelected)
-            .onTapGesture {
-                guard !isSelected else { return }
-                DS.Haptics.play(.tap)
-                withAnimation(DS.Motion.systemSnappy) { action() }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-            .accessibilityAction { action() }
+        // Its own button style, so only the tapped chip fires inside the List row
+        Button {
+            guard !isSelected else { return }
+            DS.Haptics.play(.tap)
+            withAnimation(DS.Motion.systemSnappy) { action() }
+        } label: {
+            chipLabel(title, systemImage: systemImage, isSelected: isSelected)
+        }
+        .buttonStyle(DSCardPressStyle(cornerRadius: DS.Radius.pill))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     /// First row of the Campuses filter: the schools a student is considering, and their road trip.
@@ -459,7 +459,7 @@ struct CityListView: View {
                     .foregroundColor(.secondary)
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, DS.Space.xsPlus)
+            .padding(.vertical, DS.Space.s)
         }
         .buttonStyle(.plain)
         .hoverEffect(.highlight)
@@ -473,7 +473,7 @@ struct CityListView: View {
 
     @ViewBuilder
     private func searchResultRow(_ result: MixedSearchResult) -> some View {
-        HStack(spacing: DS.Space.mPlus) {
+        HStack(spacing: DS.Space.l) {
             let iconName: String = {
                 if result.subtitle.contains("Architect") { return "person.crop.circle.fill" }
                 if result.isLandmark { return "mappin.and.ellipse" }

@@ -208,10 +208,10 @@ struct CityExploreView: View {
     // MARK: - Building card
 
     private func buildingCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             HStack(alignment: .top, spacing: DS.Space.m) {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
-                    HStack(spacing: DS.Space.xsPlus) {
+                    HStack(spacing: DS.Space.s) {
                         if visitedIDs.contains(building.id) {
                             Image(systemName: "checkmark.seal.fill")
                                 .foregroundStyle(Color.adventureOrange)
@@ -252,7 +252,7 @@ struct CityExploreView: View {
                         .font(.subheadline.bold())
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, DS.Space.sPlus)
+                        .padding(.vertical, DS.Space.m)
                         .background(Color.adventureOrange, in: RoundedRectangle(cornerRadius: DS.Radius.small))
                 }
                 .buttonStyle(.plain)
@@ -606,7 +606,7 @@ struct CityARView: View {
                 .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.m)
                 .background(.ultraThinMaterial, in: Capsule())
         } else if vm.isLoading {
-            HStack(spacing: DS.Space.sPlus) {
+            HStack(spacing: DS.Space.m) {
                 ProgressView().tint(.white).scaleEffect(0.85)
                 Text("Loading…").font(.subheadline).foregroundStyle(.white)
             }

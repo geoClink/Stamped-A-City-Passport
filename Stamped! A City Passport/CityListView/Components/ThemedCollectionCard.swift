@@ -151,13 +151,8 @@ struct HomeCollectionsRow: View {
         // Wider at accessibility sizes, so the names aren't cut off
         .frame(width: dynamicTypeSize.isAccessibilitySize ? DS.Size.s240 : DS.Size.s124, alignment: .leading)
         .dsCard(padding: DS.Space.m, isHighContrast: isHighContrast)
-        .contentShape(Rectangle())
-        .hoverEffect(.lift)
-        .onTapGesture { action() }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
+        .dsButton(action: action)
         .accessibilityValue(value)
-        .accessibilityAction { action() }
     }
 }
 

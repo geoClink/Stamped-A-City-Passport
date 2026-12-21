@@ -67,6 +67,27 @@ final class AccessibilityAuditTests: XCTestCase {
         }
     }
 
+    /// The city map: landmark pins and clusters need labels and the button trait
+    func testCityMap() throws {
+        try auditAtBothTextSizes { app in
+            app.openMontreal()
+            app.tap(app.buttons["View Montreal map"])
+            app.waitUntilGone(app.buttons["View Montreal map"])
+        }
+    }
+
+    /// Search with no matches: the empty state (what, why, Clear Search)
+    func testSearchNoResults() throws {
+        try auditAtBothTextSizes { app in
+            let field = app.searchFields.firstMatch
+            app.tap(field)
+            field.typeText("zzqx")
+            app.wait(for: app.buttons["Clear Search"])
+            // Hide the keyboard: its suggestion bar is Apple's and has no labels to audit
+            field.typeText("\n")
+        }
+    }
+
     func testPassportGallery() throws {
         try auditAtBothTextSizes { app in
             app.tap(app.buttons["My Passport"])
@@ -229,6 +250,8 @@ final class AccessibilityAuditTests: XCTestCase {
         case .hitRegion:
             // Progress bars only show progress; nobody needs to tap them
             if element?.elementType == .progressIndicator { return true }
+            // Apple Maps' own "Legal" link in the map corner; the app can't resize it
+            if label == "Legal" { return true }
             return false
 
         default:

@@ -96,7 +96,8 @@ struct ThenNowShareSheet: View {
                     } else if failed {
                         Label("Image unavailable", systemImage: "photo")
                             .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, minHeight: DS.Size.s200)
+                            // Same height as the loading spinner, so the sheet doesn't jump when it fails
+                            .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
                     } else {
                         ProgressView()
                             .frame(maxWidth: .infinity, minHeight: DS.Size.s300)
@@ -299,7 +300,7 @@ struct ThenNowCard: View {
             .padding(.horizontal, DS.Space.l)
 
             // Each photo's credit and licence, as its archive or Commons asks
-            VStack(alignment: .leading, spacing: DS.Space.micro) {
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
                 creditLine(NSLocalizedString("Then", comment: "Then & Now share picture: label on the old photo"), thenCredit)
                 if todayImage != nil, let todayCredit {
                     creditLine(NSLocalizedString("Now", comment: "Then & Now share picture: label on today's photo"), todayCredit)
@@ -340,10 +341,10 @@ struct ThenNowCard: View {
                     .font(.system(size: 9, weight: .heavy))
                     .tracking(1)
                     .foregroundStyle(.white)
-                    .padding(.horizontal, DS.Space.xsPlus)
-                    .padding(.vertical, DS.Space.micro)
+                    .padding(.horizontal, DS.Space.s)
+                    .padding(.vertical, DS.Space.xs)
                     .background(.black.opacity(DS.Opacity.o60), in: Capsule())
-                    .padding(DS.Space.xsPlus)
+                    .padding(DS.Space.s)
             }
     }
 

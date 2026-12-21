@@ -89,12 +89,12 @@ struct ApplePlaceSheet: View {
             }
             // Side by side when they fit; stacked with large text instead of wrapping inside the buttons
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: DS.Space.sPlus) { primaryActions }
+                HStack(spacing: DS.Space.m) { primaryActions }
                 VStack(spacing: DS.Space.s) { primaryActions }
             }
         }
         .padding(.horizontal, DS.Space.l)
-        .padding(.vertical, DS.Space.sPlus)
+        .padding(.vertical, DS.Space.m)
         .background(.bar)
     }
 
@@ -110,7 +110,7 @@ struct ApplePlaceSheet: View {
                 .font(.headline)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, DS.Space.xsPlus)
+                .padding(.vertical, DS.Space.s)
         }
         .buttonStyle(.bordered)
         .tint(.adventureOrange)
@@ -126,7 +126,7 @@ struct ApplePlaceSheet: View {
                 .lineLimit(1)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, DS.Space.xsPlus)
+                .padding(.vertical, DS.Space.s)
         }
         // Only one filled button per card: Check Prices on a hotel, Want to Visit everywhere else
         Group {

@@ -217,7 +217,7 @@ struct WorldMapView: View {
                 // The stamp count below already says whether the city is visited
                 .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: DS.Space.micro) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
                     // Serif for destination names, as on the city page
                     Text(city.displayName)
                         .font(DS.Typography.display(.headline))
@@ -331,7 +331,7 @@ struct WorldMapView: View {
 
     private var statsBar: some View {
         // Counts on top, the pin key underneath, so neither gets squeezed
-        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             statsLayout {
                 statCount(visitedCityCount, of: CityLocation.City.cityCases.count, label: "cities visited")
                 statCount(visitedCampusCount, of: CityLocation.City.campusCases.count, label: "campuses visited")
@@ -349,7 +349,7 @@ struct WorldMapView: View {
     }
 
     private func pinLegend(visited: Bool, label: LocalizedStringKey) -> some View {
-        HStack(spacing: DS.Space.xsPlus) {
+        HStack(spacing: DS.Space.s) {
             ZStack {
                 Circle()
                     .fill(visited ? DS.Palette.accent : Color.white)
