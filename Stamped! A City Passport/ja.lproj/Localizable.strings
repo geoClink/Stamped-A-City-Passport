@@ -1432,3 +1432,8 @@
 "loadError.events" = "イベントを読み込めませんでした";
 "loadError.weather" = "天気を読み込めませんでした";
 "loadError.search" = "場所を検索できませんでした";
+"home.discover" = "発見";
+"home.continue %@" = "%@ の続き";
+"home.continue.progress %lld %lld" = "ランドマーク %lld / %lld 件にスタンプ済み";
+"home.pickFirst.title" = "最初の都市を選びましょう";
+"home.pickFirst.message" = "下から選ぶか、都市・ランドマーク・建築家を検索してください。";

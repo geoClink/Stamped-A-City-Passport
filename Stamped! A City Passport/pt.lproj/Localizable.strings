@@ -1432,3 +1432,8 @@
 "loadError.events" = "Não foi possível carregar os eventos";
 "loadError.weather" = "Não foi possível carregar o tempo";
 "loadError.search" = "Não foi possível buscar lugares";
+"home.discover" = "Descobrir";
+"home.continue %@" = "Continuar em %@";
+"home.continue.progress %lld %lld" = "%lld de %lld pontos turísticos carimbados";
+"home.pickFirst.title" = "Escolha sua primeira cidade";
+"home.pickFirst.message" = "Escolha uma abaixo ou pesquise uma cidade, um ponto turístico ou um arquiteto.";

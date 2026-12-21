@@ -1432,3 +1432,8 @@
 "loadError.events" = "Impossibile caricare gli eventi";
 "loadError.weather" = "Impossibile caricare il meteo";
 "loadError.search" = "Impossibile cercare luoghi";
+"home.discover" = "Scopri";
+"home.continue %@" = "Continua a %@";
+"home.continue.progress %lld %lld" = "%lld di %lld monumenti timbrati";
+"home.pickFirst.title" = "Scegli la tua prima città";
+"home.pickFirst.message" = "Scegline una qui sotto o cerca una città, un monumento o un architetto.";

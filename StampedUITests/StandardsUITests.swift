@@ -30,6 +30,31 @@ final class StandardsUITests: XCTestCase {
     func testDarkMode() throws { try walk(language: "en", textSize: "UICTContentSizeCategoryL", dark: true) }
     func testDarkModeAtAX5() throws { try walk(language: "en", textSize: "UICTContentSizeCategoryAccessibilityXXXL", dark: true) }
 
+    /// Home's one first action: with a city opened before, "Continue in Montreal" leads home and opens it
+    func testHomeLeadsWithContinue() throws {
+        for size in ["UICTContentSizeCategoryL", "UICTContentSizeCategoryAccessibilityXXXL"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-UIPreferredContentSizeCategoryName", size, "-UITesting",
+                                   "-hasSeenOnboarding", "YES", "-hasSeenPassportHint", "YES",
+                                   "-home_last_city", "Montreal"]
+            app.launch()
+            let tag = size.contains("Accessibility") ? "en-ax5" : "en-default"
+            let card = app.buttons["HomeContinue"]
+            XCTAssertTrue(card.waitForExistence(timeout: 15))
+            sleep(2)
+            try check(app, screen: "0-home-continue", tag: tag)
+            // Progress, On This Day and the collections now sit under the cities
+            let discover = app.staticTexts["Discover"]
+            for _ in 0..<40 where !discover.exists { app.collectionViews.firstMatch.swipeUp() }
+            XCTAssertTrue(discover.exists, "Discover section under the cities")
+            add({ let a = XCTAttachment(screenshot: app.screenshot()); a.name = "0-home-discover-\(tag)"; a.lifetime = .keepAlways; return a }())
+            for _ in 0..<40 where !card.isHittable { app.collectionViews.firstMatch.swipeDown() }
+            card.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["CityAction_quiz"].waitForExistence(timeout: 15))
+            app.terminate()
+        }
+    }
+
     // MARK: - Walk
 
     private func walk(language: String, textSize: String, dark: Bool) throws {

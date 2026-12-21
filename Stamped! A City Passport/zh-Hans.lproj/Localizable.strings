@@ -1432,3 +1432,8 @@
 "loadError.events" = "无法加载活动";
 "loadError.weather" = "无法加载天气";
 "loadError.search" = "无法搜索地点";
+"home.discover" = "发现";
+"home.continue %@" = "继续探索%@";
+"home.continue.progress %lld %lld" = "已盖章 %lld / %lld 处地标";
+"home.pickFirst.title" = "选择你的第一座城市";
+"home.pickFirst.message" = "从下方选择一座，或搜索城市、地标或建筑师。";

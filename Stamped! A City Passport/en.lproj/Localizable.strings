@@ -525,3 +525,8 @@
 "loadError.events" = "Couldn't load events";
 "loadError.weather" = "Couldn't load the weather";
 "loadError.search" = "Couldn't search places";
+"home.discover" = "Discover";
+"home.continue %@" = "Continue in %@";
+"home.continue.progress %lld %lld" = "%lld of %lld landmarks stamped";
+"home.pickFirst.title" = "Pick your first city";
+"home.pickFirst.message" = "Choose one below, or search for a city, landmark or architect.";

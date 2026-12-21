@@ -33,6 +33,8 @@ struct CityListView: View {
     @State var expandedCampusGroups: [CampusGroup.Kind: Bool] = [:]
     @State var isCampusSectionExpanded = false
     /// Which part of the world the home list shows: a continent's raw value, or "campuses"
+    /// The city opened last, for home's "Continue in …" card
+    @AppStorage("home_last_city") var lastCityName = ""
     @AppStorage("home_explore_filter") var exploreFilter = CityLocation.Continent.northAmerica.rawValue
     @Environment(\.dynamicTypeSize) var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) var reduceMotion
@@ -94,6 +96,10 @@ struct CityListView: View {
                             }
                         }
                     }
+                    discoverSection
+                        .listRowInsets(EdgeInsets(top: DS.Space.xl, leading: 0, bottom: DS.Space.l, trailing: 0))
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                 } else {
                     let results = searchResults
 
@@ -256,6 +262,9 @@ struct CityListView: View {
             PassportGalleryView(cities: viewModel.allCities)
         }
         // Menu commands from a panel window (Mac), which has no main window in front
+        .onChange(of: selectedCity) { _, city in
+            if let city { lastCityName = city.name }
+        }
         .onChange(of: navManager.menuCommand) { _, command in
             guard let command else { return }
             navManager.menuCommand = nil

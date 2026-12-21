@@ -1432,3 +1432,8 @@
 "loadError.events" = "Veranstaltungen konnten nicht geladen werden";
 "loadError.weather" = "Wetter konnte nicht geladen werden";
 "loadError.search" = "Orte konnten nicht gesucht werden";
+"home.discover" = "Entdecken";
+"home.continue %@" = "Weiter in %@";
+"home.continue.progress %lld %lld" = "%lld von %lld Wahrzeichen gestempelt";
+"home.pickFirst.title" = "Wähle deine erste Stadt";
+"home.pickFirst.message" = "Wähle unten eine aus oder suche nach einer Stadt, einem Wahrzeichen oder einem Architekten.";

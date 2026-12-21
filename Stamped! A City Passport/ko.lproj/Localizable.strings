@@ -1432,3 +1432,8 @@
 "loadError.events" = "이벤트를 불러올 수 없습니다";
 "loadError.weather" = "날씨를 불러올 수 없습니다";
 "loadError.search" = "장소를 검색할 수 없습니다";
+"home.discover" = "둘러보기";
+"home.continue %@" = "%@에서 계속하기";
+"home.continue.progress %lld %lld" = "랜드마크 %lld/%lld곳 스탬프 완료";
+"home.pickFirst.title" = "첫 번째 도시를 고르세요";
+"home.pickFirst.message" = "아래에서 고르거나 도시, 랜드마크, 건축가를 검색하세요.";
