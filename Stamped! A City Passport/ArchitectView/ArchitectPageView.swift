@@ -70,9 +70,9 @@ struct ArchitectLink: View {
         .underline(isHighContrast)
         // The tap area reaches 14 pt above and below the line (about 46 pt, past Apple's 44)
         // without taking that room in the layout, so the gaps around it match the page's
-        .padding(.vertical, DS.Space.mPlus)
+        .padding(.vertical, DS.Space.l)
         .contentShape(Rectangle())
-        .padding(.vertical, -DS.Space.mPlus)
+        .padding(.vertical, -DS.Space.l)
         .accessibilityHint(L.Architect.openHint)
     }
 }
@@ -109,7 +109,7 @@ struct ArchitectPageView: View {
             .dsPageMargin()
             .padding(.top, DS.Space.l)
             .padding(.bottom, DS.Space.section)
-            .frame(maxWidth: DS.Size.s720, alignment: .leading)
+            .frame(maxWidth: DS.Size.readingMax, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .background(DS.Palette.pageBackground)

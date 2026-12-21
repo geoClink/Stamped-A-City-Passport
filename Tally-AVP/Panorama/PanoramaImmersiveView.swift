@@ -79,7 +79,7 @@ struct PanoramaImmersiveView: View {
     // MARK: - Floating panel
 
     private var infoPanel: some View {
-        VStack(spacing: DS.Space.mPlus) {
+        VStack(spacing: DS.Space.l) {
             Text(panorama?.landmarkName ?? "")
                 .font(.title2.bold())
                 .multilineTextAlignment(.center)
@@ -87,7 +87,7 @@ struct PanoramaImmersiveView: View {
 
             switch loadState {
             case .loading:
-                HStack(spacing: DS.Space.sPlus) {
+                HStack(spacing: DS.Space.m) {
                     ProgressView()
                     Text("Loading 360° view…").font(.subheadline)
                 }

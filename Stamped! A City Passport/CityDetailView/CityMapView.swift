@@ -363,7 +363,7 @@ struct CityMapView: View {
             if filteredBuildings.isEmpty && category == .landmarks {
                 Text("No landmarks match this filter")
                     .font(.subheadline.bold())
-                    .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.sPlus)
+                    .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.m)
                     .background(.regularMaterial, in: Capsule())
                     .padding(.top, DS.Space.m)
             }
@@ -378,7 +378,7 @@ struct CityMapView: View {
                         .font(.title3.bold())
                 }
                 .padding(.horizontal, (DS.Space.gutter + DS.Space.xxs))
-                .padding(.vertical, DS.Space.sPlus)
+                .padding(.vertical, DS.Space.m)
                 .background(.regularMaterial, in: Capsule())
                 .padding(.top, DS.Space.m)
                 .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
@@ -483,7 +483,7 @@ struct CityMapView: View {
         }
         .font(.footnote.weight(.semibold))
         .padding(.horizontal, DS.Space.m)
-        .padding(.vertical, DS.Space.xsPlus)
+        .padding(.vertical, DS.Space.s)
         .background(Capsule().fill(.regularMaterial))
         .transition(.opacity)
     }
@@ -587,7 +587,7 @@ struct CityMapView: View {
             .accessibilityLabel(Text("Turn Off City Sounds"))
         }
         .padding(.horizontal, DS.Space.m)
-        .padding(.vertical, DS.Space.xsPlus)
+        .padding(.vertical, DS.Space.s)
         .background(.regularMaterial, in: Capsule())
         .padding(.horizontal, DS.Space.m)
     }
@@ -959,7 +959,7 @@ struct CityMapView: View {
         .accessibilityLabel("Map key")
         .popover(isPresented: $showingLegend) {
             legend
-                .padding(DS.Space.xsPlus)
+                .padding(DS.Space.s)
                 .presentationCompactAdaptation(.popover)
         }
         .onAppear {
@@ -971,7 +971,7 @@ struct CityMapView: View {
     }
 
     private var legend: some View {
-        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             LegendRow(color: .adventureOrange, label: "Stamped")
             LegendRow(color: .secondary, label: "Not yet visited")
             if upNext != nil {
@@ -981,7 +981,7 @@ struct CityMapView: View {
                 LegendRow(color: DS.Palette.wishlist, label: "Your places")
             }
         }
-        .padding(DS.Space.sPlus)
+        .padding(DS.Space.m)
         .background {
             RoundedRectangle(cornerRadius: DS.Radius.small)
                 .fill(reduceTransparency
@@ -1342,14 +1342,14 @@ private struct BikeDockPin: View {
     private var isEmpty: Bool { !station.isRenting || station.bikes == 0 }
 
     var body: some View {
-        HStack(spacing: DS.Space.micro) {
+        HStack(spacing: DS.Space.xs) {
             Image(systemName: "bicycle")
                 .font(.caption2.weight(.bold))
             Text(station.isRenting ? "\(station.bikes)" : "–")
                 .font(.caption.weight(.bold).monospacedDigit())
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, (DS.Space.xs + DS.Space.micro))
+        .padding(.horizontal, (DS.Space.xs + DS.Space.xs))
         .padding(.vertical, DS.Space.xs)
         .background(Capsule().fill(isEmpty ? Color.gray : Color.green.mix(with: .black, by: 0.15)))
         .overlay(Capsule().stroke(.white, lineWidth: 1.5))
@@ -1403,7 +1403,7 @@ private struct PinView: View {
                 Image(systemName: "heart.fill")
                     .font(.system(size: pinIconSize * 0.8))
                     .foregroundStyle(.white, DS.Palette.wishlist)
-                    .padding(DS.Space.micro)
+                    .padding(DS.Space.xs)
                     .background(DS.Palette.wishlist, in: Circle())
                     .offset(x: 6, y: -6)
             }
@@ -1641,7 +1641,7 @@ private struct MapCardButtonStyle: ButtonStyle {
         configuration.label
             .font(filled ? .body.weight(.semibold) : nil)
             .padding(.horizontal, DS.Space.s)
-            .padding(.vertical, DS.Space.xsPlus)
+            .padding(.vertical, DS.Space.s)
             .foregroundStyle(filled ? Color.white : tint)
             // Off: the solid card surface (as DSActionTileStyle), which stays crisp over the map
             .background(shape.fill(filled ? tint : DS.Palette.cardBackground))
@@ -1903,7 +1903,7 @@ private struct LegendRow: View {
     var isRing = false
 
     var body: some View {
-        HStack(spacing: DS.Space.xsPlus) {
+        HStack(spacing: DS.Space.s) {
             if isRing {
                 Circle().stroke(color, lineWidth: 2).frame(width: DS.Size.s10, height: DS.Size.s10)
             } else {

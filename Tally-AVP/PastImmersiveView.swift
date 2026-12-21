@@ -101,7 +101,7 @@ struct PastImmersiveView: View {
     // MARK: - Panel
 
     private var panel: some View {
-        VStack(spacing: DS.Space.sPlus) {
+        VStack(spacing: DS.Space.m) {
             if let place {
                 Text(place.building.name).font(DS.Typography.display(.title2))
             }

@@ -65,14 +65,14 @@ struct StepIntoPastView: View {
     @ViewBuilder private var screen: some View {
         switch content {
         case .loading:
-            ProgressView()
+            DSSkeletonBlock()
         case .film(_, let player):
             VideoPlayer(player: player)
         case .photos(let images):
             AsyncImage(url: images[photoIndex % images.count].largeURL) { image in
                 image.resizable().scaledToFit()
             } placeholder: {
-                ProgressView()
+                DSSkeletonBlock()
             }
             .id(photoIndex)
             .transition(.opacity)

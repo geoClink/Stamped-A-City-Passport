@@ -300,7 +300,7 @@ private struct GlobeCityCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: DS.Space.sPlus) {
+        VStack(spacing: DS.Space.m) {
             HStack {
                 Text(cityName).font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)

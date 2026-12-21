@@ -35,7 +35,7 @@ struct AddPlaceSheet: View {
                         description: Text("Search for a restaurant, park, shop, museum or anything else you want to visit.")
                     )
                 } else if isSearching && results.isEmpty {
-                    ProgressView()
+                    DSLoadingRow(text: "Searching…", layout: .rows(5))
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: query)
                 }

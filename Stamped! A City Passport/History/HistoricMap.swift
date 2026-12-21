@@ -334,7 +334,7 @@ struct HistoricMapControls: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        VStack(spacing: DS.Space.sPlus) {
+        VStack(spacing: DS.Space.m) {
             #if os(visionOS)
             HStack(spacing: DS.Space.l) {
                 yearPicker.frame(width: 280)
@@ -356,7 +356,7 @@ struct HistoricMapControls: View {
         }
         #if os(visionOS)
         .padding(.horizontal, DS.Space.xl)
-        .padding(.vertical, DS.Space.mPlus)
+        .padding(.vertical, DS.Space.l)
         .glassBackgroundEffect()
         #else
         .padding(DS.Space.m)

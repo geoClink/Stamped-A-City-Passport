@@ -49,6 +49,7 @@ struct AchievementsView: View {
                 }
                 .dsPageMargin()
                 .padding(.bottom, DS.Space.section)
+                .dsContentWidth()
             }
             .background(DS.Palette.pageBackground)
             .navigationTitle("Achievements")

@@ -68,7 +68,7 @@ struct AreaSearchSheet: View {
                         description: Text("Search for a city or region. Your stops will be places from Apple Maps.")
                     )
                 } else if isSearching && results.isEmpty {
-                    ProgressView()
+                    DSLoadingRow(text: "Searching…", layout: .rows(5))
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: query)
                 }

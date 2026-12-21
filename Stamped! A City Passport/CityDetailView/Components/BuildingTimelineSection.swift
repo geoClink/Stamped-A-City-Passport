@@ -48,7 +48,7 @@ struct BuildingTimelineSection: View {
                                     .fill(isHighContrast ? Color.primary.opacity(DS.Opacity.o40) : Color.secondary.opacity(DS.Opacity.o25))
                                     .frame(width: DS.Size.s20, height: DS.Size.s1)
                                     // Line up the connector with the dot under the photo and year
-                                    .padding(.top, photoHeight + (DS.Space.hero + DS.Space.xsPlus))
+                                    .padding(.top, photoHeight + (DS.Space.hero + DS.Space.s))
                             }
                         }
                     }

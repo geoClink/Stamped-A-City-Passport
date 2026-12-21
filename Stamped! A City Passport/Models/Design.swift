@@ -11,25 +11,19 @@
 import SwiftUI
 
 enum DS {
-    /// A 4-point spacing scale. Page edges use `page`, gaps between sections `section`.
-    /// The half steps (xsPlus, sPlus, mPlus, lPlus, xlPlus) are for tight rows and
-    /// controls; prefer the whole steps for new layouts.
+    /// A 4-point spacing grid. Page edges use `page`, gaps between sections `section`.
+    /// Only `hairline` and `xxs` sit off the grid: optical nudges inside text blocks.
+    /// (The 3/6/10/14/18 half steps were merged into their neighbours in the grid pass, 2026-12-21.)
     enum Space {
         /// Stacks whose children touch (dividers, timeline rails)
         static let none: CGFloat = 0
         /// A one-point nudge: a subtitle tucked under its title
         static let hairline: CGFloat = 1
         static let xxs: CGFloat = 2
-        /// Line gap inside a dense caption block
-        static let micro: CGFloat = 3
         static let xs: CGFloat = 4
-        static let xsPlus: CGFloat = 6
         static let s: CGFloat = 8
-        static let sPlus: CGFloat = 10
         static let m: CGFloat = 12
-        static let mPlus: CGFloat = 14
         static let l: CGFloat = 16
-        static let lPlus: CGFloat = 18
         /// Wide-screen and sheet side margins
         static let gutter: CGFloat = 20
         static let xl: CGFloat = 24
@@ -57,6 +51,22 @@ enum DS {
 
     /// Fixed sizes that aren't spacing
     enum Size {
+        // MARK: Layout grid (grid pass, 2026-12-21)
+        /// The widest a page's content gets on iPad, Mac and Vision Pro; wider windows center it
+        static let contentMax: CGFloat = 800
+        /// Text-heavy pages (a landmark) keep a readable line length
+        static let readingMax: CGFloat = 720
+        /// Every list and link row is at least this tall
+        static let rowMin: CGFloat = 52
+        /// An action tile under the primary button
+        static let tileMin: CGFloat = 64
+        /// A pill button (Listen, Ask); its tap area is padded out to `tapTarget`
+        static let pillMin: CGFloat = 36
+        /// The leading icon column in rows, so titles line up down a card
+        static let iconColumn: CGFloat = 28
+        /// The keyboard focus ring's stroke
+        static let focusRing: CGFloat = 2
+
         /// Apple's smallest comfortable tap target
         static let tapTarget: CGFloat = 44
         /// Fixed frame sizes in points (s28 = 28 pt; s0_01 = 0.01 pt). One per value for now, the same numbers
@@ -269,6 +279,10 @@ enum DS {
         static let ease = Animation.easeInOut
         /// SwiftUI's built-in snappy spring (quicker and firmer than `snappy` above)
         static let systemSnappy = Animation.snappy
+        /// A control going down and coming back up under a finger, pointer or key
+        static let press = Animation.easeOut(duration: 0.12)
+        /// How far a pressed card shrinks (only without Reduce Motion)
+        static let pressScale: CGFloat = 0.98
 
         /// Springs, named by response and damping (r30d70 = response 0.3 s, damping 0.7) or by length.
         /// Several are near twins; merging them is a later, visible change.
@@ -317,6 +331,8 @@ enum DS {
             static let pulse = Animation.easeInOut(duration: 1).repeatForever(autoreverses: true)
             /// A ring spreading out from a map pin, again and again
             static let ripple = Animation.easeOut(duration: 1.4).repeatForever(autoreverses: false)
+            /// The loading sweep across a placeholder
+            static let shimmer = Animation.linear(duration: 1.4).repeatForever(autoreverses: false)
         }
     }
 
@@ -350,6 +366,14 @@ enum DS {
         static let o90: Double = 0.9
         static let o92: Double = 0.92
         static let o95: Double = 0.95
+
+        // MARK: Interaction states (one look for every control)
+        /// A control under a finger, pointer click or key press
+        static let pressed: Double = o70
+        /// A pointer over a control on the Mac (iPad and Vision Pro use the system hover effect)
+        static let hovered: Double = o85
+        /// A control that can't be used right now: faded, same size, so nothing moves
+        static let disabled: Double = o40
     }
 }
 
@@ -532,7 +556,7 @@ struct DSChip: View {
         }
         .font(.caption.weight(.semibold))
         .padding(.horizontal, DS.Space.m)
-        .padding(.vertical, 6)
+        .padding(.vertical, DS.Space.xs)
         .foregroundStyle(tint)
         .background(Capsule().fill(tint.opacity(DS.Opacity.o12)))
     }
@@ -544,9 +568,12 @@ struct DSChip: View {
 struct DSPrimaryButtonStyle: ButtonStyle {
     var tint: Color = DS.Palette.accent
     var isHighContrast = false
+    /// Shows a spinner in place of the label, at the same size, so nothing moves
+    var isLoading = false
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .dsLoading(isLoading, tint: isHighContrast ? .primary : .white)
             .font(.headline)
             .lineLimit(2)
             .minimumScaleFactor(0.8)
@@ -563,7 +590,8 @@ struct DSPrimaryButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
             )
-            .opacity(configuration.isPressed ? DS.Opacity.o80 : 1)
+            .dsInteractionStates(isPressed: configuration.isPressed,
+                                 shape: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
     }
 }
 
@@ -571,13 +599,15 @@ struct DSPrimaryButtonStyle: ButtonStyle {
 /// tiles): a slight fade and shrink, with only the fade when Reduce Motion is on.
 /// The card keeps its own look; this only adds the press.
 struct DSCardPressStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The card's outline, for the hover highlight and the keyboard focus ring
+    var cornerRadius: CGFloat = DS.Radius.card
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .opacity(configuration.isPressed ? DS.Opacity.o80 : 1)
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .dsInteractionStates(isPressed: configuration.isPressed,
+                                 shape: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous),
+                                 shrinksWhenPressed: true)
     }
 }
 
@@ -590,7 +620,7 @@ struct DSActionTileStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .labelStyle(DSTileLabelStyle(tint: isHighContrast ? .primary : tint))
-            .frame(maxWidth: .infinity, minHeight: 64)
+            .frame(maxWidth: .infinity, minHeight: DS.Size.tileMin)
             .padding(.vertical, DS.Space.m)
             .padding(.horizontal, DS.Space.xs)
             .background(
@@ -602,7 +632,8 @@ struct DSActionTileStyle: ButtonStyle {
                     .stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2)
             )
             .contentShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
-            .opacity(configuration.isPressed ? DS.Opacity.o70 : 1)
+            .dsInteractionStates(isPressed: configuration.isPressed,
+                                 shape: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
     }
 }
 
@@ -635,11 +666,11 @@ struct DSPillButtonStyle: ButtonStyle {
             .foregroundStyle(isHighContrast ? Color.primary : tint)
             .padding(.horizontal, DS.Space.m)
             .padding(.vertical, DS.Space.s)
-            .frame(minHeight: 36)
+            .frame(minHeight: DS.Size.pillMin)
             .background(Capsule().fill(isHighContrast ? Color.clear : tint.opacity(DS.Opacity.o12)))
             .overlay(Capsule().stroke(isHighContrast ? Color.primary : Color.clear, lineWidth: 2))
             .contentShape(Capsule())
-            .opacity(configuration.isPressed ? DS.Opacity.o70 : 1)
+            .dsInteractionStates(isPressed: configuration.isPressed, shape: Capsule())
     }
 }
 
@@ -660,9 +691,9 @@ struct DSLinkRow: View {
             Image(systemName: systemImage)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
-                .frame(minWidth: 28)  // grows with the icon at large text sizes, so it never overlaps the title
+                .frame(minWidth: DS.Size.iconColumn)  // grows with the icon at large text sizes, so it never overlaps the title
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
                 title
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -681,7 +712,7 @@ struct DSLinkRow: View {
         }
         .padding(.horizontal, DS.Space.l)
         .padding(.vertical, DS.Space.m)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: DS.Size.rowMin, alignment: .leading)
         .contentShape(Rectangle())
     }
 }
@@ -697,7 +728,7 @@ struct DSLinkLabelStyle: LabelStyle {
             configuration.icon
                 .font(.body.weight(.semibold))
                 .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
-                .frame(minWidth: 28)  // grows with the icon at large text sizes, so it never overlaps the title
+                .frame(minWidth: DS.Size.iconColumn)  // grows with the icon at large text sizes, so it never overlaps the title
                 .accessibilityHidden(true)
             configuration.title
                 .font(.subheadline.weight(.semibold))
@@ -711,7 +742,7 @@ struct DSLinkLabelStyle: LabelStyle {
         }
         .padding(.horizontal, DS.Space.l)
         .padding(.vertical, DS.Space.m)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: DS.Size.rowMin, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
                 .fill(isHighContrast ? Color.clear : DS.Palette.cardBackground)
@@ -727,7 +758,7 @@ struct DSLinkLabelStyle: LabelStyle {
 /// The hairline between rows in a links card, inset to line up with the row titles.
 struct DSRowDivider: View {
     var body: some View {
-        Divider().padding(.leading, DS.Space.l + 28 + DS.Space.m)
+        Divider().padding(.leading, DS.Space.l + DS.Size.iconColumn + DS.Space.m)
     }
 }
 
@@ -754,19 +785,150 @@ struct DSPlaceholder: View {
 
 // MARK: - Loading row
 
-/// The one "still fetching" line: a small spinner and a short caption, e.g. "Finding nearby spots…".
+/// The one "still fetching" placeholder for a section: a skeleton shaped like what will load
+/// (rows, a sideways rail of cards, or a few lines of text), not a spinner. The caption is what
+/// VoiceOver says ("Finding nearby spots…"). Spinners are only for short actions on a button.
 struct DSLoadingRow: View {
     let text: LocalizedStringKey
+    var layout: DSSkeletonLayout = .rows(2)
 
     var body: some View {
-        HStack(spacing: DS.Space.s) {
-            ProgressView().controlSize(.small)
-            Text(text)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        Group {
+            switch layout {
+            case .rows(let count): DSSkeletonRows(count: count)
+            case .rail(let count): DSSkeletonRail(count: count)
+            case .text(let lines): DSSkeletonText(lines: lines)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(text))
+        .accessibilityAddTraits(.updatesFrequently)
+    }
+}
+
+// MARK: - Skeletons
+
+/// The shape a loading section takes, so the skeleton matches the real layout
+enum DSSkeletonLayout {
+    /// Rows like `DSLinkRow`: icon, title, subtitle
+    case rows(Int)
+    /// A sideways row of `DSRailCard`s
+    case rail(Int)
+    /// A paragraph
+    case text(Int)
+}
+
+/// The skeleton fill: the placeholder tint, with a sweep that stops under Reduce Motion (`shimmering`)
+private struct DSSkeletonFill: View {
+    var cornerRadius: CGFloat = DS.Radius.small
+    var tint: Color = .primary
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(tint.opacity(DS.Opacity.o8))
+    }
+}
+
+/// One skeleton row, the size of a `DSLinkRow`. The text bars are redacted real text, so they
+/// grow with Dynamic Type exactly like the row that replaces them.
+struct DSSkeletonRow: View {
+    var body: some View {
+        HStack(spacing: DS.Space.m) {
+            DSSkeletonFill()
+                .frame(width: DS.Size.iconColumn, height: DS.Size.iconColumn)
+            VStack(alignment: .leading, spacing: DS.Space.xxs) {
+                Text(verbatim: "Placeholder title text")
+                    .font(.subheadline.weight(.semibold))
+                Text(verbatim: "A shorter subtitle")
+                    .font(.caption)
+            }
+            .redacted(reason: .placeholder)
+            Spacer(minLength: DS.Space.s)
+        }
+        .padding(.vertical, DS.Space.m)
+        .frame(maxWidth: .infinity, minHeight: DS.Size.rowMin, alignment: .leading)
+        .shimmering()
+        .accessibilityHidden(true)
+    }
+}
+
+/// Skeleton rows with the link card's dividers between them
+struct DSSkeletonRows: View {
+    var count = 3
+
+    var body: some View {
+        VStack(spacing: DS.Space.none) {
+            ForEach(0..<max(count, 1), id: \.self) { index in
+                if index > 0 { DSRowDivider() }
+                DSSkeletonRow()
+            }
+        }
+    }
+}
+
+/// A sideways row of skeleton cards, the size of `DSRailCard`s
+struct DSSkeletonRail: View {
+    var count = 3
+    /// The same scaled sizes as the Local Flavors cards
+    @ScaledMetric(relativeTo: .subheadline) private var cardWidth: CGFloat = DS.Size.s160
+    @ScaledMetric(relativeTo: .body) private var thumbnailHeight: CGFloat = DS.Size.s72
+
+    var body: some View {
+        HStack(alignment: .top, spacing: DS.Space.m) {
+            ForEach(0..<max(count, 1), id: \.self) { _ in
+                VStack(alignment: .leading, spacing: DS.Space.s) {
+                    DSSkeletonFill().frame(height: thumbnailHeight)
+                    VStack(alignment: .leading, spacing: DS.Space.xxs) {
+                        Text(verbatim: "Place name")
+                            .font(.subheadline.weight(.semibold))
+                        Text(verbatim: "Category")
+                            .font(.caption)
+                    }
+                    .redacted(reason: .placeholder)
+                }
+                .dsRailCard(width: cardWidth)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .clipped()
+        .shimmering()
+        .accessibilityHidden(true)
+    }
+}
+
+/// A few skeleton lines of body text, the last one shorter
+struct DSSkeletonText: View {
+    var lines = 3
+    var font: Font = .body
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
+            ForEach(0..<max(lines, 1), id: \.self) { index in
+                Text(verbatim: index == lines - 1 ? "A shorter last line" : "A full line of placeholder body text here")
+                    .font(font)
+                    .lineLimit(1)
+            }
+        }
+        .redacted(reason: .placeholder)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .shimmering()
+        .accessibilityHidden(true)
+    }
+}
+
+/// A skeleton for a photo or picture that is still loading: same frame, placeholder tint
+struct DSSkeletonBlock: View {
+    var cornerRadius: CGFloat = DS.Radius.card
+    /// White on the dark full-screen photo viewer, primary elsewhere
+    var tint: Color = .primary
+
+    var body: some View {
+        DSSkeletonFill(cornerRadius: cornerRadius, tint: tint)
+            .shimmering()
+            .accessibilityElement()
+            .accessibilityLabel(Text("Loading"))
+            .accessibilityAddTraits(.updatesFrequently)
     }
 }
 
@@ -837,7 +999,7 @@ struct ShimmerModifier: ViewModifier {
             .onAppear {
                 // With Reduce Motion the placeholder stays still instead of sweeping forever
                 guard !reduceMotion else { return }
-                withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { phase = 1.3 }
+                withAnimation(DS.Motion.Loop.shimmer) { phase = 1.3 }
             }
     }
 }
@@ -871,5 +1033,127 @@ extension View {
     func dsSymbolFont(_ size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default,
                       relativeTo: Font.TextStyle = .body, scales: Bool = true) -> some View {
         modifier(DSSymbolFont(size: size, weight: weight, design: design, relativeTo: relativeTo, scales: scales))
+    }
+}
+
+// MARK: - Interaction states
+
+/// One look for every control's states, used by every DS button style:
+/// - pressed: fades to `DS.Opacity.pressed` (cards also shrink a little, unless Reduce Motion is on)
+/// - hover: the system highlight on iPad pointers and Vision Pro gaze; a fade step on the Mac
+/// - keyboard focus (iPad keyboard, Mac Full Keyboard Access): a ring in the brand colour outside the shape
+/// - disabled: faded to `DS.Opacity.disabled` and greyed, same size, so nothing moves
+private struct DSInteractionStates<S: Shape>: ViewModifier {
+    let isPressed: Bool
+    let shape: S
+    var shrinksWhenPressed = false
+
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isFocused) private var isFocused
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorSchemeContrast) private var contrast
+    @State private var isHovered = false
+
+    private var stateOpacity: Double {
+        if !isEnabled { return DS.Opacity.disabled }
+        if isPressed { return DS.Opacity.pressed }
+        if isHovered { return DS.Opacity.hovered }
+        return 1
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .saturation(isEnabled ? 1 : 0)
+            .opacity(stateOpacity)
+            .scaleEffect(isPressed && shrinksWhenPressed && !reduceMotion ? DS.Motion.pressScale : 1)
+            .overlay {
+                if isFocused {
+                    shape
+                        .stroke(contrast == .increased ? Color.primary : DS.Palette.accent, lineWidth: DS.Size.focusRing)
+                        .padding(-DS.Size.focusRing * 2)
+                        .accessibilityHidden(true)
+                }
+            }
+            #if os(macOS)
+            .onHover { isHovered = $0 }
+            #else
+            .contentShape(.hoverEffect, shape)
+            .hoverEffect(.highlight)
+            #endif
+            .animation(reduceMotion ? nil : DS.Motion.press, value: isPressed)
+            .animation(reduceMotion ? nil : DS.Motion.press, value: isHovered)
+    }
+}
+
+extension View {
+    /// Pressed, hover, focus and disabled looks for a custom control (see `DSInteractionStates`)
+    func dsInteractionStates<S: Shape>(isPressed: Bool, shape: S, shrinksWhenPressed: Bool = false) -> some View {
+        modifier(DSInteractionStates(isPressed: isPressed, shape: shape, shrinksWhenPressed: shrinksWhenPressed))
+    }
+
+    /// Makes a whole view (a card, a stamp, a row) a real button: it can be pressed, hovered,
+    /// reached with the keyboard and VoiceOver, and gets the card press look. Use instead of `onTapGesture`.
+    /// Its own style, not the List default, so only this view fires when it sits in a List row.
+    func dsButton(cornerRadius: CGFloat = DS.Radius.card, action: @escaping () -> Void) -> some View {
+        Button(action: action) { self }
+            .buttonStyle(DSCardPressStyle(cornerRadius: cornerRadius))
+    }
+
+    /// While loading, the content is hidden (still taking its space) and a spinner sits on top,
+    /// so a button or row doesn't change size when it starts or stops loading.
+    func dsLoading(_ isLoading: Bool, tint: Color = .secondary) -> some View {
+        opacity(isLoading ? 0 : 1)
+            .overlay {
+                if isLoading {
+                    ProgressView().tint(tint)
+                }
+            }
+            .accessibilityValue(isLoading ? Text("Loading") : Text(verbatim: ""))
+    }
+
+    /// Caps a page's content at `DS.Size.contentMax` (or `readingMax`) and centers it,
+    /// so iPad, Mac and Vision Pro windows don't stretch cards and lines edge to edge.
+    func dsContentWidth(_ maxWidth: CGFloat = DS.Size.contentMax) -> some View {
+        frame(maxWidth: maxWidth)
+            .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Empty state
+
+/// What every list or screen shows when it has nothing: what it is, why it's empty,
+/// and one action that fills it.
+struct DSEmptyState: View {
+    let title: Text
+    let message: Text
+    var systemImage = "tray"
+    var actionTitle: Text? = nil
+    var action: (() -> Void)? = nil
+    var isHighContrast = false
+
+    var body: some View {
+        VStack(spacing: DS.Space.l) {
+            Image(systemName: systemImage)
+                .dsSymbolFont(DS.SymbolSize.xl)
+                .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
+                .accessibilityHidden(true)
+            VStack(spacing: DS.Space.s) {
+                title
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                message
+                    .font(.subheadline)
+                    .foregroundStyle(isHighContrast ? Color.primary : Color.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            if let actionTitle, let action {
+                Button(action: action) { actionTitle }
+                    .buttonStyle(DSPillButtonStyle(isHighContrast: isHighContrast))
+            }
+        }
+        .padding(.vertical, DS.Space.hero)
+        .padding(.horizontal, DS.Space.xl)
+        .frame(maxWidth: .infinity)
     }
 }

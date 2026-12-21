@@ -165,7 +165,7 @@ private struct CityRow: View {
     let total: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Space.xsPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             HStack {
                 Text(cityName).font(.headline)
                 Spacer()

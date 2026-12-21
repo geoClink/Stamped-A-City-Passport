@@ -377,7 +377,7 @@ struct FindHotelsButton: View {
                 } label: {
                     Label(title, systemImage: "bed.double.fill")
                         .frame(maxWidth: fillsWidth ? .infinity : nil)
-                        .padding(.vertical, fillsWidth ? DS.Space.xsPlus : DS.Space.none)
+                        .padding(.vertical, fillsWidth ? DS.Space.s : DS.Space.none)
                 }
                 .accessibilityLabel(accessibilityText ?? String(
                     format: NSLocalizedString("Find hotels in %1$@ on %2$@", comment: "Hotel link button, VoiceOver: e.g. \"Find hotels in Duke University on Booking.com\""),

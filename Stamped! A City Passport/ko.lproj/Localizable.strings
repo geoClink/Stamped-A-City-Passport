@@ -1410,3 +1410,17 @@
 "perm.banner.notifications" = "알림이 꺼져 있어 근처 장소 알림을 받을 수 없어요.";
 "perm.openSettings" = "설정 열기";
 "perm.banner.dismiss" = "닫기";
+
+/* Design passes 2026-12-21: empty states, loading skeletons, trip map pins */
+"Clear Search" = "검색 지우기";
+"Search by city, country or campus name." = "도시, 국가 또는 캠퍼스 이름으로 검색하세요.";
+"No stamps yet" = "아직 스탬프가 없습니다";
+"Mark every landmark in a city as visited and its stamp lands here." = "도시의 모든 랜드마크를 방문함으로 표시하면 그 도시의 스탬프가 여기에 찍힙니다.";
+"Find a City" = "도시 찾기";
+"No landmark or saved place here matches that name." = "이 이름과 일치하는 랜드마크나 저장된 장소가 없습니다.";
+"No walk planned yet" = "아직 계획된 산책이 없습니다";
+"There weren't enough mapped landmarks to build a route for these days." = "이 일정으로 경로를 만들 만큼 지도에 표시된 랜드마크가 충분하지 않았습니다.";
+"Loading" = "불러오는 중";
+"Stop %lld" = "정류지 %lld";
+"Searching…" = "검색 중…";
+"Thinking…" = "생각 중…";

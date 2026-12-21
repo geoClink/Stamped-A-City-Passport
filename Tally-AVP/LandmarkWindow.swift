@@ -107,7 +107,7 @@ struct VisionArchitectLink: View {
 
     private var linkLabel: some View {
         Label {
-            HStack(spacing: DS.Space.xsPlus) {
+            HStack(spacing: DS.Space.s) {
                 Text(building.architect)
                 Image(systemName: "chevron.right").font(.caption.bold())
             }

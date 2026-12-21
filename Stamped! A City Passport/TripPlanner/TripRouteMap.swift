@@ -172,5 +172,7 @@ struct StopNumberBadge: View {
             .overlay(Circle().stroke(.white, lineWidth: 2))
             // The shadow lifts the pin off the map behind it
             .shadow(radius: 2)
+            // VoiceOver: "Stop 3" rather than a bare "3"; the stop's name comes from the pin's title
+            .accessibilityLabel(Text("Stop \(number)"))
     }
 }

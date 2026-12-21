@@ -96,7 +96,7 @@ struct AnywhereStopSheet: View {
                         description: Text("Search for a restaurant, museum, park or anything else you want to visit.")
                     )
                 } else if isSearching && results.isEmpty && savedHere.isEmpty {
-                    ProgressView()
+                    DSLoadingRow(text: "Searching…", layout: .rows(5))
                 }
             }
             .searchable(text: $query, placement: .alwaysVisible,

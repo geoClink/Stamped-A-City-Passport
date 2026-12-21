@@ -1410,3 +1410,17 @@
 "perm.banner.notifications" = "通知已关闭,所以你收不到附近地点的提醒。";
 "perm.openSettings" = "打开“设置”";
 "perm.banner.dismiss" = "关闭";
+
+/* Design passes 2026-12-21: empty states, loading skeletons, trip map pins */
+"Clear Search" = "清除搜索";
+"Search by city, country or campus name." = "按城市、国家或校园名称搜索。";
+"No stamps yet" = "还没有印章";
+"Mark every landmark in a city as visited and its stamp lands here." = "把一座城市的所有地标标记为已访问，它的印章就会出现在这里。";
+"Find a City" = "寻找城市";
+"No landmark or saved place here matches that name." = "这里没有与该名称匹配的地标或已保存地点。";
+"No walk planned yet" = "还没有规划步行路线";
+"There weren't enough mapped landmarks to build a route for these days." = "地图上的地标不足，无法为这几天规划路线。";
+"Loading" = "正在载入";
+"Stop %lld" = "第 %lld 站";
+"Searching…" = "正在搜索…";
+"Thinking…" = "正在思考…";

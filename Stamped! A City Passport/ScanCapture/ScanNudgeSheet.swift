@@ -79,7 +79,7 @@ struct ScanNudgeSheet: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, DS.Space.mPlus)
+                        .padding(.vertical, DS.Space.l)
                 }
             }
             .padding(.horizontal, DS.Space.xl)

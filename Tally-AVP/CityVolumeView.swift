@@ -253,7 +253,7 @@ struct CityVolumeView: View {
     // MARK: - Building card ornament
 
     private func buildingCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: DS.Space.sPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             HStack(spacing: DS.Space.s) {
                 if visitedIDs.contains(building.id) {
                     Image(systemName: "checkmark.seal.fill")
@@ -287,7 +287,7 @@ struct CityVolumeView: View {
 
     /// The preview plus a button to the full landmark card (the same window the map opens)
     private func buildingCardWithOpen(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: DS.Space.mPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
             buildingCard(building)
             Button {
                 LandmarkSelection.shared.show(building, in: cityName)

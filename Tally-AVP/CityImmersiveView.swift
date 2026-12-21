@@ -313,15 +313,15 @@ struct CityImmersiveView: View {
     // MARK: - Attachment views
 
     private var controlBar: some View {
-        VStack(spacing: DS.Space.sPlus) {
+        VStack(spacing: DS.Space.m) {
             if isLoading {
-                HStack(spacing: DS.Space.sPlus) {
+                HStack(spacing: DS.Space.m) {
                     ProgressView()
                     Text("Loading \(cityName)…").font(.subheadline)
                 }
             } else {
                 // Row 1: navigation
-                HStack(spacing: DS.Space.mPlus) {
+                HStack(spacing: DS.Space.l) {
                     Text(cityName).font(.headline)
                         // VoiceOver can't reach the 3D city, so its tap and pinch
                         // gestures are offered as actions here instead
@@ -355,7 +355,7 @@ struct CityImmersiveView: View {
                 }
 
                 // Row 2: environment
-                HStack(spacing: DS.Space.mPlus) {
+                HStack(spacing: DS.Space.l) {
                     // Day / Night toggle
                     Button {
                         if dayNightLocked {

@@ -1410,3 +1410,17 @@
 "perm.banner.notifications" = "Las notificaciones están desactivadas, así que no te llegarán los avisos de lugares cercanos.";
 "perm.openSettings" = "Abrir Ajustes";
 "perm.banner.dismiss" = "Cerrar";
+
+/* Design passes 2026-12-21: empty states, loading skeletons, trip map pins */
+"Clear Search" = "Borrar búsqueda";
+"Search by city, country or campus name." = "Busca por ciudad, país o campus.";
+"No stamps yet" = "Aún no hay sellos";
+"Mark every landmark in a city as visited and its stamp lands here." = "Marca como visitados todos los monumentos de una ciudad y su sello aparecerá aquí.";
+"Find a City" = "Buscar una ciudad";
+"No landmark or saved place here matches that name." = "Ningún monumento ni lugar guardado de aquí coincide con ese nombre.";
+"No walk planned yet" = "Aún no hay paseo planificado";
+"There weren't enough mapped landmarks to build a route for these days." = "No había suficientes monumentos en el mapa para trazar una ruta para estos días.";
+"Loading" = "Cargando";
+"Stop %lld" = "Parada %lld";
+"Searching…" = "Buscando…";
+"Thinking…" = "Pensando…";

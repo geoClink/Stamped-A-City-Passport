@@ -232,7 +232,7 @@ private extension QuizView {
     }
 
     var streakBadge: some View {
-        HStack(spacing: DS.Space.xsPlus) {
+        HStack(spacing: DS.Space.s) {
             Image(systemName: "flame.fill")
                 .accessibilityHidden(true)
             Text("\(viewModel.currentStreak)")
@@ -287,7 +287,7 @@ private extension QuizView {
                     selectionIcon(for: option)
                 }
                 .padding(.horizontal, DS.Space.xl)
-                .padding(.vertical, DS.Space.lPlus)
+                .padding(.vertical, DS.Space.l)
                 .frame(maxWidth: .infinity)
                 // Fixed height normally; grows with the text at accessibility sizes
                 .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : (hasRoomForWideLayout ? DS.Size.s80 : DS.Size.s70))
@@ -355,7 +355,7 @@ private extension QuizView {
     }
 
     func dossierCard(_ building: Building) -> some View {
-        VStack(alignment: .leading, spacing: DS.Space.lPlus) {
+        VStack(alignment: .leading, spacing: DS.Space.l) {
                 HStack {
                     Label("FIELD DATA", systemImage: "antenna.radiowaves.left.and.right")
                         .font(.system(size: tagLabelSize, weight: .black))
@@ -389,7 +389,7 @@ private extension QuizView {
                     .id(building.id)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
                 } else {
-                    VStack(alignment: .leading, spacing: DS.Space.mPlus) {
+                    VStack(alignment: .leading, spacing: DS.Space.l) {
                         if let style = building.knownStyle {
                             dossierRow(label: "STYLE", value: style, icon: "fossil.shell", hide: viewModel.currentQuestionType == .style)
                         }
@@ -440,7 +440,7 @@ private extension QuizView {
                 Spacer(minLength: 40)
 
                 // Stars
-                HStack(spacing: DS.Space.sPlus) {
+                HStack(spacing: DS.Space.m) {
                     ForEach(0..<3, id: \.self) { i in
                         let earned = i < viewModel.starCount
                         StarShape()
@@ -457,7 +457,7 @@ private extension QuizView {
                 .accessibilityLabel(Text("\(viewModel.starCount) of 3 stars"))
 
                 // Score
-                VStack(spacing: DS.Space.xsPlus) {
+                VStack(spacing: DS.Space.s) {
                     Text("\(viewModel.score)/\(viewModel.maxQuestions)")
                         .font(.system(size: resultScoreSize, weight: .black, design: .rounded))
                         .foregroundColor(brandColor)
@@ -477,7 +477,7 @@ private extension QuizView {
                         .font(.headline.bold())
                         .foregroundColor(.white)
                         .padding(.horizontal, DS.Space.gutter)
-                        .padding(.vertical, DS.Space.sPlus)
+                        .padding(.vertical, DS.Space.m)
                         .background(brandColor)
                         .clipShape(Capsule())
                 } else {
@@ -556,7 +556,7 @@ private extension QuizView {
                     missRow(miss)
                 }
             }
-            .frame(maxWidth: DS.Size.s600)
+            .frame(maxWidth: DS.Size.readingMax)
         }
     }
 
@@ -608,7 +608,7 @@ private extension QuizView {
             Button(action: { withAnimation(reduceMotion ? nil : DS.Motion.standard) { viewModel.showHint.toggle() } }) {
                 Label(viewModel.showHint ? "Conceal Hint" : "Request Hint", systemImage: "lightbulb.fill")
                     .font(.caption.bold())
-                    .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.sPlus)
+                    .padding(.horizontal, DS.Space.gutter).padding(.vertical, DS.Space.m)
                     .background(Capsule().stroke(viewModel.showHint ? brandColor : Color.secondary.opacity(DS.Opacity.o30)))
             }
             .foregroundColor(viewModel.showHint ? brandColor : .secondary)

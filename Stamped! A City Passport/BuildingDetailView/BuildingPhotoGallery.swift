@@ -170,8 +170,7 @@ private struct GalleryFullScreenView: View {
                         .foregroundStyle(.white.opacity(DS.Opacity.o70))
                         .accessibilityLabel(Text("Image unavailable"))
                 default:
-                    ProgressView()
-                        .tint(.white)
+                    DSSkeletonBlock(cornerRadius: DS.Radius.none, tint: .white)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

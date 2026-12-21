@@ -206,7 +206,7 @@ struct MapClusterBubble: View {
             .foregroundStyle(foreground)
             .lineLimit(1)
             // A circle for a number; a longer title stretches it into a capsule
-            .padding(.horizontal, title == nil ? DS.Space.none : DS.Space.xsPlus)
+            .padding(.horizontal, title == nil ? DS.Space.none : DS.Space.s)
             .frame(minWidth: diameter, minHeight: diameter, maxHeight: diameter)
             .background(Capsule().fill(fill))
             .overlay(Capsule().stroke(stroke, lineWidth: strokeWidth))

@@ -249,7 +249,7 @@ extension BuildingDetailView {
     
     private var brandColor: Color { DS.Palette.accent }
     /// Keeps the iPad portrait column at a readable line length
-    private var readableWidth: CGFloat { 720 }
+    private var readableWidth: CGFloat { DS.Size.readingMax }
     
     // MARK: - Hero Header
     func heroHeader(height: CGFloat) -> some View {
@@ -657,7 +657,7 @@ extension BuildingDetailView {
         // Only show the section if the building has coordinates (so we can search)
         // or if there are legacy hardcoded spots to fall back on.
         if isLoadingVenues {
-            DSLoadingRow(text: "Finding nearby spots…")
+            DSLoadingRow(text: "Finding nearby spots…", layout: .rail(3))
                 .task(id: building.id) { await fetchNearbyVenues() }
         } else if !nearbyVenues.isEmpty {
             VStack(alignment: .leading, spacing: DS.Space.m) {
@@ -972,7 +972,7 @@ extension BuildingDetailView {
             DSSectionHeader("3D Model", systemImage: "rotate.3d", isHighContrast: isHighContrast)
 
             if isCheckingScan {
-                DSLoadingRow(text: "Checking for 3D model…")
+                DSLoadingRow(text: "Checking for 3D model…", layout: .rows(1))
 
             } else if let record = existingScanRecord {
                 // A scan exists — show View button
