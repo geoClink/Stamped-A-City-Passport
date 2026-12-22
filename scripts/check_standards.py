@@ -8,6 +8,9 @@
 - privacy: every outside service the Swift code calls is named on the privacy page
   (portfolio repo, stamped-privacy.html); a new domain fails until it is classified below
 
+- licences (8.25, 2026-12-22): every third-party Swift package, framework, static library and font
+  that ships is in SHIPPED with an allowed licence; today there are none (RealityKitContent is the
+  app's own). Photo and history licences are HistoryLicenceTests' job. A flag, not legal advice.
 Run: python3 scripts/check_standards.py   (exit 1 on any problem)
 """
 import os, re, sys, glob
@@ -58,8 +61,36 @@ def without_brand(s):
     return re.sub(r"(?i)stamped!", "", s)
 
 
-def main():
+# Third-party code and fonts that ship in the apps -> licence. Anything not MIT/Apache/BSD/ISC/Zlib
+# (or OFL for fonts) needs George's decision before it ships.
+SHIPPED = {}
+ALLOWED_LICENCES = {"Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Zlib", "OFL-1.1"}
+NOT_SHIPPED = (".claude", "build", "node_modules", ".venv", "store-screenshots", "tools", "DerivedData", ".git", "Marketing")
+
+
+def licence_problems():
     problems = []
+    project = open(os.path.join(ROOT, "Stamped! A City Passport.xcodeproj", "project.pbxproj"), encoding="utf-8").read()
+    for url in re.findall(r'repositoryURL = "?([^";]+)"?;', project):
+        name = url.rstrip("/").split("/")[-1].removesuffix(".git")
+        if name not in SHIPPED:
+            problems.append(f"{url} is a new Swift package: read its LICENSE and add it to SHIPPED")
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in NOT_SHIPPED and not d.endswith((".xcodeproj", ".xcassets"))]
+        for f in files:
+            if f.endswith((".framework", ".a", ".dylib", ".ttf", ".otf", ".woff2")) and f not in SHIPPED:
+                problems.append(f"{os.path.relpath(os.path.join(folder, f), ROOT)} is a third-party binary or font: add its licence to SHIPPED")
+        for d in dirs:
+            if d.endswith((".framework", ".xcframework")) and d not in SHIPPED:
+                problems.append(f"{os.path.relpath(os.path.join(folder, d), ROOT)} is a third-party framework: add its licence to SHIPPED")
+    for name, licence in SHIPPED.items():
+        if licence not in ALLOWED_LICENCES:
+            problems.append(f"{name} is {licence}: George decides before it ships")
+    return problems
+
+
+def main():
+    problems = licence_problems()
     literal = re.compile(r'(?:Text|String\(localized:|Label|Button|title:|message:)\(?\s*"((?:[^"\\]|\\.)*)"')
     hype = re.compile(r"(?i)\b(" + "|".join(map(re.escape, HYPE)) + r")\b")
     domains = set()
@@ -97,7 +128,7 @@ def main():
 
     for p in problems:
         print("FAIL", p)
-    print(f"{len(domains)} outside domains, {len(problems)} problems")
+    print(f"{len(domains)} outside domains, {len(SHIPPED)} third-party packages/fonts, {len(problems)} problems")
     return 1 if problems else 0
 
 

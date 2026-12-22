@@ -788,6 +788,7 @@
 "About" = "Sobre";
 "Privacy Policy" = "Política de Privacidade";
 "How Stamped! handles your data" = "Como o Stamped! trata seus dados";
+"What is tested and known gaps" = "O que foi testado e limitações conhecidas";
 "%1$@, saved %2$@" = "%1$@, salvo em %2$@";
 "Remove Offline Copy" = "Remover cópia offline";
 "Deletes the saved photos and text from this device." = "Apaga deste dispositivo as fotos e textos salvos.";

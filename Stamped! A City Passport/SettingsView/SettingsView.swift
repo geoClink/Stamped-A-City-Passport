@@ -28,6 +28,8 @@ struct SettingsView: View {
 
     /// The Stamped! privacy policy on the website (the same page the App Store listing links to)
     private static let privacyPolicyURL = URL(string: "https://georgeclinkscalesdev.com/stamped-privacy.html")!
+    /// Accessibility statement (design checklist 8.24): what is tested, known gaps, how to report a problem.
+    private static let accessibilityURL = URL(string: "https://georgeclinkscalesdev.com/accessibility.html#stamped-app")!
 
     var body: some View {
         ZStack {
@@ -363,6 +365,11 @@ private extension SettingsView {
 
             Link(destination: Self.privacyPolicyURL) {
                 feedbackRow(title: "Privacy Policy", subtitle: "How Stamped! handles your data", icon: "hand.raised.fill")
+            }
+            .foregroundColor(.primary)
+
+            Link(destination: Self.accessibilityURL) {
+                feedbackRow(title: "Accessibility", subtitle: "What is tested and known gaps", icon: "accessibility")
             }
             .foregroundColor(.primary)
         } header: {

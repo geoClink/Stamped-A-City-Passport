@@ -56,3 +56,14 @@ If you want, I can:
 - Prepare a small Release checklist with commands to build/sign/archive the app using `xcodebuild` or `xcrun`.
 
 Which of the above do you want me to implement next?
+## Accessibility wording and App Store accessibility labels (checklist 8.24, 2026-12-22)
+
+Statement: georgeclinkscalesdev.com/accessibility.html#stamped-app, linked in Settings > About > Accessibility (ships with the next build). Only say what the tests back.
+
+Safe to say in a description or What's New now:
+- "Follows your text size (Dynamic Type), Dark Mode and Reduce Motion settings."
+- "Accessibility statement: georgeclinkscalesdev.com/accessibility.html"
+
+Don't say yet: "works with VoiceOver", "fully accessible", "WCAG compliant", or anything about Mac or Vision Pro accessibility.
+
+App Store Connect accessibility labels: tick a feature only when people can do the common tasks (pick a city, open a landmark, collect a stamp, see the passport) with it on. Candidates once George has run those tasks on a device with each setting on: Dark Interface, Larger Text, Sufficient Contrast, Reduced Motion. Leave VoiceOver and Voice Control unticked until the real-device VoiceOver run-through is done. A flag, not legal advice.

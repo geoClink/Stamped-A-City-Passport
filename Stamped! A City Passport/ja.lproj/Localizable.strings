@@ -788,6 +788,7 @@
 "About" = "情報";
 "Privacy Policy" = "プライバシーポリシー";
 "How Stamped! handles your data" = "Stamped!によるデータの取り扱い";
+"What is tested and known gaps" = "テストした内容と既知の課題";
 "%1$@, saved %2$@" = "%1$@、%2$@ に保存";
 "Remove Offline Copy" = "オフラインコピーを削除";
 "Deletes the saved photos and text from this device." = "保存した写真と説明をこのデバイスから削除します。";
