@@ -788,6 +788,7 @@
 "About" = "정보";
 "Privacy Policy" = "개인정보 처리방침";
 "How Stamped! handles your data" = "Stamped!의 데이터 처리 방식";
+"What is tested and known gaps" = "테스트한 내용과 알려진 한계";
 "%1$@, saved %2$@" = "%1$@, %2$@에 저장";
 "Remove Offline Copy" = "오프라인 사본 제거";
 "Deletes the saved photos and text from this device." = "저장한 사진과 설명을 이 기기에서 삭제합니다.";

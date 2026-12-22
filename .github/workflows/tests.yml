@@ -40,6 +40,9 @@ jobs:
           code=$(printf '%s\n' "$changed" | grep -v -E '^(docs/|store-screenshots/|Marketing/)|\.md$' | grep -c . || true)
           echo "Files that need tests: $code"
           if [ "$code" -gt 0 ]; then echo "code=true"; else echo "code=false"; fi >> "$GITHUB_OUTPUT"
+      # Section 8 checks that read the source folder (copy, large text, privacy domains, licences).
+      - name: Standards and licence check
+        run: python3 scripts/check_standards.py
 
   unit-tests:
     name: Unit tests
