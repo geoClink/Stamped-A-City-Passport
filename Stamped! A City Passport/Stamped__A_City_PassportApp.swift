@@ -34,6 +34,8 @@ struct GlobalDiscoveryApp: App {
     @StateObject private var navManager = NavigationManager.shared
 
     init() {
+        // Crash reports go out only when this build was given a Sentry key (Config.xcconfig)
+        CrashReports.start()
         // Finish any tip that completed while the app was closed (or after Ask to Buy)
         TipJarStore.shared.listenForTransactions()
     }

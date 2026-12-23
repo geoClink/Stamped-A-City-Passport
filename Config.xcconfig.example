@@ -1,0 +1,5 @@
+// Copy this file to Config.xcconfig (never committed). Builds work without it: with no key, crash reports stay off.
+// Optional: crash and error reports (Stamped! A City Passport/Managers/CrashReports.swift). Empty = Sentry stays off.
+// Sentry -> Projects -> stamped-apple -> Settings -> Client Keys (DSN). Keep the $() so // isn't read as a comment.
+SENTRY_DSN =
+// SENTRY_DSN = https:$()/$()/<public-key>@<org-id>.ingest.us.sentry.io/<project-id>

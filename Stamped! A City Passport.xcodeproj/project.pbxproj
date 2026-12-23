@@ -17,6 +17,7 @@
 		DEA370C33050AE24004BA2BB /* RealityKitContent in Frameworks */ = {isa = PBXBuildFile; productRef = DEA370C23050AE24004BA2BB /* RealityKitContent */; };
 		DED7D0013060000000A1B012 /* DetroitDownloader.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = DED7D0013060000000A1B001 /* DetroitDownloader.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DED7D0013060000000A1B002 /* DetroitDownloader.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = DED7D0013060000000A1B001 /* DetroitDownloader.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5E1A7D000000000000000004 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 5E1A7D000000000000000002 /* Sentry */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -116,6 +117,7 @@
 		DEA370C13050AE24004BA2BB /* RealityKitContent */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RealityKitContent; sourceTree = "<group>"; };
 		DEA370CF3050AE53004BA2BB /* Tally-AVPTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tally-AVPTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DED7D0013060000000A1B001 /* DetroitDownloader.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = DetroitDownloader.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E1A7D000000000000000005 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -971,6 +973,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E1A7D000000000000000004 /* Sentry in Frameworks */,
 				DE2C6FE8304D222900F657DA /* WeatherKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1032,6 +1035,7 @@
 		DE4ECE232F4F65D600D107CF = {
 			isa = PBXGroup;
 			children = (
+				5E1A7D000000000000000005 /* Config.xcconfig */,
 				DE2C6FA3304CB72F00F657DA /* PassportWidgetExtension.entitlements */,
 				DE4ECE2E2F4F65D600D107CF /* Stamped! A City Passport */,
 				DE2C6F8E304CB5AF00F657DA /* PassportWidget */,
@@ -1151,6 +1155,9 @@
 			);
 			fileSystemSynchronizedGroups = (
 				DE4ECE2E2F4F65D600D107CF /* Stamped! A City Passport */,
+			);
+			packageProductDependencies = (
+				5E1A7D000000000000000002 /* Sentry */,
 			);
 			name = "Stamped! A City Passport";
 			productName = "Stamped! A City Passport";
@@ -1276,6 +1283,9 @@
 			);
 			mainGroup = DE4ECE232F4F65D600D107CF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5E1A7D000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DE4ECE2D2F4F65D600D107CF /* Products */;
 			projectDirPath = "";
@@ -1670,6 +1680,7 @@
 		};
 		DE4ECE382F4F65D700D107CF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5E1A7D000000000000000005 /* Config.xcconfig */;
 			buildSettings = {
 				APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1735,6 +1746,7 @@
 		};
 		DE4ECE392F4F65D700D107CF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5E1A7D000000000000000005 /* Config.xcconfig */;
 			buildSettings = {
 				APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2108,7 +2120,23 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		5E1A7D000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.38.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		5E1A7D000000000000000002 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1A7D000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
 		DEA370C23050AE24004BA2BB /* RealityKitContent */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = RealityKitContent;
