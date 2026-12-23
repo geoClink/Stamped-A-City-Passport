@@ -19,6 +19,8 @@ struct CityHeroHeader: View {
     @State private var cityBlurb: String? = nil
     @State private var photoURL: URL? = nil
     @State private var isExpanded: Bool = false
+    /// Whether the introduction runs past three lines, so Read more has something to show
+    @State private var isTruncated: Bool = false
     @ScaledMetric(relativeTo: .largeTitle) private var photoHeight: CGFloat = 260
     @ScaledMetric(relativeTo: .caption2) private var ringSize: CGFloat = 48
     @Environment(\.colorScheme) private var colorScheme
@@ -38,17 +40,34 @@ struct CityHeroHeader: View {
                         .font(.subheadline)
                         .foregroundColor(isHighContrast ? .primary : .secondary)
                         .lineLimit(isExpanded ? nil : 3)
-                    Button {
-                        withAnimation(DS.Motion.quick) { isExpanded.toggle() }
-                    } label: {
-                        Text(isExpanded ? "Show less" : "Read more")
-                            // 44 pt tall, Apple's smallest comfortable tap target (the text alone is 18)
-                            .frame(minHeight: DS.Size.tapTarget, alignment: .leading)
-                            .contentShape(Rectangle())
+                        .background {
+                            // Tries the whole text in the three-line space: if it doesn't fit, it's cut off
+                            if !isExpanded {
+                                ViewThatFits(in: .vertical) {
+                                    Text(blurb)
+                                        .font(.subheadline)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .hidden()
+                                        .onAppear { isTruncated = false }
+                                    Color.clear
+                                        .onAppear { isTruncated = true }
+                                }
+                                .accessibilityHidden(true)
+                            }
+                        }
+                    if isTruncated || isExpanded {
+                        Button {
+                            withAnimation(DS.Motion.quick) { isExpanded.toggle() }
+                        } label: {
+                            Text(isExpanded ? "Show less" : "Read more")
+                                // 44 pt tall, Apple's smallest comfortable tap target (the text alone is 18)
+                                .frame(minHeight: DS.Size.tapTarget, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
+                        .buttonStyle(.plain)
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isHighContrast ? Color.primary : DS.Palette.accent)
-                    .buttonStyle(.plain)
                 }
                 .transition(.opacity)
             }
