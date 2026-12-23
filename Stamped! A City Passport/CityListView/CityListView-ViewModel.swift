@@ -446,7 +446,6 @@ struct CountryHeaderLabel: View {
                     // A text style, so it grows with Dynamic Type (was a fixed 10 pt)
                     .font(DS.Typography.label)
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
-                    .tracking(1.2)
             }
             
             HStack(alignment: .center, spacing: DS.Space.s) {
