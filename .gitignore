@@ -58,3 +58,6 @@ docs/archive-outreach/*-drafts.md
 # Copies of what the App Store shows now; rebuilt by ~/squishy-build/store_live.py
 store-screenshots/live/**/*.png
 store-screenshots/live/**/*.jpg
+
+# Local build settings (Sentry key); copy Config.xcconfig.example
+Config.xcconfig

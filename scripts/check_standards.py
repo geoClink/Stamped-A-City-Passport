@@ -9,7 +9,7 @@
   (portfolio repo, stamped-privacy.html); a new domain fails until it is classified below
 
 - licences (8.25, 2026-12-22): every third-party Swift package, framework, static library and font
-  that ships is in SHIPPED with an allowed licence; today there are none (RealityKitContent is the
+  that ships is in SHIPPED with an allowed licence; today only sentry-cocoa, MIT (RealityKitContent is the
   app's own). Photo and history licences are HistoryLicenceTests' job. A flag, not legal advice.
 Run: python3 scripts/check_standards.py   (exit 1 on any problem)
 """
@@ -63,7 +63,7 @@ def without_brand(s):
 
 # Third-party code and fonts that ship in the apps -> licence. Anything not MIT/Apache/BSD/ISC/Zlib
 # (or OFL for fonts) needs George's decision before it ships.
-SHIPPED = {}
+SHIPPED = {"sentry-cocoa": "MIT"}  # crash reports (CrashReports.swift), no analytics or tracking
 ALLOWED_LICENCES = {"Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Zlib", "OFL-1.1"}
 NOT_SHIPPED = (".claude", "build", "node_modules", ".venv", "store-screenshots", "tools", "DerivedData", ".git", "Marketing")
 
@@ -111,6 +111,20 @@ def main():
             if hype.search(v):
                 problems.append(f'{name}: "{v}" uses a hype word')
 
+    # Crash reports: no personal data, no replay or tracing, only with a key from Config.xcconfig
+    crash = os.path.join(APP, "Managers", "CrashReports.swift")
+    if os.path.exists(crash):
+        code = open(crash, encoding="utf-8").read()
+        for setting in ["options.sendDefaultPii = false", "options.attachScreenshot = false", "options.attachViewHierarchy = false",
+                        "options.tracesSampleRate = 0", "options.enableAutoSessionTracking = false",
+                        "options.enableNetworkBreadcrumbs = false", "options.enableCaptureFailedRequests = false",
+                        "options.sessionReplay.sessionSampleRate = 0", "options.sessionReplay.onErrorSampleRate = 0",
+                        "event.user = nil", "guard let dsn = configuredDSN()"]:
+            if setting not in code:
+                problems.append(f"CrashReports.swift must keep {setting}")
+        if "setUser" in code:
+            problems.append("CrashReports.swift must not link reports to a person (setUser)")
+
     for d in sorted(domains):
         if d not in CONTACTED and d not in LINK_ONLY and not is_university(d):
             problems.append(f"{d} is new: name it on stamped-privacy.html and add it to CONTACTED, or to LINK_ONLY if the app only opens it")
@@ -120,7 +134,7 @@ def main():
         for d, words in CONTACTED.items():
             if d in domains and words not in html:
                 problems.append(f"stamped-privacy.html doesn't name {words} ({d})")
-        for words in ("campus event calendars", "3D scans you share", "Apple Intelligence"):
+        for words in ("campus event calendars", "3D scans you share", "Apple Intelligence", "Sentry"):
             if words not in html:
                 problems.append(f'stamped-privacy.html is missing "{words}"')
     else:
