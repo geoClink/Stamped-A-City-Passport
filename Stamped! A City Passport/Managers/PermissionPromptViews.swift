@@ -93,6 +93,7 @@ struct PermissionBanner: View {
         if let missing, snoozedUntil < Date().timeIntervalSince1970 {
             HStack(alignment: .top, spacing: DS.Space.m) {
                 Image(systemName: missing == .location ? "location.slash.fill" : "bell.slash.fill")
+                    .font(.subheadline)
                     .foregroundStyle(DS.Palette.accent)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
@@ -112,12 +113,16 @@ struct PermissionBanner: View {
                     Image(systemName: "xmark")
                         .font(.footnote.weight(.bold))
                         .frame(width: DS.Size.tapTarget, height: DS.Size.tapTarget)
+                        .contentShape(Rectangle())
                 }
+                // Keeps the full tap target while the x lines up with the first line of text
+                .padding(.top, -DS.Space.m)
+                .padding(.trailing, -DS.Space.m)
                 .foregroundStyle(.secondary)
                 .accessibilityLabel(Text("perm.banner.dismiss"))
             }
-            .padding(.leading, DS.Space.l)
-            .background(DS.Palette.cardBackground, in: RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+            // The same card as the tiles above it: 16 pt padding on every side
+            .dsCard()
             .dsPageMargin()
         }
     }
