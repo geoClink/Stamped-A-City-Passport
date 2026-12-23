@@ -131,85 +131,6 @@ struct CityLocation: Hashable, Sendable {
                 return "Sveiki!"
             }
         }
-
-        var congratsMessage: String {
-            switch self {
-            case .unitedStates, .canada, .england, .newSouthWales, .victoria, .ireland, .southAfrica, .newZealand, .singapore, .scotland, .nigeria, .ghana, .queensland:
-                return "CONGRATULATIONS!"
-            case .mexico, .spain, .argentina, .peru, .chile, .colombia, .cuba:
-                return "¡FELICITACIONES!"
-            case .saudiArabia, .uae, .egypt, .morocco, .yemen, .qatar, .jordan, .oman:
-                return "MABROUK! (مبروك)"
-            case .japan:
-                return "OMEDETOU! (おめでとう)"
-            case .southkorea:
-                return "CHUKHAHAE! (축하해)"
-            case .china, .sar, .taiwan:
-                return "GONGXI! (恭喜)"
-            case .thailand:
-                return "YINDI DUAI! (ยินดีด้วย)"
-            case .indonesia:
-                return "SELAMAT!"
-            case .india:
-                return "BADHAAI HO! (बधाई हो)"
-            case .nepal:
-                return "BADHAI HOS! (बधाई होस्)"
-            case .france, .senegal:
-                return "FÉLICITATIONS !"
-            case .italy:
-                return "CONGRATULAZIONI!"
-            case .germany, .austria, .switzerland:
-                return "GLÜCKWUNSCH!"
-            case .belgium:
-                return "PROFICIAT!"
-            case .netherlands:
-                return "GEFELICITEERD!"
-            case .denmark:
-                return "TILLYKKE!"
-            case .sweden:
-                return "GRATTIS!"
-            case .turkey:
-                return "TEBRİKLER!"
-            case .czechRepublic:
-                return "GRATULACE!"
-            case .portugal, .brazil:
-                return "PARABÉNS!"
-            case .israel:
-                return "MAZEL TOV! (מזל טוב)"
-            case .kenya, .tanzania:
-                return "HONGERA!"
-            case .greece:
-                return "SYGXARITÍRIA! (ΣΥΓΧΑΡΗΤΉΡΙΑ)"
-            case .hungary:
-                return "GRATULÁLOK!"
-            case .malaysia:
-                return "TAHNIAH!"
-            case .vietnam:
-                return "CHÚC MỪNG!"
-            case .ethiopia:
-                return "ENKUAN DES ALEH! (እንኳን ደስ አለህ)"
-            case .philippines:
-                return "MALIGAYANG PAGBATI!"
-            case .norway:
-                return "GRATULERER!"
-            case .finland:
-                return "ONNEKSI OLKOON!"
-            case .poland:
-                return "GRATULACJE!"
-            case .iceland:
-                return "TIL HAMINGJU!"
-            case .russia:
-                return "POZDRAVLYAYU! (ПОЗДРАВЛЯЮ)"
-            case .georgia:
-                return "GAUMARJOS! (გაუმარჯოს)"
-            case .sriLanka:
-                return "SUBA PATHANAWA! (සුභ පැතීමයි)"
-            case .bangladesh:
-                return "ABHINANDAN! (অভিনন্দন)"
-            case .latvia:
-                return "APSVEICAM!"
-            }
-        }
     }
 
     public enum City: String, CaseIterable, Hashable, Sendable, Identifiable, Codable {
@@ -532,29 +453,6 @@ extension CityLocation.Continent {
         }
     }
 
-    var iconGradient: LinearGradient {
-        let colors: [Color]
-        switch self {
-        case .africa:
-            colors = [.yellow, .orange] // Sun and Desert
-        case .asia:
-            colors = [.red, .orange]   // Traditional silk/Sunrise
-        case .europe:
-            colors = [.blue, .indigo]  // Deep Atlantic/Royal Blue
-        case .northAmerica:
-            colors = [.green, .mint]   // Forests and Great Lakes
-        case .southAmerica:
-            colors = [.orange, .red]   // Tropical warmth
-        case .oceania:
-            colors = [.teal, .blue]    // Reefs and Pacific Ocean
-        }
-        
-        return LinearGradient(
-            colors: colors,
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
 }
 
 // MARK: - Country names in the app's language

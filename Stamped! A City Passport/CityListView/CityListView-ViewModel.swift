@@ -161,10 +161,9 @@ extension CityListView {
         switch group.kind {
         case .country:
             header = CountryHeaderLabel(title: group.title,
-                                        congratsMessage: group.campuses.first?.country.congratsMessage ?? "CONGRATULATIONS!",
                                         masterBadge: "COUNTRY MASTER", isMastered: isMastered, isHighContrast: isHighContrast)
         case .conference:
-            header = CountryHeaderLabel(title: group.title, congratsMessage: "CONGRATULATIONS!", masterBadge: "CONFERENCE MASTER",
+            header = CountryHeaderLabel(title: group.title, masterBadge: "CONFERENCE MASTER",
                                         isMastered: isMastered, isHighContrast: isHighContrast)
         }
         return citySection(cities: group.campuses, isExpanded: isExpanded, header: header)
@@ -421,21 +420,19 @@ extension CityListView {
 
 struct CountryHeaderLabel: View {
     let title: String
-    let congratsMessage: String
     let masterBadge: LocalizedStringKey
     let isMastered: Bool
     let isHighContrast: Bool
     @Environment(\.colorScheme) var colorScheme
 
     init(country: CityLocation.Country, isMastered: Bool, isHighContrast: Bool) {
-        self.init(title: country.localizedName.localizedUppercase, congratsMessage: country.congratsMessage,
+        self.init(title: country.localizedName.localizedUppercase,
                   masterBadge: "COUNTRY MASTER", isMastered: isMastered, isHighContrast: isHighContrast)
     }
 
     /// Also used for the conference groups inside "Campus Architecture".
-    init(title: String, congratsMessage: String, masterBadge: LocalizedStringKey, isMastered: Bool, isHighContrast: Bool) {
+    init(title: String, masterBadge: LocalizedStringKey, isMastered: Bool, isHighContrast: Bool) {
         self.title = title
-        self.congratsMessage = congratsMessage
         self.masterBadge = masterBadge
         self.isMastered = isMastered
         self.isHighContrast = isHighContrast
@@ -444,7 +441,8 @@ struct CountryHeaderLabel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
             if isMastered {
-                Text(congratsMessage)
+                // A calm line instead of a shouted "CONGRATULATIONS!"
+                Text("All stamped")
                     // A text style, so it grows with Dynamic Type (was a fixed 10 pt)
                     .font(DS.Typography.label)
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
@@ -454,7 +452,7 @@ struct CountryHeaderLabel: View {
             HStack(alignment: .center, spacing: DS.Space.s) {
                 Text(title)
                     .font(.subheadline)
-                    .fontWeight(isHighContrast ? .black : .bold)
+                    .fontWeight(.bold)
                     .foregroundColor(headerColor)
                 
                 if isMastered {
@@ -467,7 +465,7 @@ struct CountryHeaderLabel: View {
             
             if isMastered {
                 Text(masterBadge)
-                    .font(.caption2.weight(.black))
+                    .font(.caption2.weight(.semibold))
                     .padding(.horizontal, DS.Space.s)
                     .padding(.vertical, DS.Space.xs)
                     .background(isHighContrast ? Color.primary : Color.adventureOrange.opacity(DS.Opacity.o15))
@@ -645,13 +643,7 @@ struct ProgressHeaderView: View {
                                 .fill(Color.secondary.opacity(DS.Opacity.o15))
                             
                             Capsule()
-                                .fill(
-                                    LinearGradient(
-                                        colors: isHighContrast ? [.primary] : [Color.adventureOrange, .orange],
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
+                                .fill(isHighContrast ? Color.primary : Color.adventureOrange)
                                 .frame(width: geo.size.width * CGFloat(progressRatio))
                                 .shadow(color: (isHighContrast ? Color.clear : Color.adventureOrange.opacity(DS.Opacity.o40)), radius: 6, x: 0, y: 0)
                         }
@@ -818,7 +810,7 @@ struct PassportHintOverlayView: View {
         VStack(alignment: isCentered ? .center : .leading, spacing: DS.Space.m) {
             Text("Unlock Your Collection")
                 // Text styles (about the old 34 / 22 pt), so the title grows with Dynamic Type
-                .font(.system(horizontalClass == .regular ? .largeTitle : .title2, design: .rounded, weight: .black))
+                .font(.system(horizontalClass == .regular ? .largeTitle : .title2, design: .rounded, weight: .semibold))
                 .multilineTextAlignment(isCentered ? .center : .leading)
                 .accessibilityAddTraits(.isHeader)
             
@@ -840,7 +832,7 @@ struct PassportHintOverlayView: View {
 
             VStack(spacing: DS.Space.s) {
                 Text("PASSPORT STAMPED")
-                    .font(.system(isWide ? .subheadline : .caption2, weight: .black))
+                    .font(.system(isWide ? .subheadline : .caption2, weight: .semibold))
                     .tracking(2)
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                 
@@ -854,7 +846,7 @@ struct PassportHintOverlayView: View {
 
             VStack(spacing: DS.Space.s) {
                 Text("DID YOU KNOW?")
-                    .font(.system(isWide ? .caption : .caption2, weight: .heavy))
+                    .font(.system(isWide ? .caption : .caption2, weight: .semibold))
                     .foregroundColor(isHighContrast ? .primary : .adventureOrange)
                 
                 Text("While originally intended only as a protective sealant, the bridge’s signature ‘International Orange’ was made permanent when the architect realized its vibrant hue served as a perfect, high-contrast beacon against the San Francisco fog.")

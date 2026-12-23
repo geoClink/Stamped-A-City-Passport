@@ -26,7 +26,7 @@ extension PassportView {
                 VStack(alignment: .leading, spacing: DS.Space.xxs) {
                     Text(discoveryRank.uppercased())
                         .font(.system(.subheadline, design: .monospaced))
-                        .fontWeight(.black)
+                        .fontWeight(.semibold)
                         .dsTextFit(lines: 2, scale: 0.7)
                     Text("Official Traveler Status")
                         .font(.caption)
@@ -61,7 +61,7 @@ extension PassportView {
                 
                 VStack {
                     Text("\(Int(percentage * 100))%")
-                        .font(.system(.largeTitle, design: .rounded).weight(.black))
+                        .font(.system(.largeTitle, design: .rounded).weight(.semibold))
                         .dsTextFit(lines: 1, scale: 0.5)
                     Text("COMPLETE")
                         .font(.caption2.bold())

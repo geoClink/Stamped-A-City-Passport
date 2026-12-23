@@ -22,11 +22,9 @@ public struct BackgroundLayer: View {
             if isHighContrast {
                 Color.black
             } else {
-                LinearGradient(
-                    gradient: Gradient(colors: [Color("adventureOrange").opacity(DS.Opacity.o60), .black]),
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+                // One flat brand tint over black, not a fade between hues
+                Color.black
+                    .overlay(DS.Palette.accent.opacity(DS.Opacity.o30))
             }
         }
         .ignoresSafeArea()

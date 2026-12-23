@@ -204,7 +204,7 @@ private extension SettingsView {
             VStack(spacing: DS.Space.l) {
                 VStack(alignment: .leading, spacing: DS.Space.m) {
                     Text(L.Settings.preview)
-                        .font(.caption2.weight(.black))
+                        .font(.caption2.weight(.semibold))
                         .foregroundColor(viewModel.highContrast ? .primary : .secondary)
 
                     ZStack(alignment: moveRight ? .trailing : .leading) {

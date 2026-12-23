@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "%lld von %lld Wahrzeichen gestempelt";
 "home.pickFirst.title" = "Wähle deine erste Stadt";
 "home.pickFirst.message" = "Wähle unten eine aus oder suche nach einer Stadt, einem Wahrzeichen oder einem Architekten.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "Alles gestempelt";

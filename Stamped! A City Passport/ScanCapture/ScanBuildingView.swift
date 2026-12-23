@@ -71,7 +71,7 @@ struct ScanBuildingView: View {
                 VStack(alignment: .leading, spacing: DS.Space.s) {
                     Text("HOW TO GET A GOOD SCAN")
                         // A text style, so it grows with Dynamic Type
-                        .font(.caption2.weight(.black))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(Color.adventureOrange)
                         .tracking(2)
                         .padding(.bottom, DS.Space.xs)

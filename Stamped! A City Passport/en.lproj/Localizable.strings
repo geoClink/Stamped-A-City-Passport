@@ -530,3 +530,6 @@
 "home.continue.progress %lld %lld" = "%lld of %lld landmarks stamped";
 "home.pickFirst.title" = "Pick your first city";
 "home.pickFirst.message" = "Choose one below, or search for a city, landmark or architect.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "All stamped";

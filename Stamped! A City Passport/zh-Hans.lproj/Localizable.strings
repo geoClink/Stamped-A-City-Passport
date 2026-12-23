@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "已盖章 %lld / %lld 处地标";
 "home.pickFirst.title" = "选择你的第一座城市";
 "home.pickFirst.message" = "从下方选择一座，或搜索城市、地标或建筑师。";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "全部盖章";

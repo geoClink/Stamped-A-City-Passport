@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "%lld de %lld pontos turísticos carimbados";
 "home.pickFirst.title" = "Escolha sua primeira cidade";
 "home.pickFirst.message" = "Escolha uma abaixo ou pesquise uma cidade, um ponto turístico ou um arquiteto.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "Tudo carimbado";

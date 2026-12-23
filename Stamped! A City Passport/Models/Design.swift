@@ -323,16 +323,16 @@ enum DS {
             static let inOut200 = Animation.easeInOut(duration: 2)
         }
 
-        /// Animations that repeat until the view goes away
-        enum Loop {
-            /// A quick back-and-forth bounce
-            static let bounce = Animation.easeInOut(duration: 0.5).repeatForever(autoreverses: true)
-            /// A one-second glow in and out
-            static let pulse = Animation.easeInOut(duration: 1).repeatForever(autoreverses: true)
-            /// A ring spreading out from a map pin, again and again
-            static let ripple = Animation.easeOut(duration: 1.4).repeatForever(autoreverses: false)
-            /// The loading sweep across a placeholder
-            static let shimmer = Animation.linear(duration: 1.4).repeatForever(autoreverses: false)
+        /// Attention animations that play once and settle (nothing loops)
+        enum Once {
+            /// A quick bounce
+            static let bounce = Animation.easeInOut(duration: 0.5)
+            /// A one-second glow
+            static let pulse = Animation.easeInOut(duration: 1)
+            /// A ring spreading out from a map pin, once
+            static let ripple = Animation.easeOut(duration: 1.4)
+            /// One loading sweep across a placeholder
+            static let shimmer = Animation.linear(duration: 1.4)
         }
     }
 
@@ -994,9 +994,9 @@ struct ShimmerModifier: ViewModifier {
                 .blendMode(.screen)
             }
             .onAppear {
-                // With Reduce Motion the placeholder stays still instead of sweeping forever
+                // One sweep; with Reduce Motion the placeholder stays still
                 guard !reduceMotion else { return }
-                withAnimation(DS.Motion.Loop.shimmer) { phase = 1.3 }
+                withAnimation(DS.Motion.Once.shimmer) { phase = 1.3 }
             }
     }
 }

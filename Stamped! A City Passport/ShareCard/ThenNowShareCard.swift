@@ -338,7 +338,7 @@ struct ThenNowCard: View {
             .clipped()
             .overlay(alignment: .bottomLeading) {
                 Text(verbatim: label.uppercased())
-                    .font(.system(size: 9, weight: .heavy))
+                    .font(.system(size: 9, weight: .semibold))
                     .tracking(1)
                     .foregroundStyle(.white)
                     .padding(.horizontal, DS.Space.s)

@@ -1384,7 +1384,7 @@ private struct PinView: View {
                     .opacity(pulse ? 0 : DS.Opacity.o90)
                     .onAppear {
                         guard !reduceMotion else { return }
-                        withAnimation(DS.Motion.Loop.ripple) { pulse = true }
+                        withAnimation(DS.Motion.Once.ripple) { pulse = true }
                     }
             }
             Circle()
