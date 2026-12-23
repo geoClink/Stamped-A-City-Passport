@@ -18,5 +18,11 @@ if [ ! -f "Stamped--A-City-Passport-Info.plist" ]; then
   printf '%s\n' "$EMPTY_PLIST" > "Stamped--A-City-Passport-Info.plist"
   echo "Wrote placeholder Stamped--A-City-Passport-Info.plist"
 fi
+# Config.xcconfig is the app targets' base configuration (SENTRY_DSN). An empty
+# copy keeps crash reports off, which is what tests want.
+if [ ! -f "Config.xcconfig" ]; then
+  printf '%s\n' "// Placeholder for CI: no SENTRY_DSN, so crash reports stay off." > "Config.xcconfig"
+  echo "Wrote placeholder Config.xcconfig"
+fi
 # Secrets.plist files are optional: Secrets.swift returns nil when missing.
 
