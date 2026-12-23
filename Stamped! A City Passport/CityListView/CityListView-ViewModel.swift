@@ -224,9 +224,13 @@ extension CityListView {
         }
     }
 
-    /// The city opened last, if it still exists
+    /// The city opened last, if it still exists. Before 2.28 nothing saved it, so someone updating
+    /// with stamps falls back to the city of their latest stamp instead of "pick your first city".
     var lastCity: CityLocation.City? {
-        lastCityName.isEmpty ? nil : viewModel.allCities.first { $0.name == lastCityName }
+        HomeEntryCard.entryCity(lastCityName: lastCityName,
+                                cities: viewModel.allCities,
+                                visitedIDs: progressManager.visitedIDs,
+                                visitDates: progressManager.visitDates)
     }
 
     /// Under the city list: progress (once there are stamps), On This Day and the collections
@@ -501,6 +505,25 @@ struct HomeEntryCard: View {
     @ObservedObject private var progress = GlobalProgressManager.shared
 
     private var accent: Color { isHighContrast ? .primary : Color.adventureOrange }
+
+    /// The city to continue in: the one opened last; else, for someone with stamps, the city of
+    /// the latest stamp (or the city with the most stamps when no dates were kept); else none.
+    static func entryCity(lastCityName: String,
+                          cities: [CityLocation.City],
+                          visitedIDs: Set<String>,
+                          visitDates: [String: Date]) -> CityLocation.City? {
+        if !lastCityName.isEmpty, let city = cities.first(where: { $0.name == lastCityName }) {
+            return city
+        }
+        guard !visitedIDs.isEmpty else { return nil }
+        if let latestID = visitDates.filter({ visitedIDs.contains($0.key) }).max(by: { $0.value < $1.value })?.key,
+           let city = cities.first(where: { $0.buildings.contains { $0.id == latestID } }) {
+            return city
+        }
+        let counts = cities.map { city in (city, city.buildings.filter { visitedIDs.contains($0.id) }.count) }
+        guard let best = counts.max(by: { $0.1 < $1.1 }), best.1 > 0 else { return nil }
+        return best.0
+    }
 
     var body: some View {
         if let city = lastCity {
