@@ -36,6 +36,8 @@ class BuildingScanService {
     // Upload a USDZ file. Uses buildingID as the record name so each building has exactly one scan
     // and a new submission automatically replaces the old one.
     func upload(usdzURL: URL, buildingID: String, buildingName: String, cityName: String) async throws {
+        // Nothing reaches the shared database while scans are off, even if some screen still calls this.
+        guard Self.isEnabled else { return }
         print("[CloudKit] Uploading scan for \(buildingName) (\(buildingID)), file: \(usdzURL.lastPathComponent)")
         let recordID = CKRecord.ID(recordName: buildingID)
         let record = CKRecord(recordType: "BuildingScan", recordID: recordID)
