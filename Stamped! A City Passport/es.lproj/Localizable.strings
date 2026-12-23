@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "%lld de %lld lugares sellados";
 "home.pickFirst.title" = "Elige tu primera ciudad";
 "home.pickFirst.message" = "Elige una abajo o busca una ciudad, un lugar o un arquitecto.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "Todo sellado";

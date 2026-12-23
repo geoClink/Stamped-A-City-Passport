@@ -51,11 +51,11 @@ extension View {
     @ViewBuilder
     func safeSymbolPulse(isActive: Bool) -> some View {
         if #available(iOS 17.0, *) {
-            self.symbolEffect(.pulse, isActive: isActive)
+            self.symbolEffect(.pulse, options: .nonRepeating, value: isActive)
         } else {
             // Fallback for older iOS versions: simple opacity pulse
             self.opacity(isActive ? DS.Opacity.o80 : 1.0)
-                .animation(isActive ? DS.Motion.Loop.pulse : DS.Motion.standard, value: isActive)
+                .animation(isActive ? DS.Motion.Once.pulse : DS.Motion.standard, value: isActive)
         }
     }
     

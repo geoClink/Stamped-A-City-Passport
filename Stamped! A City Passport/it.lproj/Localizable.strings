@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "%lld di %lld monumenti timbrati";
 "home.pickFirst.title" = "Scegli la tua prima città";
 "home.pickFirst.message" = "Scegline una qui sotto o cerca una città, un monumento o un architetto.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "Tutto timbrato";

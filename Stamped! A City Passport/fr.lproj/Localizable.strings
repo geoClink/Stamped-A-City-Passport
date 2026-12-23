@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "%lld monuments tamponnés sur %lld";
 "home.pickFirst.title" = "Choisissez votre première ville";
 "home.pickFirst.message" = "Choisissez-en une ci-dessous, ou cherchez une ville, un monument ou un architecte.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "Tout est tamponné";

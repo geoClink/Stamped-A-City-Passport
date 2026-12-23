@@ -180,11 +180,11 @@ struct BounceEffectModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         if #available(iOS 17.0, *) {
-            content.symbolEffect(.bounce, options: .repeating, value: bounces)
+            content.symbolEffect(.bounce, value: bounces)
         } else {
             content
                 .scaleEffect(bounces ? 1.2 : 1.0)
-                .animation(bounces ? DS.Motion.Loop.bounce : DS.Motion.standard, value: bounces)
+                .animation(bounces ? DS.Motion.Once.bounce : DS.Motion.standard, value: bounces)
         }
     }
 }
@@ -194,11 +194,11 @@ struct PulseEffectModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         if #available(iOS 17.0, *) {
-            content.symbolEffect(.pulse, options: .repeating, value: isActive)
+            content.symbolEffect(.pulse, options: .nonRepeating, value: isActive)
         } else {
             content
                 .opacity(isActive ? DS.Opacity.o50 : 1.0)
-                .animation(isActive ? DS.Motion.Loop.pulse : DS.Motion.standard, value: isActive)
+                .animation(isActive ? DS.Motion.Once.pulse : DS.Motion.standard, value: isActive)
         }
     }
 }

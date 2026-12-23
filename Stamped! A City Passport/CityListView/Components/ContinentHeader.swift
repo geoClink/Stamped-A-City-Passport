@@ -35,7 +35,7 @@ struct ContinentHeader: View {
         if isHighContrast {
             return AnyShapeStyle(Color.primary)
         } else {
-            return AnyShapeStyle(LinearGradient.sectionIcon)
+            return AnyShapeStyle(DS.Palette.accent)
         }
     }
 }
@@ -50,7 +50,7 @@ struct CampusSectionHeader: View {
             Image(systemName: "graduationcap.fill")
                 .symbolRenderingMode(.hierarchical)
                 .font(.title3)
-                .foregroundStyle(isHighContrast ? AnyShapeStyle(Color.primary) : AnyShapeStyle(LinearGradient.sectionIcon))
+                .foregroundStyle(isHighContrast ? AnyShapeStyle(Color.primary) : AnyShapeStyle(DS.Palette.accent))
                 .rotationEffect(.degrees(isExpanded ? 360 : 0))
                 .animation(DS.Motion.Spring.stiff100, value: isExpanded)
                 .accessibilityHidden(true)
@@ -66,11 +66,3 @@ struct CampusSectionHeader: View {
     }
 }
 
-extension LinearGradient {
-    /// One brand gradient for every section icon in the city list (continents and campuses),
-    /// instead of a different color per continent; the style guide keeps one accent color.
-    static let sectionIcon = LinearGradient(
-        colors: [DS.Palette.warm, .adventureOrange],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
-}

@@ -243,7 +243,7 @@ private extension QuizView {
         .font(.headline.bold()).foregroundColor(.white)
         .padding(.horizontal, DS.Space.l).padding(.vertical, DS.Space.s)
         .background(
-            LinearGradient(colors: [brandColor, .orange], startPoint: .topLeading, endPoint: .bottomTrailing)
+            brandColor
         )
         .clipShape(Capsule())
     }
@@ -358,7 +358,7 @@ private extension QuizView {
         VStack(alignment: .leading, spacing: DS.Space.l) {
                 HStack {
                     Label("FIELD DATA", systemImage: "antenna.radiowaves.left.and.right")
-                        .font(.system(size: tagLabelSize, weight: .black))
+                        .font(.system(size: tagLabelSize, weight: .semibold))
                         .foregroundColor(brandColor)
                     Spacer()
                     Circle()
@@ -424,7 +424,7 @@ private extension QuizView {
                 .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: DS.Space.xxs) {
-                Text(label).font(.system(size: tagLabelSize, weight: .black)).foregroundColor(.secondary)
+                Text(label).font(.system(size: tagLabelSize, weight: .semibold)).foregroundColor(.secondary)
                 Text(hide ? "CLASSIFIED" : value)
                     .font(.system(hasRoomForWideLayout ? .headline : .subheadline, design: .rounded).bold())
                     .foregroundColor(hide ? brandColor.opacity(DS.Opacity.o60) : .primary)
@@ -661,9 +661,9 @@ private extension QuizView {
             Color.black.opacity(DS.Opacity.o92).ignoresSafeArea()
             VStack(spacing: DS.Space.xlPlus) {
                 Image(systemName: "flame.fill").dsSymbolFont(DS.SymbolSize.giant)
-                    .foregroundStyle(LinearGradient(colors: [.orange, .red], startPoint: .top, endPoint: .bottom))
+                    .foregroundStyle(DS.Palette.accent)
                     .accessibilityHidden(true)
-                Text("\(viewModel.streakMilestone) IN A ROW").font(.system(.largeTitle, weight: .black)).foregroundColor(.white)
+                Text("\(viewModel.streakMilestone) IN A ROW").font(.system(.largeTitle, weight: .semibold)).foregroundColor(.white)
                     .multilineTextAlignment(.center).padding(.horizontal, DS.Space.xl)
             }
         }

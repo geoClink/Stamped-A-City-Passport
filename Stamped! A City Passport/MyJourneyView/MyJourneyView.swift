@@ -134,7 +134,7 @@ struct MyJourneyView: View {
                 VStack(spacing: DS.Space.xxs) {
                     Text("\(totalStamped)")
                         .font(.system(.largeTitle, design: .rounded))
-                        .fontWeight(.black)
+                        .fontWeight(.semibold)
                         .foregroundColor(.primary)
                     Text("stamps")
                         .font(.caption)
@@ -208,7 +208,7 @@ struct MyJourneyView: View {
                 .foregroundColor(isHighContrast ? .primary : color)
             Text(value)
                 .font(.system(.title, design: .rounded))
-                .fontWeight(.black)
+                .fontWeight(.semibold)
                 .dsTextFit(lines: 1, scale: 0.6)
             Text(label)
                 .font(.caption)

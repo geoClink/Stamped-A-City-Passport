@@ -1438,3 +1438,6 @@
 "home.continue.progress %lld %lld" = "랜드마크 %lld/%lld곳 스탬프 완료";
 "home.pickFirst.title" = "첫 번째 도시를 고르세요";
 "home.pickFirst.message" = "아래에서 고르거나 도시, 랜드마크, 건축가를 검색하세요.";
+
+/* City list: shown above the country/conference master badge once every place is stamped */
+"All stamped" = "모두 스탬프 완료";
