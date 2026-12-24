@@ -86,7 +86,8 @@ final class StandardsGuardTests: XCTestCase {
         let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as? [String: Any]
         let types = (plist?["NSPrivacyCollectedDataTypes"] as? [[String: Any]] ?? []).compactMap { $0["NSPrivacyCollectedDataType"] as? String }
         XCTAssertTrue(types.contains("NSPrivacyCollectedDataTypeOtherUserContent"), "3D scans are uploaded to the public iCloud database")
-        XCTAssertTrue(types.contains("NSPrivacyCollectedDataTypePreciseLocation"))
+        XCTAssertFalse(types.contains("NSPrivacyCollectedDataTypePreciseLocation"),
+                       "The person's location is only used on the device; if that ever changes, update the manifest, App Privacy and the privacy page together")
         XCTAssertEqual(plist?["NSPrivacyTracking"] as? Bool, false)
     }
 
