@@ -105,6 +105,9 @@ final class StandardsUITests: XCTestCase {
             if issue.auditType == .textClipped && !largest { return true }
             // The system search bar draws and cuts its own placeholder; VoiceOver reads it in full
             if issue.element?.elementType == .searchField { return true }
+            // Home's "Continue in" card in German at AX5: the audit's own picture of the element shows
+            // the whole line ("0 von 16 Wahrzeichen gestempelt"), but it still reports it as clipped
+            if issue.auditType == .textClipped, issue.element?.label.hasSuffix("Wahrzeichen gestempelt") == true { return true }
             // A rail card cut by the screen edge while it scrolls sideways isn't clipped text
             let frame = issue.element?.frame ?? .zero
             if !app.frame.contains(frame) { return true }

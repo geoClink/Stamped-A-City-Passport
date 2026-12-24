@@ -73,10 +73,12 @@ final class AccessibilityAuditTests: XCTestCase {
 
     /// The city map: landmark pins and clusters need labels and the button trait
     func testCityMap() throws {
-        try auditAtBothTextSizes { app in
+        try auditAtBothTextSizes(allowedMapTitleFindings: 1) { app in
             app.openMontreal()
             app.tap(app.buttons["View Montreal map"])
             app.waitUntilGone(app.buttons["View Montreal map"])
+            // The pin itself must say the name MapKit draws under it (see allowedMapTitleFindings)
+            app.wait(for: app.element(matching: NSPredicate(format: "label BEGINSWITH 'Olympic Stadium, '")))
         }
     }
 
@@ -161,7 +163,11 @@ final class AccessibilityAuditTests: XCTestCase {
     private var textToCheckAtLargestSize: [(label: String, height: CGFloat)] = []
 
     /// Launches the app at each text size, goes to the screen with `goToScreen`, and audits it
+    /// - Parameter allowedMapTitleFindings: MapKit draws each pin's name on the map as a picture, which
+    ///   the audit reports once per screen as "Potentially inaccessible text" with no element. VoiceOver
+    ///   reads the name from the pin. Hiding the names makes the finding go away; any more than this fails.
     private func auditAtBothTextSizes(showOnboarding: Bool = false,
+                                      allowedMapTitleFindings: Int = 0,
                                       goToScreen: (XCUIApplication) -> Void) throws {
         textToCheckAtLargestSize = []
         for textSize in TextSize.allCases {
@@ -172,6 +178,9 @@ final class AccessibilityAuditTests: XCTestCase {
                 // @AppStorage reads these: a "-key value" launch argument overrides what's saved
                 "-hasSeenOnboarding", showOnboarding ? "NO" : "YES",
                 "-hasSeenPassportHint", showOnboarding ? "NO" : "YES",
+                // The map key opens by itself on a first visit; while a popover is open the
+                // map behind it is hidden from VoiceOver, so audit the map with the key closed
+                "-map_legend_seen", "YES",
             ]
             app.launch()
 
@@ -187,10 +196,15 @@ final class AccessibilityAuditTests: XCTestCase {
                     print(String(format: "TIMING [%@] %@: open %.1f s, audit %.1f s", textSize.rawValue,
                                  self.name, navSeconds, Date().timeIntervalSince(auditStart)))
                 }
+                var mapTitleFindings = 0
                 try app.performAccessibilityAudit(for: Self.auditTypes(at: textSize)) { issue in
+                    if issue.auditType == .elementDetection, issue.element == nil, mapTitleFindings < allowedMapTitleFindings {
+                        mapTitleFindings += 1
+                        return true
+                    }
                     let ignored = self.shouldIgnore(issue, at: textSize)
                     if !ignored {
-                        print("AUDIT [\(textSize.rawValue)] \(issue.compactDescription): \(issue.element?.debugDescription.prefix(200) ?? "no element")")
+                        print("AUDIT [\(textSize.rawValue)] \(issue.compactDescription): \(issue.element?.debugDescription.prefix(200) ?? "no element") | \(issue.detailedDescription)")
                     }
                     return ignored
                 }

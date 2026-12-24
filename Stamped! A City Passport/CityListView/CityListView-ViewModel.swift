@@ -503,6 +503,7 @@ struct HomeEntryCard: View {
     let isHighContrast: Bool
     let onOpen: (CityLocation.City) -> Void
     @ObservedObject private var progress = GlobalProgressManager.shared
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var accent: Color { isHighContrast ? .primary : Color.adventureOrange }
 
@@ -530,25 +531,32 @@ struct HomeEntryCard: View {
             let stamped = city.buildings.filter { progress.visitedIDs.contains($0.id) }.count
             Button { onOpen(city) } label: {
                 HStack(spacing: DS.Space.l) {
-                    Image(systemName: "arrow.forward.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(accent)
-                        .accessibilityHidden(true)
+                    // At accessibility sizes the words get the whole width: beside the icon and
+                    // chevron they became a narrow column running under the passport button
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Image(systemName: "arrow.forward.circle.fill")
+                            .font(.title2)
+                            .foregroundStyle(accent)
+                            .accessibilityHidden(true)
+                    }
                     VStack(alignment: .leading, spacing: DS.Space.xxs) {
                         Text("home.continue \(city.displayName)")
                             .font(.headline)
                             .foregroundStyle(.primary)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text("home.continue.progress \(stamped) \(city.buildings.count)")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard(isHighContrast: isHighContrast)

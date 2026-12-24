@@ -719,8 +719,9 @@ struct CityMapView: View {
             of: items.filter { $0.id != selectedID },
             coordinateOf: \.coordinate,
             screenPoints: pinScreenPoints,
-            // Pins are 32 pt across, so group any closer than a pin and a bit
-            radius: 40
+            // Group any closer than a pin and a bit. Pins grow with the text size, so this does too:
+            // a fixed distance let large pins cover each other and the bubbles' numbers
+            radius: clusterSize * 1.25
         )
         if let selected = items.first(where: { $0.id == selectedID }) {
             result.append(MapCluster(items: [selected], coordinate: selected.coordinate))
@@ -956,10 +957,17 @@ struct CityMapView: View {
                 .shadow(color: .black.opacity(DS.Opacity.o12), radius: 4, y: 2)
         }
         .buttonStyle(.plain)
+        // The circle keeps its size, so the "?" stops growing before it spills out of it;
+        // a long press shows it large instead
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityShowsLargeContentViewer {
+            Label("Map key", systemImage: "questionmark")
+        }
         .accessibilityLabel("Map key")
         .popover(isPresented: $showingLegend) {
+            // The popover is the card: no second background or padding inside it
             legend
-                .padding(DS.Space.s)
+                .padding(DS.Space.l)
                 .presentationCompactAdaptation(.popover)
         }
         .onAppear {
@@ -980,13 +988,6 @@ struct CityMapView: View {
             if !visibleCustomPlaces.isEmpty {
                 LegendRow(color: DS.Palette.wishlist, label: "Your places")
             }
-        }
-        .padding(DS.Space.m)
-        .background {
-            RoundedRectangle(cornerRadius: DS.Radius.small)
-                .fill(reduceTransparency
-                    ? AnyShapeStyle(Color(UIColor.secondarySystemBackground))
-                    : AnyShapeStyle(.ultraThinMaterial))
         }
     }
 

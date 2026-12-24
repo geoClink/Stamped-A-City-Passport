@@ -646,7 +646,8 @@ private struct DSTileLabelStyle: LabelStyle {
             configuration.title
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
-                .dsTextFit(lines: 2, scale: 0.8)
+                // Wraps at every size: shrinking to fit undid part of the reader's text size
+                .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.center)
         }
     }

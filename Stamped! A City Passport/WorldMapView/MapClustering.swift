@@ -191,6 +191,12 @@ struct MapClusterBubble: View {
         self.title = title
     }
 
+    /// The number grows with the bubble: maps that scale their bubbles with the text size
+    /// would otherwise show a tiny number in a big circle
+    private var titleSize: CGFloat {
+        DS.SymbolSize.small * max(1, baseDiameter / DS.Size.s32)
+    }
+
     private var diameter: CGFloat {
         switch count {
         case ..<10:  return baseDiameter
@@ -201,7 +207,7 @@ struct MapClusterBubble: View {
 
     var body: some View {
         Text(title ?? "\(count)")
-            .dsSymbolFont(DS.SymbolSize.small, weight: .bold, design: .rounded, scales: false)
+            .dsSymbolFont(titleSize, weight: .bold, design: .rounded, scales: false)
             .monospacedDigit()
             .foregroundStyle(foreground)
             .dsTextFit()
